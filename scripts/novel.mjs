@@ -1,6 +1,6 @@
 import { copySectionButton, escape, headerAssets, icon, image, motionAssets, paragraphs, safeLink } from './components.mjs';
 import { commandAssets, commandPalette } from './commands.mjs';
-import { clarityTag, googleAnalytics } from './analytics.mjs';
+import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
 import excerpt from '../content/eleventh-rehearsal.json' with { type: 'json' };
 import { portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
 
@@ -232,6 +232,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
   </footer>
   ${sectionLinkDialog}
   ${data.now ? commandPalette : ''}
+  ${simpleAnalyticsTag(data, ready)}
 </body>
 </html>`;
 }

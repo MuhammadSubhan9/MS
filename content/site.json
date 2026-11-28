@@ -503,7 +503,8 @@
   },
   "analytics": {
     "clarityProject": "yu3io6wskv",
-    "googleMeasurementId": "G-DGF6537VDH"
+    "googleMeasurementId": "G-DGF6537VDH",
+    "customOrigin": "https://msubhan.me"
   },
   "seo": {
     "origin": "https://muhammadsubhan.pages.dev",

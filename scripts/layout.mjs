@@ -1,7 +1,7 @@
 import { action, escape, headerAssets, icon, image, motionAssets, pageIcons, safeLink, toggleIcon } from './components.mjs';
 import { renderNovelPage } from './novel.mjs';
 import { commandAssets, commandPalette } from './commands.mjs';
-import { clarityTag, googleAnalytics } from './analytics.mjs';
+import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
 import { journeyAssets, portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
 
 function welcome(data) {
@@ -118,6 +118,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   </div></footer>
   ${portfolioFeatures ? sectionLinkDialog : ''}
   ${data.now ? commandPalette : ''}
+  ${missing ? '' : simpleAnalyticsTag(data, ready)}
 </body>
 </html>`;
 }

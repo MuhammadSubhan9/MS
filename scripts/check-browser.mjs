@@ -256,6 +256,11 @@ try {
 
   await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   await chrome.navigate(origin + '/journey/', 390);
+  assert.equal(await chrome.evaluate("document.querySelector('[data-journey-timeline]').hasAttribute('data-journey-motion')"), false, 'the mobile timeline is fully visible without scroll effects');
+  await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum').scrollIntoView({ block: 'center', behavior: 'instant' })");
+  await waitFor(() => chrome.evaluate("document.querySelector('[data-calendar-display-year]').textContent === '2026'"), 'the mobile calendar still follows the timeline');
+
+  await chrome.navigate(origin + '/journey/', 1440);
   await waitFor(() => chrome.evaluate("document.querySelector('[data-journey-timeline]').style.getPropertyValue('--journey-progress') !== ''"), 'timeline rail');
   assert.equal(await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum').hasAttribute('data-reached')"), false);
   await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum').scrollIntoView({ block: 'center', behavior: 'instant' })");

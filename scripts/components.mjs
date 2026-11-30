@@ -37,10 +37,10 @@ export const pageIcons = {
 export const headerAssets = `<link rel="stylesheet" href="/header-surface.css">
   <script src="/header-surface.js" defer blocking="render"></script>`;
 
-export const motionAssets = `<link rel="stylesheet" href="/site-motion.css?v=experience-jumps">
+export const motionAssets = `<link rel="stylesheet" href="/site-motion.css?v=native-mobile">
   <script src="/top-menu-motion.js" type="module"></script>
-  <script src="/scroll-momentum.js" type="module"></script>
-  <script src="/scroll-reveals.js?v=experience-jumps" type="module"></script>`;
+  <script src="/scroll-momentum.js?v=native-mobile" type="module"></script>
+  <script src="/scroll-reveals.js?v=native-mobile" type="module"></script>`;
 
 export const sectionIcons = {
   education: 'graduation-cap', experience: 'briefcase', languages: 'translate',

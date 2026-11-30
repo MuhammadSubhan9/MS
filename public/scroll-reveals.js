@@ -1,4 +1,4 @@
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const motion = matchMedia('(width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference)');
 const groups = document.querySelectorAll([
   '[data-reveal]', '.featured-project', '.home-writing figure', '.now-panel > *',
   '.about-records .share-heading', '.work-section .share-heading', '.journey-history-heading',

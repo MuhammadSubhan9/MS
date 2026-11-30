@@ -11,10 +11,10 @@ const topics = [
 ];
 
 export const portfolioAssets = `<link rel="stylesheet" href="/portfolio-features.css?v=viewer-controls">
-  <script src="/portfolio-features.js?v=viewer-controls" type="module"></script>`;
+  <script src="/portfolio-features.js?v=native-mobile" type="module"></script>`;
 
 export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=year-openings">
-  <script src="/journey.js?v=viewer-controls" defer></script>`;
+  <script src="/journey.js?v=native-mobile" defer></script>`;
 
 export const sectionLinkDialog = `<dialog class="section-link-dialog" aria-labelledby="section-link-title">
     <form method="dialog">

@@ -1,7 +1,4 @@
-import Lenis from './vendor/lenis-1.1.20.js';
-
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const coarsePointer = matchMedia('(pointer: coarse)');
+const desktopMotion = matchMedia('(width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference)');
 const nativeScroll = 'dialog, .header-nav, textarea, select, input, [contenteditable="true"]';
 const scrollKeys = [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'Tab'];
 let scroll;
@@ -23,23 +20,25 @@ function settle() {
   frame = 0;
 }
 
-function enable() {
+async function enable() {
   cancelAnimationFrame(frame);
   frame = 0;
   scroll?.destroy();
   scroll = undefined;
   pinching = false;
-  if (reducedMotion.matches || !('ResizeObserver' in window)) return;
+  if (!desktopMotion.matches || !('ResizeObserver' in window)) return;
 
-  const touch = coarsePointer.matches;
+  const { default: Lenis } = await import('./vendor/lenis-1.1.20.js');
+  if (!desktopMotion.matches || scroll) return;
+
   scroll = new Lenis({
     // Two26's public homepage scroll settings, applied to the browser window.
-    duration: touch ? 1.1 : 1.7,
+    duration: 1.7,
     wheelMultiplier: .9,
     syncTouch: true,
-    touchMultiplier: touch ? 1.6 : 2.6,
-    touchInertiaMultiplier: touch ? 18 : 50,
-    syncTouchLerp: touch ? .09 : .35,
+    touchMultiplier: 2.6,
+    touchInertiaMultiplier: 50,
+    syncTouchLerp: .35,
     virtualScroll({ event, deltaX, deltaY }) {
       if (event.touches?.length > 1) pinching = true;
       if (pinching) {
@@ -74,6 +73,5 @@ addEventListener('pageshow', () => scroll?.resize());
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) settle();
 });
-reducedMotion.addEventListener('change', enable);
-coarsePointer.addEventListener('change', enable);
+desktopMotion.addEventListener('change', enable);
 enable();

@@ -72,7 +72,7 @@ import { disclosureTiming, revealPanel } from './disclosure-motion.js';
         if (event.detail === 0) {
           panel.focus();
         } else if (compact.matches && panel.getBoundingClientRect().top > innerHeight - 90) {
-          panel.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+          panel.scrollIntoView({ block: 'nearest' });
         }
       });
     }

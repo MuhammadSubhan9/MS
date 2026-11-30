@@ -53,6 +53,10 @@
     transition-duration: 110ms;
   }
 
+}
+
+@media (width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
   .scroll-reveal { transition: opacity 550ms var(--motion-enter); }
   .reveal-pending:not(:focus-within, :target, :has(:target)) { opacity: .48; }
   .reveal-part {

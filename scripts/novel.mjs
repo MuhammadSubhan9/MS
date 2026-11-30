@@ -187,7 +187,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/welcome-editorial.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/novel.css?v=menu-motion">
+  <link rel="stylesheet" href="/novel.css?v=native-mobile">
   <link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
   ${portfolioAssets}

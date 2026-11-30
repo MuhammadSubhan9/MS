@@ -133,7 +133,7 @@ if (contactForm) {
         if (button.bottom > 0 && button.top < innerHeight
           && (focus === document.body || focus === submitButton)
           && status.getBoundingClientRect().bottom > innerHeight) {
-          status.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+          status.scrollIntoView({ block: 'nearest' });
         }
       } else {
         report(response.status === 429 ? 'Please wait a moment before trying again.' : 'Your message could not be sent. Please try again.', 'failure');

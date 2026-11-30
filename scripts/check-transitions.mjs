@@ -252,6 +252,8 @@ try {
   await waitFor(() => chrome.evaluate("location.pathname === '/work/' && document.readyState === 'complete'"), 'first click while the highlight is moving');
 
   await chrome.navigate(origin + '/about/?motion=wheel', 1440);
+  await waitFor(() => chrome.evaluate("document.documentElement.classList.contains('lenis')"), 'desktop momentum starts');
+  assert.equal(await chrome.evaluate('getComputedStyle(document.documentElement).scrollBehavior'), 'smooth');
   await chrome.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 720, y: 460, deltaX: 0, deltaY: 320 });
   await waitFor(() => chrome.evaluate("scrollY > 5 && scrollY < 270 && document.documentElement.classList.contains('lenis-smooth')"), 'wheel movement eases into position');
   await waitFor(() => chrome.evaluate("Math.abs(scrollY - 288) < 2 && !document.documentElement.classList.contains('lenis-smooth')"), 'wheel momentum settles at the intended distance');
@@ -298,6 +300,9 @@ try {
   await chrome.call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
   await chrome.navigate(origin + '/?motion=touch', 390, 844);
   assert.equal(await chrome.evaluate("document.querySelector('.experience-stage').hasAttribute('data-pinned')"), false, 'the phone layout reads vertically');
+  assert.equal(await chrome.evaluate('getComputedStyle(document.documentElement).scrollBehavior'), 'auto');
+  assert.equal(await chrome.evaluate("document.querySelector('.scroll-reveal')"), null);
+  assert.equal(await chrome.evaluate("performance.getEntriesByType('resource').some(entry => entry.name.includes('/vendor/lenis-'))"), false, 'phones skip the smoothing library');
   await chrome.call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 670 }] });
   for (const y of [630, 575, 518, 465]) {
     await chrome.call('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y }] });
@@ -306,7 +311,11 @@ try {
   const swipePosition = await chrome.evaluate('scrollY');
   assert.ok(swipePosition > 100, 'a real swipe moves the page');
   await chrome.call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await waitFor(() => chrome.evaluate(`scrollY > ${swipePosition + 30}`), 'scroll momentum after finger lift');
+  assert.equal(await chrome.evaluate("document.documentElement.classList.contains('lenis')"), false, 'the browser owns the swipe');
+  await waitFor(() => chrome.evaluate(`new Promise(resolve => {
+    const position = scrollY;
+    setTimeout(() => resolve(scrollY === position), 180);
+  })`), 'native scrolling settles before the next tap');
   await press('.menu', true);
   await press('.nav a[href="/contact/"]', true);
   await waitFor(() => chrome.evaluate("location.pathname === '/contact/' && document.readyState === 'complete'"), 'one tap on a link after a swipe');
@@ -335,7 +344,7 @@ try {
   await waitFor(() => chrome.evaluate("location.pathname==='/contact/' && document.readyState==='complete'"), 'reduced motion navigation');
   assert.equal(await chrome.evaluate("!!document.querySelector('.route-line')"), false);
   assert.deepEqual(errors, []);
-  console.log('Passed ' + results.length + ' native page transitions, plus first-click navigation, wheel and touch momentum, the desktop scroll showcase, copy/send responses, reader turns, fallback and reduced motion.');
+  console.log('Passed ' + results.length + ' native page transitions, plus first-click navigation, desktop wheel momentum, native phone scrolling, the desktop scroll showcase, copy/send responses, reader turns, fallback and reduced motion.');
 } finally {
   try { await chrome.close(); } finally { server.closeAllConnections(); server.close(); }
 }

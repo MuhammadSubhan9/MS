@@ -855,13 +855,14 @@ html:has(.novel-reader-dialog[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
   .novel-hero[data-entrance] .shelf-world { animation: shelf-exposure 2050ms var(--cut) both; }
   .novel-hero[data-entrance] .shelf-book-object { animation: pull-from-shelf 1860ms var(--cut) 500ms both; }
   .novel-hero[data-entrance] .novel-hero-copy { animation: reveal-title 1200ms var(--cut) 180ms both; }
   .novel-hero[data-entrance] h1 span { animation: title-mask 960ms var(--cut) 320ms both; }
   .novel-hero[data-entrance] h1 em { animation: title-mask 1160ms var(--cut) 460ms both; }
+}
 
+@media (width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .synopsis-still img {
       animation: pass-the-glass linear both;

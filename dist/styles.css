@@ -481,7 +481,7 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
   box-shadow: 0 .6rem 1.8rem #3a20151a;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .about-opening-with-portrait + .about-continuation #education {
       animation: education-settle linear both;
@@ -1155,7 +1155,6 @@ details p { padding: .2rem 0; }
   :root {
     --motion-cut: cubic-bezier(.23, 1, .32, 1);
   }
-  html { scroll-behavior: smooth; }
 
   html:not(.page-transitioning, [data-route-arrived]) .home-title .eyebrow {
     animation: 440ms var(--motion-enter) both rise-in;

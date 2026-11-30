@@ -2,7 +2,7 @@
   const timeline = document.querySelector('[data-journey-timeline]');
   if (!timeline) return;
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktopMotion = matchMedia('(width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference)');
   const rail = timeline.querySelector('.journey-rail');
   const end = timeline.querySelector('.journey-end');
   const points = [...timeline.querySelectorAll('.journey-point')];
@@ -72,7 +72,7 @@
     if (target === landing) return;
     stopLanding();
     landing = target;
-    const behavior = reducedMotion.matches || Math.abs(target - scrollY) > innerHeight * 2.4 ? 'instant' : 'smooth';
+    const behavior = desktopMotion.matches && Math.abs(target - scrollY) <= innerHeight * 2.4 ? 'smooth' : 'instant';
     scrollTo({ top: target, behavior });
     landingTimer = setTimeout(() => {
       stopLanding();
@@ -94,7 +94,7 @@
       timeline.style.setProperty('--journey-calendar-height', `${calendarHeight}px`);
     }
     updateCalendar();
-    if (reducedMotion.matches) return;
+    if (!desktopMotion.matches) return;
     const revealLine = innerHeight * .92;
     const bounds = rail.getBoundingClientRect();
     const progress = Math.max(0, Math.min(1, (revealLine - bounds.top) / bounds.height));
@@ -115,7 +115,7 @@
   }
 
   function setTimelineMotion() {
-    const enabled = !reducedMotion.matches;
+    const enabled = desktopMotion.matches;
     timeline.toggleAttribute('data-journey-motion', enabled);
     if (!enabled) {
       timeline.style.removeProperty('--journey-progress');
@@ -172,6 +172,6 @@
   setTimelineMotion();
 
   timeline.addEventListener('toggle', scheduleTimelineUpdate, true);
-  reducedMotion.addEventListener('change', setTimelineMotion);
+  desktopMotion.addEventListener('change', setTimelineMotion);
   addEventListener('hashchange', scheduleTimelineUpdate);
 })();

@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { action, escape } from './components.mjs';
 import { createPages } from './pages.mjs';
 import { renderPage } from './layout.mjs';
+import { privacyOrigin, privacyPage, privacyPath } from './privacy.mjs';
 export { escape, createPages };
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -62,7 +63,7 @@ export async function build({ preview = false } = {}) {
   if (preview) {
     Object.assign(data, JSON.parse(await readFile(new URL('../tests/fixtures.json', import.meta.url), 'utf8')));
   }
-  const pages = createPages(data);
+  const pages = [...createPages(data), privacyPage];
   const assets = new Set(await publicFiles());
   await verifyLocalFiles(pages, assets);
   const navigation = ['/', '/about/', '/journey/', '/work/', '/writing/', '/contact/']
@@ -92,7 +93,8 @@ export async function build({ preview = false } = {}) {
     await copyFile(resolve(publicRoot, name), target);
   }
   for (const page of rendered) {
-    const destination = page.path === '/404/' ? `${output}/404.html` : `${output}${page.path}index.html`;
+    const destination = page.path.endsWith('/') && page.path !== '/404/'
+      ? `${output}${page.path}index.html` : `${output}${page.path.replace(/\/$/, '')}.html`;
     await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, page.html);
   }
@@ -100,7 +102,7 @@ export async function build({ preview = false } = {}) {
     ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n');
   if (ready) {
-    const urls = pages.filter(page => !page.redirect).map(page => `<url><loc>${escape(origin + page.path)}</loc></url>`).join('');
+    const urls = pages.filter(page => !page.redirect).map(page => `<url><loc>${escape((page.path === privacyPath ? privacyOrigin : origin) + page.path)}</loc></url>`).join('');
     await writeFile(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
   }
   return { output, pages };

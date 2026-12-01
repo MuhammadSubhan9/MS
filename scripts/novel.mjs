@@ -228,6 +228,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
     <div class="novel-footer-links">
       <a class="novel-text-link" href="#main">Back to top ${icon('arrow-up')}</a>
       <a class="novel-text-link" href="/">Portfolio ${icon('arrow-up-right')}</a>
+      <a class="novel-text-link" href="/privacy">Privacy Policy</a>
     </div>
   </footer>
   ${sectionLinkDialog}

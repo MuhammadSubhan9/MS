@@ -1,0 +1,20 @@
+.privacy-policy {
+  max-width: 49rem;
+  margin-inline: auto;
+  padding-block: clamp(2.2rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem);
+  overflow-wrap: break-word;
+}
+
+.privacy-heading {
+  padding-block-end: clamp(1.3rem, 4vw, 2.4rem);
+  border-block-end: 1px solid var(--rule);
+}
+
+.privacy-heading h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); }
+.privacy-heading .meta { margin-block-start: .6rem; }
+.privacy-heading .lead { max-width: 59ch; margin-block-start: 1rem; }
+.privacy-body { max-width: 68ch; }
+.privacy-body section { margin-block-start: clamp(1.6rem, 4vw, 2.5rem); }
+.privacy-body h2 { margin-block-end: .55rem; font-size: clamp(1.52rem, 4vw, 2rem); }
+.privacy-body h2 small { color: var(--muted); font: 600 .9rem var(--sans); white-space: nowrap; }
+.privacy-body p + p { margin-block-start: .75rem; }

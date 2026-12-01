@@ -36,7 +36,7 @@ export function createSiteServer(output) {
       return response.end('Invalid address');
     }
     try {
-      let file = resolve(output, '.' + pathname);
+      let file = resolve(output, '.' + (pathname === '/privacy' ? '/privacy.html' : pathname));
       if (file !== output && !file.startsWith(output + sep)) throw new Error('Invalid path');
       if ((await stat(file)).isDirectory()) {
         if (!pathname.endsWith('/')) {

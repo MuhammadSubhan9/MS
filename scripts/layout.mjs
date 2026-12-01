@@ -3,6 +3,7 @@ import { renderNovelPage } from './novel.mjs';
 import { commandAssets, commandPalette } from './commands.mjs';
 import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
 import { journeyAssets, portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
+import { privacyOrigin, privacyPath } from './privacy.mjs';
 
 function welcome(data) {
   const nameLines = data.name.trim().split(/\s+(?=\S+$)/);
@@ -42,6 +43,9 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   const title = `${page.label} · ${data.name}`;
   const missing = page.path === '/404/';
   const home = page.path === '/';
+  const privacy = page.path === privacyPath;
+  const canonicalOrigin = privacy ? privacyOrigin : origin;
+  const socialImage = privacy ? '' : data.seo.image;
   const about = page.path === '/about/';
   const journey = page.path === '/journey/';
   const contact = page.path === '/contact/';
@@ -56,7 +60,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   const footerPages = navigation.filter(item => item.path !== '/' && item.path !== '/contact/');
   const footerContact = navigation.some(item => item.path === '/contact/');
   const footerNow = data.now ? `<a class="footer-link icon-label" href="/#now">${icon('clock')}Now</a>` : '';
-  const google = googleAnalytics(data, origin, ready);
+  const google = googleAnalytics(data, origin, ready && !privacy);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -70,14 +74,15 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   <meta property="og:description" content="${escape(page.description)}">
   <meta property="og:type" content="${page.type || 'website'}">
   <meta property="og:site_name" content="${escape(data.name)}">
-  <meta name="twitter:card" content="${data.seo.image ? 'summary_large_image' : 'summary'}">
-  ${origin && !missing ? `<link rel="canonical" href="${escape(origin + page.path)}"><meta property="og:url" content="${escape(origin + page.path)}">` : ''}
-  ${data.seo.image ? `<meta property="og:image" content="${safeLink(data.seo.image)}">` : ''}
+  <meta name="twitter:card" content="${socialImage ? 'summary_large_image' : 'summary'}">
+  ${canonicalOrigin && !missing ? `<link rel="canonical" href="${escape(canonicalOrigin + page.path)}"><meta property="og:url" content="${escape(canonicalOrigin + page.path)}">` : ''}
+  ${socialImage ? `<meta property="og:image" content="${safeLink(socialImage)}">` : ''}
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
   <link rel="stylesheet" href="/styles.css?v=native-mobile">
+  ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}
   <link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
   ${portfolioFeatures ? portfolioAssets : ''}
@@ -90,7 +95,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   <script src="/site.js?v=scroll-motion" defer></script>
   ${headerAssets}
   ${motionAssets}
-  ${clarityTag(data, origin, ready)}
+  ${clarityTag(data, origin, ready && !privacy)}
   ${google.head}
 </head>
 <body${contact ? ' class="contact-document"' : journey ? ' class="journey-document"' : ''}>
@@ -108,6 +113,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
     <div class="footer-identity">
       <a class="footer-name" href="/">${escape(data.name)}</a>
       <small>© <span data-year>${new Date().getFullYear()}</span></small>
+      <a class="footer-link" href="${privacyPath}">Privacy Policy</a>
       ${google.notice}
     </div>
     ${footerPages.length || footerContact || footerNow ? `<nav class="footer-nav" aria-label="Footer">
@@ -118,7 +124,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   </div></footer>
   ${portfolioFeatures ? sectionLinkDialog : ''}
   ${data.now ? commandPalette : ''}
-  ${missing ? '' : simpleAnalyticsTag(data, ready)}
+  ${missing || privacy ? '' : simpleAnalyticsTag(data, ready)}
 </body>
 </html>`;
 }

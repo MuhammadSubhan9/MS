@@ -55,6 +55,12 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.ok(html.includes('href="/about/"'));
   assert.ok(html.includes('href="/work/"'));
   assert.ok(html.includes('href="/journey/"'));
+  assert.match(html, /<footer[\s\S]*href="\/privacy">Privacy Policy<\/a>/);
+  const privacy = await readFile(`${output}/privacy.html`, 'utf8');
+  assert.match(privacy, /rel="canonical" href="https:\/\/msubhan\.me\/privacy"/);
+  assert.match(privacy, /MS Research Intelligence <small>Planned<\/small>/);
+  assert.match(privacy, /href="mailto:contact@msubhan\.me"/);
+  assert.doesNotMatch(privacy, /data-clarity-project|data-ga4-id|src="\/simple-analytics\.js"/);
   assert.match(html, /class="footer-link icon-label" href="\/#now">[^\n]+>Now<\/a>/);
   const legacyNow = await readFile(`${output}/now/index.html`, 'utf8');
   assert.match(legacyNow, /http-equiv="refresh" content="0;url=\/#now"/);

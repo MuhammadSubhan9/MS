@@ -57,6 +57,19 @@ try {
     }
   }
 
+  async function checkHomeAnchor(touch) {
+    const selector = '.home-opening a[href="#background"]';
+    const { start, end } = await chrome.evaluate(`(() => {
+      document.querySelector(${JSON.stringify(selector)}).scrollIntoView({ block: 'center', behavior: 'instant' });
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      return { start: scrollY, end: scrollY + document.querySelector('#background').getBoundingClientRect().top - padding };
+    })()`);
+    assert.ok(end > start + 40, 'the anchor test starts above the destination');
+    await press(selector, touch);
+    await waitFor(() => chrome.evaluate(`location.hash === '#background' && scrollY > ${start + 3} && scrollY < ${end - 3}`), 'homepage shortcut scrolls through intermediate positions');
+    await waitFor(() => chrome.evaluate(`Math.abs(scrollY - ${end}) < 3 && document.activeElement.id === 'background'`), 'homepage shortcut settles below the header');
+  }
+
   async function clickRoute(selector, path, type, shared, width) {
     if (selector.startsWith('.nav ')) {
       const menuClosed = await chrome.evaluate("const menu=document.querySelector('.menu');menu?.offsetWidth > 0 && menu.getAttribute('aria-expanded') !== 'true'");
@@ -262,6 +275,8 @@ try {
   await press('.nav a[href="/journey/"]');
   await waitFor(() => chrome.evaluate("location.pathname === '/journey/' && document.readyState === 'complete'"), 'one click during scroll momentum');
 
+  await chrome.navigate(origin + '/?motion=home-anchor', 1440);
+  await checkHomeAnchor(false);
   await chrome.navigate(origin + '/?motion=stage', 1440);
   const scene = await chrome.evaluate(`(() => {
     const stage = document.querySelector('.experience-stage');
@@ -303,6 +318,8 @@ try {
   assert.equal(await chrome.evaluate('getComputedStyle(document.documentElement).scrollBehavior'), 'auto');
   assert.equal(await chrome.evaluate("document.querySelector('.scroll-reveal')"), null);
   assert.equal(await chrome.evaluate("performance.getEntriesByType('resource').some(entry => entry.name.includes('/vendor/lenis-'))"), false, 'phones skip the smoothing library');
+  await checkHomeAnchor(true);
+  await chrome.navigate(origin + '/?motion=touch-swipe', 390, 844);
   await chrome.call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 670 }] });
   for (const y of [630, 575, 518, 465]) {
     await chrome.call('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y }] });
@@ -324,7 +341,7 @@ try {
   await chrome.navigate(origin + '/?motion=mobile-anchor', 390);
   await chrome.evaluate("document.querySelector('.experience-jumps').scrollIntoView({block:'center',behavior:'instant'})");
   await press('.experience-jumps a[href="#selected-graduation-volunteering"]', true);
-  await waitFor(() => chrome.evaluate("location.hash === '#selected-graduation-volunteering' && document.querySelector(':target').getBoundingClientRect().top < 130"), 'mobile link jumps down to the volunteering card');
+  await waitFor(() => chrome.evaluate("location.hash === '#selected-graduation-volunteering' && Math.abs(document.querySelector('#selected-graduation-volunteering').getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) < 3"), 'mobile link scrolls down to the volunteering card');
 
   await chrome.navigate(origin + '/work/unesco-ai-forum/', 390);
   assert.match(await chrome.evaluate("document.querySelector('.experience-question').textContent"), /Who is accountable/);

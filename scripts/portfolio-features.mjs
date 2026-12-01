@@ -35,8 +35,7 @@ export function portfolioRecords(data, novel) {
       if (!id) continue;
       const key = `${type}:${id}`;
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || records.has(key)) throw new Error(`Invalid or duplicate record: ${key}`);
-      const isAbout = type === 'course' || type === 'education';
-      const destination = isAbout ? `/about/#${id}`
+      const destination = type === 'course' ? `/work/#${id}` : type === 'education' ? `/about/#${id}`
         : item === novel ? '/writing/#excerpt'
         : hasDetail(item) ? `/${type}/${id}/`
         : item.url || `/${type}/`;

@@ -136,8 +136,13 @@ function aboutPage(data, background) {
     ${background.length ? `<div class="container about-continuation"><nav class="about-jumps" aria-label="On this page"><ul>
       ${background.map(([id, title]) => `<li>${action('#' + id, title, 'action-link', '', sectionIcons[id])}</li>`).join('')}
     </ul></nav>
-    <div class="about-records">${background.map(([id, title, body]) => section(id, title, body, { share: id === 'courses' })).join('')}</div></div>` : ''}
-    ${data.courses?.some(course => course.certificateUrl && course.certificatePreview) ? `<dialog class="certificate-dialog" aria-labelledby="certificate-dialog-title">
+    <div class="about-records">${background.map(([id, title, body]) => section(id, title, body)).join('')}</div></div>` : ''}
+  </div>`;
+}
+
+function certificateDialog(courses = []) {
+  if (!courses.some(course => course.certificateUrl && course.certificatePreview)) return '';
+  return `<dialog class="certificate-dialog" aria-labelledby="certificate-dialog-title">
       <div class="certificate-dialog-header">
         <h2 id="certificate-dialog-title">Certificate preview</h2>
         <form method="dialog"><button type="submit" autofocus>Close</button></form>
@@ -150,8 +155,7 @@ function aboutPage(data, background) {
         <button type="button" data-certificate-fit>Fit to view</button>
       </div>
       <div class="certificate-dialog-content"></div>
-    </dialog>` : ''}
-  </div>`;
+    </dialog>`;
 }
 
 function languageList(languages = [], scoresUpdated) {
@@ -232,7 +236,7 @@ function workEvent(item) {
   </article>${eventSpread(item)}`;
 }
 
-function workIndex(items, label, introduction, evidence) {
+function workIndex(items, label, introduction, evidence, records, viewer) {
   const feature = items.find(item => item.selected && item.image)
     || items.find(item => item.selected)
     || items[0];
@@ -246,8 +250,9 @@ function workIndex(items, label, introduction, evidence) {
   const jumps = [
     ...(evidence ? [['evidence', 'Evidence map']] : []),
     ...sections,
+    ...records,
   ];
-  const featureSpreads = feature.kind === 'event' && hasDetail(feature);
+  const featureSpreads = feature?.kind === 'event' && hasDetail(feature);
   const eventRows = [];
   for (let index = 0; index < events.length; index += 2) {
     eventRows.push(`<div class="work-event-row">${events.slice(index, index + 2).map(workEvent).join('')}</div>`);
@@ -262,17 +267,19 @@ function workIndex(items, label, introduction, evidence) {
       ${jumps.length ? `<nav class="work-jumps" aria-label="On this page">${jumps.map(([id, title]) =>
         action('#' + id, title, 'action-link', '', sectionIcons[id])).join('')}</nav>` : ''}
     </header>
-    <div class="work-lead" data-header-surface${feature.slug === 'unesco-ai-forum' ? ' id="event-unesco"' : ''}${featureSpreads ? ` data-feature-spread="spread-${feature.slug}"` : ''}>
+    ${feature ? `<div class="work-lead" data-header-surface${feature.slug === 'unesco-ai-forum' ? ' id="event-unesco"' : ''}${featureSpreads ? ` data-feature-spread="spread-${feature.slug}"` : ''}>
       ${projectEntry(feature, { featured: true, eagerImage: true, actionLabel: featureSpreads ? 'Read event summary' : 'Read more' })}
       ${featureSpreads ? eventSpread(feature, feature.homeImage ?? feature.image) : ''}
-    </div>
+    </div>` : ''}
     ${evidence}
     ${sections.map(([id, title, entries]) => `<section class="work-section work-${id}" id="${id}" aria-labelledby="work-${id}-title" tabindex="-1" data-share-section data-header-surface>
-      ${sharedHeading(id, title, { headingId: `work-${id}-title`, share: id === 'events' })}
+      ${sharedHeading(id, title, { headingId: `work-${id}-title` })}
       <div class="work-entries">${id === 'events' ? eventRows.join('') : entries.map(item => projectEntry(item, {
         heading: 'h3', featured: Boolean(item.image), showSummary: true, actionLabel: 'Read more',
       })).join('')}</div>
     </section>`).join('')}
+    ${records.map(([id, title, body]) => section(id, title, body, { share: id === 'courses' })).join('')}
+    ${viewer}
   </div>`;
 }
 
@@ -289,8 +296,8 @@ function relatedExperience(item, detailed) {
   </aside>`;
 }
 
-function collectionPages(add, data, items, path, label, evidence = '') {
-  if (!items.length) return;
+function collectionPages(add, data, items, path, label, evidence = '', records = []) {
+  if (!items.length && !records.length) return;
   const slugs = new Set();
   for (const item of items) {
     if (typeof item.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) || slugs.has(item.slug)) {
@@ -347,7 +354,7 @@ function collectionPages(add, data, items, path, label, evidence = '') {
   const introduction = data[`${path}Introduction`];
   const description = data.seo[path] || `${label} by ${data.name}.`;
   if (!isWriting) {
-    add('/work/', label, description, workIndex(items, label, introduction, evidence));
+    add('/work/', label, description, workIndex(items, label, introduction, evidence, records, certificateDialog(data.courses)));
     return;
   }
 
@@ -375,10 +382,9 @@ export function createPages(data) {
   const education = educationRecord(data.education);
   const background = [
     ['education', 'Education', education && education + (journey ? action('/journey/', 'Explore my journey', 'action-link education-journey') : '')],
-    ['experience', 'Experience', chronology(data.experience)],
+    ['experience', 'Experience highlight', data.experience.length
+      ? chronology(data.experience.slice(0, 1)) + (data.projects.length ? action('/work/', 'Browse all experiences') : '') : ''],
     ['languages', 'Languages', languageList(data.languages, data.duolingoScoresUpdated)],
-    ['capabilities', 'Capabilities', capabilitiesCards(data.capabilities, records)],
-    ['courses', 'Independent courses', chronology(data.courses || [], { detailLabel: 'Course details', renderText: glossary })],
     ['achievements', 'Achievements', chronology(data.achievements)],
     ['interests', 'Interests', paragraphs(data.interests, glossary)],
   ].filter(([, , body]) => body);
@@ -392,7 +398,11 @@ export function createPages(data) {
     add('/about/', 'About', data.seo.about || `Background, education and interests of ${data.name}.`, aboutPage(data, background));
   }
   if (journey) add('/journey/', 'Journey', `Education, work and milestones in ${data.name}’s journey.`, journey);
-  collectionPages(add, data, data.projects, 'work', 'Experiences', evidenceMap(records));
+  const workRecords = [
+    ['courses', 'Independent courses', chronology(data.courses || [], { detailLabel: 'Course details', renderText: glossary })],
+    ['capabilities', 'Capabilities', capabilitiesCards(data.capabilities, records)],
+  ].filter(([, , body]) => body);
+  collectionPages(add, data, data.projects, 'work', 'Experiences', evidenceMap(records), workRecords);
   if (novel) {
     pages.push({
       path: novelPath, label: novel.title, description: novel.description,

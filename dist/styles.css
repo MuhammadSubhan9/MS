@@ -243,7 +243,7 @@ body:has(.home-page) { --paper: #f4ebdf; }
   text-decoration: none;
 }
 .experience-jumps a:is(:hover, [aria-current]) { border-color: currentColor; color: var(--home-wine); }
-.experience-track article[id]:target { outline: 2px solid var(--home-wine); outline-offset: -2px; }
+.experience-track article[id]:is(:target, :focus) { outline: 2px solid var(--home-wine); outline-offset: -2px; }
 .home-section-heading {
   display: flex;
   align-items: end;
@@ -563,7 +563,6 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
   font-size: .91rem;
 }
 
-.about-records > #courses { border-top: 0; padding-block: 0; }
 #courses .section-content {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -572,7 +571,7 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
 }
 .course-column { display: flex; min-width: 0; flex-direction: column; gap: .75rem; }
 
-.about-records #courses .entry {
+#courses .entry {
   display: flex;
   flex-direction: column;
   gap: .55rem;
@@ -582,11 +581,11 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
   background: #f7eee2;
 }
 
-.about-records #courses .entry > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
-.about-records #courses .entry h3 { font-size: clamp(1.2rem, 2vw, 1.53rem); line-height: 1.15; }
-.about-records #courses .entry-certificate { margin-top: auto; padding-top: .55rem; }
-.about-records #courses .entry:focus-within, .about-records #courses .entry:hover:has(a) {
-  border-top-color: var(--profile-accent);
+#courses .entry > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+#courses .entry h3 { font-size: clamp(1.2rem, 2vw, 1.53rem); line-height: 1.15; }
+#courses .entry-certificate { margin-top: auto; padding-top: .55rem; }
+#courses .entry:focus-within, #courses .entry:hover:has(a) {
+  border-top-color: var(--accent);
   background: #f9eee0;
 }
 

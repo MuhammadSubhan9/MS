@@ -59,7 +59,7 @@ try {
   await chrome.key('Home', 'Home', 36);
   await waitFor(() => chrome.evaluate("Math.abs(document.querySelector('.journey-milestone').getBoundingClientRect().top - innerHeight * .46) < 4"), 'range keyboard navigation lands on the first milestone');
 
-  for (const [route, shareButtons] of Object.entries({ '/': 0, '/about/': 1, '/journey/': 1, '/work/': 2, '/writing/': 1, '/contact/': 0 })) {
+  for (const [route, shareButtons] of Object.entries({ '/': 0, '/about/': 0, '/journey/': 1, '/work/': 2, '/writing/': 1, '/contact/': 0 })) {
     await chrome.navigate(origin + route, 320);
     assert.equal(await chrome.evaluate('document.documentElement.scrollWidth <= innerWidth'), true, route);
     assert.equal(await chrome.evaluate("document.querySelectorAll('[data-copy-section]').length"), shareButtons, route);
@@ -125,7 +125,7 @@ try {
   await waitFor(() => chrome.evaluate("!!document.querySelector('[data-inline-reader] [data-reader]')"), 'closing the reader');
 
   for (const [width, columns] of [[1440, 3], [800, 2]]) {
-    await chrome.navigate(origin + '/about/?columns=' + columns + '#courses', width);
+    await chrome.navigate(origin + '/work/?columns=' + columns + '#courses', width);
     assert.equal(await chrome.evaluate("document.querySelectorAll('#courses .course-column').length"), columns);
     const position = await chrome.evaluate(`(() => {
       const summary = document.querySelector('#course-sales-fundamentals summary');
@@ -147,6 +147,8 @@ try {
     assert.equal(neighbour, position.neighbour, 'the neighbouring column stays in place');
   }
   await chrome.navigate(origin + '/about/#education', 390);
+  assert.equal(await chrome.evaluate("document.querySelectorAll('#experience .entry').length"), 1);
+  assert.equal(await chrome.evaluate("document.querySelector('#courses, #capabilities')"), null);
   assert.deepEqual(await chrome.evaluate("[...document.querySelectorAll('.education-school .entry')].map(item => item.id)"), ['igcses', 'international-a-levels']);
   assert.equal(await chrome.evaluate("document.querySelector('.education-school > h3').textContent"), 'Al-Rowad International Schools');
 
@@ -174,13 +176,13 @@ try {
   `);
   await waitFor(() => chrome.evaluate("document.querySelector('[data-copy-section=courses][data-copy-state=copied] [data-section-copy-label]')?.textContent === 'Copied'"), 'copy confirmation');
   assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('[data-copy-section=courses] .section-copy-check')).animationName"), 'section-copy-check-in');
-  assert.equal(await chrome.evaluate('window.sectionShared'), origin + '/about/#courses');
+  assert.equal(await chrome.evaluate('window.sectionShared'), origin + '/work/#courses');
   await chrome.evaluate(`
     navigator.clipboard.writeText = async () => { throw new Error('Clipboard blocked'); };
     document.querySelector('[data-copy-section=courses]').click();
   `);
   await waitFor(() => chrome.evaluate("document.querySelector('.section-link-dialog').open"), 'manual section link');
-  assert.equal(await chrome.evaluate("document.querySelector('#section-link-url').value"), origin + '/about/#courses');
+  assert.equal(await chrome.evaluate("document.querySelector('#section-link-url').value"), origin + '/work/#courses');
   await chrome.key('Escape', 'Escape', 27);
 
   await chrome.evaluate("document.querySelector('#course-crew-management summary').focus()");
@@ -203,7 +205,8 @@ try {
   await waitFor(() => chrome.evaluate("document.querySelector('#course-crew-management details[open]:not([data-disclosure-state])') !== null"), 'course settles open');
   await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
-  await chrome.navigate(origin + '/about/#capabilities', 390);
+  await chrome.call('Page.navigate', { url: origin + '/about/#capabilities' });
+  await waitFor(() => chrome.evaluate("location.pathname === '/work/' && !!document.querySelector('#capabilities')"), 'old capabilities link finds the Experiences section');
   assert.doesNotMatch(await chrome.evaluate("document.querySelector('#capabilities').textContent"), /web development/i);
   assert.equal(await chrome.evaluate("document.querySelector('.capability .capability-example > a').getAttribute('href')"), '/work/lead-influence-workshop/');
   assert.match(await chrome.evaluate("document.querySelector('.capability p').textContent"), /workshop simulations/);

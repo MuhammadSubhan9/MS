@@ -18,9 +18,9 @@
 /skills.html /about/#interests 301
 /skills /about/#interests 301
 /skills/* /about/#interests 301
-/learning.html /about/#courses 301
-/learning /about/#courses 301
-/learning/* /about/#courses 301
+/learning.html /work/#courses 301
+/learning /work/#courses 301
+/learning/* /work/#courses 301
 /languages.html /about/#languages 301
 /languages /about/#languages 301
 /languages/* /about/#languages 301

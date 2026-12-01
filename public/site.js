@@ -31,6 +31,38 @@ if (button && navigation) {
 }
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
 
+const home = document.querySelector('.home-page');
+if (home) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || reducedMotion.matches) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const destination = new URL(link.href);
+    if (destination.origin !== location.origin || destination.pathname !== location.pathname ||
+        destination.search !== location.search || !destination.hash) return;
+    let id;
+    try { id = decodeURIComponent(destination.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target || !home.contains(target)) return;
+    event.preventDefault();
+    if (location.hash !== destination.hash) history.pushState(null, '', destination.hash);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+}
+
+if (document.querySelector('.about-main')) {
+  const followMovedSection = () => {
+    if (/^#(?:courses|capabilities|course-[a-z0-9-]+)$/.test(location.hash)) {
+      location.replace('/work/' + location.hash);
+    }
+  };
+  followMovedSection();
+  addEventListener('hashchange', followMovedSection);
+}
+
 for (const link of document.querySelectorAll('.media-link')) {
   const canTrack = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   let frame = 0;

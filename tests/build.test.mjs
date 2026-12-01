@@ -58,7 +58,8 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(html, /<footer[\s\S]*href="\/privacy">Privacy Policy<\/a>/);
   const privacy = await readFile(`${output}/privacy.html`, 'utf8');
   assert.match(privacy, /rel="canonical" href="https:\/\/msubhan\.me\/privacy"/);
-  assert.match(privacy, /MS Research Intelligence <small>Planned<\/small>/);
+  assert.match(privacy, /<h2 id="research-data">MS Research Intelligence<\/h2>/);
+  assert.match(privacy, /Tavily receives search queries\. Zyte Scrapy Cloud receives the selected public URLs/);
   assert.match(privacy, /href="mailto:contact@msubhan\.me"/);
   assert.doesNotMatch(privacy, /data-clarity-project|data-ga4-id|src="\/simple-analytics\.js"/);
   assert.match(html, /class="footer-link icon-label" href="\/#now">[^\n]+>Now<\/a>/);

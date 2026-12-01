@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#F2EDE3">
   <title>Privacy Policy · Muhammad Subhan</title>
-  <meta name="description" content="How Muhammad Subhan handles information on his portfolio and MS Mail Intelligence, and the current status of MS Research Intelligence.">
+  <meta name="description" content="How Muhammad Subhan handles information on his portfolio and in MS Mail Intelligence and MS Research Intelligence.">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="Privacy Policy · Muhammad Subhan">
-  <meta property="og:description" content="How Muhammad Subhan handles information on his portfolio and MS Mail Intelligence, and the current status of MS Research Intelligence.">
+  <meta property="og:description" content="How Muhammad Subhan handles information on his portfolio and in MS Mail Intelligence and MS Research Intelligence.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muhammad Subhan">
   <meta name="twitter:card" content="summary">
@@ -53,8 +53,8 @@
   <main class="container" id="main" tabindex="-1"><article class="privacy-policy">
     <header class="privacy-heading">
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated <time datetime="2026-12-01">1 December 2026</time></p>
-      <p class="lead">I’m Muhammad Subhan. This policy covers my personal portfolio at msubhan.me, my private correspondence dashboard at mail.msubhan.me and the planned MS Research Intelligence service at research.msubhan.me.</p>
+      <p class="meta">Last updated <time datetime="2026-12-02">2 December 2026</time></p>
+      <p class="lead">I’m Muhammad Subhan. This policy covers my personal portfolio at msubhan.me, my private correspondence dashboard at mail.msubhan.me and my private research workspace at research.msubhan.me.</p>
     </header>
     <div class="privacy-body">
       <section aria-labelledby="portfolio-data">
@@ -65,9 +65,9 @@
       </section>
       <section aria-labelledby="google-sign-in">
         <h2 id="google-sign-in">Clerk and Google sign-in</h2>
-        <p>Clerk manages MS Mail Intelligence accounts, sessions and sign-in security. Access is restricted to my approved account. If Google sign-in is available and you choose it, Google authenticates you and Clerk receives the Google account identifier, email address and verification status, and basic profile information such as name or profile photo where provided. Google shows the requested permissions on its consent screen.</p>
-        <p>Clerk keeps the sign-in identity, linked account and session data needed to authenticate the user and protect access. The Mail dashboard checks the resulting Clerk session and account ID on the server. Google sign-in data is used for identity verification, account linking, session management and security. Clerk and Google handle it as part of sign-in. It is not sold, used for advertising or sent to an AI model.</p>
-        <p>Google sign-in does not give the portfolio or Mail dashboard access to Gmail, Drive, Contacts or other Google account content. You can remove a Google sign-in connection from your <a href="https://myaccount.google.com/connections">Google Account settings</a> and contact me to request removal of associated data. Use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+        <p>Clerk manages accounts, sessions and sign-in security for MS Mail Intelligence and MS Research Intelligence. Both services are restricted to my approved account. If Google sign-in is available and you choose it, Google authenticates you and Clerk receives the Google account identifier, email address and verification status, and basic profile information such as name or profile photo where provided. Google shows the requested permissions on its consent screen.</p>
+        <p>Clerk keeps the sign-in identity, linked account and session data needed to authenticate the user and protect access. Both services check the resulting Clerk session and account ID on the server. Google sign-in data is used for identity verification, account linking, session management and security. Clerk and Google handle it as part of sign-in. It is not sold, used for advertising or sent to an AI model.</p>
+        <p>Google sign-in does not give these services access to Gmail, Drive, Contacts or other Google account content. You can remove a Google sign-in connection from your <a href="https://myaccount.google.com/connections">Google Account settings</a> and contact me to request removal of associated data. Use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
       </section>
       <section aria-labelledby="mail-data">
         <h2 id="mail-data">MS Mail Intelligence</h2>
@@ -76,14 +76,15 @@
         <p>Cloudflare D1 stores correspondence records, including sender information, subjects, references, dates, available AI summaries and classifications, and delivery status. It also stores dashboard notes, follow-up dates, review and archive status, stars, priority overrides and preferences. Archiving in the dashboard keeps the record and does not delete the original email.</p>
       </section>
       <section aria-labelledby="research-data">
-        <h2 id="research-data">MS Research Intelligence <small>Planned</small></h2>
-        <p>This planned private workspace would monitor publicly available information about university admissions, scholarships and professional opportunities. It does not currently collect visitor information or process Google account data. Any use of Clerk, automated research tools or AI for this service will be described here before it goes live.</p>
+        <h2 id="research-data">MS Research Intelligence</h2>
+        <p>This private workspace helps me investigate and monitor publicly available information. Cloudflare Workers AI processes research questions, selected source excerpts and, if I choose to include them for a particular task, research profile preferences. Tavily receives search queries. Zyte Scrapy Cloud receives the selected public URLs and retrieves their contents. Research runs do not access correspondence, Gmail or Google sign-in data.</p>
+        <p>A separate Cloudflare D1 database stores my research settings, questions, sources, reports, monitoring records and deadlines. I can set a time limit for keeping finished investigations. Without a time limit, records are kept until removed. The workspace retains the latest baseline needed for an active monitor. Automated findings may be incomplete and should be checked against their sources.</p>
       </section>
       <section aria-labelledby="storage">
         <h2 id="storage">Storage, retention and security</h2>
-        <p>Cloudflare hosts the portfolio on Pages and runs the Mail dashboard and its email processing through Workers. Its services may process request, connection and security information. SilentForms retains contact submissions in its dashboard until deleted. Google, Microsoft, Simple Analytics, Cloudflare and Clerk manage their own service records under their respective policies. These providers may process information in countries outside Saudi Arabia.</p>
+        <p>Cloudflare hosts the portfolio on Pages and runs the Mail dashboard, email processing and Research workspace through Workers. Its services may process request, connection and security information. SilentForms retains contact submissions in its dashboard until deleted. Google, Microsoft, Simple Analytics, Cloudflare, Clerk, Tavily and Zyte manage their own service records under their respective policies. These providers may process information in countries outside Saudi Arabia.</p>
         <p>I keep correspondence and related dashboard records for as long as needed to respond, follow up, maintain records and meet legal obligations. There is no fixed automatic deletion schedule for correspondence. I remove novel signup records on unsubscribe or request, and remove remaining records within 30 days after the release announcement. Service-provider backup copies may persist until their normal expiry.</p>
-        <p>The sites use HTTPS. The Mail dashboard applies server-side access checks, limits write requests and prevents private pages from being publicly cached. Access credentials are stored server-side. I share information with the providers needed to operate these services and where disclosure is required by law.</p>
+        <p>The sites use HTTPS. The Mail dashboard and Research workspace apply server-side access checks, limit write requests and prevent private pages from being publicly cached. Access credentials are stored server-side. I share information with the providers needed to operate these services and where disclosure is required by law.</p>
       </section>
       <section aria-labelledby="privacy-rights">
         <h2 id="privacy-rights">Your rights and privacy contact</h2>

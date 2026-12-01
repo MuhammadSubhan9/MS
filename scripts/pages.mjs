@@ -9,7 +9,7 @@ import { capabilitiesCards, evidenceMap, journeyPage, portfolioRecords } from '.
 
 function homePage(data, { hasAbout, hasContact, selected }) {
   const { education, projects, portrait, writing, contact } = data;
-  const portraitMarkup = data.showHomePortrait === false ? '' : image(portrait, {
+  const portraitMarkup = image(portrait, {
     eager: true,
     sizes: '(max-width: 700px) min(100vw - 2.5rem, 352px), (max-width: 1200px) 41vw, 470px',
   });

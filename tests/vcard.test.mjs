@@ -9,7 +9,7 @@ const unfold = value => value.replace(/\r\n /g, '');
 test('contact notes preserve contact details and escape newlines and delimiters', () => {
   const card = contactCardWithNote(original, 'Met at an event, Riyadh; follow up\\later\r\nTEL:+1000');
   assert.ok(card.includes('TEL;TYPE=CELL:+966591496707\r\n'));
-  assert.ok(card.includes('EMAIL;TYPE=INTERNET:ms@ahmadbaqa.com\r\n'));
+  assert.ok(card.includes('EMAIL;TYPE=INTERNET:contact@msubhan.me\r\n'));
   assert.ok(unfold(card).includes('NOTE:Met at an event\\, Riyadh\\; follow up\\\\later\\nTEL:+1000\r\n'));
   assert.equal(card.split('\r\n').filter(line => line.startsWith('TEL:')).length, 0);
   assert.ok(card.endsWith('\r\nEND:VCARD\r\n'));

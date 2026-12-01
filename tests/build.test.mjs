@@ -67,7 +67,7 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(html, /class="command-unlock" type="button">Unlock Ctrl\+K/);
   assert.ok(!html.includes('Private design preview'));
   const contact = await readFile(`${output}/contact/index.html`, 'utf8');
-  assert.ok(contact.includes('href="mailto:ms@ahmadbaqa.com"'));
+  assert.ok(contact.includes('href="mailto:contact@msubhan.me"'));
   assert.ok(contact.includes(`href="${source.contact.vcard}" download`));
   const vcard = await readFile(output + source.contact.vcard, 'utf8');
   assert.ok(vcard.startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\n'));

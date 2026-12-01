@@ -83,7 +83,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   ${portfolioFeatures ? portfolioAssets : ''}
   ${about && data.courses?.some(course => course.certificateUrl && course.certificatePreview) ? '<script src="/certificate-viewer.js" type="module"></script>' : ''}
   ${journey ? journeyAssets : ''}
-  ${home ? '<link rel="stylesheet" href="/intro.css?v=page-openings">\n  <script src="/intro.js" defer blocking="render"></script>' : ''}
+  ${home ? '<link rel="stylesheet" href="/intro.css?v=name-handoff">\n  <script src="/intro.js?v=name-handoff" defer blocking="render"></script>' : ''}
   ${contact ? '<link rel="stylesheet" href="/contact.css">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
   ${data.now ? commandAssets : ''}
   ${home && data.now ? '<script src="/now-editor.js" defer></script>' : ''}

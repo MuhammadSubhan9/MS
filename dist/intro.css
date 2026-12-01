@@ -6,6 +6,27 @@
 }
 
 .intro-playing, .intro-leaving { overflow: hidden; }
+html:has(.home-page) { scrollbar-gutter: stable; }
+
+.intro-name-flight {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+.intro-name-flight > span {
+  position: absolute;
+  transform-origin: top left;
+  white-space: nowrap;
+}
+html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span { animation: none; }
+.intro-name-moving :is(.opening-name, #home-title) { visibility: hidden; }
 
 .opening[open] {
   --opening-ink: #2d251c;

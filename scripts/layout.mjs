@@ -6,7 +6,7 @@ import { journeyAssets, portfolioAssets, sectionLinkDialog } from './portfolio-f
 
 function welcome(data) {
   const nameLines = data.name.trim().split(/\s+(?=\S+$)/);
-  const portrait = data.aboutPortrait || data.portrait;
+  const portrait = data.showHomePortrait === false ? null : data.aboutPortrait || data.portrait;
   return `<dialog class="opening" aria-labelledby="opening-name" aria-describedby="opening-caption">
     <div class="opening-sheet">
       <div class="opening-top">
@@ -42,6 +42,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   const title = `${page.label} · ${data.name}`;
   const missing = page.path === '/404/';
   const home = page.path === '/';
+  const socialImage = home && data.showHomePortrait === false ? '' : data.seo.image;
   const about = page.path === '/about/';
   const journey = page.path === '/journey/';
   const contact = page.path === '/contact/';
@@ -70,9 +71,9 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   <meta property="og:description" content="${escape(page.description)}">
   <meta property="og:type" content="${page.type || 'website'}">
   <meta property="og:site_name" content="${escape(data.name)}">
-  <meta name="twitter:card" content="${data.seo.image ? 'summary_large_image' : 'summary'}">
+  <meta name="twitter:card" content="${socialImage ? 'summary_large_image' : 'summary'}">
   ${origin && !missing ? `<link rel="canonical" href="${escape(origin + page.path)}"><meta property="og:url" content="${escape(origin + page.path)}">` : ''}
-  ${data.seo.image ? `<meta property="og:image" content="${safeLink(data.seo.image)}">` : ''}
+  ${socialImage ? `<meta property="og:image" content="${safeLink(socialImage)}">` : ''}
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>

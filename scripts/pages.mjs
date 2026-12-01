@@ -101,17 +101,17 @@ function homePage(data, { hasAbout, hasContact, selected }) {
         <div class="home-title">
           ${data.descriptor ? `<p class="eyebrow">${escape(data.descriptor)}</p>` : ''}
           <h1 id="home-title">${nameLines.map(line => `<span class="name-line"><span>${escape(line)}</span></span>`).join(' ')}</h1>
+          <div class="home-intro-copy">
+            ${data.introduction.length ? `<div class="lead">${paragraphs(data.introduction)}</div>` : ''}
+            ${actions ? `<nav class="text-actions" aria-label="Explore the portfolio">${actions}</nav>` : ''}
+          </div>
         </div>
         ${portraitMarkup}
       </div>
     </section>
-    ${data.introduction.length || note || actions ? `<div class="home-intro-band">
-      <div class="container home-intro${note ? ' home-intro-with-now' : ''}">
-        <div class="home-intro-copy">
-          ${data.introduction.length ? `<div class="lead">${paragraphs(data.introduction)}</div>` : ''}
-          ${actions ? `<nav class="text-actions" aria-label="Explore the portfolio">${actions}</nav>` : ''}
-        </div>
-        ${note ? renderNowPreview(note) : ''}
+    ${note ? `<div class="home-intro-band">
+      <div class="container home-intro">
+        ${renderNowPreview(note)}
       </div>
     </div>` : ''}
     ${profile}${now}${work}${writingFeature}${contactFeature}

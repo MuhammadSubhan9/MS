@@ -242,20 +242,23 @@ function workIndex(items, label, introduction, evidence, records, viewer) {
     || items[0];
   const remaining = items.filter(item => item !== feature);
   const events = remaining.filter(item => item.kind === 'event' || (!item.selected && !hasDetail(item)));
+  const leap = events.find(item => item.slug === 'leap-riyadh');
   const experiences = remaining.filter(item => !events.includes(item));
   const sections = [
     ['experiences', 'Selected experiences', experiences],
     ['events', 'Events & conferences', events],
   ].filter(([, , entries]) => entries.length);
   const jumps = [
+    ...(leap && hasDetail(leap) ? [['event-leap-riyadh', leap.title]] : []),
     ...(evidence ? [['evidence', 'Evidence map']] : []),
     ...sections,
     ...records,
   ];
   const featureSpreads = feature?.kind === 'event' && hasDetail(feature);
   const eventRows = [];
-  for (let index = 0; index < events.length; index += 2) {
-    eventRows.push(`<div class="work-event-row">${events.slice(index, index + 2).map(workEvent).join('')}</div>`);
+  const eventOrder = leap ? [leap, ...events.filter(item => item !== leap)] : events;
+  for (let index = 0; index < eventOrder.length; index += 2) {
+    eventRows.push(`<div class="work-event-row">${eventOrder.slice(index, index + 2).map(workEvent).join('')}</div>`);
   }
 
   return `<div class="work-page">

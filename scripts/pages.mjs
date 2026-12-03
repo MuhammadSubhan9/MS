@@ -236,6 +236,26 @@ function workEvent(item) {
   </article>${eventSpread(item)}`;
 }
 
+function experienceIndex(items) {
+  const entries = items.filter(item => hasDetail(item) || item.url);
+  if (!entries.length) return '';
+
+  return `<nav class="experience-index" aria-labelledby="experience-index-title">
+    <h2 id="experience-index-title">Experience index</h2>
+    <ul>
+      ${entries.map(item => {
+        const destination = hasDetail(item) ? `/work/${item.slug}/` : item.url;
+        const detail = publicationDate(item.date) || escape(item.category?.split(' · ')[0]);
+        return `<li><a href="${safeLink(destination)}">
+          <span>${escape(item.showcaseLabel || item.title)}</span>
+          ${detail ? `<span class="meta">${detail}</span>` : ''}
+          ${icon('arrow-right', 'experience-index-arrow')}
+        </a></li>`;
+      }).join('')}
+    </ul>
+  </nav>`;
+}
+
 function workIndex(items, label, introduction, evidence, records, viewer) {
   const feature = items.find(item => item.selected && item.image)
     || items.find(item => item.selected)
@@ -249,7 +269,6 @@ function workIndex(items, label, introduction, evidence, records, viewer) {
     ['events', 'Events & conferences', events],
   ].filter(([, , entries]) => entries.length);
   const jumps = [
-    ...(leap && hasDetail(leap) ? [['event-leap-riyadh', leap.title]] : []),
     ...(evidence ? [['evidence', 'Evidence map']] : []),
     ...sections,
     ...records,
@@ -270,6 +289,7 @@ function workIndex(items, label, introduction, evidence, records, viewer) {
       ${jumps.length ? `<nav class="work-jumps" aria-label="On this page">${jumps.map(([id, title]) =>
         action('#' + id, title, 'action-link', '', sectionIcons[id])).join('')}</nav>` : ''}
     </header>
+    ${experienceIndex(items)}
     ${feature ? `<div class="work-lead" data-header-surface${feature.slug === 'unesco-ai-forum' ? ' id="event-unesco"' : ''}${featureSpreads ? ` data-feature-spread="spread-${feature.slug}"` : ''}>
       ${projectEntry(feature, { featured: true, eagerImage: true, actionLabel: featureSpreads ? 'Read event summary' : 'Read more' })}
       ${featureSpreads ? eventSpread(feature, feature.homeImage ?? feature.image) : ''}

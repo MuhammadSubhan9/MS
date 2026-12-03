@@ -2,12 +2,12 @@
   "name": "Muhammad Subhan",
   "descriptor": "Student based in Riyadh",
   "introduction": [
-    "I’m an A Level student in Riyadh preparing to study law. I’m interested in how people make decisions, especially in technology and negotiation."
+    "I’m an A Level student in Riyadh. Outside school, I’m interested in technology, negotiation and how organisations make decisions."
   ],
-  "homeProfileTitle": "From aviation to commercial law.",
+  "homeProfileTitle": "What I’m curious about",
   "homeProfile": [
-    "Aviation was one of my first interests. Independent courses in crew management and aircraft design gave me a closer look at how people coordinate, communicate and make decisions under pressure.",
-    "That led me towards business and commercial law. I’m particularly curious about what happens when companies buy, sell or invest in a business, and how they decide who takes on the risk."
+    "At LEAP Riyadh, I saw a demonstration of payments made by scanning your palm. It made me think about what people would need to know before they trusted that system with an everyday purchase.",
+    "I’m interested in a similar question in negotiation. What does each side need to know before it’s willing to agree? I’d like to explore how questions like these play out in commercial law."
   ],
   "currentFocus": "International A Levels at Al-Rowad International Schools.",
   "futureDirection": "I plan to study law and am especially interested in corporate transactions and private equity.",
@@ -499,7 +499,7 @@
       { "title": "Projects and ideas", "prompt": "Describe the project or idea, what stage it’s at and how you’d like me to help." },
       { "title": "Writing and reading", "prompt": "Tell me which book, scene or idea you’d like to talk about." }
     ],
-    "cv": null
+    "cv": "/muhammad-subhan-profile.pdf"
   },
   "analytics": {
     "clarityProject": "yu3io6wskv",

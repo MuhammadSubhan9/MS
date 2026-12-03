@@ -57,7 +57,7 @@ export function contactPage(contact, name) {
   const methods = [
     phone ? ['Telephone', 'phone', `<a href="tel:${telephone}">${escape(phone)}</a>`] : null,
     ...links.map(link => [link.label, link.label === 'LinkedIn' ? 'linkedin-logo' : 'link-simple', action(link.url, link.display || link.label)]),
-    cv ? ['Curriculum vitae', 'notebook', `<a href="${safeLink(cv)}" download>Download CV (PDF)${icon('download-simple')}</a>`] : null,
+    cv ? ['Profile', 'notebook', `<a href="${safeLink(cv)}" download>Download profile (PDF)${icon('download-simple')}</a>`] : null,
   ].filter(Boolean);
   const form = email || formEndpoint ? messageForm(formEndpoint, topics) : '';
   return `<div class="contact-layout${form ? '' : ' contact-without-form'}">

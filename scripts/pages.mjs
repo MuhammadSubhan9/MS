@@ -5,7 +5,8 @@ import {
 import { findNovel, novelContent, novelPath, oldNovelPath } from './novel.mjs';
 import { contactPage } from './contact.mjs';
 import { nowSection, parseNow, renderNowPreview } from './now.mjs';
-import { capabilitiesCards, evidenceMap, journeyPage, portfolioRecords } from './portfolio-features.mjs';
+import { capabilitiesCards, evidenceMap, portfolioRecords } from './portfolio-features.mjs';
+import { journeyPage } from './journey.mjs';
 
 function homePage(data, { hasAbout, hasContact, selected }) {
   const { education, projects, portrait, writing, contact } = data;

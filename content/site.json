@@ -187,60 +187,159 @@
     }
   ],
   "journey": {
-    "current": ["education:international-a-levels", "writing:the-eleventh-rehearsal"],
+    "current": [
+      "education:international-a-levels",
+      "writing:the-eleventh-rehearsal"
+    ],
+    "chapters": {
+      "2024": {
+        "title": "Independent courses"
+      },
+      "2025": {
+        "title": "Beyond the classroom"
+      },
+      "2026": {
+        "title": "Exams and events"
+      }
+    },
     "milestones": [
       {
         "record": "course:course-crew-management",
         "preview": "How pilots share responsibilities and make decisions under pressure.",
-        "icon": "chats-circle"
+        "icon": "chats-circle",
+        "image": {
+          "src": "/images/journey/crew-management.webp",
+          "alt": "Two pilots working together in an aircraft cockpit.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Flight deck · 8 K / Pexels",
+          "source": "https://www.pexels.com/photo/two-pilots-flying-an-airplane-2898316/"
+        }
       },
       {
         "record": "course:course-aviation-management",
-        "preview": "How teams on the ground coordinate the work that happens before boarding."
+        "preview": "How teams on the ground coordinate the work that happens before boarding.",
+        "image": {
+          "src": "/images/journey/aviation-management.webp",
+          "alt": "Ground crew and service vehicles preparing passenger aircraft at an airport.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Airport ground operations · Rafael Rodrigues / Pexels",
+          "source": "https://www.pexels.com/photo/ground-crew-working-at-the-airport-tarmac-16108906/"
+        }
       },
       {
         "record": "course:course-business-administration",
         "preview": "How teams, daily operations and customer service fit together in a business.",
-        "icon": "tree-structure"
+        "icon": "tree-structure",
+        "image": {
+          "src": "/images/journey/business-administration.webp",
+          "alt": "An office team coordinating work around a table with charts and documents.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Team planning · Anna Shvets / Pexels",
+          "source": "https://www.pexels.com/photo/serious-coworkers-working-on-business-project-in-office-5324949/"
+        }
       },
       {
         "record": "course:course-aircraft-design",
-        "preview": "How aircraft design choices affect performance and airworthiness."
+        "preview": "How aircraft design choices affect performance and airworthiness.",
+        "image": {
+          "src": "/images/journey/aircraft-design.webp",
+          "alt": "A half-model of a commercial jet mounted in a NASA wind tunnel.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Wind tunnel aircraft model · NASA",
+          "source": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-are-wind-tunnels/"
+        }
       },
       {
         "record": "work:graduation-volunteering",
         "preview": "Preparing the venue, seating guests and helping backstage.",
-        "icon": "graduation-cap"
+        "icon": "graduation-cap",
+        "image": {
+          "src": "/images/journey/graduation-volunteering.webp",
+          "alt": "A prepared auditorium with rows of chairs facing a stage.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Graduation setup illustration"
+        }
       },
       {
         "record": "course:course-business-finance",
-        "preview": "How companies compare investments and decide which risks to take."
+        "preview": "How companies compare investments and decide which risks to take.",
+        "image": {
+          "src": "/images/journey/business-finance.webp",
+          "alt": "A calculator and financial documents being reviewed at a desk.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Financial analysis · Bia Limova / Pexels",
+          "source": "https://www.pexels.com/photo/financial-analysis-with-calculator-and-documents-33175651/"
+        }
       },
       {
         "record": "work:black-hat-mea",
         "date": "2–4 December 2025",
-        "preview": "Cybersecurity workshops in Riyadh and ten hours of professional development."
+        "preview": "Cybersecurity workshops in Riyadh and ten hours of professional development.",
+        "image": {
+          "src": "/images/journey/black-hat-mea.webp",
+          "alt": "An operator at a computer station beside network equipment.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Network operations · panumas nikhomkhai / Pexels",
+          "source": "https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/"
+        }
       },
       {
         "record": "work:global-airports-forum",
         "date": "16–17 December 2025",
         "preview": "Conversations about airport operations and a collectible from a retired Emirates A380’s tail.",
-        "icon": "path"
+        "icon": "path",
+        "image": {
+          "src": "/images/journey/global-airports-forum.webp",
+          "alt": "An Emirates aircraft and ground equipment at an airport gate.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Turnaround at the gate · Tom Antony / Pexels",
+          "source": "https://www.pexels.com/photo/airplane-at-airport-17394078/"
+        }
       },
       {
         "record": "education:igcses",
         "date": "May–June 2026",
-        "preview": "I completed my IGCSEs at Al-Rowad International Schools."
+        "preview": "I completed my IGCSEs at Al-Rowad International Schools.",
+        "image": {
+          "src": "/images/journey/igcses.webp",
+          "alt": "Exam papers, a pencil, and a scientific calculator on a classroom desk.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Exam setting illustration"
+        }
       },
       {
         "record": "course:course-sales-fundamentals",
         "preview": "Finding customers, explaining an offer and responding to objections.",
-        "icon": "chats-circle"
+        "icon": "chats-circle",
+        "image": {
+          "src": "/images/journey/sales-fundamentals.webp",
+          "alt": "A small-business owner showing a product sample to a customer.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Sales conversation illustration"
+        }
       },
       {
         "record": "work:money2020-middle-east",
         "date": "14–16 September 2026",
-        "preview": "How an AI agent proves it has permission to make a purchase."
+        "preview": "How an AI agent proves it has permission to make a purchase.",
+        "image": {
+          "src": "/images/journey/money2020-middle-east.webp",
+          "alt": "A smartphone held near a contactless payment terminal.",
+          "width": 1080,
+          "height": 760,
+          "caption": "Contactless payments · iMin Technology / Pexels",
+          "source": "https://www.pexels.com/photo/a-person-holding-a-payment-terminal-12935076/"
+        }
       },
       {
         "record": "work:unesco-ai-forum",

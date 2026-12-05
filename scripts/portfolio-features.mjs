@@ -1,6 +1,6 @@
 import {
   action, escape, glossary, hasDetail, icon, image, paragraphs,
-  publicationDate, safeLink, sectionIcons, sharedHeading,
+  publicationDate, safeLink, sharedHeading,
 } from './components.mjs';
 
 const topics = [
@@ -12,9 +12,6 @@ const topics = [
 
 export const portfolioAssets = `<link rel="stylesheet" href="/portfolio-features.css?v=viewer-controls">
   <script src="/portfolio-features.js?v=native-mobile" type="module"></script>`;
-
-export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=year-openings">
-  <script src="/journey.js?v=native-mobile" defer></script>`;
 
 export const sectionLinkDialog = `<dialog class="section-link-dialog" aria-labelledby="section-link-title">
     <form method="dialog">
@@ -51,7 +48,7 @@ export function portfolioRecords(data, novel) {
   return records;
 }
 
-function recordLink(record) {
+export function recordLink(record) {
   const label = { work: 'Read the write-up', writing: 'Explore the writing', course: 'View course details', education: 'See my education' }[record.type];
   return action(record.destination, label, 'action-link', `for ${record.title}`);
 }
@@ -119,159 +116,4 @@ export function capabilitiesCards(capabilities = [], records) {
       </div>
     </article>`;
   }).join('');
-}
-
-const journeyMonths = 'January February March April May June July August September October November December'.split(' ');
-const journeyMonthPattern = new RegExp(`\\b(${journeyMonths.join('|')})\\b`);
-
-function journeyMonth(date) {
-  const isoMonth = Number(date.match(/^\d{4}-(\d{2})(?:-\d{2})?$/)?.[1]);
-  if (isoMonth >= 1 && isoMonth <= 12) return isoMonth;
-  return journeyMonths.indexOf(date.match(journeyMonthPattern)?.[1]) + 1;
-}
-
-function journeyMilestone({ record, date, year, logo, preview, icon: milestoneIcon }) {
-  const id = `milestone-${record.id}`;
-  const mark = logo || record.eventLogo;
-  const category = { education: 'Education', course: 'Course' }[record.type]
-    || (record.kind === 'event' ? 'Event' : record.category?.split(' · ')[0] || 'Experience');
-  const topic = topics.find(([id]) => id === record.evidence?.topics?.[0]);
-  const theme = topic?.[0] || record.type;
-  const symbol = milestoneIcon || topic?.[2] || (record.type === 'education' ? 'graduation-cap' : 'notebook');
-  const month = journeyMonth(date);
-  return `<li class="journey-milestone" id="${id}" data-topic="${theme}" data-milestone-year="${year || ''}"${month ? ` data-calendar-month="${month}"` : ''} data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">${publicationDate(date)}</span>
-          <span class="journey-kind">${escape(category)}</span>
-        </span>
-        <span class="journey-title">${escape(record.title)}</span>
-        ${preview ? `<span class="journey-preview">${escape(preview)}</span>` : ''}
-        <span class="journey-emblem" aria-hidden="true">${icon(symbol)}</span>
-        <span class="journey-switch" aria-hidden="true">${icon('caret-down')}</span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
-            ${mark ? `<div class="journey-mark" data-event="${record.id}">${image(mark)}</div>` : ''}
-            ${record.context && record.context !== category ? `<p class="meta">${escape(record.context)}</p>` : ''}
-            ${record.description ? paragraphs([record.description], glossary) : ''}
-            ${record.subjects?.length ? `<p>Subjects included ${escape(new Intl.ListFormat('en-GB').format(record.subjects))}.</p>` : ''}
-            <div class="journey-record-links">${recordLink(record)}</div>
-          </div>
-        </div>
-      </div>
-    </details>
-  </li>`;
-}
-
-function journeyTimeline(milestones, hasCurrentWork) {
-  const displayedYears = new Set();
-  const yearCounts = new Map();
-  for (const { year } of milestones) yearCounts.set(year, (yearCounts.get(year) || 0) + 1);
-  return `<div class="journey-timeline" data-journey-timeline>
-    <div class="journey-rail" aria-hidden="true"><span></span></div>
-    <ol class="journey-list">${milestones.map(entry => {
-      const { year } = entry;
-      const divider = year && !displayedYears.has(year) ? `<li class="journey-year" id="journey-year-${year}" data-calendar-year="${year}">
-        <span class="journey-point" aria-hidden="true"></span>
-        <div class="journey-year-opening">
-          <h3>${year}</h3><span>${yearCounts.get(year)} ${yearCounts.get(year) === 1 ? 'milestone' : 'milestones'}</span>
-        </div>
-      </li>` : '';
-      displayedYears.add(year);
-      return divider + journeyMilestone(entry);
-    }).join('')}</ol>
-    <div class="journey-end">
-      ${hasCurrentWork ? action('#in-progress', 'Present', 'journey-end-link', '– see what I’m working on') : '<span>Latest milestone</span>'}
-    </div>
-  </div>`;
-}
-
-function journeyYearOverview(years) {
-  if (!years.length) return '';
-  return `<nav class="journey-overview" aria-label="Milestones by year">
-    <ol>${years.map(year => `<li>${action(`#journey-year-${year}`, year)}</li>`).join('')}</ol>
-  </nav>`;
-}
-
-export function journeyPage(data, records) {
-  if (!data.journey) return '';
-  const current = data.journey.current.map(key => records.get(key)).filter(Boolean);
-  const milestones = data.journey.milestones
-    .filter(entry => records.has(entry.record))
-    .map(({ record: key, date: milestoneDate, logo, preview, icon: milestoneIcon }) => {
-      const record = records.get(key);
-      const date = milestoneDate || record.date || '';
-      return { record, date, logo, preview, icon: milestoneIcon, year: date.match(/\b\d{4}\b/g)?.at(-1) };
-    });
-  if (!current.length && !milestones.length) return '';
-
-  const years = [...new Set(milestones.map(entry => entry.year).filter(Boolean))];
-  const period = years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0];
-  const sections = [
-    ['milestones', 'Milestones', milestones.length],
-    ['in-progress', 'In progress', current.length],
-    ['looking-ahead', 'Looking ahead', data.futureDirection],
-  ].filter(([, , show]) => show);
-  return `<div class="journey-page">
-    <header class="journey-hero" data-header-surface="journey">
-      <div class="container journey-hero-inner">
-        <div class="journey-intro">
-          ${period ? `<p class="journey-period">${period}</p>` : ''}
-          <h1>Journey</h1>
-          <p class="lead">From my first aviation courses to my A&nbsp;Levels and the novel I’m writing now.</p>
-        </div>
-        <nav class="journey-jumps" aria-label="On this page">
-          ${sections.map(([id, title]) => `<a href="#${id}">${icon(sectionIcons[id])}<span>${escape(title)}</span>${icon('arrow-down', 'journey-jump-arrow')}</a>`).join('')}
-        </nav>
-      </div>
-    </header>
-    ${milestones.length ? `<section class="container journey-history" id="milestones" aria-labelledby="milestones-title" tabindex="-1" data-share-section>
-      <div class="journey-history-heading">
-        ${sharedHeading('milestones', 'Milestones', { share: true })}
-      </div>
-      ${journeyYearOverview(years)}
-      <div class="journey-history-layout">
-        ${years.length ? `<div class="journey-calendar" data-journey-calendar hidden>
-          <div class="journey-calendar-date">
-            <span data-calendar-display-year>${years[0]}</span>
-            <span data-calendar-display-month></span>
-          </div>
-          <div class="journey-calendar-control">
-            <label class="visually-hidden" for="journey-scrubber">Browse milestones by date</label>
-            <input class="journey-scrubber" id="journey-scrubber" type="range" min="0" max="${milestones.length - 1}" value="0"${milestones.length < 2 ? ' disabled' : ''}>
-            <div class="journey-calendar-scale" aria-hidden="true">
-              <span>${years[0]}</span><span>${years.at(-1)}</span>
-            </div>
-          </div>
-          <p class="journey-calendar-selection" aria-hidden="true" data-calendar-selection></p>
-        </div>` : ''}
-        ${journeyTimeline(milestones, current.length > 0)}
-      </div>
-    </section>` : ''}
-    ${current.length || data.futureDirection ? `<div class="journey-next" data-header-surface>
-      <div class="container journey-next-inner${current.length && data.futureDirection ? ' journey-next-split' : ''}">
-        ${current.length ? `<section class="journey-current" id="in-progress" aria-labelledby="in-progress-title" tabindex="-1" data-share-section>
-          ${sharedHeading('in-progress', 'In progress')}
-          <div class="journey-current-entries">${current.map(record => `<article>
-            <div>
-              <h3>${glossary(record.title)}</h3>
-              ${record.date ? `<p class="meta">${publicationDate(record.date)}</p>` : ''}
-              ${record.description ? paragraphs([record.description], glossary) : ''}
-              ${recordLink(record)}
-            </div>
-            ${record.type === 'writing' && record.image ? image(record.image, { sizes: '80px' }) : ''}
-          </article>`).join('')}</div>
-        </section>` : ''}
-        ${data.futureDirection ? `<section class="journey-future" id="looking-ahead" aria-labelledby="looking-ahead-title" tabindex="-1" data-share-section>
-          ${sharedHeading('looking-ahead', 'Looking ahead')}
-          ${data.journey.lookingAheadTitle ? `<h3>${escape(data.journey.lookingAheadTitle)}</h3>` : ''}
-          <p>${glossary(data.futureDirection)}</p>
-        </section>` : ''}
-      </div>
-    </div>` : ''}
-  </div>`;
 }

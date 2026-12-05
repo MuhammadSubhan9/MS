@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="/portfolio-features.css?v=viewer-controls">
   <script src="/portfolio-features.js?v=native-mobile" type="module"></script>
 
-  <link rel="stylesheet" href="/journey.css?v=year-openings">
-  <script src="/journey.js?v=native-mobile" defer></script>
+  <link rel="stylesheet" href="/journey.css?v=milestone-track">
+  <script src="/journey.js?v=milestone-track" defer></script>
 
 
   <link rel="stylesheet" href="/commands.css">
@@ -54,408 +54,411 @@
     </div>
   </header>
   <main class="journey-main" id="main" tabindex="-1"><div class="journey-page">
-    <header class="journey-hero" data-header-surface="journey">
-      <div class="container journey-hero-inner">
+    <header class="journey-hero" data-header-surface="dark">
+      <picture class="journey-hero-art" aria-hidden="true">
+        <source media="(max-width: 660px)" srcset="/images/journey/sandstone-phone.webp">
+        <img src="/images/journey/sandstone.webp" alt="" width="1680" height="840" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="journey-shell journey-hero-inner">
         <div class="journey-intro">
           <p class="journey-period">2024–2026</p>
           <h1>Journey</h1>
-          <p class="lead">From my first aviation courses to my A&nbsp;Levels and the novel I’m writing now.</p>
+          <p class="journey-lead">What I’ve studied, the experiences I’ve had along the way, and where I’m headed next.</p>
+          <div class="journey-hero-actions">
+            <a class="journey-hero-link" href="#milestones"><span class="link-label">Explore milestones</span><svg class="site-icon arrow arrow-down" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a>
+            <a class="journey-hero-now" href="#in-progress"><span class="link-label">What I’m doing now</span><svg class="site-icon arrow arrow-down" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a>
+          </div>
         </div>
-        <nav class="journey-jumps" aria-label="On this page">
-          <a href="#milestones"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#clock-counter-clockwise"></use></svg><span>Milestones</span><svg class="site-icon journey-jump-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a><a href="#in-progress"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#hourglass-simple"></use></svg><span>In progress</span><svg class="site-icon journey-jump-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a><a href="#looking-ahead"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#signpost"></use></svg><span>Looking ahead</span><svg class="site-icon journey-jump-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a>
-        </nav>
       </div>
     </header>
-    <section class="container journey-history" id="milestones" aria-labelledby="milestones-title" tabindex="-1" data-share-section>
-      <div class="journey-history-heading">
-        <div class="share-heading"><h2 id="milestones-title" class="icon-heading"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#clock-counter-clockwise"></use></svg><span>Milestones</span></h2><button class="section-copy" type="button" data-copy-section="milestones" aria-label="Copy link to Milestones" hidden>
+    <section class="journey-history" id="milestones" aria-labelledby="milestones-title" tabindex="-1" data-header-surface data-share-section>
+      <div class="journey-shell">
+        <div class="journey-stage" data-journey-stage>
+          <div class="journey-sticky">
+            <div class="journey-heading">
+              <h2 id="milestones-title">Milestones</h2>
+              <div class="journey-heading-actions">
+                <a class="journey-present-link" href="#in-progress"><span class="link-label">Present<span class="visually-hidden"> – skip the milestones</span></span><svg class="site-icon arrow arrow-down" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a>
+                <button class="section-copy" type="button" data-copy-section="milestones" aria-label="Copy link to Milestones" hidden>
     <span class="section-copy-icon"><svg class="site-icon section-copy-link" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#link-simple"></use></svg><svg class="site-icon section-copy-check" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#check"></use></svg></span>
     <span data-section-copy-label>Copy link</span>
-  </button></div>
-      </div>
-      <nav class="journey-overview" aria-label="Milestones by year">
-    <ol><li><a class="action-link" href="#journey-year-2024"><span class="link-label">2024</span><svg class="site-icon arrow arrow-down" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a></li><li><a class="action-link" href="#journey-year-2025"><span class="link-label">2025</span><svg class="site-icon arrow arrow-down" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a></li><li><a class="action-link" href="#journey-year-2026"><span class="link-label">2026</span><svg class="site-icon arrow arrow-down" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a></li></ol>
-  </nav>
-      <div class="journey-history-layout">
-        <div class="journey-calendar" data-journey-calendar hidden>
-          <div class="journey-calendar-date">
-            <span data-calendar-display-year>2024</span>
-            <span data-calendar-display-month></span>
-          </div>
-          <div class="journey-calendar-control">
-            <label class="visually-hidden" for="journey-scrubber">Browse milestones by date</label>
-            <input class="journey-scrubber" id="journey-scrubber" type="range" min="0" max="11" value="0">
-            <div class="journey-calendar-scale" aria-hidden="true">
-              <span>2024</span><span>2026</span>
+  </button>
+              </div>
             </div>
-          </div>
-          <p class="journey-calendar-selection" aria-hidden="true" data-calendar-selection></p>
+            <div class="journey-toolbar">
+              <nav class="journey-chapters" aria-label="Jump to a year">
+    <ol><li>
+      <a href="#journey-year-2024" data-journey-chapter-link aria-label="2024, Independent courses">
+        <span class="journey-chapter-year">2024</span>
+      </a>
+    </li><li>
+      <a href="#journey-year-2025" data-journey-chapter-link aria-label="2025, Beyond the classroom">
+        <span class="journey-chapter-year">2025</span>
+      </a>
+    </li><li>
+      <a href="#journey-year-2026" data-journey-chapter-link aria-label="2026, Exams and events">
+        <span class="journey-chapter-year">2026</span>
+      </a>
+    </li></ol>
+  </nav>
+              <div class="journey-controls" data-journey-controls hidden>
+    <span class="journey-scroll-hint">Scroll to explore</span>
+    <button type="button" class="journey-step" data-journey-step="-1" aria-label="Previous milestone"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-left"></use></svg></button>
+    <span data-journey-position aria-hidden="true"></span>
+    <button type="button" class="journey-step" data-journey-step="1" aria-label="Next milestone"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></button>
+    <p class="visually-hidden" data-journey-announcement role="status"></p>
+  </div>
+            </div>
+            <div class="journey-scroll-line" aria-hidden="true"><span></span></div>
+            <div class="journey-window">
+              <ol class="journey-track">
+                <li class="journey-stop" id="journey-year-2024" tabindex="-1">
+    <article class="journey-milestone" id="milestone-course-crew-management" data-journey-entry data-share-section data-journey-year="journey-year-2024" tabindex="-1" aria-labelledby="milestone-course-crew-management-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/crew-management.webp" alt="Two pilots working together in an aircraft cockpit."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
+        <div class="journey-year-caption">
+          <span>2024</span>
+          <p>Independent courses</p>
         </div>
-        <div class="journey-timeline" data-journey-timeline>
-    <div class="journey-rail" aria-hidden="true"><span></span></div>
-    <ol class="journey-list"><li class="journey-year" id="journey-year-2024" data-calendar-year="2024">
-        <span class="journey-point" aria-hidden="true"></span>
-        <div class="journey-year-opening">
-          <h3>2024</h3><span>3 milestones</span>
+        <p class="journey-photo-credit"><a href="https://www.pexels.com/photo/two-pilots-flying-an-airplane-2898316/">Flight deck · 8 K / Pexels</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#chats-circle"></use></svg><span>Course</span><span>January 2024</span></p>
+          <h3 id="milestone-course-crew-management-title" class="journey-title">Crew Management in Multi-Pilot Aircraft</h3>
+          <p class="journey-entry-context">Alison</p>
+          <p>The course covered how pilots share information and responsibilities, manage threats and errors, and make decisions in a multi-pilot cockpit.</p>
+
         </div>
-      </li><li class="journey-milestone" id="milestone-course-crew-management" data-topic="aviation" data-milestone-year="2024" data-calendar-month="1" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">January 2024</span>
-          <span class="journey-kind">Course</span>
-        </span>
-        <span class="journey-title">Crew Management in Multi-Pilot Aircraft</span>
-        <span class="journey-preview">How pilots share responsibilities and make decisions under pressure.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#chats-circle"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/#course-crew-management"><span class="link-label">View course details<span class="visually-hidden"> for Crew Management in Multi-Pilot Aircraft</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
 
-            <p class="meta">Alison</p>
-            <p>The course covered how pilots share information and responsibilities, manage threats and errors, and make decisions in a multi-pilot cockpit.</p>
-
-            <div class="journey-record-links"><a class="action-link" href="/work/#course-crew-management"><span class="link-label">View course details<span class="visually-hidden"> for Crew Management in Multi-Pilot Aircraft</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-course-aviation-management" data-topic="aviation" data-milestone-year="2024" data-calendar-month="3" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">March 2024</span>
-          <span class="journey-kind">Course</span>
-        </span>
-        <span class="journey-title">Basics of Aviation Management</span>
-        <span class="journey-preview">How teams on the ground coordinate the work that happens before boarding.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#airplane-tilt"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-course-aviation-management" data-journey-entry data-share-section data-journey-year="journey-year-2024" tabindex="-1" aria-labelledby="milestone-course-aviation-management-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/aviation-management.webp" alt="Ground crew and service vehicles preparing passenger aircraft at an airport."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
 
-            <p class="meta">Alison</p>
-            <p>The course looked at how airports and airlines operate, with topics including airport security, risk management and the responsibilities of aviation managers.</p>
+        <p class="journey-photo-credit"><a href="https://www.pexels.com/photo/ground-crew-working-at-the-airport-tarmac-16108906/">Airport ground operations · Rafael Rodrigues / Pexels</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#notebook"></use></svg><span>Course</span><span>March 2024</span></p>
+          <h3 id="milestone-course-aviation-management-title" class="journey-title">Basics of Aviation Management</h3>
+          <p class="journey-entry-context">Alison</p>
+          <p>The course looked at how airports and airlines operate, with topics including airport security, risk management and the responsibilities of aviation managers.</p>
 
-            <div class="journey-record-links"><a class="action-link" href="/work/#course-aviation-management"><span class="link-label">View course details<span class="visually-hidden"> for Basics of Aviation Management</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/#course-aviation-management"><span class="link-label">View course details<span class="visually-hidden"> for Basics of Aviation Management</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-course-business-administration" data-topic="business" data-milestone-year="2024" data-calendar-month="12" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">December 2024</span>
-          <span class="journey-kind">Course</span>
-        </span>
-        <span class="journey-title">Diploma in Business Administration</span>
-        <span class="journey-preview">How teams, daily operations and customer service fit together in a business.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#tree-structure"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-course-business-administration" data-journey-entry data-share-section data-journey-year="journey-year-2024" tabindex="-1" aria-labelledby="milestone-course-business-administration-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/business-administration.webp" alt="An office team coordinating work around a table with charts and documents."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
 
-            <p class="meta">Alison</p>
-            <p>The diploma covered how organisations are structured, how administrative work supports operations and the basics of customer service.</p>
+        <p class="journey-photo-credit"><a href="https://www.pexels.com/photo/serious-coworkers-working-on-business-project-in-office-5324949/">Team planning · Anna Shvets / Pexels</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#tree-structure"></use></svg><span>Course</span><span>December 2024</span></p>
+          <h3 id="milestone-course-business-administration-title" class="journey-title">Diploma in Business Administration</h3>
+          <p class="journey-entry-context">Alison</p>
+          <p>The diploma covered how organisations are structured, how administrative work supports operations and the basics of customer service.</p>
 
-            <div class="journey-record-links"><a class="action-link" href="/work/#course-business-administration"><span class="link-label">View course details<span class="visually-hidden"> for Diploma in Business Administration</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/#course-business-administration"><span class="link-label">View course details<span class="visually-hidden"> for Diploma in Business Administration</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+
         </div>
       </div>
-    </details>
-  </li><li class="journey-year" id="journey-year-2025" data-calendar-year="2025">
-        <span class="journey-point" aria-hidden="true"></span>
-        <div class="journey-year-opening">
-          <h3>2025</h3><span>5 milestones</span>
+    </article>
+  </li><li class="journey-stop" id="journey-year-2025" tabindex="-1">
+    <article class="journey-milestone" id="milestone-course-aircraft-design" data-journey-entry data-share-section data-journey-year="journey-year-2025" tabindex="-1" aria-labelledby="milestone-course-aircraft-design-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/aircraft-design.webp" alt="A half-model of a commercial jet mounted in a NASA wind tunnel."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
+        <div class="journey-year-caption">
+          <span>2025</span>
+          <p>Beyond the classroom</p>
         </div>
-      </li><li class="journey-milestone" id="milestone-course-aircraft-design" data-topic="aviation" data-milestone-year="2025" data-calendar-month="5" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">May 2025</span>
-          <span class="journey-kind">Course</span>
-        </span>
-        <span class="journey-title">Introduction to Aircraft Design</span>
-        <span class="journey-preview">How aircraft design choices affect performance and airworthiness.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#airplane-tilt"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+        <p class="journey-photo-credit"><a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-are-wind-tunnels/">Wind tunnel aircraft model · NASA</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#notebook"></use></svg><span>Course</span><span>May 2025</span></p>
+          <h3 id="milestone-course-aircraft-design-title" class="journey-title">Introduction to Aircraft Design</h3>
+          <p class="journey-entry-context">Alison</p>
+          <p>The course introduced aircraft configuration, component design and <abbr data-glossary title="The condition of an aircraft being safe and fit to fly under applicable standards.">airworthiness</abbr>.</p>
 
-            <p class="meta">Alison</p>
-            <p>The course introduced aircraft configuration, component design and <abbr data-glossary title="The condition of an aircraft being safe and fit to fly under applicable standards.">airworthiness</abbr>.</p>
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/#course-aircraft-design"><span class="link-label">View course details<span class="visually-hidden"> for Introduction to Aircraft Design</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
 
-            <div class="journey-record-links"><a class="action-link" href="/work/#course-aircraft-design"><span class="link-label">View course details<span class="visually-hidden"> for Introduction to Aircraft Design</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-graduation-volunteering" data-topic="communication" data-milestone-year="2025" data-calendar-month="5" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">May 2025</span>
-          <span class="journey-kind">Volunteering</span>
-        </span>
-        <span class="journey-title">Graduation ceremony volunteering</span>
-        <span class="journey-preview">Preparing the venue, seating guests and helping backstage.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#graduation-cap"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-graduation-volunteering" data-journey-entry data-share-section data-journey-year="journey-year-2025" tabindex="-1" aria-labelledby="milestone-graduation-volunteering-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/graduation-volunteering.webp" alt="A prepared auditorium with rows of chairs facing a stage."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
 
-            <p class="meta">Volunteering · Al-Rowad International Schools</p>
-            <p>I helped set up the ceremony, seat guests and support backstage logistics as a student volunteer.</p>
+        <p class="journey-photo-credit">Graduation setup illustration</p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#graduation-cap"></use></svg><span>Volunteering</span><span>May 2025</span></p>
+          <h3 id="milestone-graduation-volunteering-title" class="journey-title">Graduation ceremony volunteering</h3>
+          <p class="journey-entry-context">Volunteering · Al-Rowad International Schools</p>
+          <p>I helped set up the ceremony, seat guests and support backstage logistics as a student volunteer.</p>
 
-            <div class="journey-record-links"><a class="action-link" href="/work/graduation-volunteering/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Graduation ceremony volunteering</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/graduation-volunteering/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Graduation ceremony volunteering</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-course-business-finance" data-topic="business" data-milestone-year="2025" data-calendar-month="10" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">October 2025</span>
-          <span class="journey-kind">Course</span>
-        </span>
-        <span class="journey-title">Introduction to Business Finance</span>
-        <span class="journey-preview">How companies compare investments and decide which risks to take.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#chart-line-up"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-course-business-finance" data-journey-entry data-share-section data-journey-year="journey-year-2025" tabindex="-1" aria-labelledby="milestone-course-business-finance-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/business-finance.webp" alt="A calculator and financial documents being reviewed at a desk."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
 
-            <p class="meta">Alison</p>
-            <p>The course introduced funding options, investment analysis and how organisations evaluate financial decisions.</p>
+        <p class="journey-photo-credit"><a href="https://www.pexels.com/photo/financial-analysis-with-calculator-and-documents-33175651/">Financial analysis · Bia Limova / Pexels</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#notebook"></use></svg><span>Course</span><span>October 2025</span></p>
+          <h3 id="milestone-course-business-finance-title" class="journey-title">Introduction to Business Finance</h3>
+          <p class="journey-entry-context">Alison</p>
+          <p>The course introduced funding options, investment analysis and how organisations evaluate financial decisions.</p>
 
-            <div class="journey-record-links"><a class="action-link" href="/work/#course-business-finance"><span class="link-label">View course details<span class="visually-hidden"> for Introduction to Business Finance</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/#course-business-finance"><span class="link-label">View course details<span class="visually-hidden"> for Introduction to Business Finance</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-black-hat-mea" data-topic="technology" data-milestone-year="2025" data-calendar-month="12" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">2–4 December 2025</span>
-          <span class="journey-kind">Event</span>
-        </span>
-        <span class="journey-title">Black Hat Middle East &amp; Africa</span>
-        <span class="journey-preview">Cybersecurity workshops in Riyadh and ten hours of professional development.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#cpu"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
-            <div class="journey-mark" data-event="black-hat-mea"><figure><div class="media-window"><img src="/images/event-black-hat.png" alt="Black Hat Middle East &amp; Africa logo"
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-black-hat-mea" data-journey-entry data-share-section data-journey-year="journey-year-2025" tabindex="-1" aria-labelledby="milestone-black-hat-mea-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/black-hat-mea.webp" alt="An operator at a computer station beside network equipment."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
+
+        <p class="journey-photo-credit"><a href="https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/">Network operations · panumas nikhomkhai / Pexels</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#calendar-blank"></use></svg><span>Event</span><span>2–4 December 2025</span></p>
+          <h3 id="milestone-black-hat-mea-title" class="journey-title">Black Hat Middle East &amp; Africa</h3>
+          <p class="journey-entry-context">Cybersecurity event</p>
+          <p>I attended cybersecurity workshops and briefings in Riyadh and completed ten hours of <abbr data-glossary title="Continuing professional development. Activities that help people keep developing knowledge and skills in their field.">continuing professional development</abbr>.</p>
+
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/black-hat-mea/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Black Hat Middle East &amp; Africa</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+          <div class="journey-mark" data-event="black-hat-mea"><figure><div class="media-window"><img src="/images/event-black-hat.png" alt="Black Hat Middle East &amp; Africa logo"
     width="568" height="210" loading="lazy" decoding="async"
     ></div>
     </figure></div>
-            <p class="meta">Cybersecurity event</p>
-            <p>I attended cybersecurity workshops and briefings in Riyadh and completed ten hours of <abbr data-glossary title="Continuing professional development. Activities that help people keep developing knowledge and skills in their field.">continuing professional development</abbr>.</p>
-
-            <div class="journey-record-links"><a class="action-link" href="/work/black-hat-mea/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Black Hat Middle East &amp; Africa</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-global-airports-forum" data-topic="aviation" data-milestone-year="2025" data-calendar-month="12" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">16–17 December 2025</span>
-          <span class="journey-kind">Event</span>
-        </span>
-        <span class="journey-title">Global Airports Forum</span>
-        <span class="journey-preview">Conversations about airport operations and a collectible from a retired Emirates A380’s tail.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#path"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
-            <div class="journey-mark" data-event="global-airports-forum"><figure><div class="media-window"><img src="/images/event-global-airports.png" alt="Global Airports Forum logo"
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-global-airports-forum" data-journey-entry data-share-section data-journey-year="journey-year-2025" tabindex="-1" aria-labelledby="milestone-global-airports-forum-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/global-airports-forum.webp" alt="An Emirates aircraft and ground equipment at an airport gate."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
+
+        <p class="journey-photo-credit"><a href="https://www.pexels.com/photo/airplane-at-airport-17394078/">Turnaround at the gate · Tom Antony / Pexels</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#path"></use></svg><span>Event</span><span>16–17 December 2025</span></p>
+          <h3 id="milestone-global-airports-forum-title" class="journey-title">Global Airports Forum</h3>
+          <p class="journey-entry-context">Aviation event</p>
+          <p>I spoke with aviation professionals about airport operations and acquired a metal collectible from a retired Emirates Airbus A380.</p>
+
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/global-airports-forum/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Global Airports Forum</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+          <div class="journey-mark" data-event="global-airports-forum"><figure><div class="media-window"><img src="/images/event-global-airports.png" alt="Global Airports Forum logo"
     width="661" height="603" loading="lazy" decoding="async"
     ></div>
     </figure></div>
-            <p class="meta">Aviation event</p>
-            <p>I spoke with aviation professionals about airport operations and acquired a metal collectible from a retired Emirates Airbus A380.</p>
-
-            <div class="journey-record-links"><a class="action-link" href="/work/global-airports-forum/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Global Airports Forum</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
         </div>
       </div>
-    </details>
-  </li><li class="journey-year" id="journey-year-2026" data-calendar-year="2026">
-        <span class="journey-point" aria-hidden="true"></span>
-        <div class="journey-year-opening">
-          <h3>2026</h3><span>4 milestones</span>
+    </article>
+  </li><li class="journey-stop" id="journey-year-2026" tabindex="-1">
+    <article class="journey-milestone" id="milestone-igcses" data-journey-entry data-share-section data-journey-year="journey-year-2026" tabindex="-1" aria-labelledby="milestone-igcses-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/igcses.webp" alt="Exam papers, a pencil, and a scientific calculator on a classroom desk."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
+        <div class="journey-year-caption">
+          <span>2026</span>
+          <p>Exams and events</p>
         </div>
-      </li><li class="journey-milestone" id="milestone-igcses" data-topic="education" data-milestone-year="2026" data-calendar-month="5" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">May–June 2026</span>
-          <span class="journey-kind">Education</span>
-        </span>
-        <span class="journey-title">IGCSEs</span>
-        <span class="journey-preview">I completed my IGCSEs at Al-Rowad International Schools.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#graduation-cap"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+        <p class="journey-photo-credit">Exam setting illustration</p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#graduation-cap"></use></svg><span>Education</span><span>May–June 2026</span></p>
+          <h3 id="milestone-igcses-title" class="journey-title">IGCSEs</h3>
+          <p class="journey-entry-context">Al-Rowad International Schools</p>
+          <p>I completed my <abbr data-glossary title="International General Certificate of Secondary Education. A secondary school qualification typically taken before A Levels.">IGCSEs</abbr> at Al-Rowad International Schools.</p>
+          <p class="journey-subjects">Subjects included Accounting, Biology, Business Studies, Chemistry, Computer Science, English as a Second Language, Mathematics and Physics.</p>
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/about/#igcses"><span class="link-label">See my education<span class="visually-hidden"> for IGCSEs</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
 
-            <p class="meta">Al-Rowad International Schools</p>
-
-            <p>Subjects included Accounting, Biology, Business Studies, Chemistry, Computer Science, English as a Second Language, Mathematics and Physics.</p>
-            <div class="journey-record-links"><a class="action-link" href="/about/#igcses"><span class="link-label">See my education<span class="visually-hidden"> for IGCSEs</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-course-sales-fundamentals" data-topic="business" data-milestone-year="2026" data-calendar-month="7" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">July 2026</span>
-          <span class="journey-kind">Course</span>
-        </span>
-        <span class="journey-title">Sales Fundamentals for Entrepreneurs</span>
-        <span class="journey-preview">Finding customers, explaining an offer and responding to objections.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#chats-circle"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-course-sales-fundamentals" data-journey-entry data-share-section data-journey-year="journey-year-2026" tabindex="-1" aria-labelledby="milestone-course-sales-fundamentals-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/sales-fundamentals.webp" alt="A small-business owner showing a product sample to a customer."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
 
-            <p class="meta">LinkedIn Learning</p>
-            <p>The course covered finding the right customers, explaining the value of an offer, listening carefully and responding to objections.</p>
+        <p class="journey-photo-credit">Sales conversation illustration</p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#chats-circle"></use></svg><span>Course</span><span>July 2026</span></p>
+          <h3 id="milestone-course-sales-fundamentals-title" class="journey-title">Sales Fundamentals for Entrepreneurs</h3>
+          <p class="journey-entry-context">LinkedIn Learning</p>
+          <p>The course covered finding the right customers, explaining the value of an offer, listening carefully and responding to objections.</p>
 
-            <div class="journey-record-links"><a class="action-link" href="/work/#course-sales-fundamentals"><span class="link-label">View course details<span class="visually-hidden"> for Sales Fundamentals for Entrepreneurs</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/#course-sales-fundamentals"><span class="link-label">View course details<span class="visually-hidden"> for Sales Fundamentals for Entrepreneurs</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-money2020-middle-east" data-topic="business" data-milestone-year="2026" data-calendar-month="9" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">14–16 September 2026</span>
-          <span class="journey-kind">Event</span>
-        </span>
-        <span class="journey-title">Money20/20 Middle East</span>
-        <span class="journey-preview">How an AI agent proves it has permission to make a purchase.</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#chart-line-up"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
-            <div class="journey-mark" data-event="money2020-middle-east"><figure><div class="media-window"><img src="/images/event-money2020.png" alt="Money20/20 logo"
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-money2020-middle-east" data-journey-entry data-share-section data-journey-year="journey-year-2026" tabindex="-1" aria-labelledby="milestone-money2020-middle-east-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/journey/money2020-middle-east.webp" alt="A smartphone held near a contactless payment terminal."
+    width="1080" height="760" loading="lazy" decoding="async"
+    ></div>
+    </figure>
+
+        <p class="journey-photo-credit"><a href="https://www.pexels.com/photo/a-person-holding-a-payment-terminal-12935076/">Contactless payments · iMin Technology / Pexels</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#calendar-blank"></use></svg><span>Event</span><span>14–16 September 2026</span></p>
+          <h3 id="milestone-money2020-middle-east-title" class="journey-title">Money20/20 Middle East</h3>
+
+          <p>I explored <abbr data-glossary title="Shopping in which software acts on someone’s behalf, such as finding a product or placing an order within agreed limits.">agentic commerce</abbr> and how a company can tell whether an AI agent has permission to make a purchase for someone.</p>
+
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/money2020-middle-east/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Money20/20 Middle East</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+          <div class="journey-mark" data-event="money2020-middle-east"><figure><div class="media-window"><img src="/images/event-money2020.png" alt="Money20/20 logo"
     width="653" height="281" loading="lazy" decoding="async"
     ></div>
     </figure></div>
-
-            <p>I explored <abbr data-glossary title="Shopping in which software acts on someone’s behalf, such as finding a product or placing an order within agreed limits.">agentic commerce</abbr> and how a company can tell whether an AI agent has permission to make a purchase for someone.</p>
-
-            <div class="journey-record-links"><a class="action-link" href="/work/money2020-middle-east/"><span class="link-label">Read the write-up<span class="visually-hidden"> for Money20/20 Middle East</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
-          </div>
         </div>
       </div>
-    </details>
-  </li><li class="journey-milestone" id="milestone-unesco-ai-forum" data-topic="technology" data-milestone-year="2026" data-calendar-month="9" data-share-section tabindex="-1">
-    <span class="journey-point" aria-hidden="true"></span>
-    <details class="journey-card" data-open-for-section-link>
-      <summary>
-        <span class="journey-label">
-          <span class="journey-date">14–17 September 2026</span>
-          <span class="journey-kind">Event</span>
-        </span>
-        <span class="journey-title">UNESCO Global Forum on the Ethics of AI</span>
-        <span class="journey-preview">Who is accountable when AI starts shaping real decisions?</span>
-        <span class="journey-emblem" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#cpu"></use></svg></span>
-        <span class="journey-switch" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></span>
-      </summary>
-      <div class="journey-panel">
-        <div class="journey-brief">
-          <div class="journey-brief-text">
-            <div class="journey-mark" data-event="unesco-ai-forum"><figure><div class="media-window"><img src="/images/event-unesco-ai-forum.webp" alt="Fourth UNESCO Global Forum on the Ethics of AI event logo"
+    </article>
+  </li><li class="journey-stop">
+    <article class="journey-milestone" id="milestone-unesco-ai-forum" data-journey-entry data-share-section data-journey-year="journey-year-2026" tabindex="-1" aria-labelledby="milestone-unesco-ai-forum-title">
+      <div class="journey-visual" data-journey-visual>
+        <figure><div class="media-window"><img src="/images/forum-delegates.jpg" alt="Delegates gathered beneath a chandelier at the UNESCO Global Forum on the Ethics of AI in Riyadh."
+    width="1600" height="1200" loading="lazy" decoding="async"
+    srcset="/images/forum-delegates-800.webp 800w, /images/forum-delegates.jpg 1600w" sizes="(max-width: 670px) calc(100vw - 40px), 560px"></div>
+    </figure>
+
+        <p class="journey-photo-credit"><a href="https://spa.gov.sa/en/w2679667">Forum delegates in Riyadh. Photo by the Saudi Press Agency.</a></p>
+      </div>
+      <div class="journey-entry">
+        <div class="journey-entry-copy">
+          <p class="journey-entry-meta"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#calendar-blank"></use></svg><span>Event</span><span>14–17 September 2026</span></p>
+          <h3 id="milestone-unesco-ai-forum-title" class="journey-title">UNESCO Global Forum on the Ethics of AI</h3>
+
+          <p>At the fourth UNESCO forum in Riyadh, I listened to how countries and organisations were putting AI ethics into practice. I left thinking about who is accountable once AI starts shaping real decisions.</p>
+
+        </div>
+        <div class="journey-entry-footer">
+          <a class="action-link" href="/work/unesco-ai-forum/"><span class="link-label">Read the write-up<span class="visually-hidden"> for UNESCO Global Forum on the Ethics of AI</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+          <div class="journey-mark" data-event="unesco-ai-forum"><figure><div class="media-window"><img src="/images/event-unesco-ai-forum.webp" alt="Fourth UNESCO Global Forum on the Ethics of AI event logo"
     width="480" height="236" loading="lazy" decoding="async"
     ></div>
     </figure></div>
-
-            <p>At the fourth UNESCO forum in Riyadh, I listened to how countries and organisations were putting AI ethics into practice. I left thinking about who is accountable once AI starts shaping real decisions.</p>
-
-            <div class="journey-record-links"><a class="action-link" href="/work/unesco-ai-forum/"><span class="link-label">Read the write-up<span class="visually-hidden"> for UNESCO Global Forum on the Ethics of AI</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a></div>
+        </div>
+      </div>
+    </article>
+  </li>
+              </ol>
+            </div>
           </div>
         </div>
       </div>
-    </details>
-  </li></ol>
-    <div class="journey-end">
-      <a class="journey-end-link" href="#in-progress"><span class="link-label">Present<span class="visually-hidden"> – see what I’m working on</span></span><svg class="site-icon arrow arrow-down" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-down"></use></svg></a>
-    </div>
-  </div>
-      </div>
     </section>
-    <div class="journey-next" data-header-surface>
-      <div class="container journey-next-inner journey-next-split">
+    <div class="journey-continuation" data-header-surface="dark">
+      <div class="journey-shell">
         <section class="journey-current" id="in-progress" aria-labelledby="in-progress-title" tabindex="-1" data-share-section>
-          <div class="share-heading"><h2 id="in-progress-title" class="icon-heading"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#hourglass-simple"></use></svg><span>In progress</span></h2></div>
+          <h2 id="in-progress-title">In progress</h2>
           <div class="journey-current-entries"><article>
             <div>
+              <p class="journey-current-date">Expected 2028</p>
               <h3><abbr data-glossary title="International A Level. An advanced school qualification commonly taken before university.">International A Levels</abbr></h3>
-              <p class="meta">Expected 2028</p>
               <p>Mathematics, Physics and Computer Science.</p>
               <a class="action-link" href="/about/#international-a-levels"><span class="link-label">See my education<span class="visually-hidden"> for International A Levels</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
             </div>
 
           </article><article>
             <div>
-              <h3>The Eleventh Rehearsal</h3>
 
+              <h3>The Eleventh Rehearsal</h3>
               <p>I’m an avid reader and I write fiction. This novel lets me explore how much of what we remember comes from stories we’ve heard over and over.</p>
               <a class="action-link" href="/writing/#excerpt"><span class="link-label">Explore the writing<span class="visually-hidden"> for The Eleventh Rehearsal</span></span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
             </div>
             <figure><div class="media-window"><img src="/images/eleventh-rehearsal-768.webp" alt="Illustrated cover of The Eleventh Rehearsal by Muhammad Subhan."
     width="768" height="1089" loading="lazy" decoding="async"
-    srcset="/images/eleventh-rehearsal-384.webp 384w, /images/eleventh-rehearsal-768.webp 768w" sizes="80px"></div>
+    srcset="/images/eleventh-rehearsal-384.webp 384w, /images/eleventh-rehearsal-768.webp 768w" sizes="96px"></div>
     </figure>
           </article></div>
         </section>
         <section class="journey-future" id="looking-ahead" aria-labelledby="looking-ahead-title" tabindex="-1" data-share-section>
-          <div class="share-heading"><h2 id="looking-ahead-title" class="icon-heading"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#signpost"></use></svg><span>Looking ahead</span></h2></div>
-          <h3>Studying law</h3>
-          <p>I plan to study law and am especially interested in corporate transactions and <abbr data-glossary title="Investment in privately held companies, often with the aim of growing or restructuring them over several years.">private equity</abbr>.</p>
+          <h2 id="looking-ahead-title">Looking ahead</h2>
+          <div>
+            <h3>Studying law</h3>
+            <p>I plan to study law and am especially interested in corporate transactions and <abbr data-glossary title="Investment in privately held companies, often with the aim of growing or restructuring them over several years.">private equity</abbr>.</p>
+          </div>
         </section>
       </div>
     </div>

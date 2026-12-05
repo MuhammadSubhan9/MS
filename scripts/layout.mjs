@@ -2,7 +2,8 @@ import { action, escape, headerAssets, icon, image, motionAssets, pageIcons, saf
 import { renderNovelPage } from './novel.mjs';
 import { commandAssets, commandPalette } from './commands.mjs';
 import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
-import { journeyAssets, portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
+import { portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
+import { journeyAssets } from './journey.mjs';
 import { privacyOrigin, privacyPath } from './privacy.mjs';
 
 function welcome(data) {

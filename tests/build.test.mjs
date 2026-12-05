@@ -86,7 +86,12 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(journey, /href="\/about\/#igcses"/);
   assert.ok(journey.indexOf('id="milestone-course-crew-management"') < journey.indexOf('id="milestone-unesco-ai-forum"'));
   assert.doesNotMatch(journey, /Older milestone|Newer milestone/);
-  assert.match(journey, /class="journey-end-link" href="#in-progress"/);
+  assert.match(journey, /class="journey-present-link" href="#in-progress"/);
+  assert.match(journey, /href="#journey-year-2024" data-journey-chapter-link/);
+  assert.match(journey, /id="journey-year-2026" tabindex="-1"/);
+  assert.equal(journey.match(/data-journey-entry data-share-section/g).length, source.journey.milestones.length);
+  assert.equal(journey.match(/class="journey-visual" data-journey-visual>\s*<figure>/g).length, source.journey.milestones.length);
+  assert.match(journey, /src="\/images\/journey\/aircraft-design\.webp"/);
   await assert.rejects(readFile(`${output}/work/layout-study/index.html`), { code: 'ENOENT' });
   const work = await readFile(`${output}/work/index.html`, 'utf8');
   assert.match(work, /forum-delegates-800\.webp 800w, \/images\/forum-delegates\.jpg 1600w/);

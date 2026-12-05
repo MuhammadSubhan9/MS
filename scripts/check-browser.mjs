@@ -38,26 +38,39 @@ try {
     })()`), true, `education overlaps the fade and clears the biography at ${width}px`);
   }
 
-  await chrome.navigate(origin + '/journey/#milestone-igcses', 390);
-  await chrome.evaluate("document.querySelector('.journey-milestone').scrollIntoView({ block: 'center', behavior: 'instant' })");
-  await waitFor(() => chrome.evaluate("document.querySelector('.journey-scrubber').value === '0'"), 'scroll syncs the timeline scrubber');
-  const scrub = await chrome.evaluate(`(() => {
-    const input = document.querySelector('.journey-scrubber');
-    const bounds = input.getBoundingClientRect();
-    const left = bounds.left + 10;
-    const y = bounds.top + bounds.height / 2;
-    return { left, right: bounds.right - 4, y, scroll: scrollY, hit: document.elementFromPoint(left, y)?.className };
+  await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  await chrome.call('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await chrome.navigate(origin + '/journey/?touch=horizontal#milestone-global-airports-forum', 390, 844);
+  assert.equal(await chrome.evaluate("document.querySelector('[data-journey-active]').id"), 'milestone-global-airports-forum');
+  const scene = await chrome.evaluate(`(() => {
+    const image = document.querySelector('[data-journey-active] .journey-visual').getBoundingClientRect();
+    return { x: [image.right - 36, image.left + 36], y: (image.top + image.bottom) / 2 };
   })()`);
-  assert.equal(scrub.hit, 'journey-scrubber', JSON.stringify(scrub));
-  await chrome.call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: scrub.left, y: scrub.y }] });
-  await chrome.call('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: scrub.right, y: scrub.y }] });
-  await waitFor(() => chrome.evaluate("document.querySelector('[data-calendar-selection]').textContent.includes('UNESCO')"), 'touch drag previews the newest milestone');
-  assert.ok(Math.abs(await chrome.evaluate('scrollY') - scrub.scroll) < 2, 'the page stays put while choosing a milestone');
+  await chrome.call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: scene.x[0], y: scene.y }] });
+  await chrome.call('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: scene.x[1], y: scene.y }] });
   await chrome.call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await waitFor(() => chrome.evaluate("Math.abs(document.querySelector('#milestone-unesco-ai-forum').getBoundingClientRect().top - innerHeight * .46) < 4"), 'release lands on the newest milestone');
-  await chrome.evaluate("document.querySelector('.journey-scrubber').focus({preventScroll:true})");
-  await chrome.key('Home', 'Home', 36);
-  await waitFor(() => chrome.evaluate("Math.abs(document.querySelector('.journey-milestone').getBoundingClientRect().top - innerHeight * .46) < 4"), 'range keyboard navigation lands on the first milestone');
+  await waitFor(() => chrome.evaluate("document.querySelector('[data-journey-active]').id === 'milestone-igcses'"), 'a sideways swipe advances the milestone strip');
+
+  await chrome.navigate(origin + '/journey/?touch=vertical#journey-year-2024', 390, 844);
+  const beforeSwipe = await chrome.evaluate(`(() => {
+    const strip = document.querySelector('.journey-window').getBoundingClientRect();
+    return { scroll: scrollY, y: Math.min(strip.bottom - 30, innerHeight - 55) };
+  })()`);
+  await chrome.call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 173, y: beforeSwipe.y }] });
+  for (const distance of [45, 105, 175]) {
+    await chrome.call('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 173, y: beforeSwipe.y - distance }] });
+  }
+  await chrome.call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await waitFor(() => chrome.evaluate(`scrollY > ${beforeSwipe.scroll + 55} &&
+    parseFloat(document.querySelector('.journey-track').style.translate) < -55`), 'a phone scroll down advances the strip sideways');
+  await chrome.call('Emulation.setTouchEmulationEnabled', { enabled: false });
+
+  await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await chrome.navigate(origin + '/journey/?motion=reduce#milestone-igcses', 390);
+  assert.equal(await chrome.evaluate("document.querySelector('[data-journey-stage]').hasAttribute('data-journey-pinned')"), false);
+  assert.equal(await chrome.evaluate("document.querySelectorAll('[data-journey-entry]:not([hidden])').length"), 12);
+  assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.journey-hero-art img')).animationName"), 'none');
+  assert.equal(await chrome.evaluate("!!document.querySelector('#looking-ahead')"), true);
 
   for (const [route, shareButtons] of Object.entries({ '/': 0, '/about/': 0, '/journey/': 1, '/work/': 2, '/writing/': 1, '/contact/': 0 })) {
     await chrome.navigate(origin + route, 320);
@@ -245,57 +258,61 @@ try {
   await chrome.key('Escape', 'Escape', 27);
   assert.equal(await chrome.evaluate("document.querySelector('#glossary-definition').hidden"), true);
 
-  await chrome.navigate(origin + '/journey/#milestone-igcses', 390);
-  assert.equal(await chrome.evaluate("document.querySelector('#milestone-igcses details').open"), true);
-  assert.equal(await chrome.evaluate("!!document.querySelector('#looking-ahead')"), true);
-  assert.equal(await chrome.evaluate("document.querySelector('.journey-milestone').id"), 'milestone-course-crew-management');
-  assert.equal(await chrome.evaluate("document.querySelector('.journey-milestone:last-child').id"), 'milestone-unesco-ai-forum');
-  assert.equal(await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum .journey-mark img').getAttribute('src')"), '/images/event-unesco-ai-forum.webp');
-  assert.ok(await chrome.evaluate(`Array.from(document.querySelectorAll('.journey-year')).every(chapter => {
-    const year = chapter.dataset.calendarYear;
-    const count = document.querySelectorAll('[data-milestone-year="' + year + '"]').length;
-    return chapter.querySelector('h3').textContent === year && parseInt(chapter.querySelector('.journey-year-opening > span').textContent, 10) === count;
-  })`), 'each Journey year displays its milestone count');
-
   await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-  await chrome.navigate(origin + '/journey/', 390);
-  assert.equal(await chrome.evaluate("document.querySelector('[data-journey-timeline]').hasAttribute('data-journey-motion')"), false, 'the mobile timeline is fully visible without scroll effects');
-  await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum').scrollIntoView({ block: 'center', behavior: 'instant' })");
-  await waitFor(() => chrome.evaluate("document.querySelector('[data-calendar-display-year]').textContent === '2026'"), 'the mobile calendar still follows the timeline');
+  await chrome.navigate(origin + '/journey/?review=scroll#journey-year-2024', 1440);
+  const journey = await chrome.evaluate(`(() => {
+    const stage = document.querySelector('.journey-stage');
+    const pin = parseFloat(stage.style.getPropertyValue('--journey-top'));
+    const viewport = stage.querySelector('.journey-window');
+    return {
+      start: scrollY + stage.getBoundingClientRect().top - pin,
+      travel: parseFloat(stage.style.getPropertyValue('--journey-travel')),
+      horizontal: stage.querySelector('.journey-track').scrollWidth - viewport.clientWidth,
+      pin, wheelY: Math.round(viewport.getBoundingClientRect().top + 70),
+    };
+  })()`);
+  assert.ok(journey.travel > 2200 && journey.horizontal > journey.travel);
+  assert.equal(await chrome.evaluate("document.querySelector('[data-journey-active]').id"), 'milestone-course-crew-management');
+  await chrome.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: journey.wheelY, deltaX: 0, deltaY: 360 });
+  await waitFor(() => chrome.evaluate("parseFloat(document.querySelector('.journey-track').style.translate) < -200"), 'a downwards mouse wheel moves the milestone strip sideways');
+  await waitFor(() => chrome.evaluate("!document.documentElement.classList.contains('lenis-scrolling')"), 'the wheel scroll settles');
+  assert.ok(await chrome.evaluate(`Math.abs(document.querySelector('.journey-heading').getBoundingClientRect().top - ${journey.pin}) < 3`));
 
-  await chrome.navigate(origin + '/journey/', 1440);
-  await waitFor(() => chrome.evaluate("document.querySelector('[data-journey-timeline]').style.getPropertyValue('--journey-progress') !== ''"), 'timeline rail');
-  assert.equal(await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum').hasAttribute('data-reached')"), false);
-  await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum').scrollIntoView({ block: 'center', behavior: 'instant' })");
-  await waitFor(() => chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum').hasAttribute('data-reached')"), 'newer milestone revealed by scrolling');
-  await waitFor(() => chrome.evaluate("document.querySelector('[data-calendar-display-year]').textContent === '2026' && document.querySelector('[data-calendar-display-month]').textContent.startsWith('Sep')"), 'Journey scroll updates the year and month');
-  assert.ok(await chrome.evaluate("Number(document.querySelector('[data-journey-timeline]').style.getPropertyValue('--journey-progress')) > .75"));
-  assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.site-header'), '::after').animationName"), 'none');
-  const motion = await chrome.evaluate(`
-    (() => {
-      const card = document.querySelector('#milestone-unesco-ai-forum details');
-      card.querySelector('summary').click();
-      const panel = card.querySelector('.journey-panel');
-      const [sizing] = panel.getAnimations();
-      sizing.pause();
-      sizing.currentTime = 190;
-      return {
-        state: card.dataset.disclosureState,
-        height: panel.getBoundingClientRect().height,
-        logoAnimation: getComputedStyle(card.querySelector('.journey-mark')).animationName,
-      };
-    })()
-  `);
-  assert.equal(motion.state, 'opening');
-  assert.ok(motion.height > 0);
-  assert.equal(motion.logoAnimation, 'journey-mark-enter');
-  await chrome.evaluate("document.querySelector('#milestone-unesco-ai-forum summary').click()");
-  await waitFor(() => chrome.evaluate("!document.querySelector('#milestone-unesco-ai-forum details').open"), 'reversing the milestone animation');
-  await chrome.evaluate("document.querySelector('.journey-end').scrollIntoView({ block: 'center', behavior: 'instant' })");
-  await waitFor(() => chrome.evaluate("document.querySelector('.journey-end').hasAttribute('data-reached')"), 'timeline endpoint illuminated');
-  assert.equal(await chrome.evaluate("Math.abs(document.querySelector('.journey-rail').getBoundingClientRect().bottom - document.querySelector('.journey-end').getBoundingClientRect().top) < 1"), true);
-  await chrome.evaluate("document.querySelector('.journey-end-link').click()");
-  await waitFor(() => chrome.evaluate("location.hash === '#in-progress'"), 'endpoint links to current work');
+  await chrome.evaluate(`scrollTo({top: ${journey.start + journey.travel * .52}, behavior: 'instant'})`);
+  await waitFor(() => chrome.evaluate(`Math.abs(parseFloat(document.querySelector('.journey-track').style.translate) + ${journey.horizontal * .52}) < 4 &&
+    document.querySelector('[data-journey-chapter-link][aria-current]').hash === '#journey-year-2025'`), 'continuous scroll crosses years without a chapter click');
+  await chrome.evaluate(`scrollTo({top: ${journey.start + journey.travel + 150}, behavior: 'instant'})`);
+  await waitFor(() => chrome.evaluate(`document.querySelector('[data-journey-active]').id === 'milestone-unesco-ai-forum' &&
+    document.querySelector('.journey-heading').getBoundingClientRect().top < ${journey.pin - 90}`), 'the page releases the pinned strip after the final milestone');
+  await chrome.evaluate(`scrollTo({top: ${journey.start + journey.travel * .12}, behavior: 'instant'})`);
+  await waitFor(() => chrome.evaluate("document.querySelector('[data-journey-chapter-link][aria-current]').hash === '#journey-year-2024'"), 'scrolling back reverses the strip');
+
+  const chapter = await chrome.evaluate(`(() => {
+    const link = document.querySelector('[data-journey-chapter-link][href="#journey-year-2025"]');
+    const bounds = link.getBoundingClientRect();
+    return { x: (bounds.left + bounds.right) / 2, y: (bounds.top + bounds.bottom) / 2 };
+  })()`);
+  for (const type of ['mousePressed', 'mouseReleased']) {
+    await chrome.call('Input.dispatchMouseEvent', { type, ...chapter, button: 'left', clickCount: 1 });
+  }
+  await waitFor(() => chrome.evaluate("location.hash === '#journey-year-2025' && document.querySelector('[data-journey-active]').id === 'milestone-course-aircraft-design'"), 'one click opens the chosen year');
+  assert.match(await chrome.evaluate("document.querySelector('[data-journey-active] .journey-visual img').src"), /aircraft-design\.webp$/);
+  assert.match(await chrome.evaluate("document.querySelector('[data-journey-active] .journey-photo-credit').textContent"), /NASA/);
+  await chrome.evaluate("document.querySelectorAll('[data-journey-step]')[1].focus({preventScroll:true})");
+  await chrome.key('Enter', 'Enter', 13);
+  assert.equal(await chrome.evaluate("document.querySelector('[data-journey-active]').id"), 'milestone-graduation-volunteering');
+  await chrome.evaluate('history.back()');
+  await waitFor(() => chrome.evaluate("document.querySelector('[data-journey-active]').id === 'milestone-course-aircraft-design'"), 'browser history restores the chosen year');
+  await chrome.evaluate("document.querySelector('.journey-present-link').click()");
+  await waitFor(() => chrome.evaluate("location.hash === '#in-progress' && document.querySelector('#in-progress').getBoundingClientRect().top < 130"), 'the present shortcut follows the full timeline');
+
+  await chrome.call('Network.enable');
+  await chrome.call('Network.setBlockedURLs', { urls: ['*journey.js*'] });
+  await chrome.navigate(origin + '/journey/?fallback=1#milestone-igcses', 390);
+  assert.equal(await chrome.evaluate("document.querySelectorAll('.journey-milestone:not([hidden])').length"), 12);
+  assert.equal(await chrome.evaluate("document.querySelector('[data-journey-controls]').hidden"), true);
+  assert.ok(await chrome.evaluate("document.querySelector('#milestone-igcses').getBoundingClientRect().top < 120"));
+  await chrome.call('Network.setBlockedURLs', { urls: [] });
   await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
   await chrome.navigate(origin + '/contact/', 390);

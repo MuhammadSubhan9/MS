@@ -127,6 +127,11 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(legacyNovel, /http-equiv="refresh" content="0;url=\/writing\/"/);
   await assert.rejects(readFile(`${output}/writing/sample-article/index.html`), { code: 'ENOENT' });
   assert.ok(html.includes(`<title>${source.seo.title}</title>`));
+  assert.ok(html.includes(`property="og:title" content="${source.seo.homeSocial.title}"`));
+  assert.ok(html.includes(`property="og:description" content="${source.seo.homeSocial.description}"`));
+  assert.ok(html.includes(`property="og:image" content="${source.seo.origin}${source.seo.image.src}"`));
+  assert.match(html, /property="og:image:width" content="1200"/);
+  assert.match(html, /property="og:image:height" content="630"/);
   const productionOrigin = 'https://msubhan.me';
   const sitemap = await readFile(`${output}/sitemap.xml`, 'utf8');
   const indexable = pages.filter(page => !page.redirect);

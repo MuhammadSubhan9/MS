@@ -632,9 +632,13 @@
     "journey": "Follow Muhammad Subhan’s education and milestones in Riyadh, from his IGCSEs and independent aviation courses to International A Levels and event reporting.",
     "work": "Read Muhammad Subhan’s reports from LEAP Riyadh, the UNESCO forum on AI ethics and other events, plus notes from independent courses and workshops.",
     "contact": "Contact Muhammad Subhan about student opportunities, projects or writing. Send a message, get in touch on LinkedIn or download his portfolio profile.",
+    "homeSocial": {
+      "title": "Muhammad Subhan | Personal Portfolio",
+      "description": "A Level student in Riyadh. Explore my education, field notes on technology and aviation, and the fiction I’m writing."
+    },
     "image": {
-      "src": "/images/portfolio-social.jpg",
-      "alt": "Muhammad Subhan’s personal portfolio with his portrait and the words A Level student in Riyadh.",
+      "src": "/images/muhammad-subhan-social.jpg",
+      "alt": "Muhammad Subhan in a suit and tie beside his name, A Level student in Riyadh, and msubhan.me.",
       "width": 1200,
       "height": 630
     }

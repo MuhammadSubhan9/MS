@@ -60,6 +60,9 @@ export function searchMetadata({ data, page, origin, ready }) {
   if (!indexed) return essentials.join('\n  ');
 
   const canonical = new URL(page.path, origin).href;
+  const homeSocial = page.path === '/' ? data.seo.homeSocial : undefined;
+  const socialTitle = homeSocial?.title || title;
+  const socialDescription = homeSocial?.description || page.description;
   const social = page.socialImage || data.seo.image;
   const meta = (kind, key, value) => `<meta ${kind}="${key}" content="${escape(value)}">`;
   const tags = [
@@ -68,10 +71,10 @@ export function searchMetadata({ data, page, origin, ready }) {
     meta('property', 'og:url', canonical),
     meta('property', 'og:type', page.type || 'website'),
     meta('property', 'og:site_name', data.name),
-    meta('property', 'og:title', title),
-    meta('property', 'og:description', page.description),
-    meta('name', 'twitter:title', title),
-    meta('name', 'twitter:description', page.description),
+    meta('property', 'og:title', socialTitle),
+    meta('property', 'og:description', socialDescription),
+    meta('name', 'twitter:title', socialTitle),
+    meta('name', 'twitter:description', socialDescription),
   ];
   if (social) {
     const image = new URL(social.src, origin).href;

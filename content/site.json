@@ -354,6 +354,8 @@
       "slug": "unesco-ai-forum",
       "evidence": { "label": "UNESCO AI forum", "topics": ["technology"] },
       "title": "UNESCO Global Forum on the Ethics of AI",
+      "seoTitle": "UNESCO Forum on AI Ethics",
+      "seoDescription": "Muhammad Subhan reflects on the 2025 UNESCO Global Forum on the Ethics of AI in Riyadh and who is accountable when AI shapes decisions.",
       "category": "Event",
       "kind": "event",
       "date": "September 2026",
@@ -422,6 +424,8 @@
       "slug": "lead-influence-workshop",
       "evidence": { "label": "Negotiation workshop", "topics": ["communication", "business"] },
       "title": "Lead & Influence: Negotiation and Communication Workshop",
+      "seoTitle": "Lead & Influence Negotiation Workshop",
+      "seoDescription": "Muhammad Subhan reflects on the Lead & Influence Essentials Workshop, where he practised negotiation and public speaking in two days of simulations.",
       "showcaseLabel": "Negotiation workshop",
       "question": "How does listening for the other side’s priorities change what you can negotiate?",
       "photoReference": { "label": "See Nicholas Coburn-Palo speaking about strategic listening at a separate event", "source": "https://www.linkedin.com/posts/nick-coburn-palo-2a19978_i-had-the-opportunity-to-deliver-a-talk-at-activity-7318683152632217602-RAjK" },
@@ -454,6 +458,7 @@
       "slug": "graduation-volunteering",
       "evidence": { "label": "Graduation volunteering", "topics": ["communication"] },
       "title": "Graduation ceremony volunteering",
+      "seoDescription": "Muhammad Subhan describes supporting a school graduation ceremony, from helping guests find their seats to coordinating with the backstage team.",
       "showcaseLabel": "Graduation volunteering",
       "question": "What keeps a school ceremony running smoothly behind the scenes?",
       "related": { "slug": "lead-influence-workshop", "note": "Working between the guest area and backstage made me pay attention to how people share information. The workshop gave me a chance to practise getting a point across and listening carefully." },
@@ -474,6 +479,7 @@
       "slug": "money2020-middle-east",
       "evidence": { "label": "Money20/20", "topics": ["business", "technology"] },
       "title": "Money20/20 Middle East",
+      "seoDescription": "Muhammad Subhan reports from Money20/20 Middle East on agentic commerce and how businesses can verify that an AI agent is authorised to make a purchase.",
       "question": "How does an AI agent prove it has permission to spend someone else’s money?",
       "related": { "slug": "unesco-ai-forum", "note": "Money20/20 looked at proof of permission. At the UNESCO forum I came away with another question: who answers for the decisions AI helps make?" },
       "category": "Event",
@@ -496,6 +502,8 @@
       "slug": "leap-riyadh",
       "evidence": { "label": "LEAP Riyadh", "topics": ["technology"] },
       "title": "LEAP Riyadh",
+      "seoTitle": "LEAP Riyadh 2026",
+      "seoDescription": "Muhammad Subhan shares what he saw at LEAP Riyadh 2026, from delivery robots to palm-based payments, and considers what it would take to use them every day.",
       "category": "Technology event",
       "kind": "event",
       "date": "2026",
@@ -516,6 +524,8 @@
       "slug": "black-hat-mea",
       "evidence": { "label": "Black Hat MEA", "topics": ["technology"] },
       "title": "Black Hat Middle East & Africa",
+      "seoTitle": "Black Hat MEA",
+      "seoDescription": "Muhammad Subhan shares what he learned about cybersecurity at Black Hat Middle East & Africa in Riyadh, where he completed ten hours of professional development.",
       "category": "Cybersecurity event",
       "kind": "event",
       "date": "December 2025",
@@ -536,6 +546,7 @@
       "slug": "global-airports-forum",
       "evidence": { "label": "Global Airports Forum", "topics": ["aviation"] },
       "title": "Global Airports Forum",
+      "seoDescription": "Muhammad Subhan reflects on airport operations and passenger flow at the Global Airports Forum, and shares the story of a piece from a retired Emirates A380.",
       "category": "Aviation event",
       "kind": "event",
       "date": "December 2025",
@@ -559,6 +570,13 @@
     {
       "slug": "the-eleventh-rehearsal",
       "title": "The Eleventh Rehearsal",
+      "seoDescription": "Read the opening pages of The Eleventh Rehearsal, a psychological thriller in progress by Muhammad Subhan about a recording that reopens a disappearance.",
+      "socialImage": {
+        "src": "/images/eleventh-rehearsal-social.jpg",
+        "alt": "The Eleventh Rehearsal by Muhammad Subhan with the illustrated book cover.",
+        "width": 1200,
+        "height": 630
+      },
       "category": "Psychological thriller · In progress",
       "selected": true,
       "description": "The voice on the tape is his. So why does the story sound rehearsed?",
@@ -591,7 +609,8 @@
     "formEndpoint": "https://silentforms.com/f/cc9fb4c9fb048c8db57557dfc690892fec5c79b845b9a106bf6100f83e434f6c",
     "phone": "",
     "links": [
-      { "label": "LinkedIn", "display": "Connect on LinkedIn", "url": "https://www.linkedin.com/in/muhammadsubhan9" }
+      { "label": "LinkedIn", "display": "Connect on LinkedIn", "url": "https://www.linkedin.com/in/muhammadsubhan9", "identity": true },
+      { "label": "GitHub", "display": "View my GitHub profile", "url": "https://github.com/MuhammadSubhan9", "identity": true }
     ],
     "topics": [
       { "title": "Student opportunities", "prompt": "Tell me about the organisation, the opportunity, any deadline and what you’d like me to do." },
@@ -606,8 +625,18 @@
     "customOrigin": "https://msubhan.me"
   },
   "seo": {
-    "origin": "https://muhammadsubhan.pages.dev",
-    "description": "Muhammad Subhan is an International A Level student in Riyadh with interests in aviation, technology and commercial law.",
-    "image": "https://muhammadsubhan.pages.dev/images/portrait-768.webp"
+    "origin": "https://msubhan.me",
+    "title": "Muhammad Subhan | Student Portfolio",
+    "description": "Muhammad Subhan is an International A Level student in Riyadh. Explore his education, reports from technology and aviation events, and fiction writing.",
+    "about": "Learn about Muhammad Subhan, a Pakistani student in Riyadh studying Mathematics, Physics and Computer Science, and find his LinkedIn and GitHub profiles.",
+    "journey": "Follow Muhammad Subhan’s education and milestones in Riyadh, from his IGCSEs and independent aviation courses to International A Levels and event reporting.",
+    "work": "Read Muhammad Subhan’s reports from LEAP Riyadh, the UNESCO forum on AI ethics and other events, plus notes from independent courses and workshops.",
+    "contact": "Contact Muhammad Subhan about student opportunities, projects or writing. Send a message, get in touch on LinkedIn or download his portfolio profile.",
+    "image": {
+      "src": "/images/portfolio-social.jpg",
+      "alt": "Muhammad Subhan’s personal portfolio with his portrait and the words A Level student in Riyadh.",
+      "width": 1200,
+      "height": 630
+    }
   }
 }

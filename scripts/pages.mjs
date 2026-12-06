@@ -7,6 +7,7 @@ import { contactPage } from './contact.mjs';
 import { nowSection, parseNow, renderNowPreview } from './now.mjs';
 import { capabilitiesCards, evidenceMap, portfolioRecords } from './portfolio-features.mjs';
 import { journeyPage } from './journey.mjs';
+import { identityProfiles } from './seo.mjs';
 
 function homePage(data, { hasAbout, hasContact, selected }) {
   const { education, projects, portrait, writing, contact } = data;
@@ -20,7 +21,7 @@ function homePage(data, { hasAbout, hasContact, selected }) {
       <p class="eyebrow">Background</p>
       <h2 id="profile-title">${escape(data.homeProfileTitle || 'About me')}</h2>
       <div class="reading">${paragraphs(data.homeProfile || data.biography.slice(0, 1))}</div>
-      ${action('/about/', 'More about me')}
+      ${action('/about/', `About ${data.name}`)}
     </div>
     ${currentEducation || data.currentFocus || data.futureDirection ? `<dl class="home-facts" data-reveal>
       ${currentEducation ? `<div>
@@ -121,6 +122,7 @@ function homePage(data, { hasAbout, hasContact, selected }) {
 
 function aboutPage(data, background) {
   const portrait = image(data.aboutPortrait || data.portrait, { eager: true, sizes: '(max-width: 700px) 92vw, 55vw' });
+  const profiles = identityProfiles(data);
   return `<div class="profile-page">
     <div class="about-opening${portrait ? ' about-opening-with-portrait" data-header-surface="about' : ''}">
       <header class="about-hero container${portrait ? ' about-hero-with-portrait' : ''}">
@@ -130,6 +132,8 @@ function aboutPage(data, background) {
             <h1>${escape(data.name)}</h1>
           </div>
           ${data.biography.length ? `<div class="about-biography">${paragraphs(data.biography, glossary)}</div>` : ''}
+          ${profiles.length ? `<nav class="identity-links" aria-label="Public profiles">${profiles.map(link =>
+            `<a class="action-link" href="${safeLink(link.url)}" rel="me">${escape(link.label)}</a>`).join(' ')}</nav>` : ''}
         </div>
         ${portrait}
       </header>
@@ -332,6 +336,8 @@ function collectionPages(add, data, items, path, label, evidence = '', records =
   const isWriting = path === 'writing';
   const detailed = items.filter(hasDetail);
   for (const [index, item] of detailed.entries()) {
+    const journeyImage = data.journey?.milestones?.find(milestone => milestone.record === `${path}:${item.slug}`)?.image;
+    const socialImage = item.socialImage || item.image || journeyImage;
     const metadata = [escape(item.category), publicationDate(item.date)].filter(Boolean).join(' · ');
     const hasCover = isWriting && item.image && item.image.height > item.image.width;
     const isWorkEvent = !isWriting && item.kind === 'event';
@@ -360,8 +366,8 @@ function collectionPages(add, data, items, path, label, evidence = '', records =
       [detailed[index - 1], 'Previous article'],
       [detailed[index + 1], 'Next article'],
     ].filter(([entry]) => entry) : [];
-    add(`/${path}/${item.slug}/`, item.title, item.description, `
-      <p class="breadcrumb"><a href="/${path}/${isWorkEvent && !featuredReport ? '#events' : ''}"${isWorkEvent ? ` data-event-return="spread-${item.slug}"` : ''}>${icon('arrow-left', 'arrow arrow-left')}<span>${isWriting ? 'All writing' : isWorkEvent && !featuredReport ? 'All events' : 'All experiences'}</span></a></p>
+    add(`/${path}/${item.slug}/`, item.title, item.seoDescription || item.description, `
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/${path}/${isWorkEvent && !featuredReport ? '#events' : ''}"${isWorkEvent ? ` data-event-return="spread-${item.slug}"` : ''}>${icon('arrow-left', 'arrow arrow-left')}<span>${isWriting ? 'All writing' : isWorkEvent && !featuredReport ? 'All events' : 'All experiences'}</span></a></nav>
       <article class="detail${hasCover ? ' detail-with-cover' : ''}${isWriting ? '' : ' work-detail'}" data-motion-route="/${path}/${item.slug}/">
         ${opening}
         <div class="reading article-body">${paragraphs(item.body, renderText)}
@@ -372,7 +378,7 @@ function collectionPages(add, data, items, path, label, evidence = '', records =
         ${!isWriting && item.related ? relatedExperience(item, detailed) : ''}
         ${neighbours.length ? `<nav class="article-nav" aria-label="More writing">${neighbours.map(([entry, direction]) =>
           `<div><span class="eyebrow">${direction}</span>${action(`/${path}/${entry.slug}/`, entry.title)}</div>`).join('')}</nav>` : ''}
-      </article>`, isWriting ? 'article' : 'website');
+      </article>`, { type: 'article', socialImage, title: item.seoTitle && `${item.seoTitle} | ${data.name}` });
   }
 
   const introduction = data[`${path}Introduction`];
@@ -397,8 +403,8 @@ function collectionPages(add, data, items, path, label, evidence = '', records =
 
 export function createPages(data) {
   const pages = [];
-  function add(path, label, description, body, type = 'website') {
-    pages.push({ path, label, description, body, type });
+  function add(path, label, description, body, metadata = {}) {
+    pages.push({ path, label, description, body, ...metadata });
   }
   const novel = findNovel(data.writing);
   const records = portfolioRecords(data, novel);
@@ -421,7 +427,8 @@ export function createPages(data) {
   if (hasAbout) {
     add('/about/', 'About', data.seo.about || `Background, education and interests of ${data.name}.`, aboutPage(data, background));
   }
-  if (journey) add('/journey/', 'Journey', `Education, work and milestones in ${data.name}’s journey.`, journey);
+  if (journey) add('/journey/', 'Journey', data.seo.journey || `Education, work and milestones in ${data.name}’s journey.`, journey,
+    { title: `Education & Milestones | ${data.name}` });
   const workRecords = [
     ['courses', 'Independent courses', chronology(data.courses || [], { detailLabel: 'Course details', renderText: glossary })],
     ['capabilities', 'Capabilities', capabilitiesCards(data.capabilities, records)],
@@ -429,8 +436,8 @@ export function createPages(data) {
   collectionPages(add, data, data.projects, 'work', 'Experiences', evidenceMap(records), workRecords);
   if (novel) {
     pages.push({
-      path: novelPath, label: novel.title, description: novel.description,
-      body: novelContent(novel, data.name), layout: 'novel', cover: novel.image.src,
+      path: novelPath, label: novel.title, description: novel.seoDescription || novel.description,
+      body: novelContent(novel, data.name), layout: 'novel', type: 'book', socialImage: novel.socialImage || novel.image,
     }, { path: oldNovelPath, label: novel.title, body: '', redirect: novelPath });
   } else {
     collectionPages(add, data, data.writing, 'writing', 'Writing');

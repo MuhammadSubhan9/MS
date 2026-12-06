@@ -448,6 +448,8 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
 .about-biography p { max-width: 53ch; line-height: 1.58; }
 .about-biography p:first-child { font-size: clamp(1.02rem, 1.68vw, 1.24rem); }
 .about-biography p + p { margin-top: .8rem; color: #52423c; }
+.identity-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .65rem; }
+.identity-links a { color: inherit; text-decoration: underline; text-underline-offset: .22em; }
 .about-hero figure {
   position: absolute;
   z-index: -2;
@@ -1122,6 +1124,7 @@ details p { padding: .2rem 0; }
   }
   .about-hero-with-portrait h1 { margin-bottom: 0; font-size: clamp(2.5rem, 15cqi, 4.2rem); }
   .about-hero-with-portrait .about-biography { padding: .5rem 1.25rem 1.5rem; }
+  .about-hero-with-portrait .identity-links { padding: 0 1.25rem .6rem; margin-top: 0; }
   .about-hero figure {
     inset: 0 0 auto;
     height: var(--portrait-height);

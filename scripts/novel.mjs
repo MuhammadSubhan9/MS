@@ -1,8 +1,9 @@
-import { copySectionButton, escape, headerAssets, icon, image, motionAssets, paragraphs, safeLink } from './components.mjs';
+import { copySectionButton, escape, headerAssets, icon, image, motionAssets, paragraphs } from './components.mjs';
 import { commandAssets, commandPalette } from './commands.mjs';
 import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
 import excerpt from '../content/eleventh-rehearsal.json' with { type: 'json' };
 import { portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
+import { searchMetadata } from './seo.mjs';
 
 const slug = 'the-eleventh-rehearsal';
 export const novelPath = '/writing/';
@@ -166,8 +167,6 @@ export function novelContent(book, author) {
 }
 
 export function renderNovelPage({ data, page, origin, ready }) {
-  const title = `${page.label} · ${data.name}`;
-  const cover = safeLink(page.cover);
   const google = googleAnalytics(data, origin, ready);
   return `<!doctype html>
 <html lang="en">
@@ -175,15 +174,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#110f0c">
-  <title>${escape(title)}</title>
-  <meta name="description" content="${escape(page.description)}">
-  <meta name="robots" content="${ready ? 'index,follow' : 'noindex,nofollow'}">
-  <meta property="og:title" content="${escape(title)}">
-  <meta property="og:description" content="${escape(page.description)}">
-  <meta property="og:type" content="book">
-  <meta name="twitter:card" content="summary_large_image">
-  ${origin ? `<meta property="og:url" content="${escape(origin + page.path)}">` : ''}
-  ${origin ? `<link rel="canonical" href="${escape(origin + page.path)}"><meta property="og:image" content="${escape(origin)}${cover}">` : ''}
+  ${searchMetadata({ data, page, origin, ready })}
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/welcome-editorial.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
@@ -221,7 +212,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
       <span class="imprint-stamp" aria-hidden="true">XI</span>
       <div>
         <p>${escape(page.label)}</p>
-        <span>A novel in progress by ${escape(data.name)}</span>
+        <span>A novel in progress by <a class="novel-text-link" href="/" rel="author">${escape(data.name)}</a></span>
         ${google.notice}
       </div>
     </div>

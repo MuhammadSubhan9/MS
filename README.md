@@ -21,7 +21,7 @@ The evidence map uses the subject tags on projects and courses. The capabilities
 
 The optional `portrait` and project `image` fields accept `src`, descriptive `alt`, integer `width` and `height`, optional `caption`, and optional `sources` entries with `src` and `width` for responsive delivery. Supply compressed WebP or AVIF assets at appropriate sizes. The Home portrait is framed in a 4:5.8 crop and the featured Work image uses 16:10. The image directory includes WebP, JPEG and PNG assets.
 
-The canonical domain is [muhammadsubhan.pages.dev](https://muhammadsubhan.pages.dev/). Add an approved absolute social image URL to `seo.image` if available. The local server binds to loopback only.
+Set `seo.origin` to the public HTTPS origin. The build uses it for canonicals, the sitemap, robots.txt, social URLs and structured data. Set `seo.image` to a local social image with `src`, `alt`, `width` and `height`. Detail entries can override it with `socialImage` and customise search snippets with `seoTitle` and `seoDescription`. A verified profile in `contact.links` can set `identity` to appear on About and in Person structured data. The local server binds to loopback only.
 
 Google Analytics starts automatically on the configured public origin. The footer explains the analytics services. The site has no analytics preference buttons and ignores older saved site preferences. Local previews, direct editing links and browser privacy signals continue to be excluded.
 

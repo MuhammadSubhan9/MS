@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { action, escape } from './components.mjs';
 import { createPages } from './pages.mjs';
 import { renderPage } from './layout.mjs';
-import { privacyOrigin, privacyPage, privacyPath } from './privacy.mjs';
+import { privacyPage } from './privacy.mjs';
 export { escape, createPages };
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -28,10 +28,12 @@ async function publicFiles(dir = publicRoot, prefix = '') {
   return files;
 }
 
-async function verifyLocalFiles(pages, assets) {
+async function verifyLocalFiles(pages, assets, defaultSocialImage) {
   const paths = new Set();
+  if (defaultSocialImage) paths.add(defaultSocialImage.src);
   const routes = new Set(pages.map(page => page.path));
   for (const page of pages) {
+    if (page.socialImage) paths.add(page.socialImage.src);
     for (const match of page.body.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
       const path = match[1];
       if (path.endsWith('/')) {
@@ -65,13 +67,13 @@ export async function build({ preview = false } = {}) {
   }
   const pages = [...createPages(data), privacyPage];
   const assets = new Set(await publicFiles());
-  await verifyLocalFiles(pages, assets);
+  await verifyLocalFiles(pages, assets, data.seo.image);
   const navigation = ['/', '/about/', '/journey/', '/work/', '/writing/', '/contact/']
     .map(path => pages.find(page => page.path === path)).filter(Boolean);
   let origin = '';
   if (data.seo.origin) {
     const url = new URL(data.seo.origin);
-    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Use an HTTPS public origin');
+    if (url.protocol !== 'https:' || url.origin !== data.seo.origin) throw new Error('Use a bare HTTPS public origin');
     origin = url.origin;
   }
   const ready = !preview && Boolean(origin && data.introduction.length);
@@ -102,8 +104,9 @@ export async function build({ preview = false } = {}) {
     ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n');
   if (ready) {
-    const urls = pages.filter(page => !page.redirect).map(page => `<url><loc>${escape((page.path === privacyPath ? privacyOrigin : origin) + page.path)}</loc></url>`).join('');
-    await writeFile(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
+    const urls = pages.filter(page => !page.redirect)
+      .map(page => `  <url><loc>${escape(new URL(page.path, origin).href)}</loc></url>`).join('\n');
+    await writeFile(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   }
   return { output, pages };
 }

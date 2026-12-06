@@ -4,7 +4,8 @@ import { commandAssets, commandPalette } from './commands.mjs';
 import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
 import { portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
 import { journeyAssets } from './journey.mjs';
-import { privacyOrigin, privacyPath } from './privacy.mjs';
+import { privacyPath } from './privacy.mjs';
+import { searchMetadata } from './seo.mjs';
 
 function welcome(data) {
   const nameLines = data.name.trim().split(/\s+(?=\S+$)/);
@@ -17,7 +18,7 @@ function welcome(data) {
       </div>
       <div class="opening-spread${portrait ? ' opening-with-portrait' : ''}">
         <div class="opening-copy">
-          <h2 class="opening-name" id="opening-name">${nameLines.map(line => `<span><span>${escape(line)}</span></span>`).join(' ')}</h2>
+          <p class="opening-name" id="opening-name">${nameLines.map(line => `<span><span>${escape(line)}</span></span>`).join(' ')}</p>
           <p class="opening-caption" id="opening-caption">A Level studies, experiences beyond the classroom, and fiction.</p>
         </div>
         ${portrait ? `<div class="opening-portrait" aria-hidden="true">${image(portrait, { sizes: '(max-width: 700px) 90vw, 480px' })}</div>` : ''}
@@ -30,20 +31,6 @@ function welcome(data) {
   </dialog>`;
 }
 
-function personStructuredData(data, origin) {
-  const linkedIn = data.contact.links.find(link => link.label === 'LinkedIn')?.url;
-  if (!linkedIn) return '';
-  const profile = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': origin + '/#person',
-    name: data.name,
-    url: origin + '/',
-    sameAs: [linkedIn],
-  };
-  return '<script type="application/ld+json">' + JSON.stringify(profile).replace(/</g, '\\u003c') + '</script>\n  ';
-}
-
 export function renderPage({ data, page, navigation, origin, ready, preview }) {
   if (page.layout === 'novel') return renderNovelPage({ data, page, origin, ready });
   if (page.redirect) {
@@ -51,16 +38,12 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(page.label)}</title><meta name="robots" content="noindex">
-<link rel="canonical" href="${escape(origin)}${destination}">
 <meta http-equiv="refresh" content="0;url=${destination}"></head>
 <body><p><a href="${destination}">Continue to ${escape(page.label)}</a></p></body></html>`;
   }
-  const title = `${page.label} · ${data.name}`;
   const missing = page.path === '/404/';
   const home = page.path === '/';
   const privacy = page.path === privacyPath;
-  const canonicalOrigin = privacy ? privacyOrigin : origin;
-  const socialImage = privacy ? '' : data.seo.image;
   const about = page.path === '/about/';
   const journey = page.path === '/journey/';
   const contact = page.path === '/contact/';
@@ -82,17 +65,8 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#F2EDE3">
-  <title>${escape(title)}</title>
-  <meta name="description" content="${escape(page.description)}">
-  <meta name="robots" content="${ready && !missing ? 'index,follow' : 'noindex,nofollow'}">
-  <meta property="og:title" content="${escape(title)}">
-  <meta property="og:description" content="${escape(page.description)}">
-  <meta property="og:type" content="${page.type || 'website'}">
-  <meta property="og:site_name" content="${escape(data.name)}">
-  <meta name="twitter:card" content="${socialImage ? 'summary_large_image' : 'summary'}">
-  ${canonicalOrigin && !missing ? `<link rel="canonical" href="${escape(canonicalOrigin + page.path)}"><meta property="og:url" content="${escape(canonicalOrigin + page.path)}">` : ''}
-  ${socialImage ? `<meta property="og:image" content="${safeLink(socialImage)}">` : ''}
-  ${ready && canonicalOrigin && (home || about) ? personStructuredData(data, canonicalOrigin) : ''}<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+  ${searchMetadata({ data, page, origin, ready })}
+  <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">

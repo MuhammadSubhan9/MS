@@ -50,7 +50,7 @@ test('the evidence map keeps same-named courses and experiences distinct', () =>
   }
 });
 test('public build excludes fixture data and includes production SEO', async () => {
-  const {output} = await build();
+  const { output, pages } = await build();
   const html = await readFile(`${output}/index.html`, 'utf8');
   assert.ok(html.includes('href="/about/"'));
   assert.ok(html.includes('href="/work/"'));
@@ -83,6 +83,7 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.ok(vcard.startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\n'));
   assert.ok(vcard.includes(`FN:${source.name}\r\n`));
   assert.ok(vcard.includes(`EMAIL;TYPE=INTERNET:${source.contact.email}\r\n`));
+  assert.ok(vcard.includes(`URL:${source.seo.origin}/\r\n`));
   const novel = await readFile(`${output}/writing/index.html`, 'utf8');
   const journey = await readFile(`${output}/journey/index.html`, 'utf8');
   assert.match(journey, /id="milestone-igcses"/);
@@ -100,12 +101,6 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(work, /forum-delegates-800\.webp 800w, \/images\/forum-delegates\.jpg 1600w/);
   assert.doesNotMatch(work + journey, /ChatGPT|Putting my portfolio together/);
   const about = await readFile(`${output}/about/index.html`, 'utf8');
-  for (const page of [html, about]) {
-    const profile = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
-    assert.equal(profile['@type'], 'Person');
-    assert.equal(profile['@id'], source.seo.origin + '/#person');
-    assert.deepEqual(profile.sameAs, [linkedIn]);
-  }
   assert.doesNotMatch(about, /Web development/);
   const iconSprite = await readFile(`${output}/icons/phosphor-regular.svg`, 'utf8');
   const symbols = new Set(Array.from(iconSprite.matchAll(/<symbol id="([^"]+)"/g), match => match[1]));
@@ -131,11 +126,52 @@ test('public build excludes fixture data and includes production SEO', async () 
   const legacyNovel = await readFile(`${output}/writing/the-eleventh-rehearsal/index.html`, 'utf8');
   assert.match(legacyNovel, /http-equiv="refresh" content="0;url=\/writing\/"/);
   await assert.rejects(readFile(`${output}/writing/sample-article/index.html`), { code: 'ENOENT' });
-  assert.ok(html.includes('content="index,follow"'));
-  assert.ok(html.includes(`rel="canonical" href="${source.seo.origin}/"`));
+  assert.ok(html.includes(`<title>${source.seo.title}</title>`));
+  const productionOrigin = 'https://msubhan.me';
   const sitemap = await readFile(`${output}/sitemap.xml`, 'utf8');
-  assert.ok(sitemap.includes(`${source.seo.origin}/work/unesco-ai-forum/`));
-  assert.ok(sitemap.includes(`${source.seo.origin}/journey/`));
+  const indexable = pages.filter(page => !page.redirect);
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url),
+    indexable.map(page => productionOrigin + page.path));
+  assert.match(await readFile(`${output}/robots.txt`, 'utf8'), /^Sitemap: https:\/\/msubhan\.me\/sitemap\.xml$/m);
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const page of indexable) {
+    const file = page.path.endsWith('/') ? page.path + 'index.html' : page.path + '.html';
+    const markup = await readFile(output + file, 'utf8');
+    const canonical = productionOrigin + page.path;
+    assert.ok(markup.includes(`rel="canonical" href="${canonical}"`), page.path);
+    assert.ok(markup.includes(`property="og:url" content="${canonical}"`), page.path);
+    assert.match(markup, /name="robots" content="index,follow,max-image-preview:large"/);
+    assert.doesNotMatch(markup, /muhammadsubhan\.pages\.dev/i);
+    const title = markup.match(/<title>([^<]+)<\/title>/)[1];
+    const description = markup.match(/name="description" content="([^"]+)"/)[1];
+    const imageUrl = new URL(markup.match(/property="og:image" content="([^"]+)"/)[1]);
+    assert.equal(imageUrl.origin, productionOrigin);
+    await readFile(output + imageUrl.pathname);
+    assert.ok(markup.includes(`name="twitter:image" content="${imageUrl.href}"`));
+    assert.match(markup, /property="og:image:alt" content="[^"]+"/);
+    assert.equal([...markup.matchAll(/<h1\b/g)].length, 1, page.path);
+    titles.add(title);
+    descriptions.add(description);
+  }
+  assert.equal(titles.size, indexable.length);
+  assert.equal(descriptions.size, indexable.length);
+
+  const graph = markup => JSON.parse(markup.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  const [website, homePerson] = graph(html);
+  const [profile, aboutPerson] = graph(about);
+  assert.equal(website['@type'], 'WebSite');
+  assert.equal(website.url, productionOrigin + '/');
+  assert.equal(profile['@type'], 'ProfilePage');
+  assert.equal(profile.isPartOf['@id'], website['@id']);
+  assert.equal(profile.mainEntity['@id'], homePerson['@id']);
+  assert.equal(aboutPerson['@id'], homePerson['@id']);
+  assert.equal(aboutPerson.name, 'Muhammad Subhan');
+  assert.deepEqual(aboutPerson.sameAs, ['https://www.linkedin.com/in/muhammadsubhan9', 'https://github.com/MuhammadSubhan9']);
+  assert.deepEqual(homePerson.sameAs, aboutPerson.sameAs);
+  for (const url of aboutPerson.sameAs) assert.ok(about.includes(`href="${url}" rel="me"`));
+  const redirects = (await readFile(`${output}/_redirects`, 'utf8')).replaceAll('\r\n', '\n');
+  assert.match(redirects, /^\/writing\/the-eleventh-rehearsal\/ \/writing\/ 301$/m);
   assert.ok((await readFile(`${output}/404.html`, 'utf8')).includes('Return home'));
 });
 

@@ -1,5 +1,4 @@
 export const privacyPath = '/privacy';
-export const privacyOrigin = 'https://msubhan.me';
 
 export const privacyPage = {
   path: privacyPath,

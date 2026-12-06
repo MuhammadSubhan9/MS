@@ -182,7 +182,28 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.deepEqual(homePerson.sameAs, aboutPerson.sameAs);
   for (const url of aboutPerson.sameAs) assert.ok(about.includes(`href="${url}" rel="me"`));
   const redirects = (await readFile(`${output}/_redirects`, 'utf8')).replaceAll('\r\n', '\n');
-  assert.match(redirects, /^\/writing\/the-eleventh-rehearsal\/ \/writing\/ 301$/m);
+  const rules = redirects.split('\n').filter(line => line.trim() && !line.startsWith('#')).map(line => line.split(/\s+/));
+  const sources = new Set(rules.map(([from]) => from));
+  assert.equal(sources.size, rules.length);
+  for (const [from, to, status] of rules) {
+    assert.match(from, /^\/[^*?#]+$/);
+    assert.equal(status, '301');
+    const target = new URL(to, productionOrigin);
+    assert.equal(target.origin, productionOrigin, from);
+    assert.ok(!sources.has(target.pathname), `${from} redirects through ${target.pathname}`);
+    const file = target.pathname.endsWith('/') ? target.pathname + 'index.html' : target.pathname;
+    const body = await readFile(output + file);
+    if (target.hash) assert.ok(body.includes(`id="${target.hash.slice(1)}"`), `${to} fragment exists`);
+  }
+  const destinations = new Map(rules);
+  assert.equal(destinations.get('/about.html'), '/about/');
+  assert.equal(destinations.get('/languages/established'), '/about/#languages-spoken');
+  assert.equal(destinations.get('/languages/exploring'), '/about/#languages-learning');
+  assert.equal(destinations.get('/languages/working'), '/about/#language-arabic');
+  assert.equal(destinations.get('/writing/the-eleventh-rehearsal/'), '/writing/');
+  for (const path of ['/projects', '/learning/resilience', '/events/real-estate', '/journal/archive', '/work/layout-study']) {
+    assert.ok(!sources.has(path) && !sources.has(path + '.html') && !sources.has(path + '/'));
+  }
   assert.ok((await readFile(`${output}/404.html`, 'utf8')).includes('Return home'));
 });
 

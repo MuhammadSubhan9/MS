@@ -31,7 +31,7 @@ Warm ivory, stone beige and charcoal form the base palette. Forest emerald (#285
 
 ## Verification and publication
 
-Cloudflare Pages serves the committed `dist/` directory from the `main` branch. Run `node --test`, then include the rebuilt `dist/` alongside the source changes in each release commit. The repository contains the public portfolio copy and reading excerpt. Keep supporting documents, drafts and credentials out of it. Use `public/_redirects` to keep legacy URLs working.
+Cloudflare Pages serves the committed `dist/` directory from the `main` branch. Run `node --test`, then include the rebuilt `dist/` alongside the source changes in each release commit. The repository contains the public portfolio copy and reading excerpt. Keep supporting documents, drafts and credentials out of it. Add exact routes to `public/_redirects` when old content has a current equivalent. Cloudflare Pages serves the site's 404 for retired content with no replacement. The old host's domain redirect runs before these path rules.
 
 The **Notify IndexNow** GitHub Actions workflow runs for `main` pushes. The build publishes the public IndexNow verification key and a manifest of sitemap URLs with hashes of their generated HTML. The workflow waits until `msubhan.me` serves both, then compares the release with the last successful notification and submits added, updated and removed URLs in one batch for a site this size. The first run submits the current sitemap. If a deployment takes more than eight minutes or a submission fails, run **Notify IndexNow** from the Actions tab on `main` after production is ready. No paid service, additional secret or Cloudflare credential is required.
 

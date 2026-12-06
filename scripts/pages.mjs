@@ -172,8 +172,8 @@ function languageList(languages = [], scoresUpdated) {
   ];
   return `<div class="language-groups">${groups.filter(([, , entries]) => entries.length).map(([id, title, entries]) =>
     `<div class="language-group language-group-${id}">
-      <h3>${title}</h3>
-      <dl class="language-list">${entries.map(language => `<div>
+      <h3 id="languages-${id}">${title}</h3>
+      <dl class="language-list">${entries.map(language => `<div${language.id ? ` id="language-${escape(language.id)}"` : ''}>
         <dt>${escape(language.name)}</dt>
         <dd>${escape(language.description)}
           ${Number.isInteger(language.duolingoScore) ? `<span class="language-score">Duolingo score <strong>${language.duolingoScore}</strong></span>` : ''}

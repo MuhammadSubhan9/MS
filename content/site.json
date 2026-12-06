@@ -40,7 +40,7 @@
   "languages": [
     { "name": "Urdu", "description": "Native language" },
     { "name": "Punjabi", "description": "Native language" },
-    { "name": "Arabic", "description": "Strong spoken Arabic" },
+    { "id": "arabic", "name": "Arabic", "description": "Strong spoken Arabic" },
     { "name": "English", "description": "Professional working proficiency", "duolingoScore": 130 },
     { "name": "German", "description": "Elementary proficiency, continuing study", "duolingoScore": 10, "learning": true },
     { "name": "Latin", "description": "Currently learning", "learning": true }
@@ -163,6 +163,7 @@
   "achievements": [],
   "capabilities": [
     {
+      "id": "communication",
       "title": "Negotiation and communication",
       "summary": "In workshop simulations, I practised listening for the other side’s priorities and finding room to negotiate.",
       "learning": "Practised structuring a spoken argument, listening for the other side’s priorities and finding room to negotiate.",
@@ -179,6 +180,7 @@
       "records": ["work:unesco-ai-forum", "work:money2020-middle-east", "course:course-business-finance"]
     },
     {
+      "id": "aviation-systems",
       "title": "Aviation systems",
       "learning": "Took independent courses in aircraft design, crew coordination and airport management.",
       "application": "I spoke with people at the Global Airports Forum about how airport teams respond when a delay affects gates, baggage and the next flight.",

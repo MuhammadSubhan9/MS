@@ -86,7 +86,7 @@ export function evidenceMap(records) {
         ${available.map(([topic, title]) => {
           const branch = items.filter(item => item.evidence.topics[0] === topic);
           return branch.length ? `<div class="evidence-branch" data-evidence-branch="${topic}">
-            <h3>${title}</h3>
+            <h3 id="evidence-${topic}">${title}</h3>
             <ul>${branch.map(item => `<li><a href="${safeLink(item.destination)}" data-evidence-node="${item.type}:${item.id}" data-evidence-topics="${item.evidence.topics.join(' ')}">${escape(item.label)}</a></li>`).join('')}</ul>
           </div>` : '';
         }).join('')}
@@ -106,7 +106,7 @@ export function capabilitiesCards(capabilities = [], records) {
     const [example, ...related] = evidence;
     return `<article class="capability">
       <div>
-        <h3>${escape(capability.title)}</h3>
+        <h3${capability.id ? ` id="capability-${escape(capability.id)}"` : ''}>${escape(capability.title)}</h3>
         <p>${glossary(capability.summary || capability.application)}</p>
       </div>
       <div class="capability-example">

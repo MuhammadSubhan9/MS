@@ -153,6 +153,7 @@ test('public build excludes fixture data and includes production SEO', async () 
     assert.ok(markup.includes(`property="og:url" content="${canonical}"`), page.path);
     assert.match(markup, /name="robots" content="index,follow,max-image-preview:large"/);
     assert.doesNotMatch(markup, /muhammadsubhan\.pages\.dev/i);
+    assert.doesNotMatch(markup, /github\.com\/muhammadsubhan9\b/i);
     const title = markup.match(/<title>([^<]+)<\/title>/)[1];
     const description = markup.match(/name="description" content="([^"]+)"/)[1];
     const imageUrl = new URL(markup.match(/property="og:image" content="([^"]+)"/)[1]);
@@ -177,7 +178,7 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.equal(profile.mainEntity['@id'], homePerson['@id']);
   assert.equal(aboutPerson['@id'], homePerson['@id']);
   assert.equal(aboutPerson.name, 'Muhammad Subhan');
-  assert.deepEqual(aboutPerson.sameAs, ['https://www.linkedin.com/in/muhammadsubhan9', 'https://github.com/MuhammadSubhan9']);
+  assert.deepEqual(aboutPerson.sameAs, ['https://www.linkedin.com/in/muhammadsubhan9']);
   assert.deepEqual(homePerson.sameAs, aboutPerson.sameAs);
   for (const url of aboutPerson.sameAs) assert.ok(about.includes(`href="${url}" rel="me"`));
   const redirects = (await readFile(`${output}/_redirects`, 'utf8')).replaceAll('\r\n', '\n');

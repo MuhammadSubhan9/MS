@@ -609,8 +609,7 @@
     "formEndpoint": "https://silentforms.com/f/cc9fb4c9fb048c8db57557dfc690892fec5c79b845b9a106bf6100f83e434f6c",
     "phone": "",
     "links": [
-      { "label": "LinkedIn", "display": "Connect on LinkedIn", "url": "https://www.linkedin.com/in/muhammadsubhan9", "identity": true },
-      { "label": "GitHub", "display": "View my GitHub profile", "url": "https://github.com/MuhammadSubhan9", "identity": true }
+      { "label": "LinkedIn", "display": "Connect on LinkedIn", "url": "https://www.linkedin.com/in/muhammadsubhan9", "identity": true }
     ],
     "topics": [
       { "title": "Student opportunities", "prompt": "Tell me about the organisation, the opportunity, any deadline and what you’d like me to do." },
@@ -629,7 +628,7 @@
     "indexNowKey": "7c129fa1c863c5a8ea48ec31b0d1b534",
     "title": "Muhammad Subhan | Student Portfolio",
     "description": "Muhammad Subhan is an International A Level student in Riyadh. Explore his education, reports from technology and aviation events, and fiction writing.",
-    "about": "Learn about Muhammad Subhan, a Pakistani student in Riyadh studying Mathematics, Physics and Computer Science, and find his LinkedIn and GitHub profiles.",
+    "about": "Learn about Muhammad Subhan, a Pakistani student in Riyadh studying Mathematics, Physics and Computer Science, and connect with him on LinkedIn.",
     "journey": "Follow Muhammad Subhan’s education and milestones in Riyadh, from his IGCSEs and independent aviation courses to International A Levels and event reporting.",
     "work": "Read Muhammad Subhan’s reports from LEAP Riyadh, the UNESCO forum on AI ethics and other events, plus notes from independent courses and workshops.",
     "contact": "Contact Muhammad Subhan about student opportunities, projects or writing. Send a message, get in touch on LinkedIn or download his portfolio profile.",

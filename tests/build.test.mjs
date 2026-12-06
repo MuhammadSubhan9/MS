@@ -76,7 +76,10 @@ test('public build excludes fixture data and includes production SEO', async () 
   const contact = await readFile(`${output}/contact/index.html`, 'utf8');
   assert.ok(contact.includes('href="mailto:contact@msubhan.me"'));
   assert.ok(contact.includes(`href="${source.contact.vcard}" download`));
+  const linkedIn = source.contact.links.find(link => link.label === 'LinkedIn').url;
+  assert.ok(contact.includes('href="' + linkedIn + '"'));
   const vcard = await readFile(output + source.contact.vcard, 'utf8');
+  assert.ok(vcard.includes('URL:' + linkedIn + '\r\n'));
   assert.ok(vcard.startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\n'));
   assert.ok(vcard.includes(`FN:${source.name}\r\n`));
   assert.ok(vcard.includes(`EMAIL;TYPE=INTERNET:${source.contact.email}\r\n`));
@@ -97,6 +100,12 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(work, /forum-delegates-800\.webp 800w, \/images\/forum-delegates\.jpg 1600w/);
   assert.doesNotMatch(work + journey, /ChatGPT|Putting my portfolio together/);
   const about = await readFile(`${output}/about/index.html`, 'utf8');
+  for (const page of [html, about]) {
+    const profile = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+    assert.equal(profile['@type'], 'Person');
+    assert.equal(profile['@id'], source.seo.origin + '/#person');
+    assert.deepEqual(profile.sameAs, [linkedIn]);
+  }
   assert.doesNotMatch(about, /Web development/);
   const iconSprite = await readFile(`${output}/icons/phosphor-regular.svg`, 'utf8');
   const symbols = new Set(Array.from(iconSprite.matchAll(/<symbol id="([^"]+)"/g), match => match[1]));

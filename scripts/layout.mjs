@@ -30,6 +30,20 @@ function welcome(data) {
   </dialog>`;
 }
 
+function personStructuredData(data, origin) {
+  const linkedIn = data.contact.links.find(link => link.label === 'LinkedIn')?.url;
+  if (!linkedIn) return '';
+  const profile = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': origin + '/#person',
+    name: data.name,
+    url: origin + '/',
+    sameAs: [linkedIn],
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(profile).replace(/</g, '\\u003c') + '</script>\n  ';
+}
+
 export function renderPage({ data, page, navigation, origin, ready, preview }) {
   if (page.layout === 'novel') return renderNovelPage({ data, page, origin, ready });
   if (page.redirect) {
@@ -78,7 +92,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   <meta name="twitter:card" content="${socialImage ? 'summary_large_image' : 'summary'}">
   ${canonicalOrigin && !missing ? `<link rel="canonical" href="${escape(canonicalOrigin + page.path)}"><meta property="og:url" content="${escape(canonicalOrigin + page.path)}">` : ''}
   ${socialImage ? `<meta property="og:image" content="${safeLink(socialImage)}">` : ''}
-  <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+  ${ready && canonicalOrigin && (home || about) ? personStructuredData(data, canonicalOrigin) : ''}<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">

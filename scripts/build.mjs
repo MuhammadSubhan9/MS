@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, readdir, mkdir, writeFile, copyFile, rm } from 'node:fs/promises';
 import { resolve, dirname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -84,8 +85,11 @@ export async function build({ preview = false } = {}) {
   // Render and validate before replacing generated output.
   const rendered = [...pages, missing].map(page => ({
     path: page.path,
+    indexable: !page.redirect && page !== missing,
     html: renderPage({ data, page, navigation, origin, ready, preview }).replace(/^[\t ]+$/gm, ''),
   }));
+  const indexNowKey = data.seo.indexNowKey;
+  if (indexNowKey && !/^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) throw new Error('Invalid IndexNow key');
   const output = resolve(projectRoot, preview ? '.preview' : 'dist');
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
@@ -104,9 +108,15 @@ export async function build({ preview = false } = {}) {
     ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n');
   if (ready) {
-    const urls = pages.filter(page => !page.redirect)
-      .map(page => `  <url><loc>${escape(new URL(page.path, origin).href)}</loc></url>`).join('\n');
+    const indexable = rendered.filter(page => page.indexable);
+    const urls = indexable.map(({ path }) => `  <url><loc>${escape(new URL(path, origin).href)}</loc></url>`).join('\n');
     await writeFile(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+    if (indexNowKey) {
+      const manifest = Object.fromEntries(indexable.map(({ path, html }) =>
+        [new URL(path, origin).href, createHash('sha256').update(html).digest('hex')]));
+      await writeFile(`${output}/indexnow-manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
+      await writeFile(`${output}/${indexNowKey}.txt`, indexNowKey);
+    }
   }
   return { output, pages };
 }

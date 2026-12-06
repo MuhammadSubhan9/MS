@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createPages, escape, build } from '../scripts/build.mjs';
 import { createSiteServer } from '../scripts/server.mjs';
@@ -138,12 +139,16 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url),
     indexable.map(page => productionOrigin + page.path));
   assert.match(await readFile(`${output}/robots.txt`, 'utf8'), /^Sitemap: https:\/\/msubhan\.me\/sitemap\.xml$/m);
+  const indexNow = JSON.parse(await readFile(`${output}/indexnow-manifest.json`, 'utf8'));
+  assert.deepEqual(Object.keys(indexNow), indexable.map(page => productionOrigin + page.path));
+  assert.equal(await readFile(`${output}/${source.seo.indexNowKey}.txt`, 'utf8'), source.seo.indexNowKey);
   const titles = new Set();
   const descriptions = new Set();
   for (const page of indexable) {
     const file = page.path.endsWith('/') ? page.path + 'index.html' : page.path + '.html';
     const markup = await readFile(output + file, 'utf8');
     const canonical = productionOrigin + page.path;
+    assert.equal(indexNow[canonical], createHash('sha256').update(markup).digest('hex'));
     assert.ok(markup.includes(`rel="canonical" href="${canonical}"`), page.path);
     assert.ok(markup.includes(`property="og:url" content="${canonical}"`), page.path);
     assert.match(markup, /name="robots" content="index,follow,max-image-preview:large"/);

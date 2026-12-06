@@ -13,3 +13,7 @@
 /muhammad-subhan-profile.pdf
   Content-Disposition: attachment; filename="muhammad-subhan-profile.pdf"
   X-Robots-Tag: noindex
+
+/indexnow-manifest.json
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex

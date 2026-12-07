@@ -44,6 +44,9 @@ test('Insights rejects collisions, invalid dates, unsafe links and malformed tab
   assert.throws(() => render(article, { ...article, slug: 'copy' }), /Duplicate Insight/);
   assert.throws(() => render({ ...article, published: '2026-02-30' }), /Invalid publication date/);
   assert.throws(() => render({ ...article, updated: '2026-01-01' }), /Invalid Insight/);
+  assert.throws(() => render({ ...article, published: '2026-11-31', archiveDate: '2026-10-15' }), /Invalid publication date/);
+  assert.throws(() => render({ ...article, archiveDate: '2026-02-30' }), /Invalid publication date/);
+  assert.throws(() => render({ ...article, archiveDate: '2030-01-01' }), /Invalid Insight/);
   assert.throws(() => render({ ...article, author: 'Other' }), /Invalid Insight/);
   assert.throws(() => render({ ...article, body: [{ type: 'paragraph', text: [{ text: 'unsafe', url: 'javascript:alert(1)' }] }] }), /Unsupported URL/);
   assert.throws(() => render({ ...article, body: [{ type: 'table', caption: 'Table', headers: ['One'], rows: [['One', 'Two']] }] }), /column headings/);
@@ -82,7 +85,7 @@ test('The actual build keeps drafts private and publishes article metadata only 
 
     const seo = { title: 'Article search title', description: 'Article search description',
       socialTitle: 'Article share title', socialDescription: 'Article share description' };
-    await writeFile(articleFile, JSON.stringify({ ...layout, status: 'published', seo, related: [note.slug] }));
+    await writeFile(articleFile, JSON.stringify({ ...layout, status: 'published', archiveDate: '2026-10-16', seo, related: [note.slug] }));
     const localCopy = join(articleDir, 'drafts', layout.slug + '.json');
     await writeFile(localCopy, JSON.stringify({ ...layout, title: 'Retained working copy', status: 'draft', published: undefined, updated: undefined }));
     const afterApproval = await build({ insightsPreview: true });
@@ -111,6 +114,9 @@ test('The actual build keeps drafts private and publishes article metadata only 
     assert.equal(article.mainEntityOfPage['@id'], canonical);
     assert.equal(article.author['@id'], jsonLd(await read(output, 'index.html'))[1]['@id']);
     assert.equal(article.datePublished, layout.published);
+    assert.match(html, /Archive <time datetime="2026-10-16">16 October 2026<\/time>/);
+    assert.match(index, /Archive <time datetime="2026-10-16">16 October 2026<\/time>/);
+    assert.ok(html.includes('property="article:published_time" content="' + layout.published + '"'));
     assert.equal(article.dateModified, layout.updated);
     assert.equal(breadcrumb['@type'], 'BreadcrumbList');
     assert.deepEqual(breadcrumb.itemListElement.map(item => item.item), [publicOrigin + '/', indexUrl, canonical]);

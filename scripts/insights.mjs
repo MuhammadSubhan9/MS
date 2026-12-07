@@ -105,11 +105,12 @@ function renderBlock(block, citations, headingId) {
 }
 
 function prepareArticle(article, name) {
-  const { title, slug, description, category, author = name, published, updated, body,
+  const { title, slug, description, category, author = name, published, archiveDate, updated, body,
     cover, featured, references = [], related = [], seo = {} } = article;
   const requiresDate = article.status === 'published' || published !== undefined;
   if (![title, description, category].every(isText) || typeof slug !== 'string' || !slugPattern.test(slug) || author !== name ||
       (requiresDate && !/^\d{4}-\d{2}-\d{2}$/.test(published)) ||
+      (archiveDate !== undefined && (!published || !/^\d{4}-\d{2}-\d{2}$/.test(archiveDate) || archiveDate > published)) ||
       (updated !== undefined && (!published || !/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < published)) ||
       !Array.isArray(body) || !body.length || !Array.isArray(references) || !topicId(category) ||
       (featured !== undefined && (!Number.isInteger(featured) || featured < 1 || featured > 3)) ||
@@ -119,7 +120,9 @@ function prepareArticle(article, name) {
   for (const field of ['title', 'description', 'socialTitle', 'socialDescription']) {
     if (seo[field] !== undefined && !isText(seo[field])) throw new Error(`Invalid SEO ${field} for ${slug}`);
   }
+  const displayDate = archiveDate || published;
   const publishedLabel = formatDate(published);
+  const displayDateLabel = archiveDate ? formatDate(archiveDate) : publishedLabel;
   const updatedLabel = updated && formatDate(updated);
   const coverMarkup = cover ? localImage(cover, { eager: true, sizes: '(max-width: 920px) 92vw, 1040px' }) : '';
   if (seo.image) localImage(seo.image);
@@ -148,12 +151,13 @@ function prepareArticle(article, name) {
     return rendered;
   });
   const words = blocks.map(block => block.text).join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || [];
-  return { ...article, author, publishedLabel, updatedLabel, related, seo, coverMarkup, sources, headings, topic: topicId(category),
+  return { ...article, author, displayDate, displayDateLabel, updatedLabel, related, seo, coverMarkup, sources, headings, topic: topicId(category),
     bodyMarkup: blocks.map(block => block.html).join('\n'), minutes: Math.max(1, Math.ceil(words.length / 225)) };
 }
 
 function readingDetails(article) {
-  const date = article.publishedLabel ? `<time datetime="${article.published}">${article.publishedLabel}</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>` : '';
+  const archiveLabel = article.archiveDate ? 'Archive ' : '';
+  const date = article.displayDate ? `${archiveLabel}<time datetime="${article.displayDate}">${article.displayDateLabel}</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>` : '';
   return `${date}${article.minutes} min read`;
 }
 
@@ -268,7 +272,7 @@ export function createInsights(data, { preview = false, authorPath = '/' } = {})
     articles.push(record);
   }
   if (!articles.length) return [];
-  articles.sort((left, right) => (right.published || '').localeCompare(left.published || '') || left.slug.localeCompare(right.slug));
+  articles.sort((left, right) => (right.displayDate || '').localeCompare(left.displayDate || '') || left.slug.localeCompare(right.slug));
   return [{
     path: indexPath, label: 'Insights', description: indexDescription,
     body: indexMarkup(articles, preview),

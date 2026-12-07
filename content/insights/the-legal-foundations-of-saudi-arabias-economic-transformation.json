@@ -24,6 +24,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Three checks for an investment",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Entity",
+          "text": "Which company form holds the assets and suits the commercial arrangement?"
+        },
+        {
+          "label": "Permission",
+          "text": "Does the activity require registration, separate approval or a licence?"
+        },
+        {
+          "label": "Operation",
+          "text": "Who carries each service obligation, and how is it measured?"
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "The form matters because a project’s governance needs can outlast its initial owners. An incoming investor needs to understand which decisions require special consent and what happens when the founders disagree. A lender wants clarity on who can borrow and grant security. An employee asked to take a stake needs a way to understand what ownership means when they leave. Flexible legal tools can make those arrangements easier to organise. Firms still have to use them well."
     },
@@ -153,5 +172,30 @@
     "why-businesses-need-lawyers-before-they-need-litigation",
     "the-future-of-public-infrastructure-in-saudi-arabia"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-legal-foundations-of-saudi-arabias-economic-transformation.webp",
+    "alt": "A sandstone colonnade opens onto a contemporary city skyline.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-legal-foundations-of-saudi-arabias-economic-transformation-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-legal-foundations-of-saudi-arabias-economic-transformation.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-legal-foundations-of-saudi-arabias-economic-transformation-social.jpg",
+      "alt": "A sandstone colonnade opens onto a contemporary city skyline.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

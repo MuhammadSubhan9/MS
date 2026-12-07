@@ -28,6 +28,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "How far should a booking agent go?",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Compare",
+          "text": "Read fares, schedules and refund conditions."
+        },
+        {
+          "label": "Hold",
+          "text": "Reserve the selected option within the authorised budget."
+        },
+        {
+          "label": "Purchase",
+          "text": "Commit funds only once payment is within the authority given."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "Commercial discussions of agents can obscure this trade-off by making autonomy look like a feature that is always worth increasing. A travel assistant that gathers options without buying anything already saves time. An assistant that can buy within explicit terms might save more for someone who books the same trip every week. For a family itinerary with changing baggage needs, different travellers and restrictive fare conditions, software can do substantial preparatory work while leaving the final transaction to the person who bears the consequences. The useful degree of discretion varies with the information and the cost of reversing an error."
     },
@@ -47,6 +66,26 @@
     {
       "type": "paragraph",
       "text": "“Find me the best flight” can express a goal without authorising a payment. An effective product has to represent that difference precisely enough for the service taking the payment to enforce it. For a task with financial consequences, the authorisation should capture the relevant amount, date, recipient and any qualifying condition. A specific confirmation gives the user something inspectable. “Continue?” asks for consent to a step without explaining which consequences the software is about to create."
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "/images/insights/agent-detail.webp",
+        "alt": "A traveller holds documents at a booking counter beside a phone.",
+        "width": 768,
+        "height": 512,
+        "caption": "Editorial illustration of a traveller reaching the point where a booking can become a commitment.",
+        "sources": [
+          {
+            "src": "/images/insights/agent-detail-384.webp",
+            "width": 384
+          },
+          {
+            "src": "/images/insights/agent-detail.webp",
+            "width": 768
+          }
+        ]
+      }
     },
     {
       "type": "paragraph",
@@ -154,5 +193,31 @@
   "related": [
     "can-artificial-intelligence-be-truly-independent"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents.webp",
+    "alt": "A ceramic fork and three brass points trace different routes across dark glass.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents-social.jpg",
+      "alt": "A ceramic fork and three brass points trace different routes across dark glass.",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "featured": 2
 }

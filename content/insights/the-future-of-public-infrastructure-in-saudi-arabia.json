@@ -37,6 +37,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Follow an infrastructure commitment",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Specify",
+          "text": "Define the public service and who measures it."
+        },
+        {
+          "label": "Price risk",
+          "text": "Compare delays, lower demand and obligations across scenarios."
+        },
+        {
+          "label": "Prepare handover",
+          "text": "Agree asset condition, operating records and continuity."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "Suppose a public authority is procuring a facility that must remain available almost continuously. An availability payment can reward a provider for meeting defined standards, with deductions for failures. That only works if the agreement defines which failures count, how performance will be recorded and what happens if a failure depends on a separate operator. Payment by user demand gives a different incentive and places more weight on forecasts. If the provider has little influence on demand, it can seek a higher return or guarantees for accepting that uncertainty. ",
@@ -156,5 +175,30 @@
     "saudi-arabias-ambition-to-become-a-global-aviation-hub",
     "should-cities-be-designed-around-people-or-cars"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-future-of-public-infrastructure-in-saudi-arabia.webp",
+    "alt": "A rail line and concrete structure cross above older service roads.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-future-of-public-infrastructure-in-saudi-arabia-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-future-of-public-infrastructure-in-saudi-arabia.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-future-of-public-infrastructure-in-saudi-arabia-social.jpg",
+      "alt": "A rail line and concrete structure cross above older service roads.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

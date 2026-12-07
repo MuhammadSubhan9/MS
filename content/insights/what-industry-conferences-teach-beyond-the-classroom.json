@@ -33,6 +33,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Take a conference claim back to the desk",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Capture it precisely",
+          "text": "Write down one claim and the evidence the speaker named."
+        },
+        {
+          "label": "Open a public record",
+          "text": "Look for a programme, report or published definition."
+        },
+        {
+          "label": "Test the meaning",
+          "text": "Ask what the original claim can establish outside the room."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "The Global Airports Forum gave another example of the distance between an object of interest and the system behind it. Airport operations connect decisions about the handling of people, aircraft and bags. A change in the timing of one activity can affect several others. That observation is useful because it gives someone studying the industry a way to organise further reading. It suggests looking at the sequence of work and which bodies are responsible for different parts of it. ",
@@ -52,6 +71,26 @@
     {
       "type": "paragraph",
       "text": "A useful note separates what was seen, what was claimed and what can be inferred. If someone demonstrates a feature, record the conditions under which it appeared to work. If an organisation describes a wider deployment, look for a public document that establishes its scope. Where the source is a personal observation, it is fair to explain what the event made the writer curious about. It deserves a different weight from evidence about performance across an industry."
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "/images/forum-delegates.jpg",
+        "alt": "Delegates gathered beneath a chandelier at the UNESCO Global Forum on the Ethics of AI in Riyadh.",
+        "width": 1600,
+        "height": 1200,
+        "caption": "Forum delegates in Riyadh. Photo by the Saudi Press Agency.",
+        "sources": [
+          {
+            "src": "/images/forum-delegates-800.webp",
+            "width": 800
+          },
+          {
+            "src": "/images/forum-delegates.jpg",
+            "width": 1600
+          }
+        ]
+      }
     },
     {
       "type": "paragraph",
@@ -99,5 +138,30 @@
     "the-value-of-intellectual-curiosity",
     "why-i-built-my-own-digital-portfolio"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/what-industry-conferences-teach-beyond-the-classroom.webp",
+    "alt": "A conference attendee holds a notebook near the entrance to a talk.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/what-industry-conferences-teach-beyond-the-classroom-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/what-industry-conferences-teach-beyond-the-classroom.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/what-industry-conferences-teach-beyond-the-classroom-social.jpg",
+      "alt": "A conference attendee holds a notebook near the entrance to a talk.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

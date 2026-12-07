@@ -28,6 +28,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Why an answer used the wrong deadline",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Search returned a draft",
+          "text": "Change the retrieval criteria or filter by document status."
+        },
+        {
+          "label": "Synthesis misread an approval",
+          "text": "Keep the relevant passage visible and check what the summary says."
+        },
+        {
+          "label": "Records are inconclusive",
+          "text": "Let the system say the material cannot support an answer."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "Personal files create a separate decision about access. NIST’s Privacy Framework approaches privacy as an organisational risk to identify and manage. For an individual workspace, analogous questions are what has been imported, how long it is retained, who can read it and whether any processing sends it outside the workspace. A useful research system can start with approved documents and a limited task. Adding email, messages and other private material creates a new boundary that merits an explicit decision. ",
@@ -116,5 +135,30 @@
     "the-price-of-convenience-in-the-digital-age",
     "can-artificial-intelligence-be-truly-independent"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/building-a-personal-intelligence-system.webp",
+    "alt": "Partly open filing drawers hold notes and coloured tabs under a desk lamp.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/building-a-personal-intelligence-system-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/building-a-personal-intelligence-system.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/building-a-personal-intelligence-system-social.jpg",
+      "alt": "Partly open filing drawers hold notes and coloured tabs under a desk lamp.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

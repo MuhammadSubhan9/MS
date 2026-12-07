@@ -39,6 +39,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Compare aircraft on a common basis",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Orders",
+          "text": "Read commitments and cancellations for the same period."
+        },
+        {
+          "label": "Deliveries",
+          "text": "Compare handovers and see which aircraft families are counted."
+        },
+        {
+          "label": "Availability",
+          "text": "Price what the airline can do if capacity arrives late."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "For the airline, a delayed delivery can mean keeping an older aircraft longer or arranging a lease. A cheaper alternative is valuable only if crews can be trained, maintenance arranged and the aircraft put on the network at the required time. A fleet built around compatible types can reduce some of those costs, while diversification can reduce dependency on a single programme. The trade-off varies between a carrier with many aircraft of one type and a new entrant building its operating system from scratch."
     },
@@ -109,5 +128,30 @@
     "the-future-of-long-haul-air-travel",
     "the-business-of-private-aviation"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/airbus-vs-boeing-beyond-the-aircraft.webp",
+    "alt": "Two commercial airliners seen at different angles through a hangar opening.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/airbus-vs-boeing-beyond-the-aircraft-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/airbus-vs-boeing-beyond-the-aircraft.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/airbus-vs-boeing-beyond-the-aircraft-social.jpg",
+      "alt": "Two commercial airliners seen at different angles through a hangar opening.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

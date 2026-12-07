@@ -19,6 +19,25 @@
       "text": "An aircraft owner bears costs that continue when the aircraft is idle, including standing maintenance, insurance, and the arrangements needed to operate or store it. The owner may gain more control over the aircraft and its schedule. That control still depends on the availability of crews, maintenance and substitute arrangements during an outage. A business paying for ownership principally to guarantee access should ask how much of the promised access it can use when its own aircraft is unavailable."
     },
     {
+      "type": "explainer",
+      "caption": "Private flying arrangements",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Ownership",
+          "text": "The buyer provides the aircraft and carries the cost of keeping it available."
+        },
+        {
+          "label": "Fractional programme",
+          "text": "Examine programme obligations and access at busy times."
+        },
+        {
+          "label": "Charter",
+          "text": "Check the operator, trip conditions and substitute aircraft terms."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "Charter converts many standing costs into payments for trips. The operator can distribute aircraft and crews across customers, although a customer may still pay for repositioning, minimum utilisation, or services incidental to the main journey. The useful comparison is the end-to-end cost of the itinerary. Ask whether the quoted aircraft can use the relevant airport under the required conditions, what changes the quotation and what obligations apply if the trip is cancelled or delayed."
     },
@@ -114,5 +133,30 @@
     "the-economics-of-airport-mega-projects",
     "the-future-of-long-haul-air-travel"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-business-of-private-aviation.webp",
+    "alt": "A small silver business jet on a quiet apron beside a hangar.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-business-of-private-aviation-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-business-of-private-aviation.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-business-of-private-aviation-social.jpg",
+      "alt": "A small silver business jet on a quiet apron beside a hangar.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

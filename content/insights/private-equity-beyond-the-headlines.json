@@ -19,6 +19,26 @@
       "text": "At company level, ownership can matter. A concentrated owner may invest in a system the business has neglected, replace a weak incentive structure or support an acquisition that a smaller owner could not finance. The same owner can make choices whose long-term costs appear after the holding period. Assessing the strategy means looking for operational changes that can survive new ownership, including cash generation, customer retention and the durability of any improvement in margins."
     },
     {
+      "type": "explainer",
+      "caption": "What drove the equity gain?",
+      "ordered": false,
+      "items": [
+        {
+          "label": "£20m higher business value",
+          "text": "Enterprise value increased from £200m to £220m."
+        },
+        {
+          "label": "£20m less debt",
+          "text": "Net debt fell from £120m to £100m."
+        },
+        {
+          "label": "£40m combined gain",
+          "text": "The example excludes fees, tax and interim cash flows."
+        }
+      ],
+      "note": "Illustrative exit calculation."
+    },
+    {
       "type": "paragraph",
       "text": "At investment level, leverage changes how outcomes are divided. If the asset value rises, the return to the equity can be magnified because lenders have a prior claim. If performance deteriorates, interest and refinancing can take cash that would otherwise go to operations. A board can be under pressure even when its investment thesis remains plausible over a longer period. An equity return is therefore a poor standalone measure of the health of the underlying business."
     },
@@ -102,5 +122,30 @@
     "the-anatomy-of-a-corporate-acquisition",
     "why-businesses-need-lawyers-before-they-need-litigation"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/private-equity-beyond-the-headlines.webp",
+    "alt": "An industrial property model next to stacked translucent blocks.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/private-equity-beyond-the-headlines-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/private-equity-beyond-the-headlines.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/private-equity-beyond-the-headlines-social.jpg",
+      "alt": "An industrial property model next to stacked translucent blocks.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

@@ -24,6 +24,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Can a person intervene in time?",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Suggestion",
+          "text": "The system can propose an option without making a commitment."
+        },
+        {
+          "label": "Exception",
+          "text": "The decision-maker needs the issue while alternatives still exist."
+        },
+        {
+          "label": "Permission withdrawn",
+          "text": "Check what happens to actions already underway."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "The second question is authority. A system that can act through an account must rely on an organisation or an individual that provides access. Its actions can be constrained by service terms, product design, authorisation and revocation. A model might infer an objective broader than the one intended. That inference does not create a legal or operational entitlement to act. The important boundary is whether the outside system enforces the limits selected by a person who has the authority to do so."
     },
@@ -100,5 +119,30 @@
     "building-a-personal-intelligence-system",
     "the-future-of-personal-computing"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/can-artificial-intelligence-be-truly-independent.webp",
+    "alt": "A mechanical joint sits between two physical stops in a frame.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/can-artificial-intelligence-be-truly-independent-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/can-artificial-intelligence-be-truly-independent.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/can-artificial-intelligence-be-truly-independent-social.jpg",
+      "alt": "A mechanical joint sits between two physical stops in a frame.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

@@ -19,6 +19,25 @@
       "text": "A useful assessment identifies critical services before making a list of technical assets. A retailer may have different minimum requirements for taking payment, dispatching existing orders and settling suppliers. A hospital and a media company face different consequences from the same length of disruption. The service map shows which dependencies deserve the most attention and where a manual or alternative process can keep an obligation deliverable."
     },
     {
+      "type": "explainer",
+      "caption": "Decisions during a service outage",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Assess",
+          "text": "Identify work the business can safely keep doing."
+        },
+        {
+          "label": "Switch",
+          "text": "Give someone authority to trigger the temporary procedure."
+        },
+        {
+          "label": "Reconcile",
+          "text": "Keep records that can be checked when normal service resumes."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "NIST’s Cybersecurity Framework 2.0 added Govern alongside Identify, Protect, Detect, Respond and Recover. Governance in that framework includes responsibilities and the management of supply-chain risk. This is useful because a decision about whether to accept a supplier dependency or fund continuity arrangements is not settled solely by a technical finding. Management must decide how the organisation will operate and assign authority to make the decision. ",
@@ -99,5 +118,30 @@
     "why-businesses-need-lawyers-before-they-need-litigation",
     "the-price-of-convenience-in-the-digital-age"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one.webp",
+    "alt": "An idle conveyor and a worker silhouette inside a warehouse.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one-social.jpg",
+      "alt": "An idle conveyor and a worker silhouette inside a warehouse.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

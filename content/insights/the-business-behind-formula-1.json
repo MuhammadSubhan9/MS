@@ -24,6 +24,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Who earns from a race weekend?",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Rights holder",
+          "text": "Media rights, promotion and sponsorship sit in the series economics."
+        },
+        {
+          "label": "Local promoter",
+          "text": "Ticketing, hospitality and event costs can shape its result."
+        },
+        {
+          "label": "Host authority",
+          "text": "Public support may depend on tourism objectives assessed separately."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "A host can have a different objective from the commercial rights holder. An event may be expected to attract visitors, support a venue or present a city to a television audience. Those are claims about local outcomes, and gross spending is an incomplete test. Some expenditure can displace other activity, some suppliers may be outside the area and public spending has an opportunity cost. A credible evaluation would use an explicit counterfactual and distinguish event receipts from wider effects."
     },
@@ -108,5 +127,30 @@
     "private-equity-beyond-the-headlines",
     "the-economics-of-airport-mega-projects"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-business-behind-formula-1.webp",
+    "alt": "A red open-wheel race car and a garage crew in a dusk paddock.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-business-behind-formula-1-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-business-behind-formula-1.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-business-behind-formula-1-social.jpg",
+      "alt": "A red open-wheel race car and a garage crew in a dusk paddock.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

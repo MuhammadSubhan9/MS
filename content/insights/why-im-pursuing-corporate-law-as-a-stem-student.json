@@ -31,6 +31,25 @@
       "text": "Mathematics develops a useful intolerance of hidden assumptions. Consider the forecasts used to justify an acquisition. A revenue figure is meaningful only when its inputs are clear. A subscription company whose customers can cancel monthly has a different risk profile from one with signed multiyear commitments. The arithmetic may be correct in both cases. A legal review of termination and assignment provisions can change the commercial interpretation of the same number."
     },
     {
+      "type": "explainer",
+      "caption": "Read an acquisition announcement",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Find the claim",
+          "text": "Identify how the buyer expects the deal to create value."
+        },
+        {
+          "label": "Expose the assumption",
+          "text": "Check which permissions, customer commitments or market conditions it depends on."
+        },
+        {
+          "label": "Find the evidence",
+          "text": "Look for independent support in the filing, accounts or regulatory materials."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "Physics asks a related question about measurement. An observation has a context, and precision in the result cannot repair an unreliable method. A transaction team assessing a factory might have good reason to examine which operating periods the seller selected, whether the assumptions reflect normal production and where the figures can be reconciled with underlying records. The same habits apply to facts that never appear in a laboratory. Good diligence distinguishes a reported figure, corroborating evidence and an unresolved discrepancy."
     },
@@ -142,5 +161,30 @@
     "beyond-chatbots-the-rise-of-personal-ai-agents",
     "riyadh-in-2050-designing-a-city-for-extreme-heat"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/why-im-pursuing-corporate-law-as-a-stem-student.webp",
+    "alt": "A gridded notebook, a pencil and a dark green legal volume on a study table.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/why-im-pursuing-corporate-law-as-a-stem-student-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/why-im-pursuing-corporate-law-as-a-stem-student.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/why-im-pursuing-corporate-law-as-a-stem-student-social.jpg",
+      "alt": "A gridded notebook, a pencil and a dark green legal volume on a study table.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

@@ -32,6 +32,25 @@
       "text": "Speed through a junction is a legitimate measure. It is incomplete if the intended outcome is access. A resident may have a short walk on a map and a much longer walk on the ground because of a wall, a crossing gap or an exposed approach. A journey audit can time the actual route from a door to a station entrance, record the number of crossings and mark where a wheelchair user would need assistance. Doing the same audit at a hotter hour exposes another limit that a network map will miss."
     },
     {
+      "type": "explainer",
+      "caption": "Audit an entire journey from a door",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Walk the real path",
+          "text": "Follow the route people can use and check barriers or detours."
+        },
+        {
+          "label": "Measure the crossing",
+          "text": "Record waits, the distance added and where shade falls."
+        },
+        {
+          "label": "Repeat the trip",
+          "text": "Check another hour or compare before and after a street change."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "A Riyadh modelling study by Al-Khawand, Kwizera and Robeck examined radiant exposure and outdoor thermal comfort in a hot, dry urban setting. Its relevance is that the configuration of street surfaces and shade can change the experience of exposure even within the same climate. Simulated comfort is evidence about the modelled cases. An audit of a particular path should still record canopy, seasonal shadows and walking conditions at the times the route will be used. ",
@@ -51,6 +70,26 @@
     {
       "type": "paragraph",
       "text": "Cars carry people with limited mobility, equipment for a job and trips that transit serves poorly. Emergency access, deliveries and the ability to reach a home all deserve design attention. This is a reason to define the work that lanes and kerbs need to do. A street with a planned loading bay and frequent safe crossings may work better for businesses than a street that leaves every delivery to block a lane."
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "/images/insights/crossing-detail.webp",
+        "alt": "A kerb ramp and tactile paving lead towards a shaded pedestrian crossing.",
+        "width": 768,
+        "height": 512,
+        "caption": "Editorial illustration of a kerb ramp and tactile paving on the approach to a street crossing.",
+        "sources": [
+          {
+            "src": "/images/insights/crossing-detail-384.webp",
+            "width": 384
+          },
+          {
+            "src": "/images/insights/crossing-detail.webp",
+            "width": 768
+          }
+        ]
+      }
     },
     {
       "type": "paragraph",
@@ -142,5 +181,30 @@
     "riyadh-in-2050-designing-a-city-for-extreme-heat",
     "the-future-of-public-infrastructure-in-saudi-arabia"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/should-cities-be-designed-around-people-or-cars.webp",
+    "alt": "A pedestrian crossing links pavements beside a roadway and shaded waiting area.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/should-cities-be-designed-around-people-or-cars-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/should-cities-be-designed-around-people-or-cars.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/should-cities-be-designed-around-people-or-cars-social.jpg",
+      "alt": "A pedestrian crossing links pavements beside a roadway and shaded waiting area.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

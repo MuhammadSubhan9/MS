@@ -28,6 +28,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Build a routine that supplies evidence",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Cue",
+          "text": "Choose a time and circumstance for one repeatable action."
+        },
+        {
+          "label": "Fallback",
+          "text": "Give a missed session one clear alternative."
+        },
+        {
+          "label": "Review",
+          "text": "Compare observed progress with the outcome you wanted."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "The arrangement should include a fallback. If Tuesday’s session is cancelled, the student can record on Wednesday after lunch. A fallback should be easy enough to remember and specific enough to act on. Adding multiple options for every kind of disruption turns the plan back into a decision that must be made when time is scarce. A useful plan also reveals when a commitment is too large. If the fallback is used every week, the primary schedule has supplied information."
     },
@@ -103,5 +122,30 @@
     "choosing-a-career-before-knowing-the-world",
     "education-beyond-examination-results"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-relationship-between-ambition-and-discipline.webp",
+    "alt": "A timer, calendar and stack of index cards sit on a desk.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-relationship-between-ambition-and-discipline-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-relationship-between-ambition-and-discipline.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-relationship-between-ambition-and-discipline-social.jpg",
+      "alt": "A timer, calendar and stack of index cards sit on a desk.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

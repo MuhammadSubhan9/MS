@@ -28,6 +28,25 @@
       "text": "Running a task on the device may make it available without a network and reduce some transfers to a third party. It does not guarantee privacy. Device permissions, backups and other components can still affect access to the result. Conversely, remote services can support computationally demanding work and keep people on different devices in sync. They bring questions about connectivity, control, retention and changes to the service."
     },
     {
+      "type": "explainer",
+      "caption": "Try a real job on a new device",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Bring it in",
+          "text": "Import a current project and the tools it needs."
+        },
+        {
+          "label": "Do the work",
+          "text": "Use an alternative input method and note any dependency."
+        },
+        {
+          "label": "Take it out",
+          "text": "Export something another person can open and continue."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "The useful design would make those distinctions visible at the time they affect the user. A person should know when a document or part of it will leave a device. A conversational interface can be convenient for exploring a file. Ordinary searches, menus and local controls remain useful when the user already knows what they need and wants the action to be predictable. There is little advantage in hiding a well-understood action behind a system whose interpretation needs to be checked."
     },
@@ -113,5 +132,30 @@
     "who-really-owns-your-digital-identity",
     "can-technology-solve-problems-it-helped-create"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-future-of-personal-computing.webp",
+    "alt": "Wearable display glasses sit beside a thin laptop and a trackpad.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-future-of-personal-computing-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-future-of-personal-computing.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-future-of-personal-computing-social.jpg",
+      "alt": "Wearable display glasses sit beside a thin laptop and a trackpad.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

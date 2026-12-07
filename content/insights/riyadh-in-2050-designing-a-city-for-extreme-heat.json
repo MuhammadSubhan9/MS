@@ -28,6 +28,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Measure the pedestrian’s experience",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Air temperature",
+          "text": "Describe the conditions shared by exposed and shaded stretches."
+        },
+        {
+          "label": "Radiant exposure",
+          "text": "Record the direct sun, nearby surfaces and shade at pedestrian height."
+        },
+        {
+          "label": "Time outside",
+          "text": "Count how long people walk and wait along the actual route."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "At pedestrian height, direct sunlight and long-wave radiation from surrounding surfaces also affect the heat a person experiences. An exposed person and someone under a deep canopy may occupy almost the same air. Their radiative conditions can differ considerably. The Universal Thermal Climate Index combines air temperature, humidity, wind and radiation into an equivalent-temperature indicator. It is useful for comparing scenes if the underlying inputs and assumptions are clear. It cannot describe exactly how every individual will respond. Acclimatisation, activity, clothing, duration and health make a difference. ",
@@ -52,6 +71,26 @@
     {
       "type": "paragraph",
       "text": "The design unit could be a walk to a station, school or clinic from the surrounding streets. First trace the trips people actually need to make. Then test sections and waiting points at the hours of likely use. Map shade as it moves over an exposed pavement in the afternoon. Check whether the route requires waiting on an unshaded pedestrian island or taking a longer diversion around a wide junction. A comfortable plaza offers limited relief if the next hundred metres interrupt the trip."
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "/images/insights/heat-materials-detail.webp",
+        "alt": "Light paving, dark asphalt and a band of shade meet at the edge of a footway.",
+        "width": 768,
+        "height": 512,
+        "caption": "Editorial illustration showing contrasting light, shade and pavement surfaces.",
+        "sources": [
+          {
+            "src": "/images/insights/heat-materials-detail-384.webp",
+            "width": 384
+          },
+          {
+            "src": "/images/insights/heat-materials-detail.webp",
+            "width": 768
+          }
+        ]
+      }
     },
     {
       "type": "paragraph",
@@ -183,5 +222,31 @@
     "should-cities-be-designed-around-people-or-cars",
     "the-future-of-public-infrastructure-in-saudi-arabia"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/riyadh-in-2050-designing-a-city-for-extreme-heat.webp",
+    "alt": "Pedestrians cross a sandstone footpath partly shaded by a geometric canopy.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/riyadh-in-2050-designing-a-city-for-extreme-heat-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/riyadh-in-2050-designing-a-city-for-extreme-heat.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/riyadh-in-2050-designing-a-city-for-extreme-heat-social.jpg",
+      "alt": "Pedestrians cross a sandstone footpath partly shaded by a geometric canopy.",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "featured": 1
 }

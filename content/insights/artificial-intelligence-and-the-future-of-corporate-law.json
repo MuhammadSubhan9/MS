@@ -23,6 +23,25 @@
       "text": "Corporate practices handle many documents whose structures are sufficiently predictable for useful automation. A tool might identify contract dates, locate a data-protection schedule or highlight variations across a suite of agreements. An automated first pass can also help triage a data room. Where a team previously sampled a subset, it may be able to review a larger population if the checking arrangements remain proportionate to the transaction."
     },
     {
+      "type": "explainer",
+      "caption": "Trace a contract claim to its source",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Find the provision",
+          "text": "Keep the agreement version and the page the model relied on."
+        },
+        {
+          "label": "Check its scope",
+          "text": "Read the definitions, exceptions and later amendments."
+        },
+        {
+          "label": "Record the consequence",
+          "text": "State whether the issue affects signing, closing or later operation."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "Each of those uses has a different evidential standard. Extracting a clause is relatively easy to check against the signed document. Explaining its legal effect requires the correct agreement, any amendments, the governing law and the facts that would make it operative. Advising the buyer whether to proceed adds the client’s commercial objectives and tolerance for uncertainty. Automating the first step can buy time for the remaining ones. Presenting the first step as the finished advice removes exactly the work that justifies confidence."
     },
@@ -50,6 +69,26 @@
           "cite": "ayinde"
         }
       ]
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "/images/insights/contract-detail.webp",
+        "alt": "Hands compare two contract pages on a dark green desk.",
+        "width": 768,
+        "height": 512,
+        "caption": "Editorial illustration of reviewing a contract against its original provisions.",
+        "sources": [
+          {
+            "src": "/images/insights/contract-detail-384.webp",
+            "width": 384
+          },
+          {
+            "src": "/images/insights/contract-detail.webp",
+            "width": 768
+          }
+        ]
+      }
     },
     {
       "type": "paragraph",
@@ -160,5 +199,30 @@
     "why-businesses-need-lawyers-before-they-need-litigation",
     "beyond-chatbots-the-rise-of-personal-ai-agents"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/artificial-intelligence-and-the-future-of-corporate-law.webp",
+    "alt": "A magnifier over contract pages beside a pattern of circuit traces.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/artificial-intelligence-and-the-future-of-corporate-law-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/artificial-intelligence-and-the-future-of-corporate-law.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/artificial-intelligence-and-the-future-of-corporate-law-social.jpg",
+      "alt": "A magnifier over contract pages beside a pattern of circuit traces.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

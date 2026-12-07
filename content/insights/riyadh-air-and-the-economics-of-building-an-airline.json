@@ -28,6 +28,26 @@
       "text": "A new airline can start by choosing routes with strong local demand or routes that create valuable connections to flights it already operates. A direct capital-to-capital service can attract business and leisure travel. Its contribution to a wider network depends on schedules, onward capacity and fare availability. A traveller arriving at a useful time for several outbound flights can add demand to routes that would otherwise be difficult to operate at attractive frequencies."
     },
     {
+      "type": "explainer",
+      "caption": "The example flight still loses $5,000",
+      "ordered": false,
+      "items": [
+        {
+          "label": "$91,000 fares",
+          "text": "260 seats sold at an average net fare of $350."
+        },
+        {
+          "label": "$9,000 other revenue",
+          "text": "Cargo and ancillary revenue bring the total to $100,000."
+        },
+        {
+          "label": "$105,000 flight cost",
+          "text": "The simplified cost exceeds the example’s combined revenue."
+        }
+      ],
+      "note": "Hypothetical figures. See the article for network costs and contribution."
+    },
+    {
       "type": "paragraph",
       "text": "Several parts of a launch pull against each other. High aircraft utilisation can spread fixed costs over more trips. A small fleet also needs enough spare capacity to recover when an aircraft is unavailable. Standardising equipment can simplify training and maintenance, but a long-haul aircraft may be costly to operate on a thinner or shorter service. Rapid route growth can make the network attractive while spreading staff and operational attention too thinly across unfamiliar stations."
     },
@@ -133,5 +153,30 @@
     "airbus-vs-boeing-beyond-the-aircraft",
     "the-future-of-long-haul-air-travel"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/riyadh-air-and-the-economics-of-building-an-airline.webp",
+    "alt": "An indigo airliner stands at one desert airport gate at dusk.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/riyadh-air-and-the-economics-of-building-an-airline-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/riyadh-air-and-the-economics-of-building-an-airline.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/riyadh-air-and-the-economics-of-building-an-airline-social.jpg",
+      "alt": "An indigo airliner stands at one desert airport gate at dusk.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

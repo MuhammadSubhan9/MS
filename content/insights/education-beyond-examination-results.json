@@ -33,6 +33,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Choose evidence for the learning objective",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Exam",
+          "text": "Compare independent performance under common conditions."
+        },
+        {
+          "label": "Project",
+          "text": "Observe choices about evidence, constraints and revision."
+        },
+        {
+          "label": "Portfolio",
+          "text": "Preserve a change a reviewer can trace and discuss."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "Consider a class asked to explain why a public space is uncomfortable at certain times. An examination question might test whether students can explain the role of shade or distinguish air temperature from radiant exposure. A project could ask them to record observations at two locations, judge whether their evidence is sufficient and revise the proposal after feedback. The examination gives a relatively clean view of individual understanding. The project exposes the student’s choices about what to measure and whether a conclusion can survive incomplete evidence."
     },
@@ -98,5 +117,30 @@
     "choosing-a-career-before-knowing-the-world",
     "what-industry-conferences-teach-beyond-the-classroom"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/education-beyond-examination-results.webp",
+    "alt": "A working portfolio and a marked revision sit beside a closed exam booklet.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/education-beyond-examination-results-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/education-beyond-examination-results.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/education-beyond-examination-results-social.jpg",
+      "alt": "A working portfolio and a marked revision sit beside a closed exam booklet.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

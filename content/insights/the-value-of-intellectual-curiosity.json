@@ -33,6 +33,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Track a question as it changes",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Start",
+          "text": "Name the question that prompted the inquiry."
+        },
+        {
+          "label": "Keep first answer",
+          "text": "Record what seemed plausible with the initial evidence."
+        },
+        {
+          "label": "Revise",
+          "text": "Identify which source changed the question or ruled out an answer."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "A laboratory study by Gruber and colleagues found better memory for anticipated answers when participants reported higher curiosity, with some benefits for incidental material in the experiment. Its design does not show that making every lesson entertaining produces better understanding, and memory for material is only one part of learning. The useful point for a student is that attention changes when the person has a real reason to want an answer. A good question can provide that reason without turning the rest of the task into entertainment. ",
@@ -109,5 +128,30 @@
     "the-relationship-between-ambition-and-discipline",
     "education-beyond-examination-results"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-value-of-intellectual-curiosity.webp",
+    "alt": "Open books with blue index tabs catch light from the side.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-value-of-intellectual-curiosity-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-value-of-intellectual-curiosity.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-value-of-intellectual-curiosity-social.jpg",
+      "alt": "Open books with blue index tabs catch light from the side.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

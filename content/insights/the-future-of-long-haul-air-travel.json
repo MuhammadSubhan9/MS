@@ -28,6 +28,25 @@
       "text": "A carrier serving a smaller city can consider a nonstop journey where passengers previously connected through a hub. The airline may face less pressure to fill seats if the aircraft is smaller. It will still need enough travellers in both directions, a timetable they can use and sufficient demand outside the strongest period. A route chosen for its attractive peak season can struggle when leisure demand recedes. A more modest service can be a sound opening if it is timed for the market and the carrier can afford to expand or withdraw."
     },
     {
+      "type": "explainer",
+      "caption": "What makes a non-stop useful?",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Scheduled benefit",
+          "text": "Compare ordinary door-to-door time with a one-stop option."
+        },
+        {
+          "label": "Route resilience",
+          "text": "Check where a cancellation sends passengers and what substitutes can fly."
+        },
+        {
+          "label": "Fuel assumptions",
+          "text": "Specify the fuel pathway and quantity behind any emissions comparison."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "At the other end of the market, an exceptionally long nonstop flight sells the removal of a stop or connection. That benefit may matter more to time-sensitive passengers than to those comparing the cheapest available fares. A route with attractive potential revenue can also tie up an aircraft for a long time and present challenges for crew scheduling and recovery. If a near-capacity fleet cannot substitute an aircraft, an interruption can leave customers with few comparable alternatives. The direct route’s value should be compared with a connecting journey for the same passenger, on both price and reliability."
     },
@@ -108,5 +127,30 @@
     "riyadh-air-and-the-economics-of-building-an-airline",
     "airbus-vs-boeing-beyond-the-aircraft"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-future-of-long-haul-air-travel.webp",
+    "alt": "An aircraft wing above a blue-violet horizon at dawn.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-future-of-long-haul-air-travel-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-future-of-long-haul-air-travel.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-future-of-long-haul-air-travel-social.jpg",
+      "alt": "An aircraft wing above a blue-violet horizon at dawn.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

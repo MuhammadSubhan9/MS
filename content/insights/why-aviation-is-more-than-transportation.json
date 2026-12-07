@@ -29,6 +29,25 @@
       "text": "A timetable represents a set of promises about time. A flight that gets someone to another city before a meeting and gives them a practical way home that evening can change which meetings are possible. A longer trip can remain valuable if it is dependable. The effects are hard to capture by counting routes alone. Frequency, the hours of service, the travel time at either end and the likelihood of recovery when something goes wrong are all part of the connection a traveller can actually use."
     },
     {
+      "type": "explainer",
+      "caption": "Follow a shipment beyond the flight",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Accepted",
+          "text": "A shipper must get the goods into a workable handling chain."
+        },
+        {
+          "label": "Transferred",
+          "text": "The schedule and ground team govern onward movement."
+        },
+        {
+          "label": "Released",
+          "text": "Clearance and collection determine when the goods are available."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "The same reasoning applies to freight. An air service can move perishable or time-sensitive goods over a long distance while the shipment still has value. It can also give supply chains a fallback when other arrangements fail. ICAO’s Saudi Arabia cargo profile distinguishes domestic and international movements and reports changes in freight volumes. Those measures describe an activity. They do not identify which consignments depended on speed or what would have happened to them without a flight. A conventional accounting exercise would value a shipment at its upfront price. A more useful question is which penalty, shortage or loss of usefulness the air service helped avert. ",
@@ -133,5 +152,30 @@
     "the-economics-of-airport-mega-projects",
     "the-future-of-long-haul-air-travel"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/why-aviation-is-more-than-transportation.webp",
+    "alt": "A cargo loader brings secured pallets to an airliner’s open hold.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/why-aviation-is-more-than-transportation-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/why-aviation-is-more-than-transportation.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/why-aviation-is-more-than-transportation-social.jpg",
+      "alt": "A cargo loader brings secured pallets to an airliner’s open hold.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

@@ -28,6 +28,25 @@
       "text": "A plausible character usually has several reasons to act, and which reason matters depends on the moment. Consider a hypothetical exchange between siblings who remember a family conversation differently. One wants accuracy, one wants the conversation to end, and both want to remain on speaking terms. The line that resolves the factual dispute may harm the relationship. A pause, a change of subject or a demand for proof can each protect a different interest. The novelist has to decide which protection the character reaches for first."
     },
     {
+      "type": "explainer",
+      "caption": "Give a fictional choice room to work",
+      "ordered": false,
+      "items": [
+        {
+          "label": "What the character knows",
+          "text": "List the available evidence before the outcome is known."
+        },
+        {
+          "label": "What they stand to lose",
+          "text": "Name the interest the decision puts at risk."
+        },
+        {
+          "label": "What they decide",
+          "text": "Let the action reveal which motive matters at that moment."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "The useful question in revision is what each person thinks the other is doing. A straightforward question can sound like a test to somebody who expects to be judged. An attempt to reassure can be understood as further evidence that something is being concealed. If the misunderstanding matters, it should be visible in the sequence of decisions. A narrator can name a feeling, but the dialogue still needs to let a reader see why the feeling has consequences."
     },
@@ -102,5 +121,30 @@
     "the-value-of-intellectual-curiosity",
     "the-relationship-between-ambition-and-discipline"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/what-writing-fiction-has-taught-me-about-human-behaviour.webp",
+    "alt": "A portable sound recorder lies on manuscript pages under a desk lamp.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/what-writing-fiction-has-taught-me-about-human-behaviour-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/what-writing-fiction-has-taught-me-about-human-behaviour.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/what-writing-fiction-has-taught-me-about-human-behaviour-social.jpg",
+      "alt": "A portable sound recorder lies on manuscript pages under a desk lamp.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

@@ -28,6 +28,25 @@
       "text": "A saved payment method or a preselected setting can be genuinely helpful. The consumer gets the benefit most clearly when the choice remains visible, is appropriate to the context and can be changed at comparable cost. If a setting for one purchase expands into a reusable permission, its convenience should be judged together with the cost of reviewing and revoking it. An interface that makes an old grant difficult to find has moved the effort from sign-up to a later moment when the user is less likely to look."
     },
     {
+      "type": "explainer",
+      "caption": "Try the journey in both directions",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Join",
+          "text": "Find the price and terms before creating a commitment."
+        },
+        {
+          "label": "Check renewal",
+          "text": "Identify the next charge in the account without guessing."
+        },
+        {
+          "label": "Leave",
+          "text": "Cancel and check what information is kept afterwards."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "NIST’s Privacy Framework gives organisations a way to consider why data is processed and how that processing creates risks for individuals. In consumer terms, convenience should be considered alongside retention and downstream use. A product may collect information to avoid a recurring question. The customer should still be able to ask whether the information continues to serve the original purpose after the feature is no longer used. ",
@@ -99,5 +118,30 @@
     "who-really-owns-your-digital-identity",
     "building-a-personal-intelligence-system"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-price-of-convenience-in-the-digital-age.webp",
+    "alt": "A phone hovers above a checkout belt beside a curling receipt.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-price-of-convenience-in-the-digital-age-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-price-of-convenience-in-the-digital-age.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-price-of-convenience-in-the-digital-age-social.jpg",
+      "alt": "A phone hovers above a checkout belt beside a curling receipt.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

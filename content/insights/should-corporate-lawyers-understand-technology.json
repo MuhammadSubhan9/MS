@@ -19,6 +19,25 @@
       "text": "Technical literacy begins with an intelligible description of the system and who controls its parts. Which capabilities depend on an outside provider? What is lost if an account is terminated? Can the company recover customer data in a usable form? Which credentials or permissions will need to pass to a new operator? These are questions a lawyer can ask without knowing how to build the underlying product."
     },
     {
+      "type": "explainer",
+      "caption": "Turn a deletion clause into work",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Locate copies",
+          "text": "Identify active records, backups and copies held by subcontractors."
+        },
+        {
+          "label": "Check which must stay",
+          "text": "Separate records with lawful retention obligations."
+        },
+        {
+          "label": "Verify disposal",
+          "text": "Agree what evidence will confirm removal when the time comes."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "The answers help shape the legal work. Where the buyer is relying on a particular supplier licence, examine its term, restrictions and assignment or change-of-control provisions. When an outside processor handles personal data, the contract and the actual flows should be understood together. If a vendor makes decisions that affect customers, a lawyer should understand what can be checked, which records exist and whether someone in the client’s business has practical authority to intervene."
     },
@@ -91,5 +110,30 @@
     "artificial-intelligence-and-the-future-of-corporate-law",
     "cybersecurity-is-a-business-problem-not-just-a-technical-one"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/should-corporate-lawyers-understand-technology.webp",
+    "alt": "A legal document beside an open laptop chassis and its internal hardware.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/should-corporate-lawyers-understand-technology-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/should-corporate-lawyers-understand-technology.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/should-corporate-lawyers-understand-technology-social.jpg",
+      "alt": "A legal document beside an open laptop chassis and its internal hardware.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

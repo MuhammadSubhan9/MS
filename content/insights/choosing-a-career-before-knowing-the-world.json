@@ -28,6 +28,25 @@
       "text": "An early preference can be valuable if it changes the quality of exploration. A student interested in corporate law can try reading a company announcement carefully, reconstructing a simple negotiation problem or comparing summaries of the same case. These exercises cannot reproduce client work. They can reveal whether the student finds the tasks interesting when the title is removed and the underlying reasoning takes time."
     },
     {
+      "type": "explainer",
+      "caption": "Make a career choice easier to test",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Check requirements",
+          "text": "Find the prerequisites, costs and deadlines relevant to the route."
+        },
+        {
+          "label": "Sample ordinary work",
+          "text": "Ask practitioners what task repeats and how it gets checked."
+        },
+        {
+          "label": "Set a review date",
+          "text": "Use what you learn to decide whether to keep the option open."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "The next question is about routes. In England and Wales the Solicitors Regulation Authority recognises a degree in any subject or an equivalent qualification as one part of its admission requirements. That is an example of why an early decision about an academic subject and a later decision about a profession need to be considered separately. It does not settle admissions rules, costs, eligibility or the route in another country. A detailed decision map can have room for several plausible next steps without implying that all lead to the same place. ",
@@ -94,5 +113,30 @@
     "the-value-of-intellectual-curiosity",
     "education-beyond-examination-results"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/choosing-a-career-before-knowing-the-world.webp",
+    "alt": "Three footpaths diverge across a pale, open landscape.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/choosing-a-career-before-knowing-the-world-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/choosing-a-career-before-knowing-the-world.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/choosing-a-career-before-knowing-the-world-social.jpg",
+      "alt": "Three footpaths diverge across a pale, open landscape.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

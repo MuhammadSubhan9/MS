@@ -28,6 +28,25 @@
       "text": "A phone with a replaceable part offers an engineering solution to a common failure. That solution only works at scale if owners can find the part, pay for the repair and keep using a secure device afterwards. Software support, published repair information and accessible service all affect the decision. A recycling process addresses a later stage. It can recover materials where equipment is collected and handled appropriately, but it has little opportunity to act on equipment left in storage or routed outside the collection system."
     },
     {
+      "type": "explainer",
+      "caption": "Verify the impact before scaling",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Define the alternative",
+          "text": "Compare with what would happen without the new tool."
+        },
+        {
+          "label": "Measure both totals and rates",
+          "text": "See whether efficiency changes alongside overall consumption."
+        },
+        {
+          "label": "Check displaced harm",
+          "text": "Follow where waste, energy use or errors are moved."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "The useful starting point is to give someone responsibility for the handover. A business replacing staff laptops can record how many devices were retained in use, sold for reuse, repaired or transferred to a verified recycler. Its evidence should distinguish a receipt for collection from documentation about what happened next. Buying an apparently more efficient model is a separate action. It does not establish that disposal improved or that the additional manufacture was justified."
     },
@@ -137,5 +156,30 @@
     "the-hidden-infrastructure-behind-the-internet",
     "can-artificial-intelligence-be-truly-independent"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/can-technology-solve-problems-it-helped-create.webp",
+    "alt": "Circuit boards and repair tools are arranged beside an opened laptop.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/can-technology-solve-problems-it-helped-create-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/can-technology-solve-problems-it-helped-create.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/can-technology-solve-problems-it-helped-create-social.jpg",
+      "alt": "Circuit boards and repair tools are arranged beside an opened laptop.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

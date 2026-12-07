@@ -24,6 +24,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "What a browser checks during a site move",
+      "ordered": true,
+      "items": [
+        {
+          "label": "Name",
+          "text": "DNS helps the browser find the service for the old address."
+        },
+        {
+          "label": "Connection",
+          "text": "TLS establishes an encrypted connection to that address."
+        },
+        {
+          "label": "New destination",
+          "text": "The old service returns a redirect to the equivalent page."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "An HTTPS connection adds a separate responsibility. TLS protects traffic in transit, subject to the peer authentication and operating assumptions of the connection. It does not establish that the organisation behind the requested site has used the data responsibly, or that the page’s claims are accurate. Browsers depend on both the network connection and the configured name and trust material. If a familiar address points to a new hosting system, the operator must make sure the connection still establishes the expected identity. ",
@@ -125,5 +144,30 @@
     "cybersecurity-is-a-business-problem-not-just-a-technical-one",
     "why-i-built-my-own-digital-portfolio"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-hidden-infrastructure-behind-the-internet.webp",
+    "alt": "Glowing fibre-optic cables curve in front of an equipment rack.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-hidden-infrastructure-behind-the-internet-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-hidden-infrastructure-behind-the-internet.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-hidden-infrastructure-behind-the-internet-social.jpg",
+      "alt": "Glowing fibre-optic cables curve in front of an equipment rack.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

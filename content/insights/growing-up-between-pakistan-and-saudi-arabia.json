@@ -38,6 +38,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "Three details a short biography can separate",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Nationality",
+          "text": "Pakistani identity is one part of the background."
+        },
+        {
+          "label": "Home",
+          "text": "Riyadh is the setting for the author’s day-to-day studies."
+        },
+        {
+          "label": "Education",
+          "text": "A British curriculum describes the education system."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": "There is a related problem when the same term is carried across institutions. A reader from one school system may know what an International A Level is and what follows from it. Another may need the subjects and the context before the label becomes meaningful. The qualification is the same. The description that helps someone understand it can be different. Learning to give that explanation is also a way of noticing which assumptions belong to the audience rather than to the thing being described."
     },
@@ -116,5 +135,30 @@
     "choosing-a-career-before-knowing-the-world",
     "education-beyond-examination-results"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/growing-up-between-pakistan-and-saudi-arabia.webp",
+    "alt": "Two patterned textiles in red and green sit side by side.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/growing-up-between-pakistan-and-saudi-arabia-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/growing-up-between-pakistan-and-saudi-arabia.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/growing-up-between-pakistan-and-saudi-arabia-social.jpg",
+      "alt": "Two patterned textiles in red and green sit side by side.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

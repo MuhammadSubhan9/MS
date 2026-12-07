@@ -28,6 +28,25 @@
       "text": "A robust comparison asks what would happen with the existing airport and committed projects if the next phase did not proceed. Some benefits may arise through better scheduling, a different terminal use or stronger surface access before new runway capacity is needed. Some risks grow when capacity arrives late. Phasing can let investment respond to real demand, although postponing assets can be expensive if later construction disrupts an operating airport."
     },
     {
+      "type": "explainer",
+      "caption": "Two ways to sequence a terminal",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Build at once",
+          "text": "Commit more capital early and avoid later construction beside the open terminal."
+        },
+        {
+          "label": "Build in stages",
+          "text": "Protect room to expand and account for work around live operations."
+        },
+        {
+          "label": "Test both",
+          "text": "Run the same demand, peak-load and discounting assumptions."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "The UK Department for Transport’s aviation appraisal guidance is useful as an example of a framework that treats impacts on users and wider effects separately. It is not Saudi policy. The relevant lesson is methodological. Compare scenarios using consistent demand, capacity and time assumptions, and identify the effects that cannot be monetised confidently. Counting ticket revenue, traveller time saved and claimed regional spending without defining who benefits can count the same development several times. ",
@@ -114,5 +133,30 @@
     "riyadh-air-and-the-economics-of-building-an-airline",
     "the-future-of-public-infrastructure-in-saudi-arabia"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-economics-of-airport-mega-projects.webp",
+    "alt": "Cranes and steel trusses frame an airport terminal under construction.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-economics-of-airport-mega-projects-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-economics-of-airport-mega-projects.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-economics-of-airport-mega-projects-social.jpg",
+      "alt": "Cranes and steel trusses frame an airport terminal under construction.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

@@ -19,6 +19,25 @@
       "text": "An account provider controls access to its account and can impose operating terms. A person may control an authenticator used to prove they can access it. A public or private institution may issue a credential about a particular attribute. A separate business may keep records of transactions involving that account. Deletion, revocation, portability and recovery should be examined independently because they are often exercised by different parties."
     },
     {
+      "type": "explainer",
+      "caption": "Three questions a lost phone exposes",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Sign-in",
+          "text": "Which recovery methods will the account accept?"
+        },
+        {
+          "label": "Proof",
+          "text": "Who can reissue a credential, and which issuers are trusted?"
+        },
+        {
+          "label": "Access",
+          "text": "Which applications still have an authorisation that can be revoked?"
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "WebAuthn specifies the use of public-key credentials scoped to a relying party. This can give online services a strong mechanism for authentication. It does not grant a user control over everything in the account. The right to access a service, the process for replacing a lost authenticator and the terms under which the service can close an account are separate from the cryptographic mechanism. ",
@@ -126,5 +145,30 @@
     "the-price-of-convenience-in-the-digital-age",
     "the-future-of-personal-computing"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/who-really-owns-your-digital-identity.webp",
+    "alt": "A transparent card with a fingerprint pattern rests over a keyhole.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/who-really-owns-your-digital-identity-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/who-really-owns-your-digital-identity.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/who-really-owns-your-digital-identity-social.jpg",
+      "alt": "A transparent card with a fingerprint pattern rests over a keyhole.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

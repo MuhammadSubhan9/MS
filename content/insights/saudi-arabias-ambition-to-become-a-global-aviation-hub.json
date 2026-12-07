@@ -28,6 +28,26 @@
       "text": "A hub creates value by scheduling incoming and outgoing flights close enough together that many city pairs become practical through one airport. A visitor looking at a route map sees a set of endpoints. An airline planner also sees frequencies, minimum connection times, baggage transfer, gate availability and the consequences of a late inbound flight. A theoretically available connection that arrives too late for a meeting, operates once a week or regularly fails under disruption has limited commercial value."
     },
     {
+      "type": "explainer",
+      "caption": "Saudi airport traffic in 2025",
+      "ordered": false,
+      "items": [
+        {
+          "label": "140.9m total",
+          "text": "Passenger movements across airports in Saudi Arabia."
+        },
+        {
+          "label": "75.8m international",
+          "text": "International passenger movements in the GASTAT release."
+        },
+        {
+          "label": "65.1m domestic",
+          "text": "Domestic passenger movements in the same release."
+        }
+      ],
+      "note": "Source: General Authority for Statistics. The figures describe the Kingdom’s airports."
+    },
+    {
       "type": "paragraph",
       "text": "That creates a tension between efficient airport use and concentrated connection flows. Putting more flights into a short window can give travellers better combinations. It also increases near-simultaneous demand for gates, immigration facilities where applicable, baggage systems and ground crews. Dispersing arrivals may reduce peak pressure while increasing layovers. Additional terminals and runways create the physical room for a solution. Airport operations and schedules determine how much of that room translates into a consistently useful passenger connection."
     },
@@ -50,6 +70,26 @@
           "cite": "gastat"
         }
       ]
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "/images/insights/airport-connections-detail.webp",
+        "alt": "Luggage carts wait under a passenger boarding bridge between aircraft.",
+        "width": 768,
+        "height": 512,
+        "caption": "Editorial illustration of a baggage transfer between aircraft.",
+        "sources": [
+          {
+            "src": "/images/insights/airport-connections-detail-384.webp",
+            "width": 384
+          },
+          {
+            "src": "/images/insights/airport-connections-detail.webp",
+            "width": 768
+          }
+        ]
+      }
     },
     {
       "type": "paragraph",
@@ -144,5 +184,31 @@
     "the-economics-of-airport-mega-projects",
     "why-aviation-is-more-than-transportation"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub.webp",
+    "alt": "An aerial view of airliners and branching taxiways at a desert airport.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub-social.jpg",
+      "alt": "An aerial view of airliners and branching taxiways at a desert airport.",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "featured": 3
 }

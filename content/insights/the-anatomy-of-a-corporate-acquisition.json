@@ -19,6 +19,26 @@
       "text": "In a share acquisition, the buyer takes shares in the target and typically gains indirect exposure to its assets and liabilities. The target remains a legal entity with its own contracts. Some of those contracts can nevertheless require notice or consent on a change of control. In an asset acquisition, the work is to identify what will transfer and how. A permission, agreement or obligation that belongs to a particular entity might need to be transferred by agreement, replaced, or left behind. The tax and employment consequences depend on the jurisdiction and facts."
     },
     {
+      "type": "explainer",
+      "caption": "How the example reaches £80 million",
+      "ordered": true,
+      "items": [
+        {
+          "label": "£100m enterprise value",
+          "text": "The agreed value before the specified adjustments."
+        },
+        {
+          "label": "£18m net debt",
+          "text": "Deduct net debt as defined by the agreement."
+        },
+        {
+          "label": "£2m shortfall",
+          "text": "A working-capital shortfall reduces the payment to £80m."
+        }
+      ],
+      "note": "Illustrative numbers from the article."
+    },
+    {
       "type": "paragraph",
       "text": "A useful diligence question follows directly from the structure. What must be in the buyer’s control at completion for the business to operate on the assumptions in its valuation? The answer might be an agreement with a large customer, a licence for software or access to the people who understand the target’s production process. A report that records the existence of these items without addressing whether the buyer can keep using them has left the commercial question open."
     },
@@ -111,5 +131,30 @@
     "private-equity-beyond-the-headlines",
     "why-businesses-need-lawyers-before-they-need-litigation"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/the-anatomy-of-a-corporate-acquisition.webp",
+    "alt": "Two stacks of paperwork joined by a brass clip on a deal desk.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/the-anatomy-of-a-corporate-acquisition-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/the-anatomy-of-a-corporate-acquisition.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/the-anatomy-of-a-corporate-acquisition-social.jpg",
+      "alt": "Two stacks of paperwork joined by a brass clip on a deal desk.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

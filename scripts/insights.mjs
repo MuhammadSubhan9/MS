@@ -5,6 +5,8 @@ const indexPath = '/insights/';
 const indexDescription = 'Independent research and commentary on law, business, technology, aviation and other interests.';
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const insightPath = slug => indexPath + slug + '/';
+const topicId = category => category.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const topicOrder = ['Law & Business', 'Technology', 'Aviation', 'Personal Perspectives', 'Society & Innovation'];
 const isText = value => typeof value === 'string' && Boolean(value.trim());
 
 async function readArticles(directory) {
@@ -24,7 +26,10 @@ export async function loadInsights({ preview = false } = {}) {
   const articles = await readArticles(directory);
   if (!preview) return articles;
   const drafts = await readArticles(new URL('drafts/', directory));
-  if (articles.length || drafts.length) return [...articles, ...drafts];
+  if (articles.length || drafts.length) {
+    const released = new Set(articles.filter(article => article.status === 'published').map(article => article.slug));
+    return [...articles, ...drafts.filter(draft => !released.has(draft.slug))];
+  }
   return JSON.parse(await readFile(new URL('../tests/insights-fixtures.json', import.meta.url), 'utf8'));
 }
 
@@ -52,7 +57,24 @@ function localImage(asset, options) {
   return image(asset, options);
 }
 
-function renderBlock(block, citations) {
+function renderBlock(block, citations, headingId) {
+  if (block.type === 'explainer') {
+    const { caption, items, note, ordered = false } = block;
+    if (!isText(caption) || !Array.isArray(items) || items.length < 2 || items.length > 4 ||
+        items.some(item => !isText(item?.label) || !isText(item.text)) ||
+        (note !== undefined && !isText(note)) || typeof ordered !== 'boolean') {
+      throw new Error('Explainers need a caption and two to four labelled items');
+    }
+    const list = ordered ? 'ol' : 'ul';
+    return {
+      text: [caption, ...items.flatMap(item => [item.label, item.text]), note].filter(Boolean).join(' '),
+      html: `<figure class="insights-explainer">
+        <figcaption>${escape(caption)}</figcaption>
+        <${list} role="list">${items.map(item => `<li><strong>${escape(item.label)}</strong><span>${escape(item.text)}</span></li>`).join('')}</${list}>
+        ${note ? `<p>${escape(note)}</p>` : ''}
+      </figure>`,
+    };
+  }
   if (block.type === 'image') {
     return { html: localImage(block.image), text: block.image.caption || '' };
   }
@@ -71,7 +93,7 @@ function renderBlock(block, citations) {
   const { html, text } = inline(block.text, citations);
   switch (block.type) {
     case 'paragraph': return { text, html: `<p>${html}</p>` };
-    case 'heading': return { text, html: `<h2>${html}</h2>` };
+    case 'heading': return { text, html: `<h2 id="${headingId}">${html}</h2>` };
     case 'quote':
       return {
         text,
@@ -84,12 +106,13 @@ function renderBlock(block, citations) {
 
 function prepareArticle(article, name) {
   const { title, slug, description, category, author = name, published, updated, body,
-    cover, references = [], related = [], seo = {} } = article;
+    cover, featured, references = [], related = [], seo = {} } = article;
   const requiresDate = article.status === 'published' || published !== undefined;
   if (![title, description, category].every(isText) || typeof slug !== 'string' || !slugPattern.test(slug) || author !== name ||
       (requiresDate && !/^\d{4}-\d{2}-\d{2}$/.test(published)) ||
       (updated !== undefined && (!published || !/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < published)) ||
-      !Array.isArray(body) || !body.length || !Array.isArray(references) ||
+      !Array.isArray(body) || !body.length || !Array.isArray(references) || !topicId(category) ||
+      (featured !== undefined && (!Number.isInteger(featured) || featured < 1 || featured > 3)) ||
       !Array.isArray(related) || related.some(value => typeof value !== 'string' || !slugPattern.test(value))) {
     throw new Error(`Invalid Insight: ${slug || 'missing slug'}`);
   }
@@ -98,7 +121,7 @@ function prepareArticle(article, name) {
   }
   const publishedLabel = formatDate(published);
   const updatedLabel = updated && formatDate(updated);
-  const coverMarkup = cover ? localImage(cover, { eager: true }) : '';
+  const coverMarkup = cover ? localImage(cover, { eager: true, sizes: '(max-width: 920px) 92vw, 1040px' }) : '';
   if (seo.image) localImage(seo.image);
   const citations = new Map();
   const sources = references.map((source, index) => {
@@ -117,9 +140,15 @@ function prepareArticle(article, name) {
     }
     return `<li id="insight-reference-${number}">${source.author ? `${escape(source.author)}. ` : ''}<a href="${safeLink(source.url)}">${escape(title)}</a>${date ? ` (${escape(date)})` : ''}${source.doi ? `. <a class="insights-doi" href="${safeLink('https://doi.org/' + source.doi)}">DOI ${escape(source.doi)}</a>` : ''}</li>`;
   }).join('');
-  const blocks = body.map(block => renderBlock(block, citations));
+  const headings = [];
+  const blocks = body.map(block => {
+    const id = block.type === 'heading' ? 'insight-section-' + (headings.length + 1) : undefined;
+    const rendered = renderBlock(block, citations, id);
+    if (id) headings.push({ id, text: rendered.text });
+    return rendered;
+  });
   const words = blocks.map(block => block.text).join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || [];
-  return { ...article, author, publishedLabel, updatedLabel, related, seo, coverMarkup, sources,
+  return { ...article, author, publishedLabel, updatedLabel, related, seo, coverMarkup, sources, headings, topic: topicId(category),
     bodyMarkup: blocks.map(block => block.html).join('\n'), minutes: Math.max(1, Math.ceil(words.length / 225)) };
 }
 
@@ -128,15 +157,45 @@ function readingDetails(article) {
   return `${date}${article.minutes} min read`;
 }
 
-function articleLinks(articles) {
-  return articles.map(article => `<li><article class="insights-entry">
-    <div class="insights-entry-meta">
+function articleCard(article, { feature = false, eager = false, heading = 'h3', short = false } = {}) {
+  const sizes = feature ? '(max-width: 640px) 92vw, (max-width: 1000px) 56vw, 680px'
+    : '(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px';
+  const media = article.cover ? localImage({ ...article.cover, caption: undefined }, { eager, sizes }) : '';
+  return `<article class="insights-card${feature ? ' insights-card-lead' : ''}" data-topic="${article.topic}">
+    ${media ? `<div class="insights-card-image" aria-hidden="true">${media}</div>` : ''}
+    <div class="insights-card-copy">
       <p class="insights-topic">${escape(article.category)}</p>
-      <p>${readingDetails(article)}</p>
+      <${heading}><a href="${insightPath(article.slug)}">${escape(article.title)}</a></${heading}>
+      ${short ? '' : `<p class="insights-card-deck">${escape(article.description)}</p>`}
+      <p class="insights-card-meta">${readingDetails(article)}</p>
     </div>
-    <div class="insights-entry-copy"><h2><a href="${insightPath(article.slug)}">${escape(article.title)}</a></h2>
-      <p>${escape(article.description)}</p></div>
-  </article></li>`).join('\n');
+  </article>`;
+}
+
+function indexMarkup(articles, preview) {
+  const featured = articles.filter(article => article.featured).sort((left, right) => left.featured - right.featured);
+  const categories = [...new Set([...topicOrder, ...articles.map(article => article.category)])];
+  const topics = categories.map(category => ({
+    category, id: topicId(category), items: articles.filter(article => article.category === category),
+  })).filter(topic => topic.items.length);
+  return `<div class="insights-page insights-index">
+    <header class="insights-heading"><h1>Insights</h1><p class="lead">${indexDescription}</p></header>
+    <nav class="insights-topics" aria-label="Browse by topic">
+      <ul role="list">${topics.map(topic => `<li><a data-topic="${topic.id}" href="#topic-${topic.id}">${escape(topic.category)}</a></li>`).join('')}</ul>
+    </nav>
+    ${featured.length ? `<section class="insights-features" aria-label="Featured articles">
+      ${articleCard(featured[0], { feature: true, eager: true, heading: 'h2' })}
+      ${featured.length > 1 ? `<div class="insights-feature-picks">${featured.slice(1).map(article => articleCard(article, { heading: 'h2' })).join('')}</div>` : ''}
+    </section>` : ''}
+    <div class="insights-archive">
+      ${topics.map(topic => `<section class="insights-topic-section" id="topic-${topic.id}" data-topic="${topic.id}" aria-labelledby="title-${topic.id}">
+        <h2 id="title-${topic.id}">${escape(topic.category)}</h2>
+        <ol class="insights-grid" role="list" aria-label="${preview ? 'Articles in preview' : 'Published articles'}">
+          ${topic.items.map(article => `<li>${articleCard(article)}</li>`).join('')}
+        </ol>
+      </section>`).join('')}
+    </div>
+  </div>`;
 }
 
 function articlePage(article, articles, authorPath) {
@@ -152,12 +211,12 @@ function articlePage(article, articles, authorPath) {
     description: article.seo.description || article.description, type: 'article', insight: article,
     socialImage: article.seo.image || article.cover,
     socialTitle: article.seo.socialTitle, socialDescription: article.seo.socialDescription,
-    body: `<div class="insights-page insights-detail">
+    body: `<div class="insights-page insights-detail" data-topic="${article.topic}">
       <nav class="insights-breadcrumb meta" aria-label="Breadcrumb"><a href="/">Home</a>
         <span aria-hidden="true">/</span><a href="${indexPath}">Insights</a></nav>
       <article>
         <header class="insights-article-heading">
-          <p class="insights-topic">${escape(article.category)}</p>
+          <p class="insights-topic"><a href="${indexPath}#topic-${article.topic}">${escape(article.category)}</a></p>
           <h1>${escape(article.title)}</h1>
           <p class="lead">${escape(article.description)}</p>
           <div class="insights-byline meta">
@@ -167,13 +226,23 @@ function articlePage(article, articles, authorPath) {
           </div>
         </header>
         ${article.coverMarkup ? `<div class="insights-cover">${article.coverMarkup}</div>` : ''}
-        <div class="insights-prose">${article.bodyMarkup}</div>
-        ${article.sources ? `<section class="insights-references" aria-labelledby="insights-source-title">
-          <h2 id="insights-source-title">References</h2><ol>${article.sources}</ol></section>` : ''}
+        <div class="insights-reader">
+          ${article.headings.length > 2 ? `<nav class="insights-contents" aria-label="On this page">
+            <p>On this page</p><ul role="list">
+              ${article.headings.map(heading => `<li><a href="#${heading.id}">${escape(heading.text)}</a></li>`).join('')}
+              ${article.sources ? '<li><a href="#insights-source-title">References</a></li>' : ''}
+            </ul>
+          </nav>` : ''}
+          <div class="insights-reading-column">
+            <div class="insights-prose">${article.bodyMarkup}</div>
+            ${article.sources ? `<section class="insights-references" aria-labelledby="insights-source-title">
+              <h2 id="insights-source-title">References</h2><ol>${article.sources}</ol></section>` : ''}
+          </div>
+        </div>
       </article>
       ${related.length ? `<aside class="insights-related" aria-labelledby="insights-related-title">
         <h2 id="insights-related-title">Related insights</h2>
-        <ul>${related.map(item => `<li><a href="${insightPath(item.slug)}">${escape(item.title)}</a></li>`).join('')}</ul>
+        <ul class="insights-grid" role="list">${related.map(item => `<li>${articleCard(item, { short: true })}</li>`).join('')}</ul>
       </aside>` : ''}
     </div>`,
   };
@@ -202,9 +271,6 @@ export function createInsights(data, { preview = false, authorPath = '/' } = {})
   articles.sort((left, right) => (right.published || '').localeCompare(left.published || '') || left.slug.localeCompare(right.slug));
   return [{
     path: indexPath, label: 'Insights', description: indexDescription,
-    body: `<div class="insights-page insights-index">
-      <header class="insights-heading"><h1>Insights</h1><p class="lead">${indexDescription}</p></header>
-      <ol class="insights-list" role="list" aria-label="${preview ? 'Articles in preview' : 'Published articles'}">${articleLinks(articles)}</ol>
-    </div>`,
+    body: indexMarkup(articles, preview),
   }, ...articles.map(article => articlePage(article, articles, authorPath))];
 }

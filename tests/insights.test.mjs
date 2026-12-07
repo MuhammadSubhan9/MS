@@ -27,7 +27,7 @@ test('Insights reads the approved article blocks and calculates reading time', (
   assert.match(pages[0].body, /<ol[^>]*aria-label="Published articles"/);
   assert.match(pages[0].body, /2 min read/);
   assert.match(pages[1].body, /<a href="\/about\/" rel="author">Muhammad Subhan<\/a>/);
-  assert.match(pages[1].body, /<h2>Section<\/h2>/);
+  assert.match(pages[1].body, /<h2 id="insight-section-1">Section<\/h2>/);
   assert.match(pages[1].body, /<blockquote>/);
   assert.match(pages[1].body, /<caption>[^<]+<\/caption>/);
   assert.match(pages[1].body, /<th scope="col">Component<\/th>/);
@@ -83,6 +83,10 @@ test('The actual build keeps drafts private and publishes article metadata only 
     const seo = { title: 'Article search title', description: 'Article search description',
       socialTitle: 'Article share title', socialDescription: 'Article share description' };
     await writeFile(articleFile, JSON.stringify({ ...layout, status: 'published', seo, related: [note.slug] }));
+    const localCopy = join(articleDir, 'drafts', layout.slug + '.json');
+    await writeFile(localCopy, JSON.stringify({ ...layout, title: 'Retained working copy', status: 'draft', published: undefined, updated: undefined }));
+    const afterApproval = await build({ insightsPreview: true });
+    assert.doesNotMatch(await read(afterApproval.output, 'insights/index.html'), /Retained working copy/);
     const { output } = await build();
     const articlePath = 'insights/' + layout.slug + '/';
     const canonical = publicOrigin + '/' + articlePath;
@@ -147,4 +151,30 @@ test('Undated drafts keep their reading time and numbered citations in private p
   assert.throws(() => render({ ...article, references: article.references.slice(1) }), /Unknown article reference: study/);
   assert.throws(() => render({ ...article, references: [article.references[0], article.references[0]] }), /duplicate article reference ID/);
   assert.throws(() => render({ ...article, status: 'published' }, false), /Invalid publication date|Invalid Insight/);
+});
+
+test('Insights groups illustrated cards by topic and exposes article section links and explainers', () => {
+  const article = { ...layout, status: 'published', featured: 1, category: 'Law & Business', body: [
+    { type: 'heading', text: 'Agreement' },
+    { type: 'explainer', caption: 'What follows', ordered: true, items: [
+      { label: 'Review', text: 'Read the agreement.' },
+      { label: 'Check', text: 'Verify the details.' },
+    ], note: 'Illustrative steps.' },
+    { type: 'heading', text: 'Evidence' },
+    { type: 'heading', text: 'Decision' },
+  ] };
+  const render = entry => createInsights({ name: author, insights: [entry] });
+  const [index, page] = render(article);
+  assert.match(index.body, /aria-label="Browse by topic"/);
+  assert.match(index.body, /href="#topic-law-and-business"/);
+  assert.match(index.body, /class="insights-card insights-card-lead"/);
+  assert.match(index.body, /class="insights-card-image" aria-hidden="true"/);
+  assert.match(index.body, /id="topic-law-and-business"/);
+  assert.match(page.body, /href="\/insights\/#topic-law-and-business"/);
+  assert.match(page.body, /href="#insight-section-2">Evidence<\/a>/);
+  assert.match(page.body, /id="insight-section-2">Evidence<\/h2>/);
+  assert.match(page.body, /<figcaption>What follows<\/figcaption>/);
+  assert.match(page.body, /<ol role="list"><li><strong>Review<\/strong>/);
+  assert.throws(() => render({ ...article, featured: 0 }), /Invalid Insight/);
+  assert.throws(() => render({ ...article, body: [{ type: 'explainer', caption: 'One item', items: [] }] }), /Explainers need/);
 });

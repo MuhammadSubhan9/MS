@@ -28,6 +28,25 @@
       ]
     },
     {
+      "type": "explainer",
+      "caption": "What makes an exit practical?",
+      "ordered": false,
+      "items": [
+        {
+          "label": "Rights",
+          "text": "Check the triggers, notice periods and renewal terms."
+        },
+        {
+          "label": "Continuity",
+          "text": "Work out how service continues during a change of provider."
+        },
+        {
+          "label": "Handover",
+          "text": "Name the owner of data exports, access and operating records."
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "text": [
         "The lawyer’s role is also to translate a risk into options. The SRA competence statement describes assessing the client’s circumstances, developing options and explaining their implications. A legal team that repeatedly presents every theoretical issue as a reason to stop will soon receive information too late to help. A more useful practice identifies the items that could change the deal, the uncertainties that can be accepted on stated terms and the execution points that need an owner. ",
@@ -101,5 +120,30 @@
     "artificial-intelligence-and-the-future-of-corporate-law",
     "should-corporate-lawyers-understand-technology"
   ],
-  "published": "2026-12-07"
+  "published": "2026-12-07",
+  "cover": {
+    "src": "/images/insights/why-businesses-need-lawyers-before-they-need-litigation.webp",
+    "alt": "An open folder and two glasses sit in an empty boardroom before a meeting.",
+    "width": 768,
+    "height": 512,
+    "caption": "Editorial illustration.",
+    "sources": [
+      {
+        "src": "/images/insights/why-businesses-need-lawyers-before-they-need-litigation-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/insights/why-businesses-need-lawyers-before-they-need-litigation.webp",
+        "width": 768
+      }
+    ]
+  },
+  "seo": {
+    "image": {
+      "src": "/images/insights/why-businesses-need-lawyers-before-they-need-litigation-social.jpg",
+      "alt": "An open folder and two glasses sit in an empty boardroom before a meeting.",
+      "width": 1200,
+      "height": 630
+    }
+  }
 }

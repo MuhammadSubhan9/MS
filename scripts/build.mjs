@@ -73,7 +73,10 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
   const privatePreview = preview || insightsPreview;
   const pages = [...createPages(data, { insightsPreview }), privacyPage];
   const assets = new Set(await publicFiles());
-  if (pages.some(page => page.path === '/insights/')) {
+  const hasInsights = pages.some(page => page.path === '/insights/');
+  const insightsCss = hasInsights ? (await readFile(resolve(publicRoot, 'insights.css'), 'utf8')).replace(/\r\n/g, '\n') : null;
+  const insightsStylesheet = insightsCss === null ? '' : 'insights.' + createHash('sha256').update(insightsCss).digest('hex').slice(0, 12) + '.css';
+  if (hasInsights) {
     const titles = new Set();
     const descriptions = new Set();
     for (const page of pages.filter(item => !item.redirect)) {
@@ -106,7 +109,7 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
   const rendered = [...pages, missing].map(page => ({
     path: page.path,
     indexable: !page.redirect && page !== missing,
-    html: renderPage({ data, page, navigation, origin, ready, preview: privatePreview }).replace(/^[\t ]+$/gm, ''),
+    html: renderPage({ data, page, navigation, origin, ready, preview: privatePreview, insightsStylesheet }).replace(/^[\t ]+$/gm, ''),
   }));
   const indexNowKey = data.seo.indexNowKey;
   if (indexNowKey && !/^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) throw new Error('Invalid IndexNow key');
@@ -118,6 +121,7 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
     await mkdir(dirname(target), { recursive: true });
     await copyFile(resolve(publicRoot, name), target);
   }
+  if (insightsStylesheet) await writeFile(resolve(output, insightsStylesheet), insightsCss);
   for (const page of rendered) {
     const destination = page.path.endsWith('/') && page.path !== '/404/'
       ? `${output}${page.path}index.html` : `${output}${page.path.replace(/\/$/, '')}.html`;

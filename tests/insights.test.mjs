@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -68,7 +69,8 @@ test('The actual build keeps drafts private and publishes article metadata only 
     const { build } = await import(pathToFileURL(join(scratch, 'scripts', 'build.mjs')));
     const read = (output, relative) => readFile(join(output, relative), 'utf8');
     const before = await build();
-    assert.doesNotMatch(await read(before.output, 'index.html'), /\/insights\/|insights\.css/);
+    assert.doesNotMatch(await read(before.output, 'index.html'), /\/insights\/|insights(?:\.[a-f0-9]{12})?\.css/);
+    assert.ok(!(await readdir(before.output)).some(name => /^insights\.[a-f0-9]{12}\.css$/.test(name)));
     for (const file of ['insights/index.html', 'insights.css']) {
       await assert.rejects(read(before.output, file), { code: 'ENOENT' });
     }
@@ -96,6 +98,13 @@ test('The actual build keeps drafts private and publishes article metadata only 
     const indexUrl = publicOrigin + '/insights/';
     const html = await read(output, articlePath + 'index.html');
     const index = await read(output, 'insights/index.html');
+    const styleMatch = index.match(/<link rel="stylesheet" href="\/(insights\.[a-f0-9]{12}\.css)">/);
+    assert.ok(styleMatch, 'The Insights index links to its versioned stylesheet');
+    const stylesheet = await read(output, styleMatch[1]);
+    const digest = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
+    assert.equal(styleMatch[1], 'insights.' + digest + '.css');
+    assert.ok(html.includes('href="/' + styleMatch[1] + '"'));
+    assert.equal((await read(output, 'insights.css')).replace(/\r\n/g, '\n'), stylesheet);
     const navigation = index.match(/<nav class="nav"[^>]+>(.*?)<\/nav>/s)[1];
     assert.match(navigation, /href="\/work\/".*href="\/insights\/".*href="\/writing\/"/s);
     assert.match(index, /<h1>Insights<\/h1>/);

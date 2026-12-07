@@ -31,7 +31,7 @@ function welcome(data) {
   </dialog>`;
 }
 
-export function renderPage({ data, page, navigation, origin, ready, preview }) {
+export function renderPage({ data, page, navigation, origin, ready, preview, insightsStylesheet }) {
   if (page.layout === 'novel') return renderNovelPage({ data, page, origin, ready });
   if (page.redirect) {
     const destination = safeLink(page.redirect);
@@ -47,7 +47,6 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   const about = page.path === '/about/';
   const journey = page.path === '/journey/';
   const contact = page.path === '/contact/';
-  const hasInsights = navigation.some(item => item.path === '/insights/');
   const portfolioFeatures = about || journey || /^(?:\/work\/|\/writing\/.+)/.test(page.path);
   const links = navigation.map(item => {
     const active = page.path === item.path || item.path !== '/' && page.path.startsWith(item.path);
@@ -73,7 +72,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
   <link rel="stylesheet" href="/icons.css">
   <link rel="stylesheet" href="/styles.css?v=native-mobile">
   ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}
-  ${hasInsights ? '<link rel="stylesheet" href="/insights.css">\n  ' : ''}<link rel="stylesheet" href="/navigation-motion.css?v=first-press">
+  ${insightsStylesheet ? `<link rel="stylesheet" href="/${escape(insightsStylesheet)}">\n  ` : ''}<link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
   ${portfolioFeatures ? portfolioAssets : ''}
   ${page.path === '/work/' && data.courses?.some(course => course.certificateUrl && course.certificatePreview) ? '<script src="/certificate-viewer.js" type="module"></script>' : ''}

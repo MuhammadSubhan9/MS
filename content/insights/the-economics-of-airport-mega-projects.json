@@ -1,0 +1,118 @@
+{
+  "slug": "the-economics-of-airport-mega-projects",
+  "status": "published",
+  "title": "The Economics of Airport Mega-Projects",
+  "description": "A mega-airport can create room for growth. Its investment case depends on whether facilities remove the bottlenecks that travellers and operators actually face.",
+  "category": "Aviation",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "An airport can have spare terminal space and still fail to handle a busy connection period. Gates, baggage systems, runways, security and surface transport are complementary. If one component constrains the airport at peak times, adding capacity elsewhere may have little effect on the journeys people can make. Mega-project economics begins with the bottleneck, rather than the total floor area."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The announced masterplan for King Salman International Airport illustrates the scale. In 2022 the Public Investment Fund described six runways and plans to accommodate up to 120 million travellers by 2030. The figures show the proposed scope and should be read as capacity ambitions. They supply neither a demand forecast with published confidence bounds nor a statement of realised benefits. ",
+        {
+          "cite": "airport"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Appraise a decision to build in stages"
+    },
+    {
+      "type": "paragraph",
+      "text": "A robust comparison asks what would happen with the existing airport and committed projects if the next phase did not proceed. Some benefits may arise through better scheduling, a different terminal use or stronger surface access before new runway capacity is needed. Some risks grow when capacity arrives late. Phasing can let investment respond to real demand, although postponing assets can be expensive if later construction disrupts an operating airport."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The UK Department for Transport’s aviation appraisal guidance is useful as an example of a framework that treats impacts on users and wider effects separately. It is not Saudi policy. The relevant lesson is methodological. Compare scenarios using consistent demand, capacity and time assumptions, and identify the effects that cannot be monetised confidently. Counting ticket revenue, traveller time saved and claimed regional spending without defining who benefits can count the same development several times. ",
+        {
+          "cite": "aviationappraisal"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Contract for service, not just completion"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Operating arrangements matter after construction. An operator paid for the availability of facilities has a different incentive from one relying on passenger and commercial revenue. The World Bank’s PPP guidance distinguishes payment mechanisms and connects them to risk allocation. The appropriateness of a model depends on who can influence demand and who can maintain service when passenger volumes are below expectations. Passing all demand risk to a contractor can look appealing until the cost of bearing that risk appears in the bid or the service becomes financially fragile. ",
+        {
+          "cite": "ppppayment"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Compare a staged investment in comparable units"
+    },
+    {
+      "type": "paragraph",
+      "text": "Suppose a project can build an initial terminal and leave a protected corridor for a second phase. The smaller opening reduces spending before demand is known and may require construction beside an operating terminal later. The full build costs more immediately and can save that later disruption. A credible comparison should include the price of safeguarding land and interfaces, the cost of expanding during operations and the value of deferring spending if demand rises more slowly than forecast. Discounting those cash flows on a consistent basis prevents the later option from appearing free merely because its costs occur beyond the opening budget."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Demand should be tested at busy times as well as across the year. Two airports with the same annual passenger volume might have very different requirements at baggage reclaim, security or a rail entrance. Examine when flights overlap and which facilities passengers share. Official transport appraisal guidance offers a framework for evaluating scheme benefits and uncertainty. The appropriate evidence for a particular terminal includes its own schedules, catchment and operating data. ",
+        {
+          "cite": "aviationappraisal"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Give the public buyer an operational alternative"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A long contract does not settle which work the supplier can control. A security queue can depend on staffing, building layout, changes to regulation and the schedules airlines choose. If several parties influence an indicator, a payment mechanism has to distinguish their contributions or make somebody responsible for coordinating the whole service. The World Bank’s payment guidance helps frame that decision. ",
+        {
+          "cite": "ppppayment"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The next office to take responsibility should have access to maintenance records, models and operating manuals. Otherwise, procurement can create dependence that persists after a contract expires. That dependence has a financial value even if it is difficult to put in a spreadsheet. It can be tested by asking a team unfamiliar with the procurement what it would need to operate the finished facility within a stated period."
+    },
+    {
+      "type": "paragraph",
+      "text": "The airport makes money through an operating system rather than one construction milestone. An appraisal should follow capital expenditure with realistic allowances for maintenance, staffing and replacement, while reporting the avoided delays, reliable connections and public impacts separately. A smaller phase that relieves a constraining part of the system can be more valuable at a particular time than an impressive expansion whose capacity is difficult for passengers to use."
+    }
+  ],
+  "references": [
+    {
+      "id": "airport",
+      "author": "Public Investment Fund",
+      "title": "HRH Crown Prince Announces King Salman International Airport Masterplan",
+      "url": "https://www.pif.gov.sa/en/news-and-insights/press-releases/2022/king-salman-international-airport/",
+      "date": "2022-11-27"
+    },
+    {
+      "id": "aviationappraisal",
+      "author": "UK Department for Transport",
+      "title": "Transport Analysis Guidance Unit A5.2: Aviation Appraisal",
+      "url": "https://assets.publishing.service.gov.uk/media/6899e2b43080e72710b2e34f/tag-unit-a5-2-aviation-appraisal.pdf"
+    },
+    {
+      "id": "ppppayment",
+      "author": "World Bank PPP Resource Center",
+      "title": "Payment Mechanism",
+      "url": "https://ppp.worldbank.org/payment-mechanism"
+    }
+  ],
+  "related": [
+    "saudi-arabias-ambition-to-become-a-global-aviation-hub",
+    "riyadh-air-and-the-economics-of-building-an-airline",
+    "the-future-of-public-infrastructure-in-saudi-arabia"
+  ],
+  "published": "2026-12-07"
+}

@@ -28,14 +28,19 @@ export async function loadInsights({ preview = false } = {}) {
   return JSON.parse(await readFile(new URL('../tests/insights-fixtures.json', import.meta.url), 'utf8'));
 }
 
-function inline(content) {
+function inline(content, citations) {
   const parts = Array.isArray(content) ? content : [content];
-  const text = parts.map(part => typeof part === 'string' ? part : part?.text);
+  const text = parts.map(part => typeof part === 'string' ? part : part?.cite ? '' : part?.text);
   if (!text.some(isText) || text.some(part => typeof part !== 'string')) throw new Error('Missing or invalid article text');
   return {
     text: text.join(''),
-    html: parts.map(part => typeof part === 'string' ? escape(part)
-      : `<a href="${safeLink(part.url)}">${escape(part.text)}</a>`).join(''),
+    html: parts.map(part => {
+      if (typeof part === 'string') return escape(part);
+      if (!part.cite) return `<a href="${safeLink(part.url)}">${escape(part.text)}</a>`;
+      const position = citations.get(part.cite);
+      if (!position) throw new Error(`Unknown article reference: ${part.cite}`);
+      return `<sup class="insights-citation"><a href="#insight-reference-${position}" aria-label="Reference ${position}">[${position}]</a></sup>`;
+    }).join(''),
   };
 }
 
@@ -47,7 +52,7 @@ function localImage(asset, options) {
   return image(asset, options);
 }
 
-function renderBlock(block) {
+function renderBlock(block, citations) {
   if (block.type === 'image') {
     return { html: localImage(block.image), text: block.image.caption || '' };
   }
@@ -57,13 +62,13 @@ function renderBlock(block) {
         !Array.isArray(rows) || !rows.length || rows.some(row => !Array.isArray(row) || row.length !== headers.length)) {
       throw new Error('Tables need a caption, column headings and rows of the same length');
     }
-    const cells = rows.map(row => row.map(inline));
+    const cells = rows.map(row => row.map(cell => inline(cell, citations)));
     const html = `<div class="insights-table" role="region" aria-label="${escape(caption)}" tabindex="0">
       <table><caption>${escape(caption)}</caption><thead><tr>${headers.map(text => `<th scope="col">${escape(text)}</th>`).join('')}</tr></thead>
       <tbody>${cells.map(row => `<tr>${row.map(cell => `<td>${cell.html}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return { html, text: [caption, ...headers, ...cells.flat().map(cell => cell.text)].join(' ') };
   }
-  const { html, text } = inline(block.text);
+  const { html, text } = inline(block.text, citations);
   switch (block.type) {
     case 'paragraph': return { text, html: `<p>${html}</p>` };
     case 'heading': return { text, html: `<h2>${html}</h2>` };
@@ -71,7 +76,7 @@ function renderBlock(block) {
       return {
         text,
         html: `<figure class="insights-quote"><blockquote><p>${html}</p></blockquote>
-          ${block.attribution ? `<figcaption>${inline(block.attribution).html}</figcaption>` : ''}</figure>`,
+          ${block.attribution ? `<figcaption>${inline(block.attribution, citations).html}</figcaption>` : ''}</figure>`,
       };
     default: throw new Error(`Unsupported article block: ${block.type}`);
   }
@@ -80,8 +85,10 @@ function renderBlock(block) {
 function prepareArticle(article, name) {
   const { title, slug, description, category, author = name, published, updated, body,
     cover, references = [], related = [], seo = {} } = article;
+  const requiresDate = article.status === 'published' || published !== undefined;
   if (![title, description, category].every(isText) || typeof slug !== 'string' || !slugPattern.test(slug) || author !== name ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(published) || (updated !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < published)) ||
+      (requiresDate && !/^\d{4}-\d{2}-\d{2}$/.test(published)) ||
+      (updated !== undefined && (!published || !/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < published)) ||
       !Array.isArray(body) || !body.length || !Array.isArray(references) ||
       !Array.isArray(related) || related.some(value => typeof value !== 'string' || !slugPattern.test(value))) {
     throw new Error(`Invalid Insight: ${slug || 'missing slug'}`);
@@ -93,22 +100,39 @@ function prepareArticle(article, name) {
   const updatedLabel = updated && formatDate(updated);
   const coverMarkup = cover ? localImage(cover, { eager: true }) : '';
   if (seo.image) localImage(seo.image);
-  const sources = references.map(source => {
-    if (!isText(source.label)) throw new Error(`Article references need a label: ${slug}`);
-    return `<li><a href="${safeLink(source.url)}">${escape(source.label)}</a></li>`;
+  const citations = new Map();
+  const sources = references.map((source, index) => {
+    const number = index + 1;
+    if (source.id !== undefined) {
+      if (!isText(source.id) || !slugPattern.test(source.id) || citations.has(source.id)) {
+        throw new Error(`Invalid or duplicate article reference ID: ${slug}`);
+      }
+      citations.set(source.id, number);
+    }
+    const title = source.title || source.label;
+    const date = source.date && /^\d{4}-\d{2}-\d{2}$/.test(source.date) ? formatDate(source.date) : source.date;
+    if (!isText(title) || (source.author !== undefined && !isText(source.author)) ||
+        (source.doi && !/^10\.\d{4,9}\/\S+$/.test(source.doi))) {
+      throw new Error(`Invalid article reference: ${slug}`);
+    }
+    return `<li id="insight-reference-${number}">${source.author ? `${escape(source.author)}. ` : ''}<a href="${safeLink(source.url)}">${escape(title)}</a>${date ? ` (${escape(date)})` : ''}${source.doi ? `. <a class="insights-doi" href="${safeLink('https://doi.org/' + source.doi)}">DOI ${escape(source.doi)}</a>` : ''}</li>`;
   }).join('');
-  const blocks = body.map(renderBlock);
+  const blocks = body.map(block => renderBlock(block, citations));
   const words = blocks.map(block => block.text).join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || [];
   return { ...article, author, publishedLabel, updatedLabel, related, seo, coverMarkup, sources,
     bodyMarkup: blocks.map(block => block.html).join('\n'), minutes: Math.max(1, Math.ceil(words.length / 225)) };
+}
+
+function readingDetails(article) {
+  const date = article.publishedLabel ? `<time datetime="${article.published}">${article.publishedLabel}</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>` : '';
+  return `${date}${article.minutes} min read`;
 }
 
 function articleLinks(articles) {
   return articles.map(article => `<li><article class="insights-entry">
     <div class="insights-entry-meta">
       <p class="insights-topic">${escape(article.category)}</p>
-      <p><time datetime="${article.published}">${article.publishedLabel}</time><span aria-hidden="true"> · </span>
-        <span class="visually-hidden">, </span>${article.minutes} min read</p>
+      <p>${readingDetails(article)}</p>
     </div>
     <div class="insights-entry-copy"><h2><a href="${insightPath(article.slug)}">${escape(article.title)}</a></h2>
       <p>${escape(article.description)}</p></div>
@@ -138,8 +162,7 @@ function articlePage(article, articles, authorPath) {
           <p class="lead">${escape(article.description)}</p>
           <div class="insights-byline meta">
             <p>By ${byline}</p>
-            <p><time datetime="${article.published}">${article.publishedLabel}</time><span aria-hidden="true"> · </span>
-              <span class="visually-hidden">, </span>${article.minutes} min read</p>
+            <p>${readingDetails(article)}</p>
             ${article.updatedLabel ? `<p>Updated <time datetime="${article.updated}">${article.updatedLabel}</time></p>` : ''}
           </div>
         </header>
@@ -176,7 +199,7 @@ export function createInsights(data, { preview = false, authorPath = '/' } = {})
     articles.push(record);
   }
   if (!articles.length) return [];
-  articles.sort((left, right) => right.published.localeCompare(left.published) || left.slug.localeCompare(right.slug));
+  articles.sort((left, right) => (right.published || '').localeCompare(left.published || '') || left.slug.localeCompare(right.slug));
   return [{
     path: indexPath, label: 'Insights', description: indexDescription,
     body: `<div class="insights-page insights-index">

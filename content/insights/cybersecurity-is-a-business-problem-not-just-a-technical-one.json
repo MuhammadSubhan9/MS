@@ -1,0 +1,103 @@
+{
+  "slug": "cybersecurity-is-a-business-problem-not-just-a-technical-one",
+  "status": "published",
+  "title": "Cybersecurity Is a Business Problem, Not Just a Technical One",
+  "description": "Cyber risk becomes a board concern when an interruption, supplier failure or loss of trust prevents the organisation from doing its work.",
+  "category": "Technology",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "When an order system becomes unavailable, the first operational question is how the business will keep serving customers. Technical teams need to investigate and restore systems. Finance needs to understand effects on cash and payments. People responsible for customers need a way to communicate what can still be delivered. Cybersecurity sits across those decisions because an incident rarely respects the boundaries of the department that detects it."
+    },
+    {
+      "type": "heading",
+      "text": "Start with the services the organisation owes"
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful assessment identifies critical services before making a list of technical assets. A retailer may have different minimum requirements for taking payment, dispatching existing orders and settling suppliers. A hospital and a media company face different consequences from the same length of disruption. The service map shows which dependencies deserve the most attention and where a manual or alternative process can keep an obligation deliverable."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "NIST’s Cybersecurity Framework 2.0 added Govern alongside Identify, Protect, Detect, Respond and Recover. Governance in that framework includes responsibilities and the management of supply-chain risk. This is useful because a decision about whether to accept a supplier dependency or fund continuity arrangements is not settled solely by a technical finding. Management must decide how the organisation will operate and assign authority to make the decision. ",
+        {
+          "cite": "nistcsf"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A board discussion should ask for concrete scenarios. How long can a particular service be unavailable? Which activities can continue safely? What happens if the business has data recovery arrangements but the team that normally uses them cannot access the systems needed to do the work? Exercise results can reveal that a recovery target is unrealistic even when the relevant technology is in place."
+    },
+    {
+      "type": "heading",
+      "text": "Supplier relationships change the risk"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A service bought from a third party can reduce operational burden and give a smaller business access to skills it could not hire. It can also create dependency on decisions the buyer does not control. Checks during procurement should establish what the provider commits to, what information it will supply during disruption and how the customer can recover data or move elsewhere. CISA’s Secure by Design material argues that software manufacturers should take responsibility for security outcomes. Buyers can reinforce that principle by demanding evidence and workable remedies rather than relying on illustrations in a sales presentation. ",
+        {
+          "cite": "secure"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Risk discussion can be distorted by readily available measures. Counts of detected issues may rise because monitoring improved. A small group of critical services with unclear recovery ownership may matter more than a long list of issues that are well understood. Use metrics that help decide what to change, such as the time needed to restore a specific service in an exercise or the proportion of priority suppliers with a tested continuity plan."
+    },
+    {
+      "type": "heading",
+      "text": "Rehearse the operating decision"
+    },
+    {
+      "type": "paragraph",
+      "text": "Imagine a manufacturer whose scheduling software is intermittently unavailable. The first task is to decide what the business can promise customers if availability deteriorates. The plant may be able to work from a verified schedule for a limited period, but dispatch may require more current information. Temporary manual work can introduce errors that only become visible when records are reconciled. The business owner needs to set the transition point and decide what records will be kept while the main system is unavailable."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The exercise is valuable if a supplier failure is included. Ask who can contact the provider after hours, what information the provider will disclose and whether a copy of key operating data can be restored independently. An executive should know whether the business needs a particular supplier to diagnose the problem or only needs that supplier to bring a component back. The NIST Cybersecurity Framework places governance alongside identification, protection, detection, response and recovery. CISA's Secure by Design material puts attention on responsibility for product outcomes. Both provide vocabulary for questions that procurement and operating teams can ask together. ",
+        {
+          "cite": "nistcsf"
+        },
+        " ",
+        {
+          "cite": "secure"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "After the exercise, give each unresolved decision an owner and a date to try it again. A vendor's written assurance is less informative than a documented restoration exercise in the environment in which the business will actually work. The aim is to establish the service the organisation can still deliver, and the time it takes to reach a defensible decision when the normal system is unavailable."
+    },
+    {
+      "type": "paragraph",
+      "text": "The management test is whether the right people can say in advance what they will protect, who is empowered to act when a service fails and what evidence will show it has recovered. Security specialists are indispensable to those answers. The organisation is responsible for making them usable in a business decision."
+    }
+  ],
+  "references": [
+    {
+      "id": "nistcsf",
+      "author": "National Institute of Standards and Technology",
+      "title": "The NIST Cybersecurity Framework (CSF) 2.0",
+      "url": "https://doi.org/10.6028/NIST.CSWP.29",
+      "date": "2024-02-26",
+      "doi": "10.6028/NIST.CSWP.29"
+    },
+    {
+      "id": "secure",
+      "author": "Cybersecurity and Infrastructure Security Agency",
+      "title": "Secure by Design",
+      "url": "https://www.cisa.gov/securebydesign"
+    }
+  ],
+  "related": [
+    "should-corporate-lawyers-understand-technology",
+    "why-businesses-need-lawyers-before-they-need-litigation",
+    "the-price-of-convenience-in-the-digital-age"
+  ],
+  "published": "2026-12-07"
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "what-industry-conferences-teach-beyond-the-classroom",
+  "status": "published",
+  "title": "What Industry Conferences Teach Beyond the Classroom",
+  "description": "A conference can reveal how an industry reasons about constraints. A student gets more from comparing its claims with evidence than from collecting names or impressions.",
+  "category": "Personal Perspectives",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": [
+        "At LEAP Riyadh, I saw demonstrations of robots, autonomous delivery vehicles and palm-based payments. The most interesting questions emerged once I considered what the demonstrations left out. A delivery vehicle would have to operate around changing streets and unexpected obstacles. A payment system would have to protect the data it uses and deal with unsuccessful transactions. The gap between an impressive demonstration and a dependable service gave me a question that could be taken away from the event. ",
+        {
+          "cite": "leap"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Conferences can give students access to the way an industry presents its work. That access is uneven. An exhibitor has a reason to show a system under useful conditions. A panel may choose examples that make its subject easier to explain. The event still has value. Its most useful evidence can come from comparing which constraints the presenters acknowledge and which ones a newcomer would need to investigate elsewhere."
+    },
+    {
+      "type": "heading",
+      "text": "Listen for the decision behind the subject"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The UNESCO forum on the ethics of AI gave me a different question. In the published account, I describe expecting to see more about what tools could do. The discussion turned my attention towards responsibility when AI shapes real decisions. Technical capability was relevant to that question. So were the institutions that decide which uses are acceptable and the procedures available when a result is disputed. ",
+        {
+          "cite": "unesco"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The Global Airports Forum gave another example of the distance between an object of interest and the system behind it. Airport operations connect decisions about the handling of people, aircraft and bags. A change in the timing of one activity can affect several others. That observation is useful because it gives someone studying the industry a way to organise further reading. It suggests looking at the sequence of work and which bodies are responsible for different parts of it. ",
+        {
+          "cite": "airportsforum"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The service a conference offers is different from the one a classroom offers. In a classroom, a student can encounter concepts in an order designed to establish foundations. The industry event may assume knowledge that the student does not yet have. It can nonetheless expose vocabulary and practical constraints that help the student decide which foundations matter first. Reading after the event then makes it easier to test whether the original impression was representative."
+    },
+    {
+      "type": "heading",
+      "text": "Keep a record that can be checked"
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful note separates what was seen, what was claimed and what can be inferred. If someone demonstrates a feature, record the conditions under which it appeared to work. If an organisation describes a wider deployment, look for a public document that establishes its scope. Where the source is a personal observation, it is fair to explain what the event made the writer curious about. It deserves a different weight from evidence about performance across an industry."
+    },
+    {
+      "type": "paragraph",
+      "text": "Follow-up matters for another reason. An encounter that felt significant at the time may prove difficult to place in a broader context. A short account with a specific follow-up question can preserve its value without giving the event more evidential weight than it can bear. Establishing that an event took place and describing one’s role accurately make it easier for the reader to understand what kinds of conclusions the account supports."
+    },
+    {
+      "type": "heading",
+      "text": "Bring one claim home and test it"
+    },
+    {
+      "type": "paragraph",
+      "text": "A practical exercise after a conference is to choose a claim that was stated confidently and ask how it appears in a document produced for a different audience. A discussion about quicker airport turnaround could lead to a review of what goes into a turnaround measure, what happens during disruption and which staff have the power to change the sequence. A company presentation about an AI capability could lead to a question about how an evaluator would know the system performed well outside the demonstration. The process turns an impression into something that can be checked."
+    },
+    {
+      "type": "paragraph",
+      "text": "The reverse exercise is equally useful. Bring one question from a course into the next public event. A subject I know at school may give me a way to ask why a presenter’s assumptions hold in a particular case. It also makes it easier to see where the knowledge ends. The answer need not be a conversation with the presenter. A programme, published talk or reference that can be checked afterwards can be enough. A modest question with a traceable answer is a better result than another event listed without an account of what it helped me understand."
+    },
+    {
+      "type": "paragraph",
+      "text": "A student can come away with a better understanding of how professionals describe their problems. That is a meaningful outcome even when there is no new qualification or formal role to record. I would judge the experience by whether it gives me a question I can state clearly and pursue after the exhibition closes. The quality of the follow-up is a better measure of what the conference taught me than the number of events I can list on a page."
+    }
+  ],
+  "references": [
+    {
+      "id": "leap",
+      "author": "Muhammad Subhan",
+      "title": "LEAP Riyadh",
+      "url": "https://msubhan.me/work/leap-riyadh/"
+    },
+    {
+      "id": "unesco",
+      "author": "Muhammad Subhan",
+      "title": "UNESCO Global Forum on the Ethics of AI",
+      "url": "https://msubhan.me/work/unesco-ai-forum/"
+    },
+    {
+      "id": "airportsforum",
+      "author": "Muhammad Subhan",
+      "title": "Global Airports Forum",
+      "url": "https://msubhan.me/work/global-airports-forum/"
+    }
+  ],
+  "related": [
+    "why-aviation-is-more-than-transportation",
+    "the-value-of-intellectual-curiosity",
+    "why-i-built-my-own-digital-portfolio"
+  ],
+  "published": "2026-12-07"
+}

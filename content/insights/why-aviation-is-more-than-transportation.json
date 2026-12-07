@@ -1,0 +1,137 @@
+{
+  "slug": "why-aviation-is-more-than-transportation",
+  "status": "published",
+  "title": "Why Aviation Is More Than Transportation",
+  "description": "Aviation makes time, distance and coordination tradable. Its contribution is visible in the connections and services it makes possible.",
+  "category": "Aviation",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": [
+        "A delayed aircraft can disrupt an airport even when every passenger on board has already arrived at their destination. The aircraft may be due to leave again, the gate may be needed by another flight and the ground team may have a different job scheduled immediately afterwards. In the account of the ",
+        {
+          "text": "Global Airports Forum",
+          "url": "/work/global-airports-forum/"
+        },
+        " on this portfolio, a short boarding delay was an example of how a local decision affects gates, baggage and the next flight. That is a better starting point for understanding aviation than the movement of one aircraft between two cities. ",
+        {
+          "cite": "airportsforum"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Connectivity is a service"
+    },
+    {
+      "type": "paragraph",
+      "text": "A timetable represents a set of promises about time. A flight that gets someone to another city before a meeting and gives them a practical way home that evening can change which meetings are possible. A longer trip can remain valuable if it is dependable. The effects are hard to capture by counting routes alone. Frequency, the hours of service, the travel time at either end and the likelihood of recovery when something goes wrong are all part of the connection a traveller can actually use."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The same reasoning applies to freight. An air service can move perishable or time-sensitive goods over a long distance while the shipment still has value. It can also give supply chains a fallback when other arrangements fail. ICAO’s Saudi Arabia cargo profile distinguishes domestic and international movements and reports changes in freight volumes. Those measures describe an activity. They do not identify which consignments depended on speed or what would have happened to them without a flight. A conventional accounting exercise would value a shipment at its upfront price. A more useful question is which penalty, shortage or loss of usefulness the air service helped avert. ",
+        {
+          "cite": "icao-cargo"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Much cargo moves within a wider set of arrangements. A delay at the warehouse or missing customs documents can consume time saved in flight. Cold-chain handling can determine whether a shipment arrives usable at all. That dependency makes the commercial value of aviation partly a question of institutions on the ground. Building terminal capacity can help. Reliable handling, documentation and access to onward transport determine whether the extra capacity can be used as intended."
+    },
+    {
+      "type": "heading",
+      "text": "Where the wider case needs evidence"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Airports and airlines can support access to markets and employment. Their activities also consume scarce land, impose costs and compete with other forms of transport. National passenger totals such as GASTAT’s figures for Saudi Arabia make the scale visible, but one additional passenger movement cannot be treated as an additional job, investment, or unit of welfare. A traveller who changes airports may increase one airport’s total without increasing connectivity overall. Another traveller whose trip only became feasible because of improved frequency represents a different effect. ",
+        {
+          "cite": "gastat"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Appraisal has to specify the alternative. Would some journeys shift to rail or road? Would a different airport keep the connection available? Which trips would cease to be practical? The UK Department for Transport’s aviation appraisal guidance is a useful reference for distinguishing benefits to users from environmental effects and wider impacts. It cannot be transferred mechanically to another country or project. Its value is the discipline of comparing outcomes against a defined scenario and avoiding double counting. ",
+        {
+          "cite": "aviationappraisal"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Resilience is part of that comparison. A route may be most valuable during unusual conditions even if it carries little traffic on an ordinary day. That possibility does not make every lightly used service worth supporting. It implies a need to identify the contingency the route serves, estimate its value and compare it with alternatives. Sometimes a limited reserve arrangement would address the risk more effectively than a permanently expanded timetable."
+    },
+    {
+      "type": "heading",
+      "text": "The people behind the connection"
+    },
+    {
+      "type": "paragraph",
+      "text": "A passenger usually deals with a small number of interfaces. The underlying service depends on specialists whose tasks intersect across companies and public bodies. One organisation operates the terminal. Others handle security, border processing, baggage, schedules or maintenance. Coordination matters when these groups make decisions under time pressure. It is a source of productivity and a source of risk if responsibilities are unclear."
+    },
+    {
+      "type": "heading",
+      "text": "Look for the passenger the headline misses"
+    },
+    {
+      "type": "paragraph",
+      "text": "An airport may be important to nearby residents because a particular service runs early enough for an appointment or late enough for a return trip. A timetable with three weekly departures can be useful to visitors with flexible dates and poor for residents needing repeated access. A connectivity measure should specify whose journey is being assessed, how often a viable itinerary exists and which trips can be made within one day. That would make it possible to compare air service with rail and road alternatives on a similar basis."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Cargo requires a different exercise. The time a shipment spends waiting to be accepted, cleared or collected can matter more than a small difference in flight time. A shipper of a high-value or perishable item may be buying a predictable handover as much as a faster journey. The value of a route therefore depends on the reliability of the chain around the aircraft. Publication of traffic volumes offers a starting point. The appraisal still needs operating and user data to show what kind of access improved. ",
+        {
+          "cite": "icao-cargo"
+        },
+        " ",
+        {
+          "cite": "aviationappraisal"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The contribution of aviation is clearest when it is described in terms of what becomes possible. People can keep commitments at greater distances. Businesses can buy time where delay would destroy value. A city can connect to a wider set of customers and institutions. Each benefit depends on a particular service and has a cost. The strongest case for aviation identifies the connection, establishes what it provides and asks whether the wider system can sustain it."
+    }
+  ],
+  "references": [
+    {
+      "id": "airportsforum",
+      "author": "Muhammad Subhan",
+      "title": "Global Airports Forum",
+      "url": "https://msubhan.me/work/global-airports-forum/"
+    },
+    {
+      "id": "icao-cargo",
+      "author": "International Civil Aviation Organization",
+      "title": "Saudi Arabia Air Cargo Profile 2025",
+      "url": "https://www.icao.int/sites/default/files/ATB/Air%20Cargo/air%20cargo%20profiles_2025/Saudi_Arabia_Air_Cargo_Profile_2025.pdf",
+      "date": "2025"
+    },
+    {
+      "id": "gastat",
+      "author": "General Authority for Statistics",
+      "title": "Passenger traffic at the Kingdom’s airports increases to 140.9 million passengers during 2025",
+      "url": "https://stats.gov.sa/en/w/news/191"
+    },
+    {
+      "id": "aviationappraisal",
+      "author": "UK Department for Transport",
+      "title": "Transport Analysis Guidance Unit A5.2: Aviation Appraisal",
+      "url": "https://assets.publishing.service.gov.uk/media/6899e2b43080e72710b2e34f/tag-unit-a5-2-aviation-appraisal.pdf"
+    }
+  ],
+  "related": [
+    "saudi-arabias-ambition-to-become-a-global-aviation-hub",
+    "the-economics-of-airport-mega-projects",
+    "the-future-of-long-haul-air-travel"
+  ],
+  "published": "2026-12-07"
+}

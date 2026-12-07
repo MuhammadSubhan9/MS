@@ -69,6 +69,11 @@
 .insights-prose > h2:first-child { margin-block-start: 0; }
 .insights-prose > h2 + * { margin-block-start: .55em; }
 .insights-prose a, .insights-references a, .insights-related a { color: var(--accent); }
+.insights-citation { font-size: .7em; line-height: 0; margin-inline-start: .2em; white-space: nowrap; }
+.insights-citation a { text-decoration: none; font-weight: 650; }
+.insights-citation a:hover { text-decoration: underline; }
+.insights-references li:target { outline: 1px solid var(--accent); outline-offset: .3rem; }
+.insights-doi { font-size: .9em; }
 .insights-quote { padding-inline-start: 1rem; border-inline-start: 2px solid var(--accent); }
 .insights-quote blockquote { margin: 0; font-family: var(--serif); font-size: 1.1em; line-height: 1.42; }
 .insights-table { max-width: 100%; overflow-x: auto; }

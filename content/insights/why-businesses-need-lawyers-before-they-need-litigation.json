@@ -1,0 +1,105 @@
+{
+  "slug": "why-businesses-need-lawyers-before-they-need-litigation",
+  "status": "published",
+  "title": "Why Businesses Need Lawyers Before They Need Litigation",
+  "description": "Good legal work happens while a decision can still be changed, long before a conflict calls for a formal remedy.",
+  "category": "Law & Business",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A business agreeing to supply time-sensitive products can often explain what it wants from the sale. Difficulty arises when a shipment is delayed, a replacement is available only at a higher price and the customer expects immediate action. A useful agreement addresses who gives notice, what evidence counts, whether substitute supply is allowed and how a loss is borne. Those questions can be discussed while the parties still have options. In a dispute, they may be negotiating from positions that their earlier documents make hard to change."
+    },
+    {
+      "type": "paragraph",
+      "text": "Preventive legal work starts by asking how the deal is supposed to operate. A payment clause deserves more attention if the business needs cash to finance materials before delivery. A termination mechanism matters where it takes months to replace a distributor. An abstract promise to keep a service reliable has limited value without identifiable recipients for incident notices and a workable escalation path."
+    },
+    {
+      "type": "heading",
+      "text": "Legal work as a decision record"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A board considering a large commitment has to distinguish the attractive commercial case from the information needed to make a responsible decision. Which risks belong to the company and which can be transferred? Which directors may have competing interests? What should be recorded so that a later reader can understand why the decision was made? Section 172 of the UK Companies Act is one illustration of the context in which directors evaluate company success and specified factors. A record of the material considerations can clarify the reasoning without pretending that a checklist determines the outcome. ",
+        {
+          "cite": "directors"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The lawyer’s role is also to translate a risk into options. The SRA competence statement describes assessing the client’s circumstances, developing options and explaining their implications. A legal team that repeatedly presents every theoretical issue as a reason to stop will soon receive information too late to help. A more useful practice identifies the items that could change the deal, the uncertainties that can be accepted on stated terms and the execution points that need an owner. ",
+        {
+          "cite": "competence"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "There are costs to early legal involvement. It can slow a routine order if every change goes through a lengthy approval chain. Standard terms and established exceptions can give commercial teams room to act while routing significant deviations to the appropriate level. The question is where a relatively small intervention can avoid a disproportionately costly problem. Reviewing a novel distribution arrangement that will shape several years of revenue is different from renegotiating familiar language on a low-value renewal."
+    },
+    {
+      "type": "heading",
+      "text": "Preserve useful options"
+    },
+    {
+      "type": "paragraph",
+      "text": "Litigation remains necessary in some cases. A court or tribunal can enforce rights, deal with misconduct and resolve questions private parties could not settle. The value of early advice is that it preserves alternatives. A clear notice may give both sides time to correct a failure. A contract with a workable escalation procedure can keep operational staff talking while a legal dispute is being assessed. If proceedings become necessary, readable documents and a reliable record make it easier to establish what occurred."
+    },
+    {
+      "type": "heading",
+      "text": "Keep room to make the second decision"
+    },
+    {
+      "type": "paragraph",
+      "text": "A company may enter a supply agreement while demand is uncertain. A three-year minimum purchase can improve the unit price and leave the buyer exposed if the service fails or demand falls. A short pilot with tested exit rights may cost more at first and leave the buyer with a practicable alternative. Legal advice is relevant before the commercial team fixes the term because the cost of changing course is part of the price."
+    },
+    {
+      "type": "paragraph",
+      "text": "An early review could create a one-page record showing the service being bought, the condition on which renewal depends and who checks it. Include which records the company must be able to export and how long the supplier must help during handover. A termination clause offers limited practical protection if the organisation cannot operate while moving its data and people. Conversely, an intricate set of rights adds little if the firm has no realistic second provider and no plan for temporary service."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Documentation can also make delegation safer. A director may need technical assessment from another team and still be responsible for the decision within the applicable statutory framework. Preserving the basis on which the board proceeded makes it easier to revisit if assumptions change. Section 174 in the Companies Act concerns reasonable care, skill and diligence in its statutory context. The example of a procurement record is a proposed practical aid, without suggesting a standard template establishes compliance. ",
+        {
+          "cite": "directors-care"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A business can recognise good preventive work by looking at what it knows about its own commitments. Someone should be able to locate the operative agreement, state the important deadlines and identify who decides what to do when delivery fails. If those answers require a dispute to be opened first, the legal work has arrived late."
+    }
+  ],
+  "references": [
+    {
+      "id": "directors",
+      "author": "UK Parliament",
+      "title": "Companies Act 2006, section 172",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/172",
+      "date": "2006"
+    },
+    {
+      "id": "competence",
+      "author": "Solicitors Regulation Authority",
+      "title": "Statement of solicitor competence",
+      "url": "https://www.sra.org.uk/solicitors/resources/continuing-competence/cpd/competence-statement/"
+    },
+    {
+      "id": "directors-care",
+      "author": "UK Parliament",
+      "title": "Companies Act 2006, section 174",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/174",
+      "date": "2006"
+    }
+  ],
+  "related": [
+    "the-anatomy-of-a-corporate-acquisition",
+    "artificial-intelligence-and-the-future-of-corporate-law",
+    "should-corporate-lawyers-understand-technology"
+  ],
+  "published": "2026-12-07"
+}

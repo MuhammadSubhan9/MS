@@ -1,0 +1,141 @@
+{
+  "slug": "can-technology-solve-problems-it-helped-create",
+  "status": "published",
+  "title": "Can Technology Solve Problems It Helped Create?",
+  "description": "Electronic waste and energy efficiency show why a technical improvement needs a baseline, a defined operating boundary and someone responsible for the result.",
+  "category": "Society & Innovation",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Technology can solve problems it helped create. It often does so by making a different decision possible, such as repairing a device economically or identifying energy use a building manager could never see. The harder question is whether that decision becomes ordinary practice. A new tool can improve a particular task while total waste, consumption or exposure grows somewhere else in the system."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Electronics provide a measurable example. The Global E-waste Monitor 2024 reported 62 million tonnes of electronic waste generated worldwide in 2022, of which 22.3% was documented as formally collected and recycled. The word documented matters. The balance is a gap in formal collection and recycling records. It does not, by itself, identify the same disposal pathway for every device outside those records. ",
+        {
+          "cite": "ewaste-primary"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Follow the product after the upgrade"
+    },
+    {
+      "type": "paragraph",
+      "text": "A phone with a replaceable part offers an engineering solution to a common failure. That solution only works at scale if owners can find the part, pay for the repair and keep using a secure device afterwards. Software support, published repair information and accessible service all affect the decision. A recycling process addresses a later stage. It can recover materials where equipment is collected and handled appropriately, but it has little opportunity to act on equipment left in storage or routed outside the collection system."
+    },
+    {
+      "type": "paragraph",
+      "text": "The useful starting point is to give someone responsibility for the handover. A business replacing staff laptops can record how many devices were retained in use, sold for reuse, repaired or transferred to a verified recycler. Its evidence should distinguish a receipt for collection from documentation about what happened next. Buying an apparently more efficient model is a separate action. It does not establish that disposal improved or that the additional manufacture was justified."
+    },
+    {
+      "type": "heading",
+      "text": "Judge efficiency at the scale of the decision"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The International Energy Agency’s Energy Efficiency 2024 treats efficiency at multiple levels, including policy and sector performance. The measurement question resembles the electronics example. A better appliance can use less energy per cycle while total consumption changes because the appliance is used more frequently. A building control upgrade can lower use per occupied hour while total hours of operation rise. Both outcomes may be reasonable if the additional service is valuable. They answer different questions about energy. ",
+        {
+          "cite": "iea"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A facilities team can keep two measures side by side. Record energy per occupied hour and total energy over a defined period. Note weather and changes in occupancy before attributing a difference to the new system. If the upgrade involves new equipment, a wider investment comparison can consider its replacement interval, maintenance and where practical its embodied impacts. The boundary should be stated before the result is announced. A boundary defined afterwards can tell a very tidy story about a selective part of the change."
+    },
+    {
+      "type": "heading",
+      "text": "Avoid giving verification to the same mechanism that creates the risk"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Some technologies have immediate feedback. A broken seal can be inspected. Others make mistakes that are only apparent to an affected customer, colleague or downstream system. For an organisation adding generative AI to check material produced with generative AI, the fact that the second system agrees is weak evidence by itself. The NIST generative AI risk profile discusses risks such as confabulation and the importance of processes for measuring and managing them. The organisation still needs a trusted sample, independent evidence and an owner with authority to halt the process. ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A small trial might preserve the earlier manual procedure for a sample, document where it disagrees with the new method and have a reviewer adjudicate consequential differences against an original record. That is more work than accepting the output of either process. It is the work that establishes whether the shift is resolving errors or changing which errors are visible."
+    },
+    {
+      "type": "heading",
+      "text": "Compare the new process with the work already being done"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "An environmental or operating improvement needs a counterfactual. A company planning to replace every laptop with a lower-power model should estimate what would happen if it repaired equipment after failures and replaced it at its ordinary rate instead. The comparison depends on device age, remaining useful life, energy use, repair access and the location of manufacturing and disposal. A measured reduction in electricity use may be real and still answer only part of the purchasing question. It becomes useful to the buyer when published alongside the timeframe and assumptions under which the purchase is being justified. ",
+        {
+          "cite": "ewaste-primary"
+        },
+        " ",
+        {
+          "cite": "iea"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A project team can make the comparison easier to inspect by reporting absolute outcomes and intensity together. For a hypothetical estate, meter readings can show whether electricity use fell, and occupancy logs can show whether the amount of building service changed. Measurements taken under comparable weather, or adjusted with an explained method, provide a better basis for attribution. A contractor might also check for displaced use. Work moved from one building to another changes the apparent result if the boundary covers only the first building. That is an accounting problem to investigate, not an argument against efficiency."
+    },
+    {
+      "type": "heading",
+      "text": "Design a route for evidence from users"
+    },
+    {
+      "type": "paragraph",
+      "text": "A device that cannot be repaired easily or an automatic decision that is difficult to challenge may appear to work from the operator's aggregate records. Users can reveal where the intended process stops functioning. Give them a clear place to report a failure and a way to tell whether someone investigated it. Then log recurring categories, such as parts being unavailable during warranty service or an automated response directing someone to a document that cannot be opened. Treat the report as a prompt to verify a pattern, with care for privacy and the risk of drawing a general conclusion from a small number of observations."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "After one revision, repeat a sample measurement and keep the previous process available long enough to determine whether the improvement lasts. Some measures will show a direct technical gain. Others will depend on purchasing terms, service responsibilities or willingness to change how customers are treated. The person deciding whether to scale the work needs to see both. A new tool earns wider use when its gain survives alongside the cost of maintaining it and the effort needed to verify that it is still working. ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "There is no useful general answer about whether a new tool will make up for an older one. There is a useful sequence of questions. What harm is being reduced? Which measure would detect whether it fell? Who checks for harm displaced elsewhere? Who is accountable after the pilot ends? Electronics, energy and generative systems have different mechanisms. In all three, a technical improvement becomes a credible solution once the outcome can be observed and someone can act when it falls short."
+    }
+  ],
+  "references": [
+    {
+      "id": "ewaste-primary",
+      "author": "United Nations Institute for Training and Research",
+      "title": "Global E-waste Monitor 2024: Electronic Waste Rising Five Times Faster than Documented E-waste Recycling",
+      "url": "https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling",
+      "date": "2024"
+    },
+    {
+      "id": "iea",
+      "author": "International Energy Agency",
+      "title": "Energy Efficiency 2024",
+      "url": "https://www.iea.org/reports/energy-efficiency-2024",
+      "date": "2024"
+    },
+    {
+      "id": "genai",
+      "author": "National Institute of Standards and Technology",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "url": "https://doi.org/10.6028/NIST.AI.600-1",
+      "date": "July 2024",
+      "doi": "10.6028/NIST.AI.600-1"
+    }
+  ],
+  "related": [
+    "the-anatomy-of-a-corporate-acquisition",
+    "the-hidden-infrastructure-behind-the-internet",
+    "can-artificial-intelligence-be-truly-independent"
+  ],
+  "published": "2026-12-07"
+}

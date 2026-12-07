@@ -1,0 +1,120 @@
+{
+  "slug": "building-a-personal-intelligence-system",
+  "status": "published",
+  "title": "Building a Personal Intelligence System",
+  "description": "A private research system earns its value by preserving evidence, showing uncertainty and making it easy to recover the original material.",
+  "category": "Technology",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "The hardest part of a personal research system is usually reconstructing why an answer was accepted. A note may contain a useful sentence with no record of the document it came from. A search assistant may return the same claim confidently on successive days without showing that both versions depend on one uncertain source. An effective system makes it possible to follow the argument back to the evidence, including when the original conclusion has to be revised."
+    },
+    {
+      "type": "paragraph",
+      "text": "Start with a specific task, such as keeping track of research for an article with several official sources. For each document, store the title, URL, issuer, version or date, access details that are useful and the relevant section. A note can then identify its own role. Is it an observation from the source, an inference using several sources or a question left open? Keeping that distinction visible makes later drafting faster because it removes ambiguity about which claims still need support."
+    },
+    {
+      "type": "heading",
+      "text": "Search and generation are separate operations"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A dependable workflow retrieves a small set of relevant documents and lets the reader inspect them. It may use a language model to summarise or compare the selected material. The source still needs to remain available at the point where the answer is used. NIST’s generative AI profile identifies confabulation and data privacy among its risk categories. In a personal system the implication is practical. Generate a finding only with a recoverable path to its source, and handle uncertain retrieval by showing a gap the user can investigate. ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Personal files create a separate decision about access. NIST’s Privacy Framework approaches privacy as an organisational risk to identify and manage. For an individual workspace, analogous questions are what has been imported, how long it is retained, who can read it and whether any processing sends it outside the workspace. A useful research system can start with approved documents and a limited task. Adding email, messages and other private material creates a new boundary that merits an explicit decision. ",
+        {
+          "cite": "nistprivacy"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Nor does every activity need an agent. Anthropic’s distinction between predefined workflows and agents is useful here. A recurring process that extracts titles and stores provenance often benefits from predictability. Open-ended research may justify a tool choosing what to look at next, provided the user can see what it used. The more consequential the conclusion, the more important it is to retain the original source and keep any action outside the research environment within a well-defined permission. ",
+        {
+          "cite": "agency"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Design the failure state"
+    },
+    {
+      "type": "paragraph",
+      "text": "Test with questions whose answers you already know, with contradictory documents and with cases where the evidence is missing. In addition to noting whether the response is correct, check the citation itself. Does it lead to the exact document? Is the cited claim true of the edition that was read? Does a second source provide independent corroboration, or is it reporting the same press release?"
+    },
+    {
+      "type": "heading",
+      "text": "Make correction possible after the answer is delivered"
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider an archive of decisions, meeting notes and public reference material. Its user asks why a deadline was moved. A system might retrieve a draft proposal and a later approval, then offer a plausible answer based on the first document. The difference can be resolved if the original records retain their dates, status and source link. A useful result shows those fields and allows the reader to open the relevant passage. Removing them to simplify the display makes the answer harder to correct."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Correction is also a question about what the service keeps. If a record is deleted or updated, the change must be reflected wherever that record was indexed or cached on terms the user can understand. Copies created for backup or an audit trail may have different purposes and retention arrangements. The NIST Privacy Framework provides a way to think about identifying and managing processing across the system. The design still needs explicit decisions about scope and authority. ",
+        {
+          "cite": "nistprivacy"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Begin with a task that can be checked"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A realistic trial could select ten questions the owner can answer from known records. Ask for the source and its date, then record unanswered questions, wrong records and time needed to verify the answer. Include a question whose correct answer is that the records are insufficient. For each mistaken result, decide whether search retrieved the wrong document or the synthesis misunderstood a relevant one. Remediation differs. Better filtering, a more precise review or a plain list of search results may each be the right answer. NIST’s generative AI profile gives a useful basis for separating measurement from the adoption decision. ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A well-designed private system gives a user more confidence about the boundaries of what is known. It also makes it easy to abandon a conclusion whose evidence has weakened. Those are quieter outcomes than a demonstration that answers every question. For sustained research, they are better reasons to keep using the tool."
+    }
+  ],
+  "references": [
+    {
+      "id": "genai",
+      "author": "National Institute of Standards and Technology",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "url": "https://doi.org/10.6028/NIST.AI.600-1",
+      "date": "July 2024",
+      "doi": "10.6028/NIST.AI.600-1"
+    },
+    {
+      "id": "nistprivacy",
+      "author": "National Institute of Standards and Technology",
+      "title": "Privacy Framework",
+      "url": "https://www.nist.gov/privacy-framework/privacy-framework"
+    },
+    {
+      "id": "agency",
+      "author": "Anthropic",
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "date": "December 2024"
+    }
+  ],
+  "related": [
+    "beyond-chatbots-the-rise-of-personal-ai-agents",
+    "the-price-of-convenience-in-the-digital-age",
+    "can-artificial-intelligence-be-truly-independent"
+  ],
+  "published": "2026-12-07"
+}

@@ -1,0 +1,164 @@
+{
+  "slug": "artificial-intelligence-and-the-future-of-corporate-law",
+  "status": "published",
+  "title": "Artificial Intelligence and the Future of Corporate Law",
+  "description": "AI can make corporate legal work faster. The lasting advantage will come from keeping evidence, review and responsibility visible in the workflow.",
+  "category": "Law & Business",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Suppose a buyer asks its legal team whether a target company’s twenty most valuable customers can terminate their contracts after a change of control. A language model can produce a neatly formatted answer from a data room. It can also miss an amendment, treat an unsigned draft as operative or report a consent provision without explaining who may waive it. Those errors are difficult to spot in a tidy spreadsheet. The document looks finished at exactly the point where a reviewer needs to see how it was assembled."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is why the most consequential question about AI in corporate law is how the work can be checked. Tools can improve the speed of extraction, comparison and drafting. Firms that use them well will build a way to preserve the evidential trail and allocate responsibility when the result matters to a client."
+    },
+    {
+      "type": "heading",
+      "text": "The first pass can change"
+    },
+    {
+      "type": "paragraph",
+      "text": "Corporate practices handle many documents whose structures are sufficiently predictable for useful automation. A tool might identify contract dates, locate a data-protection schedule or highlight variations across a suite of agreements. An automated first pass can also help triage a data room. Where a team previously sampled a subset, it may be able to review a larger population if the checking arrangements remain proportionate to the transaction."
+    },
+    {
+      "type": "paragraph",
+      "text": "Each of those uses has a different evidential standard. Extracting a clause is relatively easy to check against the signed document. Explaining its legal effect requires the correct agreement, any amendments, the governing law and the facts that would make it operative. Advising the buyer whether to proceed adds the client’s commercial objectives and tolerance for uncertainty. Automating the first step can buy time for the remaining ones. Presenting the first step as the finished advice removes exactly the work that justifies confidence."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The Law Society’s guidance on generative AI asks lawyers to assess the tool, the security and use of data, and the accuracy of output. The SRA’s conduct rules already impose duties around competence, supervision and protection of client confidentiality. Those requirements matter during procurement as well as during document review. A firm considering a product needs to understand which files can be fed into it, where the data goes, whether the vendor can retain it and who can recover the record if the output is disputed. ",
+        {
+          "cite": "law-society"
+        },
+        {
+          "cite": "sra-code"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Learn from the court without mistaking it for the transaction"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "In 2025 the Divisional Court considered the use of false authorities in Ayinde and Al-Haroun. The judgment discussed the professional responsibility to verify AI-assisted legal research against authoritative sources before relying on it in work. The cases concerned litigation and the treatment of legal authorities before a court. Their useful lesson for transactions is narrower than a prediction that judges will supervise every drafting system. Anyone responsible for an output needs an effective way to check the source that is claimed to support it. ",
+        {
+          "cite": "ayinde"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A study by Magesh and colleagues reported hallucinations in the commercial legal research systems it evaluated, including products with retrieval. Its results depend on the versions, questions and definitions used. They do not measure current products as a group or establish the error rate of an acquisition workflow. The evidence still challenges the assumption that a link next to a claim proves the claim was derived correctly. A retrieval system can find a genuine document and attach it to an unsupported proposition. ",
+        {
+          "cite": "law-benchmark"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "For a transaction team, a useful record might pair each important extracted conclusion with the specific document and provision it relies on. Where the model found competing versions, show the difference and let a reviewer determine which one is operative. Empty or inconclusive answers should have a distinct status. An automated system that assigns confidence without showing the underlying uncertainty can make a report faster to deliver and slower to validate."
+    },
+    {
+      "type": "heading",
+      "text": "Decide what deserves a second reading"
+    },
+    {
+      "type": "paragraph",
+      "text": "A practical control regime will distinguish uses by consequence. A drafting tool that formats a letter from approved copy may need a routine document check. An analysis that changes the purchase price, creates a condition to closing or affects a regulator’s filing warrants stronger verification and a named reviewer. The level of review should also depend on the quality of the materials. A clean set of signed agreements and a data room with missing schedules create different error opportunities even when the same model is used."
+    },
+    {
+      "type": "paragraph",
+      "text": "This affects the work junior lawyers learn. They may spend less time turning documents into tables, but they still need experience with the source materials and with identifying what a tool omitted. Otherwise a firm can improve throughput while weakening the capacity to deal with difficult files. A useful training exercise would have a reviewer check both accurate and inaccurate outputs against the same documents, explain which distinctions mattered and state when evidence was insufficient to advise."
+    },
+    {
+      "type": "paragraph",
+      "text": "Clients may reasonably expect efficiencies to affect fees. There is also a risk that the cost of verification offsets savings in generating material. Pricing should distinguish routine processing from the time required to test conclusions and judge their implications for a deal. The useful evidence would be total review time, the severity of errors discovered and how quickly the team could reconstruct a decision when challenged."
+    },
+    {
+      "type": "heading",
+      "text": "Build a verification record a colleague can use"
+    },
+    {
+      "type": "paragraph",
+      "text": "Imagine a lawyer using a model to summarise a supplier agreement during diligence. A good review would retain the agreement version, page numbers, the language being interpreted and the reason the finding matters to the deal. If the system reports a change-of-control consent, the reviewer should locate the original provision, check definitions and exceptions and look for an amendment that displaces it. A linked excerpt gives a colleague a chance to check the conclusion. A fluent summary alone gives that colleague nothing to rely on when there is a dispute over the underlying document."
+    },
+    {
+      "type": "paragraph",
+      "text": "It is worth recording the consequence of the finding separately from the interpretation. A clause may require notice without giving the supplier a power to terminate. Both obligations can matter, but their consequences for closing and integration differ. The evidence record should distinguish the legal question still to be answered from the fact that a clause exists. It should also specify whether the proposed response assumes that the seller will act before completion or the buyer will act afterwards."
+    },
+    {
+      "type": "heading",
+      "text": "Keep errors in the economic comparison"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A firm trying an approved tool could sample findings before and after introducing it. Hours to prepare a diligence schedule are one measure. Time taken by another lawyer to verify it, the number of consequential findings missed by either method and the proportion of claims that can be traced to an original provision also matter. A result that cuts drafting time but makes verification harder may simply shift work to a reviewer who has less time. Benchmarks of legal research systems and judicial decisions about citations show why unverifiable output deserves attention. They cannot substitute for measuring the firm's own supervised workflow. ",
+        {
+          "cite": "law-benchmark"
+        },
+        " ",
+        {
+          "cite": "ayinde"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Consequence should drive review depth. A stylistic rewrite of an approved internal note and an answer affecting a client's filing date have different error costs. Where an intended use involves client information or decisions, the firm also needs to examine its permission to share information, the chosen system's handling of it and the ability to investigate a problem after the fact. The relevant professional duties remain with the people carrying out the work. ",
+        {
+          "cite": "law-society"
+        },
+        " ",
+        {
+          "cite": "sra-code"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The profession is likely to gain from software that makes information easier to inspect. An attractive answer whose sources cannot be recovered offers little advantage when a contract is disputed later. The durable benefit will be work that is faster to produce and easier for the next person to verify."
+    }
+  ],
+  "references": [
+    {
+      "id": "law-society",
+      "author": "The Law Society of England and Wales",
+      "title": "Generative AI – the essentials",
+      "url": "https://www.lawsociety.org.uk/topics/ai-and-lawtech/generative-ai-the-essentials"
+    },
+    {
+      "id": "sra-code",
+      "author": "Solicitors Regulation Authority",
+      "title": "Code of Conduct for Solicitors, RELs, RFLs and RSLs",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/"
+    },
+    {
+      "id": "ayinde",
+      "author": "High Court of Justice, Divisional Court",
+      "title": "Ayinde v Haringey and Al-Haroun v Qatar National Bank [2025] EWHC 1383 (Admin)",
+      "url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+      "date": "2025-06-06"
+    },
+    {
+      "id": "law-benchmark",
+      "author": "Varun Magesh and colleagues",
+      "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (preprint)",
+      "url": "https://arxiv.org/abs/2405.20362",
+      "date": "2024-05-30"
+    }
+  ],
+  "related": [
+    "should-corporate-lawyers-understand-technology",
+    "why-businesses-need-lawyers-before-they-need-litigation",
+    "beyond-chatbots-the-rise-of-personal-ai-agents"
+  ],
+  "published": "2026-12-07"
+}

@@ -1,0 +1,178 @@
+{
+  "slug": "why-i-built-my-own-digital-portfolio",
+  "status": "published",
+  "title": "Why I Built My Own Digital Portfolio",
+  "description": "A student’s portfolio is useful when a reader can trace a claim to an example, find the source and understand how the record has changed.",
+  "category": "Personal Perspectives",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A portfolio can make work easier to find. It can also make routine activity sound more substantial than it was. The difference often comes down to what a reader can check. A short account of a school event, with a description of the tasks performed, gives the reader something specific. A page of qualities and ambitions asks the reader to supply evidence that the page should have provided."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "I built this portfolio to bring together my education, experiences outside school and writing. The ",
+        {
+          "text": "About page",
+          "url": "/about/"
+        },
+        " describes my studies and interests. The ",
+        {
+          "text": "Experiences index",
+          "url": "/work/"
+        },
+        " makes the event reports, volunteering and independent courses easier to find. Fiction has its own page because a project still being written makes a different claim from a completed course or an experience I can describe. ",
+        {
+          "cite": "about"
+        },
+        {
+          "cite": "work"
+        },
+        {
+          "cite": "writing"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "A claim should lead somewhere"
+    },
+    {
+      "type": "paragraph",
+      "text": "An event report is more useful if it distinguishes attendance from the conclusions drawn afterwards. A source can confirm what an event covered. It cannot support an observation about a particular session unless it documents that session. The participant’s account has a different role again. It can explain what the person noticed and which questions the experience raised, without suggesting they had a role in delivering the event."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "This distinction affects the design. If the visitor lands on an index, they should be able to follow a descriptive title to the actual account. Reading more should uncover evidence or detail that the summary could not carry. A statement about my interest in technology, for example, can lead to an account of the ",
+        {
+          "text": "UNESCO forum on AI ethics",
+          "url": "/work/unesco-ai-forum/"
+        },
+        " and the questions I took away. The example is evidence of what I have explored. Its limits are part of what make it useful. ",
+        {
+          "cite": "unesco"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A portfolio also needs to work for people with less context than its owner. The person who follows a link from a message may see one page in isolation. Clear headings, links that describe where they go and a layout that can be navigated with a keyboard make that isolated page usable. The W3C’s accessibility guidance provides a precise vocabulary for checking practical details such as whether focus is visible, headings are descriptive and small screens can display content without forcing the whole page to scroll horizontally. Those are design requirements a visitor can experience directly. ",
+        {
+          "cite": "wcag"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Editing includes deciding what to take out"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A site needs revision as the work develops. A route that made sense when several reports sat on different pages may become redundant when material is consolidated. A retired reflection may have no equivalent. In those cases, redirecting every old URL to the home page would hide what happened. Redirecting to the relevant replacement preserves a specific link when its subject survived. A real missing-page response is more honest where the material was removed. This matches Google’s guidance on mapping pages during a site move. ",
+        {
+          "cite": "migration"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The public record should also remain usable when its interface changes. A contact link, source reference or individual experience URL may have been sent in an email and opened weeks later. These links create obligations beyond the design of the latest homepage. It matters whether the reader reaches the document they expected, whether its address is stable and whether the link explains the change if the content moved."
+    },
+    {
+      "type": "paragraph",
+      "text": "The same principle applies to authorship. I set the purpose of the portfolio and made editorial choices about what to include and how to present it. Website implementation involved assistance, so I would not use the site to imply that I wrote every line of code unaided. The work I can discuss directly includes the decisions about content, organisation and review. Those choices are more informative to a visitor than an inflated claim of individual technical authorship."
+    },
+    {
+      "type": "heading",
+      "text": "Space for ongoing work"
+    },
+    {
+      "type": "paragraph",
+      "text": "A portfolio should be allowed to have an incomplete sense of direction. I am still studying and some interests may develop in ways I cannot anticipate. Separating published work from drafts gives me room to revise an argument, check a source or withdraw an idea before it becomes part of a public record. An unfinished piece can still matter to its author while remaining unsuitable for an audience."
+    },
+    {
+      "type": "heading",
+      "text": "Test the route a reader is likely to take"
+    },
+    {
+      "type": "paragraph",
+      "text": "A portfolio can be reviewed by asking someone to find one thing without telling them which navigation label leads to it. Give them the name of an experience or a piece of writing, watch the first choice, and note whether they have enough information to proceed. If the reader reverses direction twice, an elaborate page transition cannot rescue the underlying problem. An easier test asks whether the page still works when an interested reader comes directly to it through search and has never seen the homepage."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Navigation also has to make sense under conditions that a visual review can miss. Use the keyboard to move from the navigation into the main content. Check that focus stays visible and the link order follows the information on the page. Read the headings by themselves. They should describe the page even if the visitor never sees the typography or photography. The Web Content Accessibility Guidelines give useful criteria for these checks. A single successful pass is evidence about the pages and conditions tested. It does not establish that everyone can use every part of the site. ",
+        {
+          "cite": "wcag"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The same principle applies when a public link outlives the heading that first described it. If a page is moved, the old link should lead to a useful replacement. If the relevant material has been removed, a genuine missing-page response lets the visitor form the right expectation. Repeatedly directing visitors to a homepage creates work for somebody who already knew what they wanted to read. Google's guidance on site moves describes the need to prepare a mapping and redirect users to appropriate destinations. The editorial counterpart is to name content coherently enough that the mapping makes sense a year later. ",
+        {
+          "cite": "migration"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This offers a way to distinguish a website from a collection of testimonials about its owner. A reader who reaches something they were promised can form a judgment from the work. The site serves that reader better when links, headings and publication decisions make the evidence easy to find."
+    },
+    {
+      "type": "paragraph",
+      "text": "The most useful page in this site may be the one that helps a reader reach something specific with the least friction. That is a measured ambition for a personal portfolio. It means the design, navigation and writing serve the same purpose. When I have something further to show, the structure can carry it. When a claim has no support, the structure gives me a reason to leave it out."
+    }
+  ],
+  "references": [
+    {
+      "id": "about",
+      "author": "Muhammad Subhan",
+      "title": "About",
+      "url": "https://msubhan.me/about/"
+    },
+    {
+      "id": "work",
+      "author": "Muhammad Subhan",
+      "title": "Experiences",
+      "url": "https://msubhan.me/work/"
+    },
+    {
+      "id": "writing",
+      "author": "Muhammad Subhan",
+      "title": "The Eleventh Rehearsal",
+      "url": "https://msubhan.me/writing/"
+    },
+    {
+      "id": "unesco",
+      "author": "Muhammad Subhan",
+      "title": "UNESCO Global Forum on the Ethics of AI",
+      "url": "https://msubhan.me/work/unesco-ai-forum/"
+    },
+    {
+      "id": "wcag",
+      "author": "World Wide Web Consortium",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "date": "2024-12-12"
+    },
+    {
+      "id": "migration",
+      "author": "Google Search Central",
+      "title": "Site Moves and Migrations",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes"
+    }
+  ],
+  "related": [
+    "why-im-pursuing-corporate-law-as-a-stem-student",
+    "the-value-of-intellectual-curiosity",
+    "what-industry-conferences-teach-beyond-the-classroom"
+  ],
+  "published": "2026-12-07"
+}

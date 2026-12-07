@@ -1,0 +1,98 @@
+{
+  "slug": "choosing-a-career-before-knowing-the-world",
+  "status": "published",
+  "title": "Choosing a Career Before Knowing the World",
+  "description": "Choosing a career early is useful when it directs exploration and leaves room to revise the decision as the evidence improves.",
+  "category": "Personal Perspectives",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A teenager considering a profession can learn the entry requirements long before they can see what most people in the profession do all week. A job title is visible from outside. The distribution of work among reading, drafting, meetings, judgement and administration is harder to see. This creates a problem. Important educational choices often have to be made while the experience needed to assess them is still limited."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The OECD’s report on teenage career preparation discusses career uncertainty and uneven access to activities that allow young people to explore work. That matters because uncertainty has several possible causes. It can arise from insufficient information, from having genuinely different interests or from a clear goal for which no realistic route is apparent. A career exercise that asks everyone to write down one future job treats those situations as though they require the same answer. ",
+        {
+          "cite": "careers"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "What a choice is supposed to do"
+    },
+    {
+      "type": "paragraph",
+      "text": "An early preference can be valuable if it changes the quality of exploration. A student interested in corporate law can try reading a company announcement carefully, reconstructing a simple negotiation problem or comparing summaries of the same case. These exercises cannot reproduce client work. They can reveal whether the student finds the tasks interesting when the title is removed and the underlying reasoning takes time."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The next question is about routes. In England and Wales the Solicitors Regulation Authority recognises a degree in any subject or an equivalent qualification as one part of its admission requirements. That is an example of why an early decision about an academic subject and a later decision about a profession need to be considered separately. It does not settle admissions rules, costs, eligibility or the route in another country. A detailed decision map can have room for several plausible next steps without implying that all lead to the same place. ",
+        {
+          "cite": "sra"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful preference should also identify what could change it. A student may discover that the work they imagined is concentrated in a small department, is difficult to enter in their location or includes activities they would prefer to spend less time doing. Those findings should alter the next stage of exploration. Treating them as failures would make the initial choice harder to revise precisely when new evidence becomes useful."
+    },
+    {
+      "type": "heading",
+      "text": "Reduce the cost of finding out"
+    },
+    {
+      "type": "paragraph",
+      "text": "A public lecture, a well-chosen course and an account of how someone actually spends their time provide different kinds of information. The lecture can set the intellectual context. The course gives the student a task to do. A practitioner can explain how the apparently interesting part of the work fits alongside obligations the visitor does not see. None settles the choice on its own. Together they can reduce the likelihood that a decision rests on one favourable encounter."
+    },
+    {
+      "type": "paragraph",
+      "text": "Students do not have equal access to those opportunities. A plan that depends on an unpaid placement abroad or on personal introductions may be unsuitable even for someone with a serious interest. Public sources and small independent projects can help, although they leave some questions about workplaces unresolved. A responsible account of career preparation recognises that the advice a person can act on depends partly on their circumstances."
+    },
+    {
+      "type": "paragraph",
+      "text": "Early commitment also has benefits. Preparation takes time, and a student who refuses to favour any direction may miss the chance to develop relevant knowledge. The stronger approach is to make a directional commitment that can be tested. Choose the next activity because it would teach something about the work. Keep enough breadth in the decision to recognise a better option if one emerges."
+    },
+    {
+      "type": "heading",
+      "text": "Compare the task that repeats"
+    },
+    {
+      "type": "paragraph",
+      "text": "Informational conversations are more revealing when they include the same question. Ask two people working in a field to describe a routine task that takes longer than a newcomer expects, then ask how a beginner would know whether they did it well. A solicitor, engineer or researcher may name stimulating work and describe weeks of checking inputs before reaching it. The difference between those accounts tells you something useful about the daily work. It also helps separate an appealing outcome from tolerance for the process that produces it."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cost and timing deserve their own review. A choice between courses can depend on prerequisites, financial support and opportunities to change direction. Some requirements must be met early to leave a route open. Others can be explored after enrolment. Record the relevant decision dates and distinguish information that can be verified now from experience that only comes with trying a task. A later application should reflect a better question, even if the initial preference survives."
+    },
+    {
+      "type": "paragraph",
+      "text": "The advantage of choosing early is the opportunity to ask better questions over a longer period. The cost of choosing too early is the tendency to discount answers that conflict with the plan. A career direction is working when it improves the student’s access to relevant evidence. It becomes less helpful when the student has to protect the plan from what they learn."
+    }
+  ],
+  "references": [
+    {
+      "id": "careers",
+      "author": "OECD",
+      "title": "The State of Global Teenage Career Preparation",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/05/the-state-of-global-teenage-career-preparation_d07f17f8/d5f8e3f2-en.pdf",
+      "date": "2025",
+      "doi": "10.1787/d5f8e3f2-en"
+    },
+    {
+      "id": "sra",
+      "author": "Solicitors Regulation Authority",
+      "title": "SQE questions and answers",
+      "url": "https://www.sra.org.uk/become-solicitor/sqe/qa"
+    }
+  ],
+  "related": [
+    "why-im-pursuing-corporate-law-as-a-stem-student",
+    "the-value-of-intellectual-curiosity",
+    "education-beyond-examination-results"
+  ],
+  "published": "2026-12-07"
+}

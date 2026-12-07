@@ -1,0 +1,158 @@
+{
+  "slug": "beyond-chatbots-the-rise-of-personal-ai-agents",
+  "status": "published",
+  "title": "Beyond Chatbots: The Rise of Personal AI Agents",
+  "description": "Personal AI agents can act across several services. The useful test is whether the person can inspect, limit and revoke the authority they delegate.",
+  "category": "Technology",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A flight search can be corrected with a second search. A non-refundable booking leaves a record, a charge and a limited set of remedies. An assistant that crosses the boundary between these tasks needs more than a convincing conversation. It needs an accountable relationship between what the user authorised, what the software tried to do and what an outside service actually accepted."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is the distinction that matters for personal AI agents. A model can summarise a set of travel options. A system with access to calendars, forms or payment services can attempt to change the world represented by those options. Calling the second system an agent says something about how it can act. It says little about whether a particular action should be permitted."
+    },
+    {
+      "type": "heading",
+      "text": "A workflow may be the better product"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Anthropic’s engineering guide distinguishes workflows with predefined paths from agents whose model chooses how to use tools as a task unfolds. Predefined steps can cover much of the work in an inbox, a diary or a research folder. A system can find an appointment, identify a conflict and prepare alternatives with very limited discretion. A broader agent has an advantage when the desired route is uncertain, such as when gathering information across several providers and adapting to missing responses. Every additional branch, however, gives the system another way to misinterpret or compound an earlier decision. ",
+        {
+          "cite": "agency"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Commercial discussions of agents can obscure this trade-off by making autonomy look like a feature that is always worth increasing. A travel assistant that gathers options without buying anything already saves time. An assistant that can buy within explicit terms might save more for someone who books the same trip every week. For a family itinerary with changing baggage needs, different travellers and restrictive fare conditions, software can do substantial preparatory work while leaving the final transaction to the person who bears the consequences. The useful degree of discretion varies with the information and the cost of reversing an error."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A second distinction is between reliability within an interface and reliability across a task. WebArena’s researchers evaluated agents in realistic, controlled websites. Their best GPT-4-based agent completed 14.41% of tasks, against 78.24% for human participants in that evaluation. Those are results from an early benchmark. They describe those systems and tasks at the time rather than the performance of current products. Their continuing relevance is methodological. An attractive answer in a chat window is a weak substitute for observing whether a sequence of actions reached the intended outcome. ",
+        {
+          "cite": "webarena"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "An instruction is different from a permission"
+    },
+    {
+      "type": "paragraph",
+      "text": "“Find me the best flight” can express a goal without authorising a payment. An effective product has to represent that difference precisely enough for the service taking the payment to enforce it. For a task with financial consequences, the authorisation should capture the relevant amount, date, recipient and any qualifying condition. A specific confirmation gives the user something inspectable. “Continue?” asks for consent to a step without explaining which consequences the software is about to create."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The same rule applies to data. An assistant asked to examine one appointment should have access to the smallest information set that reasonably supports the task. Access to a calendar need not imply access to email, a location history or the right to invite additional participants. Permissions should remain intelligible when an agent connects to several providers, including after the user decides to revoke access. NIST’s generative AI profile treats confabulation, privacy and the integration of components as distinct issues. They do not disappear when the software is wrapped in a familiar personal interface. ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The user should also be able to tell whether an action succeeded. A draft message, a message sent to a service and a message acknowledged by its destination occupy different states. If a provider times out after receiving a request, submitting the same request again may produce a duplicate. A trustworthy interface needs a receipt or an explicit unresolved state that a person can inspect. Confidence in natural-language output cannot substitute for evidence of what took place."
+    },
+    {
+      "type": "heading",
+      "text": "Keep the handover visible"
+    },
+    {
+      "type": "paragraph",
+      "text": "Personal agents have a credible use wherever goals are repetitive and verification would otherwise consume disproportionate time. Their adoption will depend on whether the important decisions remain visible when something unusual happens. A household could tolerate an agent using a standard preference for everyday reminders. An unfamiliar payment destination, a material change in cost or a clash between accounts should interrupt that routine and make the decision visible again."
+    },
+    {
+      "type": "heading",
+      "text": "Establish what an agent was authorised to do"
+    },
+    {
+      "type": "paragraph",
+      "text": "A product comparison should start with an action that creates a commitment. Take a travel assistant asked to compare refundable fares and hold the cheapest option inside a stated budget. Comparing prices is one task. Placing a hold uses an account, may reserve scarce inventory and can create a future obligation. Buying a ticket needs another kind of permission. A single label such as travel planning gives the user little help in distinguishing those effects."
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful activity record would retain the stated budget, the fare and refund conditions shown when the hold was authorised, the account used and the result returned by the booking service. If the price changes between the recommendation and the attempted payment, the assistant should return to the user with the change. If the booking service becomes unavailable after a payment attempt, the safest next step is to check whether the booking exists before trying again. The danger is a duplicated commitment, including when the assistant never saw the first confirmation."
+    },
+    {
+      "type": "heading",
+      "text": "Measure the work that remains with the user"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "An agent could save fifteen minutes of research and create twenty minutes of checking. A team evaluating one should record time to a verified outcome, time spent restoring or correcting failures and the number of steps where a person must intervene. Give the same task to a person following the existing procedure. A trial can then reveal whether apparent gains come from doing less verification or from doing the same job more efficiently. Tests involving web interaction such as WebArena are useful for isolating certain capabilities under a common setup. Local evaluation has to cover commitments, recovery and the circumstances under which a person can recognise an error. ",
+        {
+          "cite": "webarena"
+        },
+        " ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This matters especially across repeat tasks. An assistant that reliably prepares a draft reimbursement claim without transmitting it could be useful before it is permitted to submit a claim. The draft stage supplies examples of required corrections and events whose consequences would be hard to undo. Increasing authority should follow evidence from that use, including when the assistant stops for help and how it reacts when the source system returns inconsistent information. An impressive first attempt is a poor basis for granting permanent authority."
+    },
+    {
+      "type": "heading",
+      "text": "Limit the information carried into the task"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Authorisation is more informative when it says what records a service may read as well as what actions it may take. A person asking to reconcile a trip might permit access to the matching invoice and airline receipt, while expecting unrelated messages and documents to stay outside the session. A product team can test that expectation by examining the record the system creates when it finds two plausible trips, both containing some of the same details. Does it ask which one the user meant, and can the person see which evidence supports the proposed answer? Record the information actually needed to reach a result and how long a copy is retained. A trial that measures completed tasks without observing what data was used misses an important cost of delegation. ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "I encountered a related issue in the ",
+        {
+          "text": "Money20/20 reflection",
+          "url": "/work/money2020-middle-east/"
+        },
+        " on how a company can verify that software has permission to make a purchase. On the personal side, the practical version is simpler. The user ought to be able to see the difference between the thing they asked for, the scope of access they granted and the outcome that occurred. When those distinctions appear in the product, an assistant can earn more authority through reliable use over time."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "agency",
+      "author": "Anthropic",
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "date": "December 2024"
+    },
+    {
+      "id": "webarena",
+      "author": "Shuyan Zhou and colleagues",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "url": "https://arxiv.org/abs/2307.13854",
+      "date": "2024-04-16"
+    },
+    {
+      "id": "genai",
+      "author": "National Institute of Standards and Technology",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "url": "https://doi.org/10.6028/NIST.AI.600-1",
+      "date": "July 2024",
+      "doi": "10.6028/NIST.AI.600-1"
+    }
+  ],
+  "related": [
+    "can-artificial-intelligence-be-truly-independent"
+  ],
+  "published": "2026-12-07"
+}

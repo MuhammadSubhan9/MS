@@ -1,0 +1,117 @@
+{
+  "slug": "the-future-of-personal-computing",
+  "status": "published",
+  "title": "The Future of Personal Computing",
+  "description": "The next shift in personal computing may be less about a single device than about which tasks can move safely between local software and remote services.",
+  "category": "Technology",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A computer’s relationship with its owner changes when work moves between devices and services without a visible handover. A person may start a document offline, ask for help from a model running on the device and later send material to a remote service for a stronger result. It matters when those actions look equally seamless. They may have different implications for privacy, reliability and control."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Apple’s 2025 technical report describes both on-device and server foundation models and a framework for developers using the local model. It is evidence of one vendor’s published architecture, not a prediction that computers will converge on its design. The architecture is useful because it illustrates a distinction that more products will have to make explicit. Tasks can be given to different components based on access, latency, compute limits and where the relevant data can be processed. ",
+        {
+          "cite": "apple"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "An interface that explains the handover"
+    },
+    {
+      "type": "paragraph",
+      "text": "Running a task on the device may make it available without a network and reduce some transfers to a third party. It does not guarantee privacy. Device permissions, backups and other components can still affect access to the result. Conversely, remote services can support computationally demanding work and keep people on different devices in sync. They bring questions about connectivity, control, retention and changes to the service."
+    },
+    {
+      "type": "paragraph",
+      "text": "The useful design would make those distinctions visible at the time they affect the user. A person should know when a document or part of it will leave a device. A conversational interface can be convenient for exploring a file. Ordinary searches, menus and local controls remain useful when the user already knows what they need and wants the action to be predictable. There is little advantage in hiding a well-understood action behind a system whose interpretation needs to be checked."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The NIST Privacy Framework provides a structured way to think about the processing of information and the effects on individuals. W3C accessibility guidance asks whether content and controls are usable with different interaction methods. Together, these sources suggest a practical standard for new interfaces. Access decisions should be understandable, and important work should remain possible if a voice prompt, visual component or remote connection is unavailable. ",
+        {
+          "cite": "nistprivacy"
+        },
+        {
+          "cite": "wcag"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Device choice is also an ownership question"
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful computer should retain value when a service changes its terms or when the user replaces a component. Exportable files, usable offline functions and intelligible permission controls all make that easier. The productivity gain from close integration has to be weighed against the cost of leaving it when a subscription ends, an account is suspended or a feature no longer exists."
+    },
+    {
+      "type": "heading",
+      "text": "A device inherits more than a set of files"
+    },
+    {
+      "type": "paragraph",
+      "text": "A person moving from one computer to another may want to preserve projects, settings and the ability to use their preferred accessibility tools. A well-synchronised device can make this easy within one ecosystem. Portability is tested when the replacement comes from elsewhere and the user needs to know which parts of their work can travel. A file export preserves the obvious artefact; it may leave behind editing history, shortcuts or a format another program cannot open. Access to files and the ability to continue work are different outcomes."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A review of a new computing interface can set three practical tasks. Bring an existing job into the system, complete it without the default input method and leave with something another person can use. The first tests integration, the second shows how much control the interface exposes and the third identifies dependence on the vendor. A product announcement can establish which capabilities a manufacturer claims to offer. It supplies limited independent evidence about how well they work with a specific outside application or accessibility tool. ",
+        {
+          "cite": "apple"
+        },
+        " ",
+        {
+          "cite": "wcag"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Local processing raises a separate question. Keeping a task on a device can reduce the need to transfer material, depending on the system. It can also constrain what can be done on less capable hardware. A hybrid product should present the handover clearly enough that the user can anticipate when a request is being sent elsewhere and make a meaningful choice where the design permits it. That operational explanation is more informative than a general statement about privacy. ",
+        {
+          "cite": "nistprivacy"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Personal computing is likely to combine more local and remote capabilities. That forecast leaves open which interfaces people will prefer and how quickly devices improve. The durable question is whether a person can still tell where their work lives, what software is allowed to do with it and which parts of the workflow remain theirs to change."
+    }
+  ],
+  "references": [
+    {
+      "id": "apple",
+      "author": "Apple Machine Learning Research",
+      "title": "Apple Intelligence Foundation Language Models Tech Report 2025",
+      "url": "https://machinelearning.apple.com/research/apple-foundation-models-tech-report-2025",
+      "date": "2025"
+    },
+    {
+      "id": "nistprivacy",
+      "author": "National Institute of Standards and Technology",
+      "title": "Privacy Framework",
+      "url": "https://www.nist.gov/privacy-framework/privacy-framework"
+    },
+    {
+      "id": "wcag",
+      "author": "World Wide Web Consortium",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "date": "2024-12-12"
+    }
+  ],
+  "related": [
+    "beyond-chatbots-the-rise-of-personal-ai-agents",
+    "who-really-owns-your-digital-identity",
+    "can-technology-solve-problems-it-helped-create"
+  ],
+  "published": "2026-12-07"
+}

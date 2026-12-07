@@ -1,0 +1,120 @@
+{
+  "slug": "growing-up-between-pakistan-and-saudi-arabia",
+  "status": "published",
+  "title": "Growing Up Between Pakistan and Saudi Arabia",
+  "description": "A Pakistani student in Riyadh reflects on how nationality, everyday institutions and language can shape belonging in different ways.",
+  "category": "Personal Perspectives",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": [
+        "I am Pakistani, I live in Riyadh and I study at a school that follows the British curriculum. Those three facts answer different questions. Nationality describes one part of my background. Riyadh is where my day-to-day life takes place. The curriculum says something about the system in which I study. They fit together in one life without having to be compressed into a single description. ",
+        {
+          "cite": "about"
+        },
+        {
+          "cite": "journey"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The phrase “between Pakistan and Saudi Arabia” can sound like something that could be drawn on a map. For this essay, it is more useful to think about the places and institutions that influence how a person learns, communicates and is understood. A school, a city and a national background make different demands on an individual. An account that treats either country as a simple contrast with the other would miss the actual detail."
+    },
+    {
+      "type": "heading",
+      "text": "The contexts in which a language is useful"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The ",
+        {
+          "text": "languages section",
+          "url": "/about/#languages"
+        },
+        " of this portfolio gives a practical example. I list languages I speak and languages I am learning. Each one can be useful in a different setting, and the categories remain open to change. A person can understand a technical explanation in one language more comfortably and find another more natural for a different conversation. Those patterns tell us more about practice than a single ordering of proficiency could."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "There is a related problem when the same term is carried across institutions. A reader from one school system may know what an International A Level is and what follows from it. Another may need the subjects and the context before the label becomes meaningful. The qualification is the same. The description that helps someone understand it can be different. Learning to give that explanation is also a way of noticing which assumptions belong to the audience rather than to the thing being described."
+    },
+    {
+      "type": "paragraph",
+      "text": "The need for context cuts both ways. It would be a mistake to assume that a person’s accent or name explains how well they know a place. Proficiency is uneven across subjects. Someone can navigate a familiar institution while remaining unfamiliar with another part of the same city. A serious description leaves room for that unevenness. It avoids turning language or nationality into a claim about everything a person knows."
+    },
+    {
+      "type": "heading",
+      "text": "Putting a place back into the story"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "For an outside reader, Riyadh may appear in discussions of large projects or economic reform. For a student, it is also a place with particular institutions one can encounter and learn from. The experiences on this portfolio include aviation and technology events in the city, alongside school and independent study. Naming the events precisely makes the relationship to the place intelligible without asking them to stand in for all of it. ",
+        {
+          "cite": "work"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Pakistan has a different role in the description. It identifies part of who I am. That role does not need to be justified by presenting a set of invented comparisons about how people behave or by claiming familiarity with every experience associated with the country. Culture and nationality do not produce one uniform childhood. The larger and more varied a country is, the more cautious a short personal essay should be about generalising from any particular life."
+    },
+    {
+      "type": "paragraph",
+      "text": "Writing about more than one place brings a practical responsibility. Readers may associate a place with an idea they already hold. Concrete details give them an opportunity to revise that idea or simply to understand the narrower thing the writer is describing. A writer can also state where their experience ends. Saying that a particular school or event shaped one observation is more informative than trying to speak for a city or country."
+    },
+    {
+      "type": "heading",
+      "text": "The freedom to give a precise answer"
+    },
+    {
+      "type": "paragraph",
+      "text": "People often meet through a short description. There is nothing wrong with answering a straightforward question concisely. Giving a fuller answer means accepting that different elements of a background become relevant in different situations. The purpose is to help a reader understand an experience, rather than to make the experience fit a familiar story of belonging."
+    },
+    {
+      "type": "heading",
+      "text": "Use enough detail to prevent a false impression"
+    },
+    {
+      "type": "paragraph",
+      "text": "A short biography can make nationality, place of upbringing and current home look like interchangeable facts. A fuller account can name the relevant distinction without giving a stranger access to years of personal history. If I am explaining why Riyadh matters to me, it is enough to show the city as a setting for education and public experiences that are already part of this portfolio. If I am explaining a connection to Pakistan, that relationship deserves room to be described on its own terms. Neither has to stand in for the character or experience of an entire country."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is one reason to be cautious with the language of belonging. Sometimes it is important to name where a particular question entered one's life. At other times, a person should be able to talk about an interest without having to make it an argument about origins. Keeping those choices open is a more accurate way to write about a young life than assigning a finished meaning to every part of it."
+    },
+    {
+      "type": "paragraph",
+      "text": "The most honest description I can offer here begins with simple facts and keeps their meanings distinct. I can name my Pakistani background, the city where I live and what I am studying. I can then explain a particular connection when there is evidence for it. That gives each part of the story enough room to matter without making any of it do more work than it can."
+    }
+  ],
+  "references": [
+    {
+      "id": "about",
+      "author": "Muhammad Subhan",
+      "title": "About",
+      "url": "https://msubhan.me/about/"
+    },
+    {
+      "id": "journey",
+      "author": "Muhammad Subhan",
+      "title": "Journey",
+      "url": "https://msubhan.me/journey/"
+    },
+    {
+      "id": "work",
+      "author": "Muhammad Subhan",
+      "title": "Experiences",
+      "url": "https://msubhan.me/work/"
+    }
+  ],
+  "related": [
+    "why-im-pursuing-corporate-law-as-a-stem-student",
+    "choosing-a-career-before-knowing-the-world",
+    "education-beyond-examination-results"
+  ],
+  "published": "2026-12-07"
+}

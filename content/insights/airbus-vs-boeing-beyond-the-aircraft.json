@@ -1,0 +1,113 @@
+{
+  "slug": "airbus-vs-boeing-beyond-the-aircraft",
+  "status": "published",
+  "title": "Airbus vs Boeing: Beyond the Aircraft",
+  "description": "Deliveries tell only one part of the Airbus–Boeing comparison. Backlogs, programme risk and airline fleet choices explain why aircraft sales take years to play out.",
+  "category": "Aviation",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Airbus and Boeing compete for commitments that can influence an airline’s fleet for decades. A buyer is considering the aircraft, the timing of delivery, existing crew and maintenance infrastructure and the service the manufacturer can provide after delivery. A comparison that starts and ends at cabin comfort or range leaves much of the purchasing decision unexplained."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Airbus’s 2025 financial statements record 793 commercial aircraft deliveries. Boeing’s 2025 Form 10-K reports 600 commercial deliveries. These figures measure aircraft handed over in a particular year. They are different from gross orders, net orders after cancellations or the revenue contribution of the aircraft. Differences in model mix can also matter. A narrow-body and a wide-body both count as one delivery even though their production and economics can differ substantially. ",
+        {
+          "cite": "airbus"
+        },
+        {
+          "cite": "boeing"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "A backlog exposes both opportunity and constraint"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "An aircraft order can lead to production years later. Delivery depends on the manufacturer’s industrial capacity, suppliers, certification and the buyer’s willingness and ability to take its slot. Airbus discusses the period over which its backlog is expected to translate into revenue in its 2025 financial statements. Boeing’s filing identifies programme risks, including customer remedies for materially delayed deliveries under some contracts. These disclosures show why a large backlog can be both attractive and demanding. It represents potential future work and a set of commitments management has to fulfil. ",
+        {
+          "cite": "airbus"
+        },
+        {
+          "cite": "boeing"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "For the airline, a delayed delivery can mean keeping an older aircraft longer or arranging a lease. A cheaper alternative is valuable only if crews can be trained, maintenance arranged and the aircraft put on the network at the required time. A fleet built around compatible types can reduce some of those costs, while diversification can reduce dependency on a single programme. The trade-off varies between a carrier with many aircraft of one type and a new entrant building its operating system from scratch."
+    },
+    {
+      "type": "heading",
+      "text": "Read programme decisions with a longer time horizon"
+    },
+    {
+      "type": "paragraph",
+      "text": "The aerospace manufacturer has to choose what to develop and how to allocate engineering and factory resources before the eventual operating environment is certain. A new programme could serve a durable segment or absorb attention from products with immediate demand. Because the sales and delivery cycles are long, a single good or bad year rarely settles the underlying proposition. A better comparison follows comparable product categories, actual deliveries, supply constraints and what buyers say they need those aircraft to do."
+    },
+    {
+      "type": "heading",
+      "text": "Compare the order with the aircraft that can actually be used"
+    },
+    {
+      "type": "paragraph",
+      "text": "For an airline, an attractive price matters less if an aircraft is unavailable when the network needs it. A fleet plan can compare a delivery on the intended date against a delay that requires leasing an aircraft or extending an older one. Add the cost of crew training, additional maintenance stocks and maintaining a second set of processes where the fleet diverges. Existing fleets can make another aircraft from the same family attractive. An alternative may give the operator more supply options and carry a larger cost of transition."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Company disclosures also deserve consistent denominators. A flight-test or certification delay at one programme, a supplier constraint affecting another and a site-level interruption have different consequences for future deliveries. An order number measures a different event from a delivery number, and calendar periods and company reporting definitions should match before comparing them. Airbus and Boeing’s annual materials give a basis for understanding their own reporting and performance. They lack some terms of the transactions that an airline negotiating a particular order would need to see. ",
+        {
+          "cite": "airbus"
+        },
+        " ",
+        {
+          "cite": "boeing"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Keep the contract and the network in one model"
+    },
+    {
+      "type": "paragraph",
+      "text": "A purchasing group could ask how much route revenue is threatened if delivery moves six months, then compare three responses. Hold existing aircraft longer, bring in a temporary aircraft with a different configuration or reduce flying. Each response uses a different scarce resource. A long-term aircraft contract can allocate some cost of delay, but compensation cannot create capacity on an important date. The network case depends on what operational alternatives are actually available."
+    },
+    {
+      "type": "paragraph",
+      "text": "An aircraft order is one sign of confidence between buyer and manufacturer. The more durable relationship is the one that continues after equipment enters service. Reliability, parts support and the ability to plan around an interruption have economic effects across many more years than the original announcement."
+    },
+    {
+      "type": "paragraph",
+      "text": "The two manufacturers’ reports are different corporate documents and reflect their own reporting choices. They cannot provide a like-for-like measure of an airline’s future operating costs. Those costs depend on route length, payload, configuration, airport conditions and maintenance arrangements. A meaningful fleet discussion starts with the buyer’s missions and constraints, then asks which manufacturer can supply and support the aircraft through the conditions in which it will actually fly."
+    }
+  ],
+  "references": [
+    {
+      "id": "airbus",
+      "author": "Airbus SE",
+      "title": "FY 2025 Financial Statements",
+      "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2026-02/airbus_fy_2025_financial_statements.pdf",
+      "date": "2026"
+    },
+    {
+      "id": "boeing",
+      "author": "The Boeing Company",
+      "title": "Form 10-K for the year ended 31 December 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "date": "2026"
+    }
+  ],
+  "related": [
+    "riyadh-air-and-the-economics-of-building-an-airline",
+    "the-future-of-long-haul-air-travel",
+    "the-business-of-private-aviation"
+  ],
+  "published": "2026-12-07"
+}

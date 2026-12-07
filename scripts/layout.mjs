@@ -91,7 +91,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview }) {
 <body${contact ? ' class="contact-document"' : journey ? ' class="journey-document"' : ''}>
   ${home ? welcome(data) : ''}
   <a class="skip" href="#main">Skip to content</a>
-  ${preview ? '<aside class="preview-notice" aria-label="Development preview">Private design preview · Sample content for layout review</aside>' : ''}
+  ${preview ? '<aside class="preview-notice" aria-label="Development preview">' + (page.path.startsWith('/insights/') ? 'Private Insights preview' : 'Private design preview · Sample content for layout review') + '</aside>' : ''}
   <header class="site-header" data-blended-header>
     <div class="container header-inner">
       <a class="wordmark" href="/"><span>${escape(data.name)}</span></a>

@@ -1,0 +1,160 @@
+{
+  "slug": "the-future-of-public-infrastructure-in-saudi-arabia",
+  "status": "published",
+  "title": "The Future of Public Infrastructure in Saudi Arabia",
+  "description": "Saudi Arabia’s infrastructure plans put long-term service quality, fiscal risk and contract design at the centre of the investment decision.",
+  "category": "Society & Innovation",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "An infrastructure project is easiest to describe before anyone has to run it. A masterplan can list terminals, new capacity and opening milestones. The service eventually has to accept equipment that needs replacing, changes in demand and users who judge it by the time it takes them to get through an ordinary day. That is the decision facing Saudi Arabia as its public infrastructure programme moves from announcing projects to commissioning and operating them."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The Public Investment Fund’s 2022 announcement for King Salman International Airport described a masterplan designed to accommodate up to 120 million travellers by 2030 and 185 million by 2050. Those are announced design ambitions. They establish the scale of the proposal and the importance of interfaces with the rest of the city. They provide no observed traffic or evidence of achieved capacity. A transport authority planning airport connections needs tests it can apply under slower and faster growth. ",
+        {
+          "cite": "airport"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Specify the service before allocating risk"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Saudi Arabia’s National Privatization Strategy provides a policy context for private participation in infrastructure and public services. The financing label alone gives little information about the value of a public–private partnership. Much depends on whether the public authority can describe the service it requires, check delivery independently and afford the obligations it takes on. ",
+        {
+          "cite": "priv-strategy"
+        },
+        " ",
+        {
+          "cite": "pppguide"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Suppose a public authority is procuring a facility that must remain available almost continuously. An availability payment can reward a provider for meeting defined standards, with deductions for failures. That only works if the agreement defines which failures count, how performance will be recorded and what happens if a failure depends on a separate operator. Payment by user demand gives a different incentive and places more weight on forecasts. If the provider has little influence on demand, it can seek a higher return or guarantees for accepting that uncertainty. ",
+        {
+          "cite": "ppppayment"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The choices can be evaluated service by service. A contracted maintenance task with measurable response times is easier to specify than responsibility for every delay across an airport, road and rail network. A narrow service boundary can make accountability clearer, but interfaces can then become somebody else’s problem. The authority needs a named owner for failures that cross contracts and a way to see them even when each individual contractor meets its own target."
+    },
+    {
+      "type": "heading",
+      "text": "Keep long-term obligations in view"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The IMF and World Bank’s PPP Fiscal Risk Assessment Model provides a way to examine the fiscal implications of a project and changes in assumptions. It is useful because a government can face obligations even when it makes a small payment at the start. Regular payments, guarantees or a costly termination can matter more than the opening budget line. Contingent risk deserves explicit attention because it may become payable at the same time that revenue disappoints. ",
+        {
+          "cite": "pfram"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A decision paper for a hypothetical project could compare publicly financed procurement and private participation against the same service standard. It could test a delay, lower demand, earlier replacement of a major asset and the cost of stepping in if an operator fails. It should state who can manage each risk and who would ultimately pay. The wider financial test is whether the authority could meet its commitments across several projects if their adverse scenarios occurred together."
+    },
+    {
+      "type": "heading",
+      "text": "Publish the service facts the public can use"
+    },
+    {
+      "type": "paragraph",
+      "text": "Completion should trigger a different form of reporting. For an airport connection, users may care about peak transfer times, reliable first and last services and access to the terminal with luggage or a mobility aid. Operators will need more detailed repair and incident measures. A small stable set of public indicators can show whether the system is working and make it easier to see when an apparent improvement comes from changing how an indicator is counted."
+    },
+    {
+      "type": "paragraph",
+      "text": "There is also a case for designing the last year of a concession before signing the first. Define the condition in which assets must be handed over, who owns operating records and how a successor gains access to the systems. Users need continuity while an authority changes contractors or operating models. Those arrangements are hard to improvise when a contract is already ending."
+    },
+    {
+      "type": "heading",
+      "text": "Make the decision reversible where possible"
+    },
+    {
+      "type": "paragraph",
+      "text": "A large service can be staged even if its components have to work together. An authority could design a utility corridor for expected growth and buy the equipment for the first service area separately. The choice would keep room for expansion and avoid paying immediately for every unit of operating capacity. It could also increase the number of interfaces, introduce a future construction risk and require several arrangements for operating standards. The cost of staging belongs beside the benefit of preserving a choice if demand evolves differently from the original forecast."
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful approval document would identify the investments that are largely irreversible and those that can be made in response to evidence. For an airport connection, protecting a physical corridor early may be justified while some equipment orders can be tied to completion and demand. The authority can test whether the service can open usefully if a later phase slips and whether additional capacity can be delivered without disrupting current passengers. If the project only works in its full configuration, the dependencies should be visible before the initial commitment is made."
+    },
+    {
+      "type": "heading",
+      "text": "Review the institutions that will carry the work"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The public buyer may need to monitor several concessions at the same time. A complex regime of deductions is hard to enforce if the authority does not have reliable asset records or the technical capacity to assess disputes. The procurement paper can specify what information the buyer will receive, what independent inspection it can commission and when it can refresh the skills of its team. A candidate delivery model is more convincing when the people responsible for monitoring it are involved before the specification is final. The PPP Reference Guide and the PFRAM manual provide ways to organise these decisions and identify exposure. Implementation still depends on the institutions involved. ",
+        {
+          "cite": "pppguide"
+        },
+        " ",
+        {
+          "cite": "pfram"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The same evidence should be available when capacity is debated elsewhere in the system. A new terminal, a road connection and an urban rail line measure success differently. Give the operating organisations a shared measure at the interface, such as the reliability of the full journey between specified points during busy hours. That measure makes visible which party needs to act when several apparently healthy services produce a poor trip. It can also help a public buyer decide which investment improves access more than an additional facility in a part of the system that is already working."
+    },
+    {
+      "type": "paragraph",
+      "text": "Saudi Arabia’s scale makes delivery capacity itself a constraint. A project with a clear service, manageable interfaces and liabilities the public buyer can evaluate has a stronger case for proceeding. The ultimate test is whether people receive the promised service when maintenance is due and demand differs from the forecast."
+    }
+  ],
+  "references": [
+    {
+      "id": "airport",
+      "author": "Public Investment Fund",
+      "title": "HRH Crown Prince Announces King Salman International Airport Masterplan",
+      "url": "https://www.pif.gov.sa/en/news-and-insights/press-releases/2022/king-salman-international-airport/",
+      "date": "2022-11-27"
+    },
+    {
+      "id": "priv-strategy",
+      "author": "Saudi Vision 2030",
+      "title": "National Privatization Strategy",
+      "url": "https://www.vision2030.gov.sa/media/tuomh31d/national-privatization-strategy.pdf"
+    },
+    {
+      "id": "pppguide",
+      "author": "World Bank and partner institutions",
+      "title": "Public-Private Partnerships Reference Guide, Version 3",
+      "url": "https://ppp.worldbank.org/sites/default/files/2024-08/PPP%20Reference%20Guide%20Version%203.pdf",
+      "date": "2017"
+    },
+    {
+      "id": "ppppayment",
+      "author": "World Bank PPP Resource Center",
+      "title": "Payment Mechanism",
+      "url": "https://ppp.worldbank.org/payment-mechanism"
+    },
+    {
+      "id": "pfram",
+      "author": "International Monetary Fund and World Bank",
+      "title": "PPP Fiscal Risk Assessment Model PFRAM 2.0: User Manual",
+      "url": "https://www.imf.org/external/np/fad/publicinvestment/pdf/PFRAM2.pdf",
+      "date": "September 2019"
+    }
+  ],
+  "related": [
+    "cybersecurity-is-a-business-problem-not-just-a-technical-one",
+    "saudi-arabias-ambition-to-become-a-global-aviation-hub",
+    "should-cities-be-designed-around-people-or-cars"
+  ],
+  "published": "2026-12-07"
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "who-really-owns-your-digital-identity",
+  "status": "published",
+  "title": "Who Really Owns Your Digital Identity?",
+  "description": "Digital identity separates the person, the account and the credential. Control depends on the rights each participant can exercise when things go wrong.",
+  "category": "Technology",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A university issues a certificate, an applicant presents it and an employer decides whether to accept it. The applicant can control when to share a copy. The university still establishes whether it issued the certificate, and the employer is responsible for the decision it makes. Digital identity works similarly. A single claim about who owns an identity can hide several distinct relationships."
+    },
+    {
+      "type": "heading",
+      "text": "Ownership is the least precise question"
+    },
+    {
+      "type": "paragraph",
+      "text": "An account provider controls access to its account and can impose operating terms. A person may control an authenticator used to prove they can access it. A public or private institution may issue a credential about a particular attribute. A separate business may keep records of transactions involving that account. Deletion, revocation, portability and recovery should be examined independently because they are often exercised by different parties."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "WebAuthn specifies the use of public-key credentials scoped to a relying party. This can give online services a strong mechanism for authentication. It does not grant a user control over everything in the account. The right to access a service, the process for replacing a lost authenticator and the terms under which the service can close an account are separate from the cryptographic mechanism. ",
+        {
+          "cite": "webauthn"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "OAuth addresses delegation. It gives a client limited access to resources under an authorisation framework, with scopes used to describe permitted access. This arrangement can reduce the need to share a password with a second service. The usefulness depends on how narrowly a provider defines permissions and how effectively the user can see and revoke the access. A broad scope granted once can remain difficult to understand months later. ",
+        {
+          "cite": "oauth"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Portability changes some of the relationships"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The W3C’s verifiable credential model distinguishes an issuer, a holder and a verifier. It describes a way to transmit a claim with supporting evidence about who made it. A verifier still decides which issuers it trusts and whether the claim meets the current purpose. The ability to store a credential in a wallet does not make a relying service obliged to accept it. Nor does decentralising one part of an identity system eliminate rules about proof, recovery or access. ",
+        {
+          "cite": "vc"
+        },
+        {
+          "cite": "dids"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The strongest argument for a portable credential is that it can let a person present useful claims without requiring a new institutional relationship for every transaction. A further benefit arises if presentation can be limited to the attributes a verifier actually needs. The difficult case is recovery. If the holder loses access, who restores the credential? If an issuer withdraws it, how does a verifier learn that it should no longer rely on the claim? Both questions involve the policies around the technology."
+    },
+    {
+      "type": "heading",
+      "text": "Follow a person who loses a device"
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful test of digital identity begins when something goes wrong. A worker replaces a phone and wants to recover an account, prove an existing qualification and continue receiving messages. The account provider can decide which recovery methods it accepts. The issuer of the qualification has a separate role, and the recipient may have policies about which issuers it trusts. A contact record held by other people may refer to a former address or number. Calling all of these issues identity ownership obscures where each dependency sits."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "WebAuthn and verifiable credentials solve different pieces. Public-key credentials can support authentication without handing the same shared password to each service. A verifiable credential can carry a set of claims for a verifier to check. The verifier still needs to decide whose claims to accept, what evidence is current and whether disclosure is necessary for the immediate task. Some account ecosystems also offer credential synchronisation, bringing a separate recovery and portability relationship into the design. An implementation's actual arrangement matters more than the category name. ",
+        {
+          "cite": "webauthn"
+        },
+        " ",
+        {
+          "cite": "vc"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Test exit as carefully as sign-up"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before relying on a service, an organisation could try reissuing a proof to a replacement device, moving to another compatible provider and removing an authorisation previously given to an application. Record which operations require a provider, which can succeed without direct support and which rely on an administrative route. A service that offers a convenient export may still leave material that only the original application can interpret. The valuable property is whether a person can recover the capability they had, with a clear account of who can see, revoke or verify it."
+    },
+    {
+      "type": "paragraph",
+      "text": "A clear assessment begins with the effects a person can actually exercise. Can they inspect the information being used? Can they revoke permissions they previously granted? Can they recover access without one provider deciding all future uses of the credential? The answers are more revealing than a promise that identity has an owner."
+    }
+  ],
+  "references": [
+    {
+      "id": "webauthn",
+      "author": "World Wide Web Consortium",
+      "title": "Web Authentication Level 2",
+      "url": "https://www.w3.org/TR/webauthn-2/",
+      "date": "2021-04-08"
+    },
+    {
+      "id": "oauth",
+      "author": "Dick Hardt (editor)",
+      "title": "The OAuth 2.0 Authorization Framework, RFC 6749",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "date": "October 2012",
+      "doi": "10.17487/RFC6749"
+    },
+    {
+      "id": "vc",
+      "author": "World Wide Web Consortium",
+      "title": "Verifiable Credentials Data Model v2.0",
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+      "date": "2025-05-15"
+    },
+    {
+      "id": "dids",
+      "author": "World Wide Web Consortium",
+      "title": "Decentralized Identifiers (DIDs) v1.0",
+      "url": "https://www.w3.org/TR/did-core/",
+      "date": "2022-07-19"
+    }
+  ],
+  "related": [
+    "beyond-chatbots-the-rise-of-personal-ai-agents",
+    "the-price-of-convenience-in-the-digital-age",
+    "the-future-of-personal-computing"
+  ],
+  "published": "2026-12-07"
+}

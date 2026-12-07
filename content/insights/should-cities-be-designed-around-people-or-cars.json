@@ -1,0 +1,146 @@
+{
+  "slug": "should-cities-be-designed-around-people-or-cars",
+  "status": "published",
+  "title": "Should Cities Be Designed Around People or Cars?",
+  "description": "A street can carry through traffic and still fail the people who need to cross it. Riyadh makes the case for measuring access, crossings and shade together.",
+  "category": "Society & Innovation",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Consider two journeys along the same street. The first is a car moving between districts. The second is a resident walking from a bus stop to a pharmacy on the opposite side. Clearing a junction faster can improve the first journey while sending the pedestrian to a distant crossing. A transport authority needs to know which change it is buying, who can use it and whether an alternative design would improve both trips."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Riyadh’s metro and the Royal Commission for Riyadh City’s Green Riyadh programme give that question a practical setting. The city has invested in a rail network and is pursuing a large greening programme. Their value to any given traveller depends on the connection between those investments and the places the traveller needs to reach. A station entrance, footpath and protected crossing are parts of one journey even when they belong to different budgets. ",
+        {
+          "cite": "metro"
+        },
+        " ",
+        {
+          "cite": "rcrc"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Measure the street from the door"
+    },
+    {
+      "type": "paragraph",
+      "text": "Speed through a junction is a legitimate measure. It is incomplete if the intended outcome is access. A resident may have a short walk on a map and a much longer walk on the ground because of a wall, a crossing gap or an exposed approach. A journey audit can time the actual route from a door to a station entrance, record the number of crossings and mark where a wheelchair user would need assistance. Doing the same audit at a hotter hour exposes another limit that a network map will miss."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A Riyadh modelling study by Al-Khawand, Kwizera and Robeck examined radiant exposure and outdoor thermal comfort in a hot, dry urban setting. Its relevance is that the configuration of street surfaces and shade can change the experience of exposure even within the same climate. Simulated comfort is evidence about the modelled cases. An audit of a particular path should still record canopy, seasonal shadows and walking conditions at the times the route will be used. ",
+        {
+          "cite": "riyadh-utci"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Good measurement also makes maintenance visible. A shaded route that depends on mature vegetation needs water, plant survival and maintenance over time. A constructed shade element needs its own inspection and maintenance. A canopy target can coexist with uncomfortable crossings if trees cannot shade the area where people wait. Record the shaded length of the actual route and the exposure during the wait. That makes the service more concrete than a citywide count of trees or shelters."
+    },
+    {
+      "type": "heading",
+      "text": "Keep the case for driving visible"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cars carry people with limited mobility, equipment for a job and trips that transit serves poorly. Emergency access, deliveries and the ability to reach a home all deserve design attention. This is a reason to define the work that lanes and kerbs need to do. A street with a planned loading bay and frequent safe crossings may work better for businesses than a street that leaves every delivery to block a lane."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Road expansion deserves the same scrutiny. Gilles Duranton and Matthew Turner found that vehicle travel rose roughly proportionally with road provision for interstate highways in their sample of US cities. The finding warns against projecting a permanent congestion gain while holding driving behaviour fixed. It gives Riyadh no ready-made numerical forecast. A local forecast needs its own assumptions about land use, pricing, competing routes and access to transit. ",
+        {
+          "cite": "congestion"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Start with a network of useful trips"
+    },
+    {
+      "type": "paragraph",
+      "text": "A practical pilot would choose a small set of destinations around one transit stop. A clinic, food shop and residential block would give the test three different trip purposes. Before altering the street, measure door-to-door time, crossing waits, access for deliveries and the condition of paths at a stated hour. Then trial changes that address a documented obstacle and repeat the measurements. Vehicle travel times should be recorded alongside pedestrian access so the trade-off is explicit."
+    },
+    {
+      "type": "heading",
+      "text": "Evaluate trips beyond the station catchment"
+    },
+    {
+      "type": "paragraph",
+      "text": "A station pilot will favour improvements near thresholds where many people already want to walk. The effects farther away can be different. A person who needs to travel between an industrial area and housing late in the evening may rely on a car even if a good footpath is available near a station. A city can make both issues visible by publishing access to a small set of destinations at different hours and for different modes. The measure should include the time a person spends waiting and changing between services. Measuring in-vehicle speed alone leaves the decision-maker unable to tell whether a nominal alternative is useful."
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider a hypothetical trip of two kilometres with a frequent bus. A destination that is physically close could be poorly served if a pedestrian must walk 400 metres away from it for a crossing, return the same distance on the other side and then wait at the stop. A new crossing might save that additional 800 metres for a person walking or using the bus and require a longer wait for some drivers. To compare the effects, count how many people make each trip, who has a workable alternative and which destinations are otherwise difficult to reach. The distance is illustrative. Speed, time and use at a real junction would have to be observed."
+    },
+    {
+      "type": "heading",
+      "text": "Allocate the kerb before declaring a winner"
+    },
+    {
+      "type": "paragraph",
+      "text": "A street redesign can improve the walking route and create a delivery problem if there is nowhere to stop near the shops. Businesses may respond by moving goods across the footpath or blocking a lane. Give loading an appropriate time and place before claiming additional space is sufficient for pedestrians. Then check who can use it, what happens when several deliveries arrive and whether a person can pass a parked vehicle or a ramp with room to spare. The management details matter because changing a drawing does not automatically change the way the street operates."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The same approach can help compare a promising pilot with a larger investment. A protected crossing may be quick to test. A new rail connection, street grid or major structure implies greater cost and a longer period of uncertainty. Use the trial to identify a barrier and decide which conclusions travel to other districts. The local audit can establish what changed around one stop. A wider rollout should also account for destinations, street design and travel patterns that differ elsewhere. ",
+        {
+          "cite": "metro"
+        },
+        " ",
+        {
+          "cite": "rcrc"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The outcome may justify different choices on different streets. A freight corridor can carry large vehicles while requiring protected routes to essential nearby services. A station street may give more space to crossings and waiting because that is what makes the transport investment usable. The useful question is which trips a street makes practical. A city that measures those trips can decide how much of the street each purpose deserves."
+    }
+  ],
+  "references": [
+    {
+      "id": "metro",
+      "author": "Saudi Press Agency",
+      "title": "RCRC Chief Expresses Gratitude to Kingdom’s Leadership for Riyadh Metro Inauguration",
+      "url": "https://spa.gov.sa/en/N2215191"
+    },
+    {
+      "id": "rcrc",
+      "author": "Royal Commission for Riyadh City",
+      "title": "Green Riyadh Program",
+      "url": "https://www.rcrc.gov.sa/en/projects/green-riyadh-project/"
+    },
+    {
+      "id": "riyadh-utci",
+      "author": "G. Al-Khawand, J. V. Kwizera and P. Robeck",
+      "title": "Radiation-focused UTCI analysis of urban morphology in Riyadh’s hyper-arid residential fabric",
+      "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1832972/full",
+      "date": "2026-07-16",
+      "doi": "10.3389/fbuil.2026.1832972"
+    },
+    {
+      "id": "congestion",
+      "author": "Gilles Duranton and Matthew A. Turner",
+      "title": "The Fundamental Law of Road Congestion: Evidence from US Cities (working paper)",
+      "url": "https://www.nber.org/papers/w15376",
+      "date": "2009",
+      "doi": "10.3386/w15376"
+    }
+  ],
+  "related": [
+    "saudi-arabias-ambition-to-become-a-global-aviation-hub",
+    "riyadh-in-2050-designing-a-city-for-extreme-heat",
+    "the-future-of-public-infrastructure-in-saudi-arabia"
+  ],
+  "published": "2026-12-07"
+}

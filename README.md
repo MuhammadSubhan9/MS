@@ -33,7 +33,7 @@ Google Analytics starts automatically on the configured public origin. The foote
 3. Once the article is approved for public release, move its file to `content/insights/<slug>.json` and set `"status": "published"`. Set `published` to the release date. On a substantive revision, keep the original publication date and slug and update `updated`.
 4. Run `node --test` and `node scripts/build.mjs`. Release the approved JSON and regenerated `dist/` together through the existing `main` deployment. The first published article adds Insights to the menu between Experiences and Writing. The landing page and articles enter the sitemap and IndexNow workflow automatically.
 
-Each article has `slug`, `status`, `title`, `description`, `category`, `published` (`YYYY-MM-DD`), and a nonempty `body` array. `author` defaults to Muhammad Subhan. Optional `updated` must be on or after the publication date. Specify `cover` with `src`, `alt`, `width` and `height`, plus an optional `caption` and responsive `sources` as for other portfolio images.
+Each article has `slug`, `status`, `title`, `description`, `category`, and a nonempty `body` array. Leave `published` unset on undated drafts. Published articles require the real release date in `YYYY-MM-DD` format. `author` defaults to Muhammad Subhan. Optional `updated` must be on or after the publication date. Specify `cover` with `src`, `alt`, `width` and `height`, plus an optional `caption` and responsive `sources` as for other portfolio images.
 
 | Body block | Fields |
 | --- | --- |
@@ -45,6 +45,8 @@ Each article has `slug`, `status`, `title`, `description`, `category`, `publishe
 Use a string for text, or an array of strings and `{"text":"link label","url":"/work/"}` objects for inline links. For example, a paragraph block is `{"type":"paragraph","text":["See my ",{"text":"experiences","url":"/work/"}," for context."]}`. Use portfolio paths or HTTPS URLs. HTML in article text is escaped.
 
 Set `references` to a list of `{"label":"…","url":"…"}` entries, and optionally add `related` with the slugs of articles that should appear first in Related insights. Published articles can only link to published related entries. The build uses same-category articles when available and estimates reading time at 225 words per minute. Optional `seo` fields are `title`, `description`, `socialTitle`, `socialDescription`, and `image` (with the same fields as a cover). SEO titles omit the author suffix, which the build adds.
+
+For numbered citations, set a source's `id` and use `{"cite":"source-id"}` inside a paragraph's inline text array. The corresponding reference can supply `author`, `title`, `url`, optional `date` and optional `doi`. Order sources by their first use. Each citation links to its numbered entry in References.
 
 ## Design decisions
 

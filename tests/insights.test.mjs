@@ -124,3 +124,27 @@ test('The actual build keeps drafts private and publishes article metadata only 
     await rm(scratch, { recursive: true, force: true });
   }
 });
+
+test('Undated drafts keep their reading time and numbered citations in private preview', () => {
+  const article = {
+    ...note, status: 'draft', published: undefined, updated: undefined,
+    body: [{ type: 'paragraph', text: ['A claim ', { cite: 'study' }, ' and its context ', { cite: 'policy' }, '.'] }],
+    references: [
+      { id: 'study', author: 'Research team', title: 'Published study', date: '2024-04-02',
+        url: 'https://example.org/study', doi: '10.1234/study' },
+      { id: 'policy', title: 'Policy details', url: 'https://example.org/policy' },
+    ],
+  };
+  const render = (entry, preview = true) => createInsights({ name: author, insights: [entry] }, { preview });
+  assert.deepEqual(render(article, false), []);
+  const [index, page] = render(article);
+  assert.doesNotMatch(index.body + page.body, /<time\b/);
+  assert.match(page.body, /1 min read/);
+  assert.match(page.body, /href="#insight-reference-1" aria-label="Reference 1">\[1\]/);
+  assert.match(page.body, /href="#insight-reference-2" aria-label="Reference 2">\[2\]/);
+  assert.match(page.body, /id="insight-reference-1">Research team\. <a href="https:\/\/example\.org\/study">Published study<\/a> \(2 April 2024\)/);
+  assert.match(page.body, /href="https:\/\/doi\.org\/10\.1234\/study"/);
+  assert.throws(() => render({ ...article, references: article.references.slice(1) }), /Unknown article reference: study/);
+  assert.throws(() => render({ ...article, references: [article.references[0], article.references[0]] }), /duplicate article reference ID/);
+  assert.throws(() => render({ ...article, status: 'published' }, false), /Invalid publication date|Invalid Insight/);
+});

@@ -1,0 +1,104 @@
+{
+  "slug": "can-artificial-intelligence-be-truly-independent",
+  "status": "published",
+  "title": "Can Artificial Intelligence Be Truly Independent?",
+  "description": "An AI system can choose how to act within a task. That operational freedom says little about the independence of its goals, resources or accountability.",
+  "category": "Technology",
+  "author": "Muhammad Subhan",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A scheduling agent may choose whom to contact and in which order while pursuing a goal chosen by someone else. That ability is meaningful. It is useful to distinguish it from authority to set the goal, extend its own permissions or decide whose interests should prevail. Several senses of independence are involved, and evidence for one rarely settles the others."
+    },
+    {
+      "type": "heading",
+      "text": "Three different questions about control"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Operational discretion concerns how a task is carried out. Anthropic’s distinction between a workflow and an agent is useful here. An agent can choose steps or tools in response to conditions rather than following only predefined branches. That kind of independence can be tested by giving it unfamiliar tasks and observing where it adapts. It remains dependent on the goal, tools and working environment the deployment supplies. ",
+        {
+          "cite": "agency"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The second question is authority. A system that can act through an account must rely on an organisation or an individual that provides access. Its actions can be constrained by service terms, product design, authorisation and revocation. A model might infer an objective broader than the one intended. That inference does not create a legal or operational entitlement to act. The important boundary is whether the outside system enforces the limits selected by a person who has the authority to do so."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The third question is whose interests shape the system over time. Training, data access, evaluation criteria and updates reflect choices by institutions and people. A system may act without continuous human supervision after deployment and still depend on those choices. It may also rely on third-party components whose failures change how it behaves. NIST’s generative AI profile separates risks around integration, confabulation and privacy. These are useful prompts for understanding dependencies even when the output appears spontaneous. ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Responsibility needs a workable location"
+    },
+    {
+      "type": "paragraph",
+      "text": "An organisation can be tempted to describe a disputed action as a decision made by the tool. That description leaves basic questions unanswered. Who decided that this class of action could be automated? Who defined the conditions for review? Who can reconstruct the evidence? If the answers are unclear, calling the system independent weakens oversight rather than explaining what occurred."
+    },
+    {
+      "type": "paragraph",
+      "text": "There is real value in useful autonomy. People do not supervise every response from a familiar software system, and a tool can save time by adapting to routine variation. It is reasonable to give a system more discretion as it demonstrates that tasks can be performed and checked within agreed limits. Operational autonomy of this sort is compatible with continuing accountability."
+    },
+    {
+      "type": "heading",
+      "text": "Ask whether intervention has a workable deadline"
+    },
+    {
+      "type": "paragraph",
+      "text": "A company could delegate low-value purchasing to a system with a fixed budget and a limited list of suppliers. The system would still need instructions for gifts, repeated purchases and conflicting inventory records. A buyer receiving an approval request after an order has been placed has little control over that order. A buyer receiving an exception while there is still time to consider an alternative has a different decision. The location of the human in the workflow matters more than the fact that a diagram includes one."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A controlled trial could record actions the system proposed, the assumptions it used and whether a person could reconstruct the decision during a dispute. Keep procurement authority separate from the ability to suggest suppliers. Test withdrawal of permission and check what happens to actions already underway. NIST's generative AI risk profile provides a basis for evaluating material risks; work on agentic systems describes choices about deployment and governance. Neither tells a particular firm where to place its spending threshold. That decision turns on the consequences of a mistake, the time needed for review and the alternatives available when the system stops. ",
+        {
+          "cite": "agency"
+        },
+        " ",
+        {
+          "cite": "genai"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Some deployments will benefit from freedom to handle ordinary cases without interruption. The stronger case for that freedom comes from a clear record of the domain, a way to observe exceptions and an operator able to change the arrangement. A system that can proceed without continuous input still operates within decisions somebody has made about objectives, access and recourse."
+    },
+    {
+      "type": "paragraph",
+      "text": "The practical issue is which decisions have moved away from immediate human attention and whether somebody with authority can still locate, contest and reverse the outcome. Debates about more ambitious forms of independence may remain open. This is the question a buyer, regulator or user can investigate today."
+    }
+  ],
+  "references": [
+    {
+      "id": "agency",
+      "author": "Anthropic",
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "date": "December 2024"
+    },
+    {
+      "id": "genai",
+      "author": "National Institute of Standards and Technology",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "url": "https://doi.org/10.6028/NIST.AI.600-1",
+      "date": "July 2024",
+      "doi": "10.6028/NIST.AI.600-1"
+    }
+  ],
+  "related": [
+    "beyond-chatbots-the-rise-of-personal-ai-agents",
+    "building-a-personal-intelligence-system",
+    "the-future-of-personal-computing"
+  ],
+  "published": "2026-12-07"
+}

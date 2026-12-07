@@ -10,6 +10,8 @@ import { evidenceMap, portfolioRecords } from '../scripts/portfolio-features.mjs
 import { documentTitle } from '../scripts/seo.mjs';
 const source = JSON.parse(await readFile(new URL('../content/site.json',import.meta.url)));
 const fixtures = JSON.parse(await readFile(new URL('./fixtures.json',import.meta.url)));
+const graph = markup => JSON.parse(markup.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+
 test('unpopulated content produces only home', () => {
   const empty = {
     ...source,
@@ -24,7 +26,11 @@ test('unpopulated content produces only home', () => {
     writing: [],
     contact: { links: [] },
   };
-  assert.deepEqual(createPages(empty).map(page => page.path), ['/']);
+  const pages = createPages(empty);
+  assert.deepEqual(pages.map(page => page.path), ['/']);
+  const [, person] = graph(renderPage({ data: empty, page: pages[0], navigation: pages, origin: source.seo.origin, ready: true }));
+  assert.equal(person.url, source.seo.origin + '/');
+  assert.equal(person.mainEntityOfPage, undefined);
 });
 test('populated content generates indexes and detail routes', () => {
   const pages = createPages({...source,...fixtures});
@@ -149,7 +155,10 @@ test('public build excludes fixture data and includes production SEO', async () 
   const titles = new Set();
   const descriptions = new Set();
   const insightLinks = new Set();
-  const graph = markup => JSON.parse(markup.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  const websiteId = productionOrigin + '/#website';
+  const personId = productionOrigin + '/#person';
+  const authorUrl = productionOrigin + '/about/';
+  const profileId = authorUrl + '#profile';
   for (const page of indexable) {
     const file = page.path.endsWith('/') ? page.path + 'index.html' : page.path + '.html';
     const markup = await readFile(output + file, 'utf8');
@@ -175,7 +184,13 @@ test('public build excludes fixture data and includes production SEO', async () 
     if (page.insight) {
       assert.ok(documentTitle(source, page).length <= 70, page.path);
       assert.ok(markup.includes(`<h1>${escape(page.insight.title)}</h1>`), page.path);
-      assert.equal(graph(markup)[0].headline, page.insight.title);
+      const [article] = graph(markup);
+      assert.equal(article.headline, page.insight.title);
+      assert.deepEqual(article.author, {
+        '@type': 'Person', '@id': personId, name: source.name, url: authorUrl,
+      }, page.path);
+      assert.deepEqual(article.isPartOf, { '@id': websiteId }, page.path);
+      assert.ok(markup.includes(`<a href="/about/" rel="author">${escape(source.name)}</a>`), page.path);
     }
     if (page.path !== '/insights/') {
       for (const [, target] of markup.matchAll(/<a\b[^>]*\bhref="(\/insights\/[a-z0-9-]+\/)/g)) {
@@ -194,14 +209,33 @@ test('public build excludes fixture data and includes production SEO', async () 
   const [website, homePerson] = graph(html);
   const [profile, aboutPerson] = graph(about);
   assert.equal(website['@type'], 'WebSite');
+  assert.equal(website['@id'], websiteId);
+  assert.equal(website.name, source.name);
   assert.equal(website.url, productionOrigin + '/');
+  assert.deepEqual(website.about, { '@id': personId });
+  assert.deepEqual(website.publisher, website.about);
+  assert.match(html, /id="person" aria-labelledby="home-title"/);
   assert.equal(profile['@type'], 'ProfilePage');
-  assert.equal(profile.isPartOf['@id'], website['@id']);
-  assert.equal(profile.mainEntity['@id'], homePerson['@id']);
-  assert.equal(aboutPerson['@id'], homePerson['@id']);
-  assert.equal(aboutPerson.name, 'Muhammad Subhan');
+  assert.equal(profile['@id'], profileId);
+  assert.equal(profile.url, authorUrl);
+  assert.deepEqual(profile.isPartOf, { '@id': websiteId });
+  assert.deepEqual(profile.mainEntity, { '@id': personId });
+  assert.equal(aboutPerson['@id'], personId);
+  assert.equal(aboutPerson.name, source.name);
+  assert.equal(aboutPerson.url, authorUrl);
+  assert.deepEqual(aboutPerson.mainEntityOfPage, { '@id': profileId });
   assert.deepEqual(aboutPerson.sameAs, ['https://www.linkedin.com/in/muhammadsubhan9']);
-  assert.deepEqual(homePerson.sameAs, aboutPerson.sameAs);
+  assert.deepEqual(homePerson, aboutPerson);
+  const portrait = source.aboutPortrait || source.portrait;
+  assert.deepEqual(aboutPerson.image, {
+    '@type': 'ImageObject',
+    contentUrl: productionOrigin + portrait.src,
+    caption: portrait.alt,
+    width: { '@type': 'QuantitativeValue', value: portrait.width, unitText: 'px' },
+    height: { '@type': 'QuantitativeValue', value: portrait.height, unitText: 'px' },
+  });
+  assert.ok(about.includes(`src="${portrait.src}" alt="${escape(portrait.alt)}"`));
+  assert.match(novel, /href="\/about\/" rel="author">Muhammad Subhan<\/a>/);
   for (const url of aboutPerson.sameAs) assert.ok(about.includes(`href="${url}" rel="me"`));
   const redirects = (await readFile(`${output}/_redirects`, 'utf8')).replaceAll('\r\n', '\n');
   const rules = redirects.split('\n').filter(line => line.trim() && !line.startsWith('#')).map(line => line.split(/\s+/));

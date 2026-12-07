@@ -99,7 +99,7 @@ function homePage(data, { hasAbout, hasContact, selected }) {
   ].join('');
   const nameLines = data.name.trim().split(/\s+(?=\S+$)/);
   return `
-    <section class="home-opening" aria-labelledby="home-title" data-header-surface="opening">
+    <section class="home-opening" id="person" aria-labelledby="home-title" data-header-surface="opening">
       <div class="container home-masthead${portraitMarkup ? ' home-masthead-portrait' : ''}">
         <div class="home-title">
           ${data.descriptor ? `<p class="eyebrow">${escape(data.descriptor)}</p>` : ''}
@@ -435,11 +435,12 @@ export function createPages(data, { insightsPreview = false } = {}) {
     ['interests', 'Interests', paragraphs(data.interests, renderProse)],
   ].filter(([, , body]) => body);
   const hasAbout = data.biography.length || background.length;
+  const authorPath = hasAbout ? '/about/' : '/';
   const contact = data.contact;
   const hasContact = contact.email || contact.phone || contact.links.length || contact.cv || contact.formEndpoint;
   const selected = data.projects.filter(item => item.selected);
 
-  add('/', 'Home', data.seo.description, homePage(data, { hasAbout, hasContact, selected }));
+  add('/', 'Home', data.seo.description, homePage(data, { hasAbout, hasContact, selected }), { authorPath });
   if (hasAbout) {
     add('/about/', 'About', data.seo.about || `Background, education and interests of ${data.name}.`, aboutPage(data, background));
   }
@@ -452,11 +453,11 @@ export function createPages(data, { insightsPreview = false } = {}) {
   collectionPages(add, data, data.projects, 'work', 'Experiences', {
     evidence: evidenceMap(records), records: workRecords, renderProse,
   });
-  pages.push(...createInsights(data, { preview: insightsPreview, authorPath: hasAbout ? '/about/' : '/' }));
+  pages.push(...createInsights(data, { preview: insightsPreview, authorPath }));
   if (novel) {
     pages.push({
       path: novelPath, label: novel.title, description: novel.seoDescription || novel.description,
-      body: novelContent(novel, data.name), layout: 'novel', type: 'book', socialImage: novel.socialImage || novel.image,
+      body: novelContent(novel, data.name), layout: 'novel', type: 'book', socialImage: novel.socialImage || novel.image, authorPath,
     }, { path: oldNovelPath, label: novel.title, body: '', redirect: novelPath });
   } else {
     collectionPages(add, data, data.writing, 'writing', 'Writing');

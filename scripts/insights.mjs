@@ -212,7 +212,7 @@ function articlePage(article, articles, authorPath) {
   const byline = `<a href="${authorPath}" rel="author">${escape(article.author)}</a>`;
   return {
     path: insightPath(article.slug), label: article.title, title: article.seo.title && `${article.seo.title} | ${article.author}`,
-    description: article.seo.description || article.description, type: 'article', insight: article,
+    description: article.seo.description || article.description, type: 'article', insight: article, authorPath,
     socialImage: article.seo.image || article.cover,
     socialTitle: article.seo.socialTitle, socialDescription: article.seo.socialDescription,
     body: `<div class="insights-page insights-detail" data-topic="${article.topic}">

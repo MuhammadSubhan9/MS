@@ -4,11 +4,11 @@ export function identityProfiles(data) {
   return data.contact.links.filter(link => link.identity);
 }
 
-function personIdentity(name, origin) {
-  return { '@type': 'Person', '@id': origin + '/#person', name, url: origin + '/' };
+function personIdentity(name, origin, authorPath = '/') {
+  return { '@type': 'Person', '@id': origin + '/#person', name, url: new URL(authorPath, origin).href };
 }
 
-function insightGraph(article, origin, canonical) {
+function insightGraph(article, origin, canonical, authorPath) {
   const breadcrumbs = [['Home', origin + '/'], ['Insights', origin + '/insights/'], [article.title, canonical]];
   const articleCover = article.cover || article.seo.image;
   return [{
@@ -17,7 +17,8 @@ function insightGraph(article, origin, canonical) {
     headline: article.title,
     description: article.description,
     mainEntityOfPage: { '@id': canonical },
-    author: personIdentity(article.author, origin),
+    isPartOf: { '@id': origin + '/#website' },
+    author: personIdentity(article.author, origin, authorPath),
     datePublished: article.published,
     ...(article.updated && { dateModified: article.updated }),
     ...(articleCover && { image: [new URL(articleCover.src, origin).href] }),
@@ -38,12 +39,13 @@ function jsonLd(graph) {
 }
 
 function structuredData(data, page, origin, canonical) {
-  if (page.insight) return jsonLd(insightGraph(page.insight, origin, canonical));
+  if (page.insight) return jsonLd(insightGraph(page.insight, origin, canonical, page.authorPath));
   const home = page.path === '/';
   if (!home && page.path !== '/about/') return '';
 
   const websiteId = origin + '/#website';
-  const portrait = page.path === '/about/' ? data.aboutPortrait || data.portrait : data.portrait;
+  const authorPath = page.authorPath || (home ? '/' : page.path);
+  const portrait = data.aboutPortrait || data.portrait;
   const sameAs = identityProfiles(data).map(link => {
     const url = new URL(link.url);
     if (url.protocol !== 'https:' || url.username || url.password) {
@@ -52,9 +54,16 @@ function structuredData(data, page, origin, canonical) {
     return url.href;
   });
   const person = {
-    ...personIdentity(data.name, origin),
+    ...personIdentity(data.name, origin, authorPath),
     description: data.seo.description,
-    ...(portrait && { image: new URL(portrait.src, origin).href }),
+    ...(authorPath !== '/' && { mainEntityOfPage: { '@id': new URL(authorPath + '#profile', origin).href } }),
+    ...(portrait && { image: {
+      '@type': 'ImageObject',
+      contentUrl: new URL(portrait.src, origin).href,
+      caption: portrait.alt,
+      width: { '@type': 'QuantitativeValue', value: portrait.width, unitText: 'px' },
+      height: { '@type': 'QuantitativeValue', value: portrait.height, unitText: 'px' },
+    } }),
     ...(sameAs.length && { sameAs }),
   };
   const pageEntity = home ? {
@@ -63,6 +72,7 @@ function structuredData(data, page, origin, canonical) {
     url: canonical,
     name: data.name,
     inLanguage: 'en',
+    about: { '@id': person['@id'] },
     publisher: { '@id': person['@id'] },
   } : {
     '@type': 'ProfilePage',

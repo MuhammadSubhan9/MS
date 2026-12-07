@@ -1,4 +1,4 @@
-import { copySectionButton, escape, headerAssets, icon, image, motionAssets, paragraphs } from './components.mjs';
+import { copySectionButton, escape, headerAssets, icon, image, motionAssets, paragraphs, safeLink } from './components.mjs';
 import { commandAssets, commandPalette } from './commands.mjs';
 import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
 import excerpt from '../content/eleventh-rehearsal.json' with { type: 'json' };
@@ -212,7 +212,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
       <span class="imprint-stamp" aria-hidden="true">XI</span>
       <div>
         <p>${escape(page.label)}</p>
-        <span>A novel in progress by <a class="novel-text-link" href="/" rel="author">${escape(data.name)}</a></span>
+        <span>A novel in progress by <a class="novel-text-link" href="${safeLink(page.authorPath || '/')}" rel="author">${escape(data.name)}</a></span>
         ${google.notice}
       </div>
     </div>

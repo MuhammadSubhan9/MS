@@ -122,7 +122,9 @@ function homePage(data, { hasAbout, hasContact, selected }) {
 }
 
 function aboutPage(data, background) {
-  const portrait = image(data.aboutPortrait || data.portrait, { eager: true, sizes: '(max-width: 700px) 92vw, 55vw' });
+  const portrait = image(data.aboutPortrait || data.portrait, {
+    eager: true, sizes: '(max-width: 700px) min(100vw - 2.5rem, 90vw), min(56.7vw, 731px)',
+  });
   const profiles = identityProfiles(data);
   return `<div class="profile-page">
     <div class="about-opening${portrait ? ' about-opening-with-portrait" data-header-surface="about' : ''}">
@@ -440,9 +442,11 @@ export function createPages(data, { insightsPreview = false } = {}) {
   const hasContact = contact.email || contact.phone || contact.links.length || contact.cv || contact.formEndpoint;
   const selected = data.projects.filter(item => item.selected);
 
-  add('/', 'Home', data.seo.description, homePage(data, { hasAbout, hasContact, selected }), { authorPath });
+  add('/', 'Home', data.seo.description, homePage(data, { hasAbout, hasContact, selected }),
+    { authorPath, sitemapImage: data.portrait?.src });
   if (hasAbout) {
-    add('/about/', 'About', data.seo.about || `Background, education and interests of ${data.name}.`, aboutPage(data, background));
+    add('/about/', 'About', data.seo.about || `Background, education and interests of ${data.name}.`, aboutPage(data, background),
+      { sitemapImage: (data.aboutPortrait || data.portrait)?.src });
   }
   if (journey) add('/journey/', 'Journey', data.seo.journey || `Education, work and milestones in ${data.name}’s journey.`, journey,
     { title: `Education & Milestones | ${data.name}` });

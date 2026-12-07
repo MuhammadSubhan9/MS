@@ -143,10 +143,17 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(html, /property="og:image:width" content="1200"/);
   assert.match(html, /property="og:image:height" content="630"/);
   const productionOrigin = 'https://msubhan.me';
+  const portrait = source.aboutPortrait || source.portrait;
   const sitemap = await readFile(`${output}/sitemap.xml`, 'utf8');
   const indexable = pages.filter(page => !page.redirect);
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url),
     indexable.map(page => productionOrigin + page.path));
+  assert.match(sitemap, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
+  assert.deepEqual([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<image:image><image:loc>([^<]+)<\/image:loc><\/image:image>/g)]
+    .map(([, page, image]) => [page, image]), [
+    [productionOrigin + '/', productionOrigin + source.portrait.src],
+    [productionOrigin + '/about/', productionOrigin + portrait.src],
+  ]);
   assert.equal(await readFile(`${output}/robots.txt`, 'utf8'),
     'User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: https://msubhan.me/sitemap.xml\n');
   const indexNow = JSON.parse(await readFile(`${output}/indexnow-manifest.json`, 'utf8'));
@@ -226,7 +233,6 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.deepEqual(aboutPerson.mainEntityOfPage, { '@id': profileId });
   assert.deepEqual(aboutPerson.sameAs, ['https://www.linkedin.com/in/muhammadsubhan9']);
   assert.deepEqual(homePerson, aboutPerson);
-  const portrait = source.aboutPortrait || source.portrait;
   assert.deepEqual(aboutPerson.image, {
     '@type': 'ImageObject',
     contentUrl: productionOrigin + portrait.src,
@@ -234,7 +240,15 @@ test('public build excludes fixture data and includes production SEO', async () 
     width: { '@type': 'QuantitativeValue', value: portrait.width, unitText: 'px' },
     height: { '@type': 'QuantitativeValue', value: portrait.height, unitText: 'px' },
   });
-  assert.ok(about.includes(`src="${portrait.src}" alt="${escape(portrait.alt)}"`));
+  const primaryPortrait = `<img src="${portrait.src}" alt="${escape(portrait.alt)}"`;
+  assert.ok(about.includes(primaryPortrait));
+  assert.ok(html.includes(primaryPortrait));
+  const portraitSrcset = portrait.sources.map(({ src, width }) => `${src} ${width}w`).join(', ');
+  assert.ok(about.includes(`srcset="${portraitSrcset}"`));
+  for (const { src } of portrait.sources) {
+    const file = await readFile(output + src);
+    assert.equal(file.toString('ascii', 8, 12), 'WEBP', src);
+  }
   assert.match(novel, /href="\/about\/" rel="author">Muhammad Subhan<\/a>/);
   for (const url of aboutPerson.sameAs) assert.ok(about.includes(`href="${url}" rel="me"`));
   const redirects = (await readFile(`${output}/_redirects`, 'utf8')).replaceAll('\r\n', '\n');
@@ -252,6 +266,8 @@ test('public build excludes fixture data and includes production SEO', async () 
     if (target.hash) assert.ok(body.includes(`id="${target.hash.slice(1)}"`), `${to} fragment exists`);
   }
   const destinations = new Map(rules);
+  assert.equal(destinations.get('/images/about-portrait.jpg'), portrait.src);
+  await assert.rejects(readFile(output + '/images/about-portrait.jpg'), { code: 'ENOENT' });
   assert.equal(destinations.get('/about.html'), '/about/');
   assert.equal(destinations.get('/languages/established'), '/about/#languages-spoken');
   assert.equal(destinations.get('/languages/exploring'), '/about/#languages-learning');

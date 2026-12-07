@@ -22,10 +22,15 @@
     ]
   },
   "aboutPortrait": {
-    "src": "/images/about-portrait.jpg",
+    "src": "/images/muhammad-subhan-portrait.webp",
     "alt": "Muhammad Subhan wearing a dark sweater in warm window light.",
     "width": 1178,
-    "height": 1334
+    "height": 1334,
+    "sources": [
+      { "src": "/images/muhammad-subhan-portrait-480.webp", "width": 480 },
+      { "src": "/images/muhammad-subhan-portrait-768.webp", "width": 768 },
+      { "src": "/images/muhammad-subhan-portrait.webp", "width": 1178 }
+    ]
   },
   "workIntroduction": "Independent projects, workshops and events I’ve taken part in outside school.",
   "writingIntroduction": "I’m an avid reader, and I’m currently working on a psychological thriller.",

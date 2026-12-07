@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://msubhan.me/</loc></url>
-  <url><loc>https://msubhan.me/about/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://msubhan.me/</loc>
+    <image:image><image:loc>https://msubhan.me/images/portrait-768.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://msubhan.me/about/</loc>
+    <image:image><image:loc>https://msubhan.me/images/muhammad-subhan-portrait.webp</image:loc></image:image>
+  </url>
   <url><loc>https://msubhan.me/journey/</loc></url>
   <url><loc>https://msubhan.me/work/unesco-ai-forum/</loc></url>
   <url><loc>https://msubhan.me/work/lead-influence-workshop/</loc></url>

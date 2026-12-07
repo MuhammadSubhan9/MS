@@ -37,6 +37,7 @@ async function verifyLocalFiles(pages, assets, defaultSocialImage) {
   const routes = new Set(pages.map(page => page.path));
   for (const page of pages) {
     if (page.socialImage) paths.add(page.socialImage.src);
+    if (page.sitemapImage) paths.add(page.sitemapImage);
     for (const match of page.body.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
       const path = match[1];
       if (path.endsWith('/')) {
@@ -109,6 +110,7 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
   const rendered = [...pages, missing].map(page => ({
     path: page.path,
     indexable: !page.redirect && page !== missing,
+    sitemapImage: page.sitemapImage,
     html: renderPage({ data, page, navigation, origin, ready, preview: privatePreview, insightsStylesheet }).replace(/^[\t ]+$/gm, ''),
   }));
   const indexNowKey = data.seo.indexNowKey;
@@ -133,8 +135,13 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
     : 'User-agent: *\nDisallow: /\n');
   if (ready) {
     const indexable = rendered.filter(page => page.indexable);
-    const urls = indexable.map(({ path }) => `  <url><loc>${escape(new URL(path, origin).href)}</loc></url>`).join('\n');
-    await writeFile(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+    const urls = indexable.map(({ path, sitemapImage }) => {
+      const loc = `<loc>${escape(new URL(path, origin).href)}</loc>`;
+      if (!sitemapImage) return `  <url>${loc}</url>`;
+      const imageLoc = escape(new URL(sitemapImage, origin).href);
+      return `  <url>\n    ${loc}\n    <image:image><image:loc>${imageLoc}</image:loc></image:image>\n  </url>`;
+    }).join('\n');
+    await writeFile(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`);
     if (indexNowKey) {
       const manifest = Object.fromEntries(indexable.map(({ path, html }) =>
         [new URL(path, origin).href, createHash('sha256').update(html).digest('hex')]));

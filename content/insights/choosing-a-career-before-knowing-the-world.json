@@ -65,7 +65,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A public lecture, a well-chosen course and an account of how someone actually spends their time provide different kinds of information. The lecture can set the intellectual context. The course gives the student a task to do. A practitioner can explain how the apparently interesting part of the work fits alongside obligations the visitor does not see. None settles the choice on its own. Together they can reduce the likelihood that a decision rests on one favourable encounter."
+      "text": [
+        "A public lecture, ",
+        {
+          "text": "a well-chosen course",
+          "url": "/work/#courses"
+        },
+        " and an account of how someone actually spends their time provide different kinds of information. The lecture can set the intellectual context. The course gives the student a task to do. A practitioner can explain how the apparently interesting part of the work fits alongside obligations the visitor does not see. None settles the choice on its own. Together they can reduce the likelihood that a decision rests on one favourable encounter."
+      ]
     },
     {
       "type": "paragraph",

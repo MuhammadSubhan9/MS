@@ -65,7 +65,14 @@
     },
     {
       "type": "paragraph",
-      "text": "For public speaking, that means looking beyond a count of recordings. In the first recording, perhaps the argument arrives late. In the next, place the claim in the opening and ask a listener to restate it. If the listener can state the claim but misidentifies the evidence, vary the explanation of the evidence next time. The recordings become observations of specific changes. Their number has secondary value."
+      "text": [
+        "For ",
+        {
+          "text": "public speaking",
+          "url": "/work/lead-influence-workshop/"
+        },
+        ", that means looking beyond a count of recordings. In the first recording, perhaps the argument arrives late. In the next, place the claim in the opening and ask a listener to restate it. If the listener can state the claim but misidentifies the evidence, vary the explanation of the evidence next time. The recordings become observations of specific changes. Their number has secondary value."
+      ]
     },
     {
       "type": "paragraph",

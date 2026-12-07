@@ -13,7 +13,12 @@
     {
       "type": "paragraph",
       "text": [
-        "I study mathematics, physics and computer science at International A Level in Riyadh. Corporate transactions and private equity are among the areas of law and business I want to understand. Those interests share a particular habit of thought with my subjects. Define the problem clearly enough that someone else can see where the answer came from, and be explicit about what would change it. ",
+        "I study mathematics, physics and computer science at ",
+        {
+          "text": "International A Level in Riyadh",
+          "url": "/about/#education"
+        },
+        ". Corporate transactions and private equity are among the areas of law and business I want to understand. Those interests share a particular habit of thought with my subjects. Define the problem clearly enough that someone else can see where the answer came from, and be explicit about what would change it. ",
         {
           "cite": "about"
         },
@@ -104,7 +109,14 @@
     },
     {
       "type": "paragraph",
-      "text": "One way to test my interest would be to compare a company's explanation of an acquisition with a later report on integration. An announcement might promise that a combined company will reach customers it could not previously serve. The first task is to translate that claim into a question that could be checked. Does the acquired company have permission to sell into those markets? Would a change of control allow key customers to leave? Would the buyer have to replace a distributor before any new revenue arrives? None of those questions is resolved by understanding the purchase price."
+      "text": [
+        "One way to test my interest would be to compare ",
+        {
+          "text": "a company's explanation of an acquisition",
+          "url": "/insights/the-anatomy-of-a-corporate-acquisition/"
+        },
+        " with a later report on integration. An announcement might promise that a combined company will reach customers it could not previously serve. The first task is to translate that claim into a question that could be checked. Does the acquired company have permission to sell into those markets? Would a change of control allow key customers to leave? Would the buyer have to replace a distributor before any new revenue arrives? None of those questions is resolved by understanding the purchase price."
+      ]
     },
     {
       "type": "paragraph",

@@ -26,7 +26,12 @@
     {
       "type": "paragraph",
       "text": [
-        "Saudi Arabia’s National Privatization Strategy provides a policy context for private participation in infrastructure and public services. The financing label alone gives little information about the value of a public–private partnership. Much depends on whether the public authority can describe the service it requires, check delivery independently and afford the obligations it takes on. ",
+        "Saudi Arabia’s National Privatization Strategy provides a policy context for ",
+        {
+          "text": "private participation in infrastructure and public services",
+          "url": "/insights/the-legal-foundations-of-saudi-arabias-economic-transformation/"
+        },
+        ". The financing label alone gives little information about the value of a public–private partnership. Much depends on whether the public authority can describe the service it requires, check delivery independently and afford the obligations it takes on. ",
         {
           "cite": "priv-strategy"
         },

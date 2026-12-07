@@ -122,7 +122,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A portfolio should be allowed to have an incomplete sense of direction. I am still studying and some interests may develop in ways I cannot anticipate. Separating published work from drafts gives me room to revise an argument, check a source or withdraw an idea before it becomes part of a public record. An unfinished piece can still matter to its author while remaining unsuitable for an audience."
+      "text": [
+        "A portfolio should be allowed to have an incomplete sense of direction. ",
+        {
+          "text": "I am still studying",
+          "url": "/about/#education"
+        },
+        " and some interests may develop in ways I cannot anticipate. Separating published work from drafts gives me room to revise an argument, check a source or withdraw an idea before it becomes part of a public record. An unfinished piece can still matter to its author while remaining unsuitable for an audience."
+      ]
     },
     {
       "type": "heading",
@@ -144,7 +151,12 @@
     {
       "type": "paragraph",
       "text": [
-        "The same principle applies when a public link outlives the heading that first described it. If a page is moved, the old link should lead to a useful replacement. If the relevant material has been removed, a genuine missing-page response lets the visitor form the right expectation. Repeatedly directing visitors to a homepage creates work for somebody who already knew what they wanted to read. Google's guidance on site moves describes the need to prepare a mapping and redirect users to appropriate destinations. The editorial counterpart is to name content coherently enough that the mapping makes sense a year later. ",
+        "The same principle applies when a public link outlives the heading that first described it. If a page is moved, ",
+        {
+          "text": "the old link should lead to a useful replacement",
+          "url": "/insights/the-hidden-infrastructure-behind-the-internet/"
+        },
+        ". If the relevant material has been removed, a genuine missing-page response lets the visitor form the right expectation. Repeatedly directing visitors to a homepage creates work for somebody who already knew what they wanted to read. Google's guidance on site moves describes the need to prepare a mapping and redirect users to appropriate destinations. The editorial counterpart is to name content coherently enough that the mapping makes sense a year later. ",
         {
           "cite": "migration"
         }

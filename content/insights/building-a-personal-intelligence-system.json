@@ -58,7 +58,12 @@
     {
       "type": "paragraph",
       "text": [
-        "Nor does every activity need an agent. Anthropic’s distinction between predefined workflows and agents is useful here. A recurring process that extracts titles and stores provenance often benefits from predictability. Open-ended research may justify a tool choosing what to look at next, provided the user can see what it used. The more consequential the conclusion, the more important it is to retain the original source and keep any action outside the research environment within a well-defined permission. ",
+        "Nor does every activity need an agent. Anthropic’s distinction between predefined workflows and agents is useful here. A recurring process that extracts titles and stores provenance often benefits from predictability. Open-ended research may justify ",
+        {
+          "text": "a tool choosing what to look at next",
+          "url": "/insights/beyond-chatbots-the-rise-of-personal-ai-agents/"
+        },
+        ", provided the user can see what it used. The more consequential the conclusion, the more important it is to retain the original source and keep any action outside the research environment within a well-defined permission. ",
         {
           "cite": "agency"
         }

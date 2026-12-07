@@ -9,7 +9,12 @@
     {
       "type": "paragraph",
       "text": [
-        "The published opening of The Eleventh Rehearsal gives Daniel Vane an awkward problem. He knows what a recording can reveal because he works with sound. He is still poorly placed to explain a recording that appears to contain his own voice. The distance between technical competence and personal certainty is part of what interests me about the scene. A character can have exactly the skill a problem seems to demand and still be the least detached person in the room. ",
+        "The ",
+        {
+          "text": "published opening of The Eleventh Rehearsal",
+          "url": "/writing/#excerpt"
+        },
+        " gives Daniel Vane an awkward problem. He knows what a recording can reveal because he works with sound. He is still poorly placed to explain a recording that appears to contain his own voice. The distance between technical competence and personal certainty is part of what interests me about the scene. A character can have exactly the skill a problem seems to demand and still be the least detached person in the room. ",
         {
           "cite": "writing"
         }
@@ -145,7 +150,9 @@
       "alt": "A portable sound recorder sits beside manuscript pages under a desk lamp.",
       "width": 1200,
       "height": 630
-    }
+    },
+    "socialTitle": "What Writing Fiction Has Taught Me About Human Behaviour | Muhammad Subhan",
+    "title": "What Writing Fiction Taught Me About People"
   },
   "archiveDate": "2026-11-14"
 }

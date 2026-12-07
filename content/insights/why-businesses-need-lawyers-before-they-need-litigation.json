@@ -12,7 +12,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Preventive legal work starts by asking how the deal is supposed to operate. A payment clause deserves more attention if the business needs cash to finance materials before delivery. A termination mechanism matters where it takes months to replace a distributor. An abstract promise to keep a service reliable has limited value without identifiable recipients for incident notices and a workable escalation path."
+      "text": [
+        "Preventive legal work starts by asking how the deal is supposed to operate. A payment clause deserves more attention if the business needs cash to finance materials before delivery. A termination mechanism matters where it takes months to replace a distributor. An abstract promise to keep a service reliable has limited value without identifiable recipients for ",
+        {
+          "text": "incident notices and a workable escalation path",
+          "url": "/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one/"
+        },
+        "."
+      ]
     },
     {
       "type": "heading",
@@ -144,7 +151,9 @@
       "alt": "An open folder and two glasses sit in an empty boardroom before a meeting.",
       "width": 1200,
       "height": 630
-    }
+    },
+    "socialTitle": "Why Businesses Need Lawyers Before They Need Litigation | Muhammad Subhan",
+    "title": "Why Businesses Need Early Legal Advice"
   },
   "archiveDate": "2026-09-28"
 }

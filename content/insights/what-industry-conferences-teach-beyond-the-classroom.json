@@ -9,7 +9,12 @@
     {
       "type": "paragraph",
       "text": [
-        "At LEAP Riyadh, I saw demonstrations of robots, autonomous delivery vehicles and palm-based payments. The most interesting questions emerged once I considered what the demonstrations left out. A delivery vehicle would have to operate around changing streets and unexpected obstacles. A payment system would have to protect the data it uses and deal with unsuccessful transactions. The gap between an impressive demonstration and a dependable service gave me a question that could be taken away from the event. ",
+        "At ",
+        {
+          "text": "LEAP Riyadh",
+          "url": "/work/leap-riyadh/"
+        },
+        ", I saw demonstrations of robots, autonomous delivery vehicles and palm-based payments. The most interesting questions emerged once I considered what the demonstrations left out. A delivery vehicle would have to operate around changing streets and unexpected obstacles. A payment system would have to protect the data it uses and deal with unsuccessful transactions. The gap between an impressive demonstration and a dependable service gave me a question that could be taken away from the event. ",
         {
           "cite": "leap"
         }
@@ -26,7 +31,12 @@
     {
       "type": "paragraph",
       "text": [
-        "The UNESCO forum on the ethics of AI gave me a different question. In the published account, I describe expecting to see more about what tools could do. The discussion turned my attention towards responsibility when AI shapes real decisions. Technical capability was relevant to that question. So were the institutions that decide which uses are acceptable and the procedures available when a result is disputed. ",
+        "The ",
+        {
+          "text": "UNESCO forum on the ethics of AI",
+          "url": "/work/unesco-ai-forum/"
+        },
+        " gave me a different question. In the published account, I describe expecting to see more about what tools could do. The discussion turned my attention towards responsibility when AI shapes real decisions. Technical capability was relevant to that question. So were the institutions that decide which uses are acceptable and the procedures available when a result is disputed. ",
         {
           "cite": "unesco"
         }
@@ -54,7 +64,12 @@
     {
       "type": "paragraph",
       "text": [
-        "The Global Airports Forum gave another example of the distance between an object of interest and the system behind it. Airport operations connect decisions about the handling of people, aircraft and bags. A change in the timing of one activity can affect several others. That observation is useful because it gives someone studying the industry a way to organise further reading. It suggests looking at the sequence of work and which bodies are responsible for different parts of it. ",
+        "The ",
+        {
+          "text": "Global Airports Forum",
+          "url": "/work/global-airports-forum/"
+        },
+        " gave another example of the distance between an object of interest and the system behind it. Airport operations connect decisions about the handling of people, aircraft and bags. A change in the timing of one activity can affect several others. That observation is useful because it gives someone studying the industry a way to organise further reading. It suggests looking at the sequence of work and which bodies are responsible for different parts of it. ",
         {
           "cite": "airportsforum"
         }

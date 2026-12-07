@@ -70,7 +70,12 @@
     {
       "type": "paragraph",
       "text": [
-        "Saudi Vision 2030’s privatisation materials describe a role for private participation in public services and infrastructure. A partnership can give the private party responsibility for design, financing or operation under agreed terms. Which risks move depends on the wording and payment mechanism. If a contractor is paid for making a service available, it may carry different risks from an operator paid primarily by users. A contract that allocates a risk to someone who cannot influence it can increase the price without improving delivery. ",
+        "Saudi Vision 2030’s privatisation materials describe a role for ",
+        {
+          "text": "private participation in public services and infrastructure",
+          "url": "/insights/the-future-of-public-infrastructure-in-saudi-arabia/"
+        },
+        ". A partnership can give the private party responsibility for design, financing or operation under agreed terms. Which risks move depends on the wording and payment mechanism. If a contractor is paid for making a service available, it may carry different risks from an operator paid primarily by users. A contract that allocates a risk to someone who cannot influence it can increase the price without improving delivery. ",
         {
           "cite": "privatization"
         },
@@ -196,7 +201,9 @@
       "alt": "A sandstone colonnade opens onto a contemporary city skyline.",
       "width": 1200,
       "height": 630
-    }
+    },
+    "socialTitle": "The Legal Foundations of Saudi Arabia's Economic Transformation | Muhammad Subhan",
+    "title": "The Laws Behind Saudi Arabia’s Economic Reform"
   },
   "archiveDate": "2026-09-21"
 }

@@ -8,7 +8,14 @@
   "body": [
     {
       "type": "paragraph",
-      "text": "Suppose a buyer asks its legal team whether a target company’s twenty most valuable customers can terminate their contracts after a change of control. A language model can produce a neatly formatted answer from a data room. It can also miss an amendment, treat an unsigned draft as operative or report a consent provision without explaining who may waive it. Those errors are difficult to spot in a tidy spreadsheet. The document looks finished at exactly the point where a reviewer needs to see how it was assembled."
+      "text": [
+        "Suppose a buyer asks its legal team whether a target company’s twenty most valuable customers can ",
+        {
+          "text": "terminate their contracts after a change of control",
+          "url": "/insights/the-anatomy-of-a-corporate-acquisition/"
+        },
+        ". A language model can produce a neatly formatted answer from a data room. It can also miss an amendment, treat an unsigned draft as operative or report a consent provision without explaining who may waive it. Those errors are difficult to spot in a tidy spreadsheet. The document looks finished at exactly the point where a reviewer needs to see how it was assembled."
+      ]
     },
     {
       "type": "paragraph",
@@ -223,7 +230,9 @@
       "alt": "A magnifier over contract pages beside a pattern of circuit traces.",
       "width": 1200,
       "height": 630
-    }
+    },
+    "socialTitle": "Artificial Intelligence and the Future of Corporate Law | Muhammad Subhan",
+    "title": "How AI Is Changing Corporate Legal Work"
   },
   "archiveDate": "2026-11-20"
 }

@@ -53,7 +53,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Consider a class asked to explain why a public space is uncomfortable at certain times. An examination question might test whether students can explain the role of shade or distinguish air temperature from radiant exposure. A project could ask them to record observations at two locations, judge whether their evidence is sufficient and revise the proposal after feedback. The examination gives a relatively clean view of individual understanding. The project exposes the student’s choices about what to measure and whether a conclusion can survive incomplete evidence."
+      "text": [
+        "Consider a class asked to explain why a public space is uncomfortable at certain times. An examination question might test whether students can explain the role of shade or ",
+        {
+          "text": "distinguish air temperature from radiant exposure",
+          "url": "/insights/riyadh-in-2050-designing-a-city-for-extreme-heat/"
+        },
+        ". A project could ask them to record observations at two locations, judge whether their evidence is sufficient and revise the proposal after feedback. The examination gives a relatively clean view of individual understanding. The project exposes the student’s choices about what to measure and whether a conclusion can survive incomplete evidence."
+      ]
     },
     {
       "type": "paragraph",
@@ -65,7 +72,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A portfolio earns its place when the reader can inspect how a piece of work was produced. A final essay paired with one earlier version and a short explanation of the biggest revision can reveal more than an unedited stack of assignments. The evaluator should be able to ask what evidence led the student to change a claim. A rubric that rewards a defensible change gives cautious students a reason to revise an initially plausible position."
+      "text": [
+        "A portfolio earns its place when the reader can ",
+        {
+          "text": "inspect how a piece of work was produced",
+          "url": "/insights/why-i-built-my-own-digital-portfolio/"
+        },
+        ". A final essay paired with one earlier version and a short explanation of the biggest revision can reveal more than an unedited stack of assignments. The evaluator should be able to ask what evidence led the student to change a claim. A rubric that rewards a defensible change gives cautious students a reason to revise an initially plausible position."
+      ]
     },
     {
       "type": "paragraph",

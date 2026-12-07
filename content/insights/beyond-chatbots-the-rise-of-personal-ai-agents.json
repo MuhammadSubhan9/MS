@@ -90,7 +90,12 @@
     {
       "type": "paragraph",
       "text": [
-        "The same rule applies to data. An assistant asked to examine one appointment should have access to the smallest information set that reasonably supports the task. Access to a calendar need not imply access to email, a location history or the right to invite additional participants. Permissions should remain intelligible when an agent connects to several providers, including after the user decides to revoke access. NIST’s generative AI profile treats confabulation, privacy and the integration of components as distinct issues. They do not disappear when the software is wrapped in a familiar personal interface. ",
+        "The same rule applies to data. An assistant asked to examine one appointment should have access to the smallest information set that reasonably supports the task. Access to a calendar need not imply access to email, a location history or the right to invite additional participants. Permissions should remain intelligible when an agent connects to several providers, ",
+        {
+          "text": "including after the user decides to revoke access",
+          "url": "/insights/who-really-owns-your-digital-identity/"
+        },
+        ". NIST’s generative AI profile treats confabulation, privacy and the integration of components as distinct issues. They do not disappear when the software is wrapped in a familiar personal interface. ",
         {
           "cite": "genai"
         }

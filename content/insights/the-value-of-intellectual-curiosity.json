@@ -66,7 +66,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Consider reading about aircraft delays. “How do airports work?” is broad enough to permit almost any answer. Asking which other flights can be affected when a boarding gate becomes unavailable narrows the subject to dependencies that someone can examine. A useful next step might be to map which organisations make decisions about gates and baggage, then compare that map with an official or operational account. The aim is to create a question that can be answered with evidence."
+      "text": [
+        "Consider reading about ",
+        {
+          "text": "aircraft delays",
+          "url": "/insights/why-aviation-is-more-than-transportation/"
+        },
+        ". “How do airports work?” is broad enough to permit almost any answer. Asking which other flights can be affected when a boarding gate becomes unavailable narrows the subject to dependencies that someone can examine. A useful next step might be to map which organisations make decisions about gates and baggage, then compare that map with an official or operational account. The aim is to create a question that can be answered with evidence."
+      ]
     },
     {
       "type": "paragraph",

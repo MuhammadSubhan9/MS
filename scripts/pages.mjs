@@ -32,7 +32,7 @@ function homePage(data, { hasAbout, hasContact, selected }) {
         ${currentEducation.description ? `<p>${escape(currentEducation.description)}</p>` : ''}
         ${currentEducation.date ? `<p class="meta">${escape(currentEducation.date)}</p>` : ''}</dd>
       </div>` : data.currentFocus ? `<div><dt>Currently</dt><dd>${escape(data.currentFocus)}</dd></div>` : ''}
-      ${data.futureDirection ? `<div><dt class="icon-label">${icon('signpost')}Looking ahead</dt><dd>${escape(data.futureDirection)}</dd></div>` : ''}
+      ${data.futureDirection ? `<div><dt class="icon-label">${icon('signpost')}Looking ahead</dt><dd>${insightLinks(data.futureDirection, escape)}</dd></div>` : ''}
     </dl>` : ''}
   </section>` : '';
   const featuredWork = selected[0] || projects[0];
@@ -329,7 +329,7 @@ function relatedExperience(item, detailed) {
   </aside>`;
 }
 
-function collectionPages(add, data, items, path, label, evidence = '', records = []) {
+function collectionPages(add, data, items, path, label, { evidence = '', records = [], renderProse = glossary } = {}) {
   if (!items.length && !records.length) return;
   const slugs = new Set();
   for (const item of items) {
@@ -351,7 +351,7 @@ function collectionPages(add, data, items, path, label, evidence = '', records =
       ? `<section class="article-section" id="sources" data-share-section tabindex="-1" aria-labelledby="sources-title">${sharedHeading('sources', 'Sources')}<ul>${item.sources.map(source =>
         `<li><a href="${safeLink(source.url)}">${escape(source.label)}</a></li>`).join('')}</ul></section>` : '';
     const renderText = isWriting ? escape : glossary;
-    const parts = (item.sections || []).map(part => `<section class="article-section"><h2>${escape(part.title)}</h2>${paragraphs(part.paragraphs, renderText)}</section>`).join('');
+    const parts = (item.sections || []).map(part => `<section class="article-section"><h2>${escape(part.title)}</h2>${paragraphs(part.paragraphs, isWriting ? escape : renderProse)}</section>`).join('');
     const photoReference = !isWriting && item.image?.caption ? item.photoReference : null;
     const photo = image(item.image, { eager: true, sizes: hasCover ? '(max-width: 650px) 190px, 240px' : '(max-width: 760px) 92vw, 640px', photoReference });
     const headline = `<h1>${escape(item.title)}</h1><p class="lead">${renderText(item.description)}</p>`;
@@ -406,14 +406,25 @@ function collectionPages(add, data, items, path, label, evidence = '', records =
   `);
 }
 
+function insightLinks(value, renderText, published) {
+  if (!Array.isArray(value)) return renderText(value);
+  return value.map(part => {
+    if (typeof part === 'string') return renderText(part);
+    return published?.has(part.url) ? `<a href="${safeLink(part.url)}">${escape(part.text)}</a>` : renderText(part.text);
+  }).join('');
+}
+
 export function createPages(data, { insightsPreview = false } = {}) {
   const pages = [];
   function add(path, label, description, body, metadata = {}) {
     pages.push({ path, label, description, body, ...metadata });
   }
+  const published = new Set((data.insights || []).filter(article => article.status === 'published')
+    .map(article => `/insights/${article.slug}/`));
+  const renderProse = text => insightLinks(text, glossary, published);
   const novel = findNovel(data.writing);
   const records = portfolioRecords(data, novel);
-  const journey = journeyPage(data, records);
+  const journey = journeyPage(data, records, renderProse);
   const education = educationRecord(data.education);
   const background = [
     ['education', 'Education', education && education + (journey ? action('/journey/', 'Explore my journey', 'action-link education-journey') : '')],
@@ -421,7 +432,7 @@ export function createPages(data, { insightsPreview = false } = {}) {
       ? chronology(data.experience.slice(0, 1)) + (data.projects.length ? action('/work/', 'Browse all experiences') : '') : ''],
     ['languages', 'Languages', languageList(data.languages, data.duolingoScoresUpdated)],
     ['achievements', 'Achievements', chronology(data.achievements)],
-    ['interests', 'Interests', paragraphs(data.interests, glossary)],
+    ['interests', 'Interests', paragraphs(data.interests, renderProse)],
   ].filter(([, , body]) => body);
   const hasAbout = data.biography.length || background.length;
   const contact = data.contact;
@@ -438,7 +449,9 @@ export function createPages(data, { insightsPreview = false } = {}) {
     ['courses', 'Independent courses', chronology(data.courses || [], { detailLabel: 'Course details', renderText: glossary })],
     ['capabilities', 'Capabilities', capabilitiesCards(data.capabilities, records)],
   ].filter(([, , body]) => body);
-  collectionPages(add, data, data.projects, 'work', 'Experiences', evidenceMap(records), workRecords);
+  collectionPages(add, data, data.projects, 'work', 'Experiences', {
+    evidence: evidenceMap(records), records: workRecords, renderProse,
+  });
   pages.push(...createInsights(data, { preview: insightsPreview, authorPath: hasAbout ? '/about/' : '/' }));
   if (novel) {
     pages.push({

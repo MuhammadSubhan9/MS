@@ -13,7 +13,12 @@
     {
       "type": "paragraph",
       "text": [
-        "Riyadh’s metro and the Royal Commission for Riyadh City’s Green Riyadh programme give that question a practical setting. The city has invested in a rail network and is pursuing a large greening programme. Their value to any given traveller depends on the connection between those investments and the places the traveller needs to reach. A station entrance, footpath and protected crossing are parts of one journey even when they belong to different budgets. ",
+        "Riyadh’s metro and the Royal Commission for Riyadh City’s Green Riyadh programme give that question a practical setting. The city has invested in a rail network and is pursuing a large greening programme. Their value to any given traveller depends on the connection between those investments and the places the traveller needs to reach. A station entrance, ",
+        {
+          "text": "footpath and protected crossing",
+          "url": "/insights/riyadh-in-2050-designing-a-city-for-extreme-heat/"
+        },
+        " are parts of one journey even when they belong to different budgets. ",
         {
           "cite": "metro"
         },

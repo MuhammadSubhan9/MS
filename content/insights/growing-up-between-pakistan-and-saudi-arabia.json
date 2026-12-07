@@ -71,7 +71,12 @@
     {
       "type": "paragraph",
       "text": [
-        "For an outside reader, Riyadh may appear in discussions of large projects or economic reform. For a student, it is also a place with particular institutions one can encounter and learn from. The experiences on this portfolio include aviation and technology events in the city, alongside school and independent study. Naming the events precisely makes the relationship to the place intelligible without asking them to stand in for all of it. ",
+        "For an outside reader, Riyadh may appear in discussions of large projects or ",
+        {
+          "text": "economic reform",
+          "url": "/insights/the-legal-foundations-of-saudi-arabias-economic-transformation/"
+        },
+        ". For a student, it is also a place with particular institutions one can encounter and learn from. The experiences on this portfolio include aviation and technology events in the city, alongside school and independent study. Naming the events precisely makes the relationship to the place intelligible without asking them to stand in for all of it. ",
         {
           "cite": "work"
         }
@@ -99,7 +104,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A short biography can make nationality, place of upbringing and current home look like interchangeable facts. A fuller account can name the relevant distinction without giving a stranger access to years of personal history. If I am explaining why Riyadh matters to me, it is enough to show the city as a setting for education and public experiences that are already part of this portfolio. If I am explaining a connection to Pakistan, that relationship deserves room to be described on its own terms. Neither has to stand in for the character or experience of an entire country."
+      "text": [
+        "A short biography can make nationality, place of upbringing and current home look like interchangeable facts. A fuller account can name the relevant distinction without giving a stranger access to years of personal history. If I am explaining why Riyadh matters to me, it is enough to show the city as a setting for ",
+        {
+          "text": "education and public experiences",
+          "url": "/journey/#milestones"
+        },
+        " that are already part of this portfolio. If I am explaining a connection to Pakistan, that relationship deserves room to be described on its own terms. Neither has to stand in for the character or experience of an entire country."
+      ]
     },
     {
       "type": "paragraph",

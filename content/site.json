@@ -10,7 +10,7 @@
     "I’m interested in a similar question in negotiation. What does each side need to know before it’s willing to agree? I’d like to explore how questions like these play out in commercial law."
   ],
   "currentFocus": "International A Levels at Al-Rowad International Schools.",
-  "futureDirection": "I plan to study law and am especially interested in corporate transactions and private equity.",
+  "futureDirection": ["I plan to study law and am especially interested in ", {"text": "corporate transactions", "url": "/insights/the-anatomy-of-a-corporate-acquisition/"}, " and private equity."],
   "portrait": {
     "src": "/images/portrait-768.webp",
     "alt": "Muhammad Subhan in a suit and tie.",
@@ -34,8 +34,8 @@
     "Aviation was one of my first interests. Studying crew management and aircraft design made me curious about the decisions and coordination behind a flight. I’ve since explored business and technology through short courses and events in Riyadh."
   ],
   "interests": [
-    "I’m an avid reader and am currently working on The Eleventh Rehearsal, a psychological thriller about memory and the stories people tell about the past.",
-    "I’m interested in how companies make decisions, particularly when acquiring a business or using new technology. That’s part of what draws me to corporate and commercial law."
+    ["I’m an avid reader and am currently working on The Eleventh Rehearsal, a psychological thriller about ", {"text": "memory and the stories people tell about the past", "url": "/insights/what-writing-fiction-has-taught-me-about-human-behaviour/"}, "."],
+    ["I’m interested in how companies make decisions, particularly when acquiring a business or using new technology. That’s part of what draws me to ", {"text": "corporate and commercial law", "url": "/insights/why-im-pursuing-corporate-law-as-a-stem-student/"}, "."]
   ],
   "languages": [
     { "name": "Urdu", "description": "Native language" },
@@ -493,7 +493,7 @@
         "Money20/20 brought banks, fintech companies and technology providers together in Riyadh. I went to see how the AI systems I had been following were being used in financial services. I attended a session on agentic commerce and walked through the exhibition, where payment companies and identity and security providers were working on different parts of the same problem."
       ],
       "sections": [
-        { "title": "What I took away", "paragraphs": ["An AI agent that can make a purchase still needs a way to prove who it represents and what it is allowed to do. The discussions about moving from pilots to live products made clear how much depends on authentication, reliable infrastructure and the controls available to the customer."] }
+        { "title": "What I took away", "paragraphs": [[{"text": "An AI agent that can make a purchase", "url": "/insights/beyond-chatbots-the-rise-of-personal-ai-agents/"}, " still needs a way to prove who it represents and what it is allowed to do. The discussions about moving from pilots to live products made clear how much depends on authentication, reliable infrastructure and the controls available to the customer."]] }
       ],
       "sources": [
         { "label": "Money20/20 Middle East event overview", "url": "https://money2020middleeast.com/about-us/key-information" },
@@ -515,7 +515,7 @@
         "LEAP’s 2026 edition brought startups, established technology companies and investors to Riyadh. I spent time with the exhibits on robotics, autonomous transport and new ways to pay. I also tried an F1 simulator and learned about the Saudi Arabian Grand Prix."
       ],
       "sections": [
-        { "title": "What I took away", "paragraphs": ["Seeing the demonstrations gave me a better sense of what is already being tested. It also made me think about what everyday use would demand. A driverless delivery vehicle has to handle changing streets and unexpected obstacles, and a palm payment system has to protect the biometric data that makes it work."] }
+        { "title": "What I took away", "paragraphs": [["Seeing the demonstrations gave me a better sense of what is already being tested. It also made me think about what everyday use would demand. A driverless delivery vehicle has to handle changing streets and unexpected obstacles, and a palm payment system has to ", {"text": "protect the biometric data", "url": "/insights/who-really-owns-your-digital-identity/"}, " that makes it work."]] }
       ],
       "sources": [
         { "label": "LEAP 2026 event listing", "url": "https://my.gov.sa/en/events/2841367" },
@@ -537,7 +537,7 @@
         "Black Hat MEA brought security researchers, practitioners and technology providers together for workshops and briefings. I joined sessions on emerging threats and approaches to defending systems. I completed ten hours of CPD activities and received a certificate for ten CPD credits."
       ],
       "sections": [
-        { "title": "What I took away", "paragraphs": ["The workshops helped me see how a team goes from understanding a threat to deciding what it can do about it. The discussions also gave me a clearer picture of how security affects decisions across an organisation, from the tools people use to how they respond when something goes wrong."] }
+        { "title": "What I took away", "paragraphs": [["The workshops helped me see how a team goes from understanding a threat to deciding what it can do about it. The discussions also gave me a clearer picture of ", {"text": "how security affects decisions across an organisation", "url": "/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one/"}, ", from the tools people use to how they respond when something goes wrong."]] }
       ],
       "sources": [
         { "label": "Saudi Press Agency coverage of Black Hat MEA 2025", "url": "https://www.spa.gov.sa/en/N2457613" },
@@ -558,7 +558,7 @@
         "The forum brought airport operators, technology providers and aviation professionals to Riyadh. I met people working across different parts of the industry and heard how they manage airport operations. A short boarding delay offered a useful example. It can affect gate availability, baggage handling and the aircraft’s next flight, so several teams may need to adjust their plans together."
       ],
       "sections": [
-        { "title": "What I took away", "paragraphs": ["I became interested in how airports can use AI to anticipate delays and manage passenger flow. A prediction is useful when the teams involved can act on it, and the forum helped me see how much coordination sits behind decisions that look simple from the terminal."] },
+        { "title": "What I took away", "paragraphs": [["I became interested in how airports can use AI to anticipate delays and ", {"text": "manage passenger flow", "url": "/insights/the-economics-of-airport-mega-projects/"}, ". A prediction is useful when the teams involved can act on it, and the forum helped me see how much coordination sits behind decisions that look simple from the terminal."]] },
         { "title": "A piece of a retired Emirates A380", "paragraphs": ["I also acquired a metal collectible cut from the vertical stabiliser of a retired Emirates Airbus A380. The vertical stabiliser is the upright part of the tail. It was striking to hold a piece of an aircraft that size and know exactly where on the airframe it came from."] }
       ],
       "sources": [

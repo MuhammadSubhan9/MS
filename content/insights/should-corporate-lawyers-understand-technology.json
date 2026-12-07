@@ -78,7 +78,12 @@
     {
       "type": "paragraph",
       "text": [
-        "A second example is a promise to give notice after an incident. Ask when the service provider will know what happened, how it will distinguish a warning from a confirmed failure and whether it can contact a decision-maker outside office hours. The NIST Cybersecurity Framework gives teams a common way to discuss governance, detection and response. The lawyer can use that vocabulary to locate the decision and its evidence while leaving measurement and implementation to the technical team. ",
+        "A second example is a promise to ",
+        {
+          "text": "give notice after an incident",
+          "url": "/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one/"
+        },
+        ". Ask when the service provider will know what happened, how it will distinguish a warning from a confirmed failure and whether it can contact a decision-maker outside office hours. The NIST Cybersecurity Framework gives teams a common way to discuss governance, detection and response. The lawyer can use that vocabulary to locate the decision and its evidence while leaving measurement and implementation to the technical team. ",
         {
           "cite": "nistcsf"
         }

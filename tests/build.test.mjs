@@ -7,6 +7,7 @@ import { createSiteServer } from '../scripts/server.mjs';
 import { renderPage } from '../scripts/layout.mjs';
 import { formatDate, image, safeLink } from '../scripts/components.mjs';
 import { evidenceMap, portfolioRecords } from '../scripts/portfolio-features.mjs';
+import { documentTitle } from '../scripts/seo.mjs';
 const source = JSON.parse(await readFile(new URL('../content/site.json',import.meta.url)));
 const fixtures = JSON.parse(await readFile(new URL('./fixtures.json',import.meta.url)));
 test('unpopulated content produces only home', () => {
@@ -88,6 +89,7 @@ test('public build excludes fixture data and includes production SEO', async () 
   const novel = await readFile(`${output}/writing/index.html`, 'utf8');
   const journey = await readFile(`${output}/journey/index.html`, 'utf8');
   assert.match(journey, /id="milestone-igcses"/);
+  assert.ok(journey.includes('<a href="/insights/the-anatomy-of-a-corporate-acquisition/">corporate transactions</a>'));
   assert.match(journey, /href="\/about\/#igcses"/);
   assert.ok(journey.indexOf('id="milestone-course-crew-management"') < journey.indexOf('id="milestone-unesco-ai-forum"'));
   assert.doesNotMatch(journey, /Older milestone|Newer milestone/);
@@ -102,6 +104,7 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(work, /forum-delegates-800\.webp 800w, \/images\/forum-delegates\.jpg 1600w/);
   assert.doesNotMatch(work + journey, /ChatGPT|Putting my portfolio together/);
   const about = await readFile(`${output}/about/index.html`, 'utf8');
+  assert.ok(about.includes('<a href="/insights/what-writing-fiction-has-taught-me-about-human-behaviour/">memory and the stories people tell about the past</a>'));
   assert.doesNotMatch(about, /Web development/);
   const iconSprite = await readFile(`${output}/icons/phosphor-regular.svg`, 'utf8');
   const symbols = new Set(Array.from(iconSprite.matchAll(/<symbol id="([^"]+)"/g), match => match[1]));
@@ -145,6 +148,8 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.equal(await readFile(`${output}/${source.seo.indexNowKey}.txt`, 'utf8'), source.seo.indexNowKey);
   const titles = new Set();
   const descriptions = new Set();
+  const insightLinks = new Set();
+  const graph = markup => JSON.parse(markup.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
   for (const page of indexable) {
     const file = page.path.endsWith('/') ? page.path + 'index.html' : page.path + '.html';
     const markup = await readFile(output + file, 'utf8');
@@ -167,13 +172,25 @@ test('public build excludes fixture data and includes production SEO', async () 
     assert.ok(markup.includes(`name="twitter:image" content="${imageUrl.href}"`));
     assert.match(markup, /property="og:image:alt" content="[^"]+"/);
     assert.equal([...markup.matchAll(/<h1\b/g)].length, 1, page.path);
+    if (page.insight) {
+      assert.ok(documentTitle(source, page).length <= 70, page.path);
+      assert.ok(markup.includes(`<h1>${escape(page.insight.title)}</h1>`), page.path);
+      assert.equal(graph(markup)[0].headline, page.insight.title);
+    }
+    if (page.path !== '/insights/') {
+      for (const [, target] of markup.matchAll(/<a\b[^>]*\bhref="(\/insights\/[a-z0-9-]+\/)/g)) {
+        if (target !== page.path) insightLinks.add(target);
+      }
+    }
     titles.add(title);
     descriptions.add(description);
   }
   assert.equal(titles.size, indexable.length);
   assert.equal(descriptions.size, indexable.length);
+  for (const page of indexable.filter(page => page.insight)) {
+    assert.ok(insightLinks.has(page.path), `Missing an inbound link beyond the Insights archive: ${page.path}`);
+  }
 
-  const graph = markup => JSON.parse(markup.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
   const [website, homePerson] = graph(html);
   const [profile, aboutPerson] = graph(about);
   assert.equal(website['@type'], 'WebSite');

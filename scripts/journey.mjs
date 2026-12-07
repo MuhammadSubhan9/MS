@@ -3,7 +3,7 @@ import {
 } from './components.mjs';
 import { recordLink } from './portfolio-features.mjs';
 
-export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=milestone-track">
+export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=inline-links">
   <script src="/journey.js?v=milestone-track" defer></script>`;
 
 function journeyChapters(journey, records) {
@@ -86,7 +86,7 @@ function journeyControls(total) {
   </div>`;
 }
 
-export function journeyPage(data, records) {
+export function journeyPage(data, records, renderProse = glossary) {
   const journey = data.journey;
   if (!journey) return '';
 
@@ -158,7 +158,7 @@ export function journeyPage(data, records) {
           <h2 id="looking-ahead-title">Looking ahead</h2>
           <div>
             ${journey.lookingAheadTitle ? `<h3>${escape(journey.lookingAheadTitle)}</h3>` : ''}
-            <p>${glossary(data.futureDirection)}</p>
+            <p>${renderProse(data.futureDirection)}</p>
           </div>
         </section>` : ''}
       </div>

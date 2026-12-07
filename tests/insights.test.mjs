@@ -72,6 +72,9 @@ test('The actual build keeps drafts private and publishes article metadata only 
     const read = (output, relative) => readFile(join(output, relative), 'utf8');
     const before = await build();
     assert.doesNotMatch(await read(before.output, 'index.html'), /\/insights\/|insights(?:\.[a-f0-9]{12})?\.css/);
+    const journey = await read(before.output, 'journey/index.html');
+    assert.match(journey, /especially interested in corporate transactions and/);
+    assert.doesNotMatch(journey, /href="\/insights\//);
     assert.ok(!(await readdir(before.output)).some(name => /^insights\.[a-f0-9]{12}\.css$/.test(name)));
     for (const file of ['insights/index.html', 'insights.css']) {
       await assert.rejects(read(before.output, file), { code: 'ENOENT' });

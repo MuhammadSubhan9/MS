@@ -539,7 +539,8 @@
   text-transform: uppercase;
 }
 
-.journey-continuation :is(.action-link, .glossary-term) { color: var(--journey-gold); }
+.journey-continuation :is(.action-link, .glossary-term),
+.journey-future p a { color: var(--journey-gold); }
 
 .journey-current + .journey-future {
   margin-top: clamp(2.5rem, 6vw, 5.45rem);

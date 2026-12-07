@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "long-form-layout-fixture",
+    "status": "draft",
+    "title": "Long-form article layout fixture",
+    "description": "A private preview of the title, byline, reading column, and supporting material.",
+    "category": "Technology",
+    "author": "Muhammad Subhan",
+    "published": "2026-12-06",
+    "updated": "2026-12-07",
+    "cover": {
+      "src": "/images/forum-1280.webp",
+      "alt": "Audience at the UNESCO Global Forum on the Ethics of AI.",
+      "width": 1280, "height": 852,
+      "caption": "An existing portfolio photograph used to test the cover layout."
+    },
+    "body": [
+      { "type": "paragraph", "text": ["This preview shows how a long-form piece opens with a paragraph and an inline link. Draft authors can link to a relevant page in the portfolio, such as the ", { "text": "UNESCO AI forum account", "url": "/work/unesco-ai-forum/" }, ", where it gives the reader useful context."] },
+      { "type": "paragraph", "text": "Use this preview to check the line length and the space between paragraphs. The same reading column holds section headings, quotations and references, so readers can move through the article in order." },
+      { "type": "heading", "text": "A section heading" },
+      { "type": "paragraph", "text": "This paragraph shows how the article resumes after a heading. The wider space above each heading separates the section from the preceding text. A short opening paragraph can explain the subject before the section develops the argument." },
+      { "type": "quote", "text": "This is placeholder text for the block quotation component.", "attribution": "Layout fixture, with no external attribution" },
+      { "type": "heading", "text": "A comparison table" },
+      { "type": "paragraph", "text": "The table below tests column headings and a visible caption. It scrolls independently on narrow screens, including when a reader uses the keyboard." },
+      { "type": "table", "caption": "Article components shown in this fixture", "headers": ["Component", "Purpose", "Where it appears"], "rows": [
+        ["Byline", "Author, date and reading time", "Article header"],
+        ["Inline link", "Context for a point in the article", "Body paragraph"],
+        ["References", "A list of sources", "End of article"]
+      ] },
+      { "type": "paragraph", "text": "The references area is optional and appears only when a file supplies sources. The related links below the article use the same topic or an explicit editorial selection." }
+    ],
+    "references": [
+      { "label": "Portfolio experience used to test the reference list", "url": "/work/unesco-ai-forum/" },
+      { "label": "Portfolio Journey used to test a second reference", "url": "/journey/" }
+    ],
+    "related": ["short-commentary-fixture"]
+  },
+  {
+    "slug": "field-note-fixture",
+    "status": "draft",
+    "title": "Field note layout fixture",
+    "description": "A shorter entry that shows how the article template reads without a cover image.",
+    "category": "Aviation",
+    "published": "2026-12-03",
+    "body": [
+      { "type": "paragraph", "text": "This private fixture checks a short article whose first paragraph follows the byline directly." }
+    ]
+  },
+  {
+    "slug": "short-commentary-fixture",
+    "status": "draft",
+    "title": "Short commentary layout fixture",
+    "description": "A sample listing with the same topic as the long-form fixture, used to check related links.",
+    "category": "Technology",
+    "published": "2026-12-01",
+    "body": [
+      { "type": "paragraph", "text": "This text is for previewing the related article link and the shortest version of the reading template." }
+    ]
+  }
+]

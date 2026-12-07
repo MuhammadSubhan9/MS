@@ -4,7 +4,41 @@ export function identityProfiles(data) {
   return data.contact.links.filter(link => link.identity);
 }
 
+function personIdentity(name, origin) {
+  return { '@type': 'Person', '@id': origin + '/#person', name, url: origin + '/' };
+}
+
+function insightGraph(article, origin, canonical) {
+  const breadcrumbs = [['Home', origin + '/'], ['Insights', origin + '/insights/'], [article.title, canonical]];
+  const articleCover = article.cover || article.seo.image;
+  return [{
+    '@type': 'Article',
+    '@id': canonical + '#article',
+    headline: article.title,
+    description: article.description,
+    mainEntityOfPage: { '@id': canonical },
+    author: personIdentity(article.author, origin),
+    datePublished: article.published,
+    ...(article.updated && { dateModified: article.updated }),
+    ...(articleCover && { image: [new URL(articleCover.src, origin).href] }),
+    articleSection: article.category,
+    inLanguage: 'en',
+  }, {
+    '@type': 'BreadcrumbList',
+    '@id': canonical + '#breadcrumb',
+    itemListElement: breadcrumbs.map(([name, item], index) => ({
+      '@type': 'ListItem', position: index + 1, name, item,
+    })),
+  }];
+}
+
+function jsonLd(graph) {
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  return `<script type="application/ld+json">${json.replaceAll('<', '\\u003c')}</script>`;
+}
+
 function structuredData(data, page, origin, canonical) {
+  if (page.insight) return jsonLd(insightGraph(page.insight, origin, canonical));
   const home = page.path === '/';
   if (!home && page.path !== '/about/') return '';
 
@@ -18,10 +52,7 @@ function structuredData(data, page, origin, canonical) {
     return url.href;
   });
   const person = {
-    '@type': 'Person',
-    '@id': origin + '/#person',
-    name: data.name,
-    url: origin + '/',
+    ...personIdentity(data.name, origin),
     description: data.seo.description,
     ...(portrait && { image: new URL(portrait.src, origin).href }),
     ...(sameAs.length && { sameAs }),
@@ -43,14 +74,17 @@ function structuredData(data, page, origin, canonical) {
     isPartOf: { '@id': websiteId },
     mainEntity: { '@id': person['@id'] },
   };
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [pageEntity, person] });
-  return `<script type="application/ld+json">${json.replaceAll('<', '\\u003c')}</script>`;
+  return jsonLd([pageEntity, person]);
+}
+
+export function documentTitle(data, page) {
+  return page.title || (page.path === '/'
+    ? data.seo.title || data.name
+    : `${page.label} | ${data.name}`);
 }
 
 export function searchMetadata({ data, page, origin, ready }) {
-  const title = page.title || (page.path === '/'
-    ? data.seo.title || data.name
-    : `${page.label} | ${data.name}`);
+  const title = documentTitle(data, page);
   const indexed = ready && page.path !== '/404/';
   const essentials = [
     `<title>${escape(title)}</title>`,
@@ -61,8 +95,8 @@ export function searchMetadata({ data, page, origin, ready }) {
 
   const canonical = new URL(page.path, origin).href;
   const homeSocial = page.path === '/' ? data.seo.homeSocial : undefined;
-  const socialTitle = homeSocial?.title || title;
-  const socialDescription = homeSocial?.description || page.description;
+  const socialTitle = page.socialTitle || homeSocial?.title || title;
+  const socialDescription = page.socialDescription || homeSocial?.description || page.description;
   const social = page.socialImage || data.seo.image;
   const meta = (kind, key, value) => `<meta ${kind}="${key}" content="${escape(value)}">`;
   const tags = [
@@ -76,6 +110,11 @@ export function searchMetadata({ data, page, origin, ready }) {
     meta('name', 'twitter:title', socialTitle),
     meta('name', 'twitter:description', socialDescription),
   ];
+  if (page.insight) {
+    tags.push(meta('property', 'article:published_time', page.insight.published),
+      meta('property', 'article:section', page.insight.category));
+    if (page.insight.updated) tags.push(meta('property', 'article:modified_time', page.insight.updated));
+  }
   if (social) {
     const image = new URL(social.src, origin).href;
     const landscape = social.width >= 300 && social.height >= 157 && social.width / social.height >= 1.5;

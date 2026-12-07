@@ -5,6 +5,7 @@ Requires Node 22.13 or later. No package installation is needed.
 Run `node scripts/build.mjs` to create the public static site in `dist`.
 Run `node scripts/server.mjs` to inspect it at http://127.0.0.1:4173.
 Run `node scripts/server.mjs --preview` for the local fixture preview, generated separately in `.preview`. Never deploy that directory.
+Run `node scripts/server.mjs --preview-insights` for the local Insights preview, generated separately in `.insights-preview`. It uses the current portfolio around local articles or, when there are none, the development fixtures.
 Run `node --test` for content gating, routing, escaping and production isolation checks.
 
 ## Content integration
@@ -24,6 +25,26 @@ The optional `portrait` and project `image` fields accept `src`, descriptive `al
 Set `seo.origin` to the public HTTPS origin. The build uses it for canonicals, the sitemap, robots.txt, social URLs and structured data. Set `seo.image` to a local social image with `src`, `alt`, `width` and `height`. Detail entries can override it with `socialImage` and customise search snippets with `seoTitle` and `seoDescription`. A verified profile in `contact.links` can set `identity` to appear on About and in Person structured data. The local server binds to loopback only.
 
 Google Analytics starts automatically on the configured public origin. The footer explains the analytics services. The site has no analytics preference buttons and ignores older saved site preferences. Local previews, direct editing links and browser privacy signals continue to be excluded.
+
+### Publishing Insights
+
+1. Keep your draft in `content/insights/drafts/<slug>.json` with `"status": "draft"`. Git ignores this directory. Use a stable lowercase, hyphenated slug that matches the filename. Run `node scripts/server.mjs --preview-insights` and open [the local Insights preview](http://127.0.0.1:4173/insights/).
+2. Review the copy, citation links, dates and media. Add approved images to `public/images/` and use root-relative paths in the article. Preview a private draft with existing public images, or leave its images out until they are approved.
+3. Once the article is approved for public release, move its file to `content/insights/<slug>.json` and set `"status": "published"`. Set `published` to the release date. On a substantive revision, keep the original publication date and slug and update `updated`.
+4. Run `node --test` and `node scripts/build.mjs`. Release the approved JSON and regenerated `dist/` together through the existing `main` deployment. The first published article adds Insights to the menu between Experiences and Writing. The landing page and articles enter the sitemap and IndexNow workflow automatically.
+
+Each article has `slug`, `status`, `title`, `description`, `category`, `published` (`YYYY-MM-DD`), and a nonempty `body` array. `author` defaults to Muhammad Subhan. Optional `updated` must be on or after the publication date. Specify `cover` with `src`, `alt`, `width` and `height`, plus an optional `caption` and responsive `sources` as for other portfolio images.
+
+| Body block | Fields |
+| --- | --- |
+| `paragraph` or `heading` | `text` |
+| `quote` | `text` and optional `attribution` |
+| `image` | `image` with the same fields as `cover` |
+| `table` | `caption`, `headers` (column labels), and `rows` (one cell per column) |
+
+Use a string for text, or an array of strings and `{"text":"link label","url":"/work/"}` objects for inline links. For example, a paragraph block is `{"type":"paragraph","text":["See my ",{"text":"experiences","url":"/work/"}," for context."]}`. Use portfolio paths or HTTPS URLs. HTML in article text is escaped.
+
+Set `references` to a list of `{"label":"…","url":"…"}` entries, and optionally add `related` with the slugs of articles that should appear first in Related insights. Published articles can only link to published related entries. The build uses same-category articles when available and estimates reading time at 225 words per minute. Optional `seo` fields are `title`, `description`, `socialTitle`, `socialDescription`, and `image` (with the same fields as a cover). SEO titles omit the author suffix, which the build adds.
 
 ## Design decisions
 

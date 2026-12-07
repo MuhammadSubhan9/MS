@@ -1,4 +1,6 @@
 .preview/
+/.insights-preview/
+/content/insights/drafts/
 artifacts/
 .codex-attachments/
 /.dev.vars*

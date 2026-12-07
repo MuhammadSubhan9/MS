@@ -8,6 +8,7 @@ import { nowSection, parseNow, renderNowPreview } from './now.mjs';
 import { capabilitiesCards, evidenceMap, portfolioRecords } from './portfolio-features.mjs';
 import { journeyPage } from './journey.mjs';
 import { identityProfiles } from './seo.mjs';
+import { createInsights } from './insights.mjs';
 
 function homePage(data, { hasAbout, hasContact, selected }) {
   const { education, projects, portrait, writing, contact } = data;
@@ -401,7 +402,7 @@ function collectionPages(add, data, items, path, label, evidence = '', records =
   `);
 }
 
-export function createPages(data) {
+export function createPages(data, { insightsPreview = false } = {}) {
   const pages = [];
   function add(path, label, description, body, metadata = {}) {
     pages.push({ path, label, description, body, ...metadata });
@@ -434,6 +435,7 @@ export function createPages(data) {
     ['capabilities', 'Capabilities', capabilitiesCards(data.capabilities, records)],
   ].filter(([, , body]) => body);
   collectionPages(add, data, data.projects, 'work', 'Experiences', evidenceMap(records), workRecords);
+  pages.push(...createInsights(data, { preview: insightsPreview, authorPath: hasAbout ? '/about/' : '/' }));
   if (novel) {
     pages.push({
       path: novelPath, label: novel.title, description: novel.seoDescription || novel.description,

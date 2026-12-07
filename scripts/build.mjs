@@ -4,8 +4,10 @@ import { resolve, dirname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { action, escape } from './components.mjs';
 import { createPages } from './pages.mjs';
+import { loadInsights } from './insights.mjs';
 import { renderPage } from './layout.mjs';
 import { privacyPage } from './privacy.mjs';
+import { documentTitle } from './seo.mjs';
 export { escape, createPages };
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -60,16 +62,34 @@ async function verifyLocalFiles(pages, assets, defaultSocialImage) {
   }
 }
 
-export async function build({ preview = false } = {}) {
+export async function build({ preview = false, insightsPreview = false } = {}) {
   const data = JSON.parse(await readFile(new URL('../content/site.json', import.meta.url), 'utf8'));
   data.now = await readFile(new URL('../content/now.txt', import.meta.url), 'utf8');
-  if (preview) {
+  if (preview && !insightsPreview) {
     Object.assign(data, JSON.parse(await readFile(new URL('../tests/fixtures.json', import.meta.url), 'utf8')));
+  } else {
+    data.insights = await loadInsights({ preview: insightsPreview });
   }
-  const pages = [...createPages(data), privacyPage];
+  const privatePreview = preview || insightsPreview;
+  const pages = [...createPages(data, { insightsPreview }), privacyPage];
   const assets = new Set(await publicFiles());
+  if (pages.some(page => page.path === '/insights/')) {
+    const titles = new Set();
+    const descriptions = new Set();
+    for (const page of pages.filter(item => !item.redirect)) {
+      const title = documentTitle(data, page).trim().toLowerCase();
+      const description = page.description.trim().toLowerCase();
+      if (titles.has(title) || descriptions.has(description)) {
+        throw new Error(`Duplicate page title or description: ${page.path}`);
+      }
+      titles.add(title);
+      descriptions.add(description);
+    }
+  } else {
+    assets.delete('insights.css');
+  }
   await verifyLocalFiles(pages, assets, data.seo.image);
-  const navigation = ['/', '/about/', '/journey/', '/work/', '/writing/', '/contact/']
+  const navigation = ['/', '/about/', '/journey/', '/work/', '/insights/', '/writing/', '/contact/']
     .map(path => pages.find(page => page.path === path)).filter(Boolean);
   let origin = '';
   if (data.seo.origin) {
@@ -77,7 +97,7 @@ export async function build({ preview = false } = {}) {
     if (url.protocol !== 'https:' || url.origin !== data.seo.origin) throw new Error('Use a bare HTTPS public origin');
     origin = url.origin;
   }
-  const ready = !preview && Boolean(origin && data.introduction.length);
+  const ready = !privatePreview && Boolean(origin && data.introduction.length);
   const missing = {
     path: '/404/', label: 'Page not found', description: 'The requested page could not be found.',
     body: `<section class="error-page"><p class="eyebrow">404</p><h1>Page not found</h1><p class="lead">The address may have changed or the page may have been removed.</p>${action('/', 'Return home', 'button-link', '', 'house-line')}</section>`,
@@ -86,11 +106,11 @@ export async function build({ preview = false } = {}) {
   const rendered = [...pages, missing].map(page => ({
     path: page.path,
     indexable: !page.redirect && page !== missing,
-    html: renderPage({ data, page, navigation, origin, ready, preview }).replace(/^[\t ]+$/gm, ''),
+    html: renderPage({ data, page, navigation, origin, ready, preview: privatePreview }).replace(/^[\t ]+$/gm, ''),
   }));
   const indexNowKey = data.seo.indexNowKey;
   if (indexNowKey && !/^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) throw new Error('Invalid IndexNow key');
-  const output = resolve(projectRoot, preview ? '.preview' : 'dist');
+  const output = resolve(projectRoot, insightsPreview ? '.insights-preview' : preview ? '.preview' : 'dist');
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   for (const name of assets) {
@@ -122,6 +142,8 @@ export async function build({ preview = false } = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const result = await build({ preview: process.argv.includes('--preview') });
+  const result = await build({
+    preview: process.argv.includes('--preview'), insightsPreview: process.argv.includes('--preview-insights'),
+  });
   console.log(`Built ${result.pages.length} pages in ${result.output}`);
 }

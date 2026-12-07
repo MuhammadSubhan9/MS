@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { test } from 'node:test';
+import { createInsights } from '../scripts/insights.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const fixtures = JSON.parse(await readFile(new URL('./insights-fixtures.json', import.meta.url), 'utf8'));
+const [layout, note, commentary] = fixtures;
+const author = 'Muhammad Subhan';
+const publicOrigin = 'https://msubhan.me';
+const jsonLd = markup => JSON.parse(markup.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+
+test('Insights reads the approved article blocks and calculates reading time', () => {
+  const longText = Array(226).fill('word').join(' ');
+  const article = { ...layout, status: 'published', body: [
+    { type: 'paragraph', text: longText },
+    { type: 'heading', text: 'Section' },
+    { type: 'paragraph', text: ['Text <script>', { text: 'Experiences', url: '/work/' }] },
+    { type: 'image', image: layout.cover },
+    ...layout.body.filter(block => ['quote', 'table'].includes(block.type)),
+  ] };
+  const pages = createInsights({ name: author, insights: [note, { ...commentary, status: 'published' }, article] }, { authorPath: '/about/' });
+  assert.deepEqual(pages.map(page => page.path), ['/insights/', '/insights/long-form-layout-fixture/', '/insights/short-commentary-fixture/']);
+  assert.match(pages[0].body, /<ol[^>]*aria-label="Published articles"/);
+  assert.match(pages[0].body, /2 min read/);
+  assert.match(pages[1].body, /<a href="\/about\/" rel="author">Muhammad Subhan<\/a>/);
+  assert.match(pages[1].body, /<h2>Section<\/h2>/);
+  assert.match(pages[1].body, /<blockquote>/);
+  assert.match(pages[1].body, /<caption>[^<]+<\/caption>/);
+  assert.match(pages[1].body, /<th scope="col">Component<\/th>/);
+  assert.match(pages[1].body, /<img[^>]+loading="lazy"/);
+  assert.match(pages[1].body, /&lt;script&gt;<a href="\/work\/">Experiences<\/a>/);
+  assert.match(pages[1].body, /Related insights/);
+  assert.match(pages[1].body, /References/);
+  assert.doesNotMatch(pages[0].body + pages[1].body, /field-note-fixture|<script>/);
+});
+
+test('Insights rejects collisions, invalid dates, unsafe links and malformed tables', () => {
+  const article = { ...note, status: 'published' };
+  const render = (...insights) => createInsights({ name: author, insights });
+  assert.throws(() => render(article, { ...article, slug: 'copy' }), /Duplicate Insight/);
+  assert.throws(() => render({ ...article, published: '2026-02-30' }), /Invalid publication date/);
+  assert.throws(() => render({ ...article, updated: '2026-01-01' }), /Invalid Insight/);
+  assert.throws(() => render({ ...article, author: 'Other' }), /Invalid Insight/);
+  assert.throws(() => render({ ...article, body: [{ type: 'paragraph', text: [{ text: 'unsafe', url: 'javascript:alert(1)' }] }] }), /Unsupported URL/);
+  assert.throws(() => render({ ...article, body: [{ type: 'table', caption: 'Table', headers: ['One'], rows: [['One', 'Two']] }] }), /column headings/);
+});
+
+test('The actual build keeps drafts private and publishes article metadata only after approval', async () => {
+  const scratch = await mkdtemp(join(tmpdir(), 'portfolio-insights-test-'));
+  try {
+    await Promise.all(['scripts', 'public', 'content'].map(name =>
+      cp(join(root, name), join(scratch, name), {
+        recursive: true, filter: source => resolve(source) !== resolve(root, 'content/insights'),
+      })));
+    const articleDir = join(scratch, 'content', 'insights');
+    await mkdir(join(articleDir, 'drafts'), { recursive: true });
+    const articleFile = join(articleDir, layout.slug + '.json');
+    const draftOnly = join(articleDir, 'drafts', note.slug + '.json');
+    await writeFile(articleFile, JSON.stringify(layout));
+    await writeFile(draftOnly, JSON.stringify({ ...note, status: 'published' }));
+    const { build } = await import(pathToFileURL(join(scratch, 'scripts', 'build.mjs')));
+    const read = (output, relative) => readFile(join(output, relative), 'utf8');
+    const before = await build();
+    assert.doesNotMatch(await read(before.output, 'index.html'), /\/insights\/|insights\.css/);
+    for (const file of ['insights/index.html', 'insights.css']) {
+      await assert.rejects(read(before.output, file), { code: 'ENOENT' });
+    }
+    assert.doesNotMatch(await read(before.output, 'sitemap.xml'), /\/insights\//);
+    assert.doesNotMatch(await read(before.output, 'indexnow-manifest.json'), /\/insights\//);
+
+    const preview = await build({ insightsPreview: true });
+    const previewArticle = await read(preview.output, 'insights/' + layout.slug + '/index.html');
+    assert.match(previewArticle, /noindex,nofollow/);
+    assert.doesNotMatch(previewArticle, /rel="canonical"|application\/ld\+json|data-ga4-id/);
+    assert.match(await read(preview.output, 'insights/index.html'), /field-note-fixture/);
+    assert.equal(await read(preview.output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+    await assert.rejects(read(preview.output, 'sitemap.xml'), { code: 'ENOENT' });
+
+    const seo = { title: 'Article search title', description: 'Article search description',
+      socialTitle: 'Article share title', socialDescription: 'Article share description' };
+    await writeFile(articleFile, JSON.stringify({ ...layout, status: 'published', seo, related: [note.slug] }));
+    const { output } = await build();
+    const articlePath = 'insights/' + layout.slug + '/';
+    const canonical = publicOrigin + '/' + articlePath;
+    const indexUrl = publicOrigin + '/insights/';
+    const html = await read(output, articlePath + 'index.html');
+    const index = await read(output, 'insights/index.html');
+    const navigation = index.match(/<nav class="nav"[^>]+>(.*?)<\/nav>/s)[1];
+    assert.match(navigation, /href="\/work\/".*href="\/insights\/".*href="\/writing\/"/s);
+    assert.match(index, /<h1>Insights<\/h1>/);
+    assert.match(index, /rel="canonical" href="https:\/\/msubhan\.me\/insights\/"/);
+    assert.doesNotMatch(index + html, /field-note-fixture|Related insights|github\.com/i);
+    assert.match(html, /<title>Article search title \| Muhammad Subhan<\/title>/);
+    assert.match(html, /content="Article search description"/);
+    assert.match(html, /property="og:title" content="Article share title"/);
+    assert.match(html, /name="twitter:description" content="Article share description"/);
+    assert.match(html, /property="og:type" content="article"/);
+    assert.match(html, /property="og:image" content="https:\/\/msubhan\.me\/images\/forum-1280\.webp"/);
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    const [article, breadcrumb] = jsonLd(html);
+    assert.equal(article['@type'], 'Article');
+    assert.equal(article.mainEntityOfPage['@id'], canonical);
+    assert.equal(article.author['@id'], jsonLd(await read(output, 'index.html'))[1]['@id']);
+    assert.equal(article.datePublished, layout.published);
+    assert.equal(article.dateModified, layout.updated);
+    assert.equal(breadcrumb['@type'], 'BreadcrumbList');
+    assert.deepEqual(breadcrumb.itemListElement.map(item => item.item), [publicOrigin + '/', indexUrl, canonical]);
+    const sitemap = await read(output, 'sitemap.xml');
+    const manifest = JSON.parse(await read(output, 'indexnow-manifest.json'));
+    for (const url of [indexUrl, canonical]) {
+      assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+      assert.ok(manifest[url]);
+    }
+    assert.doesNotMatch(sitemap + JSON.stringify(manifest), /field-note-fixture/);
+    await assert.rejects(read(output, 'insights/' + note.slug + '/index.html'), { code: 'ENOENT' });
+    await writeFile(articleFile, JSON.stringify({ ...layout, status: 'published', seo: { title: 'About' } }));
+    await assert.rejects(build(), /Duplicate page title or description: \/insights\//);
+  } finally {
+    await rm(scratch, { recursive: true, force: true });
+  }
+});

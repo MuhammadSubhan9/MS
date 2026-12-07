@@ -70,6 +70,8 @@ export function createSiteServer(output) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { output } = await build({ preview: process.argv.includes('--preview') });
+  const { output } = await build({
+    preview: process.argv.includes('--preview'), insightsPreview: process.argv.includes('--preview-insights'),
+  });
   createSiteServer(output).listen(4173, '127.0.0.1', () => console.log('Local site at http://127.0.0.1:4173'));
 }

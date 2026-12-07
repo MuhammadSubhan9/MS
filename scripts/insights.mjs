@@ -164,7 +164,7 @@ function readingDetails(article) {
 function articleCard(article, { feature = false, eager = false, heading = 'h3', short = false } = {}) {
   const sizes = feature ? '(max-width: 640px) 92vw, (max-width: 1000px) 56vw, 680px'
     : '(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px';
-  const media = article.cover ? localImage({ ...article.cover, caption: undefined }, { eager, sizes }) : '';
+  const media = article.cover ? localImage({ ...article.cover, caption: undefined }, { eager, sizes, decorative: true }) : '';
   return `<article class="insights-card${feature ? ' insights-card-lead' : ''}" data-topic="${article.topic}">
     ${media ? `<div class="insights-card-image" aria-hidden="true">${media}</div>` : ''}
     <div class="insights-card-copy">

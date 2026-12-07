@@ -71,7 +71,7 @@
       "type": "image",
       "image": {
         "src": "/images/insights/agent-detail.webp",
-        "alt": "A traveller holds documents at a booking counter beside a phone.",
+        "alt": "A traveller offers documents to an attendant at an airport counter.",
         "width": 768,
         "height": 512,
         "caption": "Editorial illustration of a traveller reaching the point where a booking can become a commitment.",
@@ -196,7 +196,7 @@
   "published": "2026-12-07",
   "cover": {
     "src": "/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents.webp",
-    "alt": "A ceramic fork and three brass points trace different routes across dark glass.",
+    "alt": "A white Y-shaped junction branches toward three brass spheres on a blue glass disc.",
     "width": 768,
     "height": 512,
     "caption": "Editorial illustration.",
@@ -214,7 +214,7 @@
   "seo": {
     "image": {
       "src": "/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents-social.jpg",
-      "alt": "A ceramic fork and three brass points trace different routes across dark glass.",
+      "alt": "A white Y-shaped junction branches toward three brass spheres on a blue glass disc.",
       "width": 1200,
       "height": 630
     }

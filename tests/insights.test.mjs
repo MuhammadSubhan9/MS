@@ -27,12 +27,14 @@ test('Insights reads the approved article blocks and calculates reading time', (
   assert.deepEqual(pages.map(page => page.path), ['/insights/', '/insights/long-form-layout-fixture/', '/insights/short-commentary-fixture/']);
   assert.match(pages[0].body, /<ol[^>]*aria-label="Published articles"/);
   assert.match(pages[0].body, /2 min read/);
+  assert.match(pages[0].body, /class="insights-card-image" aria-hidden="true">\s*<figure><div class="media-window"><img[^>]+alt=""/);
+  assert.match(pages[1].body, /class="insights-cover">\s*<figure><div class="media-window"><img[^>]+alt="[^"]+"/);
   assert.match(pages[1].body, /<a href="\/about\/" rel="author">Muhammad Subhan<\/a>/);
   assert.match(pages[1].body, /<h2 id="insight-section-1">Section<\/h2>/);
   assert.match(pages[1].body, /<blockquote>/);
   assert.match(pages[1].body, /<caption>[^<]+<\/caption>/);
   assert.match(pages[1].body, /<th scope="col">Component<\/th>/);
-  assert.match(pages[1].body, /<img[^>]+loading="lazy"/);
+  assert.match(pages[1].body, /<img[^>]+alt="[^"]+"[^>]+loading="lazy"/);
   assert.match(pages[1].body, /&lt;script&gt;<a href="\/work\/">Experiences<\/a>/);
   assert.match(pages[1].body, /Related insights/);
   assert.match(pages[1].body, /References/);

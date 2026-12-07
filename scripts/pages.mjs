@@ -205,7 +205,9 @@ function educationRecord(education) {
 }
 
 function eventMark(item) {
-  return item.eventLogo ? `<div class="work-event-mark" aria-hidden="true">${image(item.eventLogo, { sizes: '(max-width: 700px) 100px, 175px' })}</div>` : '';
+  return item.eventLogo ? `<div class="work-event-mark" aria-hidden="true">${image(item.eventLogo, {
+    sizes: '(max-width: 700px) 100px, 175px', decorative: true,
+  })}</div>` : '';
 }
 
 function eventSpread(item, photo = item.image) {
@@ -214,7 +216,9 @@ function eventSpread(item, photo = item.image) {
   const summary = item.body?.[0] || item.sections?.[0]?.paragraphs?.[0] || item.description;
   return `<section class="work-event-spread" id="spread-${item.slug}" data-event="${item.slug}" data-motion-route="${destination}" aria-label="${escape(item.title)}" hidden>
     <div class="work-event-spread-body">
-    ${artwork ? `<div class="work-event-artwork${photo ? '' : ' work-event-mark'}">${image(artwork, { sizes: '(max-width: 700px) 90vw, 440px' })}</div>` : ''}
+    ${artwork ? `<div class="work-event-artwork${photo ? '' : ' work-event-mark'}">${image(artwork, {
+      sizes: '(max-width: 700px) 90vw, 440px', decorative: !photo,
+    })}</div>` : ''}
     <div class="work-event-summary">
       ${photo && item.eventLogo ? eventMark(item) : ''}
       ${paragraphs([summary], glossary)}

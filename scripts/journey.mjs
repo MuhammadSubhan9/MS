@@ -68,7 +68,7 @@ function milestonePanel({ record, id, date, logo, preview, icon: milestoneIcon, 
         </div>
         <div class="journey-entry-footer">
           ${recordLink(record)}
-          ${mark ? `<div class="journey-mark" data-event="${record.id}">${image(mark, { sizes: '110px' })}</div>` : ''}
+          ${mark ? `<div class="journey-mark" data-event="${record.id}">${image(mark, { sizes: '110px', decorative: true })}</div>` : ''}
         </div>
       </div>
     </article>

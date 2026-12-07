@@ -138,7 +138,8 @@ test('public build excludes fixture data and includes production SEO', async () 
   const indexable = pages.filter(page => !page.redirect);
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url),
     indexable.map(page => productionOrigin + page.path));
-  assert.match(await readFile(`${output}/robots.txt`, 'utf8'), /^Sitemap: https:\/\/msubhan\.me\/sitemap\.xml$/m);
+  assert.equal(await readFile(`${output}/robots.txt`, 'utf8'),
+    'User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: https://msubhan.me/sitemap.xml\n');
   const indexNow = JSON.parse(await readFile(`${output}/indexnow-manifest.json`, 'utf8'));
   assert.deepEqual(Object.keys(indexNow), indexable.map(page => productionOrigin + page.path));
   assert.equal(await readFile(`${output}/${source.seo.indexNowKey}.txt`, 'utf8'), source.seo.indexNowKey);
@@ -147,6 +148,10 @@ test('public build excludes fixture data and includes production SEO', async () 
   for (const page of indexable) {
     const file = page.path.endsWith('/') ? page.path + 'index.html' : page.path + '.html';
     const markup = await readFile(output + file, 'utf8');
+    for (const [tag] of markup.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(tag, /\s+alt="(?:[^"\s][^"]*)?"/, `${page.path} ${tag}`);
+      if (tag.includes('src="/images/event-')) assert.match(tag, /\s+alt=""/, page.path);
+    }
     const canonical = productionOrigin + page.path;
     assert.equal(indexNow[canonical], createHash('sha256').update(markup).digest('hex'));
     assert.ok(markup.includes(`rel="canonical" href="${canonical}"`), page.path);
@@ -211,6 +216,10 @@ test('article dates and required image metadata are validated', () => {
   assert.equal(formatDate('2026-11-15'), '15 November 2026');
   assert.throws(() => formatDate('2026-02-30'), /Invalid publication/);
   assert.throws(() => image({src:'/portrait.webp'}), /alt text/);
+  const asset = { src: '/portrait.webp', width: 10, height: 10, alt: 'A portrait' };
+  assert.match(image(asset, { decorative: true }), /\balt=""/);
+  assert.match(image(asset), /\balt="A portrait"/);
+  assert.throws(() => image({ ...asset, width: 0 }, { decorative: true }), /dimensions/);
 });
 
 test('nested pages mark their parent navigation and 404 omits canonical', () => {

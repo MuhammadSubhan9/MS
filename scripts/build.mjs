@@ -129,7 +129,7 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
     await writeFile(destination, page.html);
   }
   await writeFile(`${output}/robots.txt`, ready
-    ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
+    ? `User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: ${origin}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n');
   if (ready) {
     const indexable = rendered.filter(page => page.indexable);

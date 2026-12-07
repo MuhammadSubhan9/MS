@@ -108,9 +108,10 @@ export function section(id, title, body, options) {
   </section>` : '';
 }
 
-export function image(asset, { eager = false, sizes = '(max-width: 700px) calc(100vw - 40px), 720px', link, photoReference } = {}) {
+export function image(asset, { eager = false, sizes = '(max-width: 700px) calc(100vw - 40px), 720px', link, photoReference, decorative = false } = {}) {
   if (!asset) return '';
-  if (!asset.alt?.trim() || !Number.isInteger(asset.width) || asset.width < 1 ||
+  const alt = decorative ? '' : asset.alt;
+  if ((!decorative && !alt?.trim()) || !Number.isInteger(asset.width) || asset.width < 1 ||
       !Number.isInteger(asset.height) || asset.height < 1) {
     throw new Error('Images require descriptive alt text and positive integer dimensions');
   }
@@ -120,7 +121,7 @@ export function image(asset, { eager = false, sizes = '(max-width: 700px) calc(1
     }
     return `${safeLink(source.src)} ${source.width}w`;
   }).join(', ');
-  const photo = `<div class="media-window"><img src="${safeLink(asset.src)}" alt="${escape(asset.alt)}"
+  const photo = `<div class="media-window"><img src="${safeLink(asset.src)}" alt="${escape(alt)}"
     width="${asset.width}" height="${asset.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}
     ${sources ? `srcset="${sources}" sizes="${sizes}"` : ''}></div>`;
   return `<figure${photoReference ? ' id="photo-1" tabindex="-1"' : ''}>${link ? `<a class="media-link" href="${safeLink(link.href)}" aria-label="${escape(link.label)}" tabindex="-1">${photo}</a>` : photo}

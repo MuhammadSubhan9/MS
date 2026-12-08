@@ -59,6 +59,7 @@
       "chapter": "United Kingdom Post",
       "since": "2026-12",
       "website": "https://www.same.org/",
+      "description": "I study Mathematics and Physics at A Level. Through SAME, I’d like to learn how engineers apply those subjects to designing and maintaining infrastructure.",
       "logo": { "src": "/images/memberships/same.webp", "width": 342, "height": 192 }
     },
     {
@@ -67,6 +68,7 @@
       "grade": "Individual Member",
       "since": "2026-12",
       "website": "https://www.unmgcy.org/",
+      "description": "After attending UNESCO’s forum on AI ethics in Riyadh, I wrote about who is accountable for decisions made with AI. Through UN MGCY, I’d like to learn how young people can contribute to discussions on technology policy.",
       "logo": { "src": "/images/memberships/un-mgcy.webp", "width": 236, "height": 204 }
     },
     {
@@ -75,7 +77,7 @@
       "grade": "High School Student Member",
       "since": "2026-12",
       "website": "https://www.aiaa.org/",
-      "description": "An aerospace technical society whose high school programme connects students with peers and provides access to a dedicated student library."
+      "description": "I took an independent course in aircraft design and learned how an aircraft’s shape and layout affect its performance. It gave me a practical example of how physics informs design."
     },
     {
       "name": "Surrey Junior Lawyers Division",
@@ -83,7 +85,7 @@
       "grade": "Member",
       "since": "2026-12",
       "website": "https://surreyjld.org.uk/",
-      "description": "A Surrey network for aspiring and junior lawyers that offers networking events, legal education and career support.",
+      "description": "I’m interested in corporate law and how lawyers advise businesses on acquisitions. Through SJLD, I’d like to hear from junior lawyers about what their training and day-to-day work involve.",
       "logo": { "src": "/images/memberships/sjld.webp", "width": 204, "height": 204 }
     }
   ],

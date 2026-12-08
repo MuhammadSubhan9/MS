@@ -121,11 +121,37 @@ function homePage(data, { hasAbout, hasContact, selected }) {
   `;
 }
 
+function membershipCards(memberships = []) {
+  if (!memberships.length) return '';
+  const month = new Intl.DateTimeFormat('en-GB', {
+    month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+
+  return `<ul class="membership-list" role="list">${memberships.map(({ name, abbreviation, grade, chapter, since, website, logo }) => {
+    if (!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(since)) {
+      throw new Error(`Membership start dates require YYYY-MM: ${name}`);
+    }
+    const title = abbreviation ? `${name} (${abbreviation})` : name;
+    const start = month.format(new Date(`${since}-01T00:00:00Z`));
+    return `<li class="membership-card">
+      ${image(logo, { decorative: true })}
+      <div class="membership-details">
+        <h3>${escape(title)}</h3>
+        <p class="membership-grade">${escape(grade)}</p>
+        ${chapter ? `<p class="membership-meta">${escape(chapter)}</p>` : ''}
+        <p class="membership-meta">Since <time datetime="${since}">${escape(start)}</time></p>
+        ${action(website, 'Official website', 'action-link membership-link', `for ${abbreviation || name}`)}
+      </div>
+    </li>`;
+  }).join('')}</ul>`;
+}
+
 function aboutPage(data, background) {
   const portrait = image(data.aboutPortrait || data.portrait, {
     eager: true, sizes: '(max-width: 700px) min(100vw - 2.5rem, 90vw), min(56.7vw, 731px)',
   });
   const profiles = identityProfiles(data);
+  const memberships = section('memberships', 'Memberships & Affiliations', membershipCards(data.memberships));
   return `<div class="profile-page">
     <div class="about-opening${portrait ? ' about-opening-with-portrait" data-header-surface="about' : ''}">
       <header class="about-hero container${portrait ? ' about-hero-with-portrait' : ''}">
@@ -141,10 +167,10 @@ function aboutPage(data, background) {
         ${portrait}
       </header>
     </div>
-    ${background.length ? `<div class="container about-continuation"><nav class="about-jumps" aria-label="On this page"><ul>
+    ${background.length || memberships ? `<div class="container about-continuation">${background.length ? `<nav class="about-jumps" aria-label="On this page"><ul>
       ${background.map(([id, title]) => `<li>${action('#' + id, title, 'action-link', '', sectionIcons[id])}</li>`).join('')}
-    </ul></nav>
-    <div class="about-records">${background.map(([id, title, body]) => section(id, title, body)).join('')}</div></div>` : ''}
+    </ul></nav>` : ''}
+    <div class="about-records">${background.map(([id, title, body]) => section(id, title, body)).join('')}${memberships}</div></div>` : ''}
   </div>`;
 }
 
@@ -436,7 +462,7 @@ export function createPages(data, { insightsPreview = false } = {}) {
     ['achievements', 'Achievements', chronology(data.achievements)],
     ['interests', 'Interests', paragraphs(data.interests, renderProse)],
   ].filter(([, , body]) => body);
-  const hasAbout = data.biography.length || background.length;
+  const hasAbout = data.biography.length || background.length || data.memberships?.length;
   const authorPath = hasAbout ? '/about/' : '/';
   const contact = data.contact;
   const hasContact = contact.email || contact.phone || contact.links.length || contact.cv || contact.formEndpoint;

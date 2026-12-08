@@ -637,6 +637,45 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
 
 .about-records #interests .section-content > p { margin: 0; padding-inline-start: .9rem; border-inline-start: 1px solid #b3897c; }
 
+.membership-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.membership-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: clamp(.9rem, 2vw, 1.4rem);
+  border: 1px solid var(--profile-rule);
+  background: #f6ecdf;
+}
+.membership-card:has(> figure) { grid-template-columns: 8.125rem minmax(0, 1fr); }
+.membership-card > figure {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 8.125rem;
+  height: 5.25rem;
+  padding: .5rem;
+  background: #fff;
+}
+.membership-card img { max-height: 4.25rem; object-fit: contain; }
+.membership-details { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.membership-details h3 { color: var(--profile-heading); }
+.membership-grade { margin-block-start: .45rem; font-weight: 650; }
+.membership-meta { color: var(--muted); font-size: .95rem; }
+.membership-link { margin-block-start: auto; padding-block-start: .25rem; color: var(--profile-accent); font-size: .95rem; }
+@media (max-width: 700px) {
+  .membership-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .membership-card:has(> figure) { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 900px) {
   #courses .section-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

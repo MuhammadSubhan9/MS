@@ -18,6 +18,7 @@ test('unpopulated content produces only home', () => {
     biography: [],
     interests: [],
     education: [],
+    memberships: [],
     languages: [],
     courses: [],
     experience: [],
@@ -31,6 +32,7 @@ test('unpopulated content produces only home', () => {
   const [, person] = graph(renderPage({ data: empty, page: pages[0], navigation: pages, origin: source.seo.origin, ready: true }));
   assert.equal(person.url, source.seo.origin + '/');
   assert.equal(person.mainEntityOfPage, undefined);
+  assert.equal(person.memberOf, undefined);
 });
 test('populated content generates indexes and detail routes', () => {
   const pages = createPages({...source,...fixtures});
@@ -232,6 +234,25 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.equal(aboutPerson.url, authorUrl);
   assert.deepEqual(aboutPerson.mainEntityOfPage, { '@id': profileId });
   assert.deepEqual(aboutPerson.sameAs, ['https://www.linkedin.com/in/muhammadsubhan9']);
+  assert.deepEqual(aboutPerson.memberOf, source.memberships.map(({ name, abbreviation, website }) => ({
+    '@type': 'Organization', name, ...(abbreviation && { alternateName: abbreviation }), url: website,
+  })));
+  assert.match(about, /<h2 id="memberships-title">Memberships &amp; Affiliations<\/h2>/);
+  assert.doesNotMatch(html, /id="memberships"|href="#memberships"/);
+  assert.doesNotMatch(about, /href="#memberships"/);
+  const membershipSection = about.match(/<section[^>]+id="memberships"[^>]*>([\s\S]+?)<\/section>/)[1];
+  assert.equal([...membershipSection.matchAll(/class="membership-card"/g)].length, source.memberships.length);
+  for (const { grade, chapter, since, website, logo } of source.memberships) {
+    assert.ok(membershipSection.includes(escape(grade)));
+    if (chapter) assert.ok(membershipSection.includes(escape(chapter)));
+    assert.ok(membershipSection.includes(`<time datetime="${since}">`));
+    assert.ok(membershipSection.includes(`href="${website}"`));
+    if (logo) {
+      assert.ok(membershipSection.includes(`src="${logo.src}" alt=""`));
+      const file = await readFile(output + logo.src);
+      assert.equal(file.toString('ascii', 8, 12), 'WEBP', logo.src);
+    }
+  }
   assert.deepEqual(homePerson, aboutPerson);
   assert.deepEqual(aboutPerson.image, {
     '@type': 'ImageObject',

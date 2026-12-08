@@ -53,6 +53,12 @@ function structuredData(data, page, origin, canonical) {
     }
     return url.href;
   });
+  const memberships = (data.memberships || []).map(({ name, abbreviation, website }) => ({
+    '@type': 'Organization',
+    name,
+    ...(abbreviation && { alternateName: abbreviation }),
+    url: new URL(website).href,
+  }));
   const person = {
     ...personIdentity(data.name, origin, authorPath),
     description: data.seo.description,
@@ -65,6 +71,7 @@ function structuredData(data, page, origin, canonical) {
       height: { '@type': 'QuantitativeValue', value: portrait.height, unitText: 'px' },
     } }),
     ...(sameAs.length && { sameAs }),
+    ...(memberships.length && { memberOf: memberships }),
   };
   const pageEntity = home ? {
     '@type': 'WebSite',

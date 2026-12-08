@@ -51,6 +51,25 @@
     { "name": "Latin", "description": "Currently learning", "learning": true }
   ],
   "duolingoScoresUpdated": "2026-06-30",
+  "memberships": [
+    {
+      "name": "Society of American Military Engineers",
+      "abbreviation": "SAME",
+      "grade": "Student Member",
+      "chapter": "United Kingdom Post",
+      "since": "2026-12",
+      "website": "https://www.same.org/",
+      "logo": { "src": "/images/memberships/same.webp", "width": 342, "height": 192 }
+    },
+    {
+      "name": "UN Major Group for Children and Youth",
+      "abbreviation": "UN MGCY",
+      "grade": "Individual Member",
+      "since": "2026-12",
+      "website": "https://www.unmgcy.org/",
+      "logo": { "src": "/images/memberships/un-mgcy.webp", "width": 236, "height": 204 }
+    }
+  ],
   "education": [
     {
       "id": "international-a-levels",

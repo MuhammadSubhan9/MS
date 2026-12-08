@@ -668,6 +668,7 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
 .membership-details h3 { color: var(--profile-heading); }
 .membership-grade { margin-block-start: .45rem; font-weight: 650; }
 .membership-meta { color: var(--muted); font-size: .95rem; }
+.membership-description { margin-block-start: .6rem; color: var(--muted); font-size: .95rem; }
 .membership-link { margin-block-start: auto; padding-block-start: .25rem; color: var(--profile-accent); font-size: .95rem; }
 @media (max-width: 700px) {
   .membership-list { grid-template-columns: minmax(0, 1fr); }

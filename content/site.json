@@ -68,6 +68,23 @@
       "since": "2026-12",
       "website": "https://www.unmgcy.org/",
       "logo": { "src": "/images/memberships/un-mgcy.webp", "width": 236, "height": 204 }
+    },
+    {
+      "name": "American Institute of Aeronautics and Astronautics",
+      "abbreviation": "AIAA",
+      "grade": "High School Student Member",
+      "since": "2026-12",
+      "website": "https://www.aiaa.org/",
+      "description": "An aerospace technical society whose high school programme connects students with peers and provides access to a dedicated student library."
+    },
+    {
+      "name": "Surrey Junior Lawyers Division",
+      "abbreviation": "SJLD",
+      "grade": "Member",
+      "since": "2026-12",
+      "website": "https://surreyjld.org.uk/",
+      "description": "A Surrey network for aspiring and junior lawyers that offers networking events, legal education and career support.",
+      "logo": { "src": "/images/memberships/sjld.webp", "width": 204, "height": 204 }
     }
   ],
   "education": [

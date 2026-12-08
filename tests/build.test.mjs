@@ -242,9 +242,10 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.doesNotMatch(about, /href="#memberships"/);
   const membershipSection = about.match(/<section[^>]+id="memberships"[^>]*>([\s\S]+?)<\/section>/)[1];
   assert.equal([...membershipSection.matchAll(/class="membership-card"/g)].length, source.memberships.length);
-  for (const { grade, chapter, since, website, logo } of source.memberships) {
+  for (const { grade, chapter, since, website, description, logo } of source.memberships) {
     assert.ok(membershipSection.includes(escape(grade)));
     if (chapter) assert.ok(membershipSection.includes(escape(chapter)));
+    if (description) assert.ok(membershipSection.includes(escape(description)));
     assert.ok(membershipSection.includes(`<time datetime="${since}">`));
     assert.ok(membershipSection.includes(`href="${website}"`));
     if (logo) {

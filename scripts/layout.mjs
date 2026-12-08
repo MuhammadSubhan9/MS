@@ -70,7 +70,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/styles.css?v=${about && data.memberships?.length ? 'about-memberships' : 'native-mobile'}">
+  <link rel="stylesheet" href="/styles.css?v=${about && data.memberships?.length ? 'about-memberships-2' : 'native-mobile'}">
   ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}
   ${insightsStylesheet ? `<link rel="stylesheet" href="/${escape(insightsStylesheet)}">\n  ` : ''}<link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>

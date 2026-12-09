@@ -397,6 +397,7 @@
   "projects": [
     {
       "slug": "unesco-ai-forum",
+      "relatedInsight": "can-artificial-intelligence-be-truly-independent",
       "evidence": { "label": "UNESCO AI forum", "topics": ["technology"] },
       "title": "UNESCO Global Forum on the Ethics of AI",
       "seoTitle": "UNESCO Forum on AI Ethics",
@@ -545,6 +546,7 @@
     },
     {
       "slug": "leap-riyadh",
+      "relatedInsight": "who-really-owns-your-digital-identity",
       "evidence": { "label": "LEAP Riyadh", "topics": ["technology"] },
       "title": "LEAP Riyadh",
       "seoTitle": "LEAP Riyadh 2026",
@@ -589,6 +591,7 @@
     },
     {
       "slug": "global-airports-forum",
+      "relatedInsight": "the-economics-of-airport-mega-projects",
       "evidence": { "label": "Global Airports Forum", "topics": ["aviation"] },
       "title": "Global Airports Forum",
       "seoDescription": "Muhammad Subhan reflects on airport operations and passenger flow at the Global Airports Forum, and shares the story of a piece from a retired Emirates A380.",

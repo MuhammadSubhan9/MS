@@ -134,7 +134,7 @@ export function novelContent(book, author) {
         <div class="release-copy">
           <p class="novel-label">The release announcement</p>
           <h2 id="release-title">The next chapter,<br><em>in your inbox.</em></h2>
-          <p>I’m still writing <cite>The Eleventh Rehearsal</cite>. Leave your email and I’ll let you know when it’s released.</p>
+          <p>I’m revising <cite>The Eleventh Rehearsal</cite>. Leave your email and I’ll ask you to confirm your address before sending the release announcement.</p>
         </div>
         <form class="novel-release-form" action="/api/novel/subscribe" method="post" data-clarity-mask="true">
           <label for="release-email">Email address</label>

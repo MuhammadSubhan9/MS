@@ -30,6 +30,20 @@
 .insights-heading { padding-block: .25rem clamp(1rem, 2vw, 1.65rem); }
 .insights-heading h1 { font-size: clamp(3.45rem, 8vw, 6.75rem); line-height: .95; }
 .insights-heading .lead { margin-block-start: .9rem; color: var(--muted); }
+.insights-search { display: grid; justify-items: start; gap: .35rem; margin-block-end: 1rem; }
+.insights-search label { font-weight: 700; }
+.insights-search input {
+  width: min(100%, 32rem);
+  min-height: 44px;
+  padding: .55rem .78rem;
+  border: 1px solid var(--insights-border);
+  border-radius: .45rem;
+  background: #f9f5ec;
+  color: inherit;
+  font: inherit;
+}
+.insights-search-status { color: var(--muted); margin: 0; }
+.insights-search-status:empty, .insights-index [hidden] { display: none !important; }
 .insights-topics {
   margin-block-end: clamp(1.6rem, 3.5vw, 2.8rem);
   padding: clamp(.7rem, 2vw, 1.12rem);

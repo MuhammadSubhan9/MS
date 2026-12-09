@@ -72,7 +72,8 @@ function homePage(data, { hasAbout, hasContact, selected }) {
         ${featuredNovel && data.writingPractice ? `<p class="home-writing-practice">${escape(data.writingPractice)}</p>` : ''}
         <p class="home-writing-hook">${escape(book.description)}</p>
         ${paragraphs(book.body?.slice(0, 1))}
-        ${action(bookRoute || '/writing/', featuredNovel ? 'Explore the novel' : 'Read the teaser', 'button-link', '', 'book-open-text')}
+        <div class="home-writing-actions">${action(bookRoute || '/writing/', featuredNovel ? 'Explore the novel' : 'Read the teaser', 'button-link', '', 'book-open-text')}
+          ${featuredNovel ? action(novelPath + '#excerpt', 'Read the opening pages') : ''}</div>
       </div>
       ${image(book.image, {
         sizes: '(max-width: 700px) 210px, 280px',
@@ -358,7 +359,7 @@ function relatedExperience(item, detailed) {
   </aside>`;
 }
 
-function collectionPages(add, data, items, path, label, { evidence = '', records = [], renderProse = glossary } = {}) {
+function collectionPages(add, data, items, path, label, { evidence = '', records = [], renderProse = glossary, publishedInsights = new Map() } = {}) {
   if (!items.length && !records.length) return;
   const slugs = new Set();
   for (const item of items) {
@@ -396,6 +397,7 @@ function collectionPages(add, data, items, path, label, { evidence = '', records
           <p class="lead">${renderText(item.description)}</p>
         </div>
       </header>`;
+    const insight = publishedInsights.get(item.relatedInsight);
     const neighbours = isWriting ? [
       [detailed[index - 1], 'Previous article'],
       [detailed[index + 1], 'Next article'],
@@ -408,6 +410,7 @@ function collectionPages(add, data, items, path, label, { evidence = '', records
           ${photoReference ? `<p class="photo-reference"><a href="#photo-1">${escape(photoReference.label)} <span>(Photo 1)</span></a></p>` : ''}
           ${parts && !isWriting ? `<div class="work-detail-parts">${parts}</div>` : parts}
           ${item.url ? action(item.url, 'View supporting material') : ''}${sources}
+          ${insight ? `<section class="article-section"><h2>Related reading</h2>${action('/insights/' + insight.slug + '/', insight.title)}</section>` : ''}
         </div>
         ${!isWriting && item.related ? relatedExperience(item, detailed) : ''}
         ${neighbours.length ? `<nav class="article-nav" aria-label="More writing">${neighbours.map(([entry, direction]) =>
@@ -448,8 +451,9 @@ export function createPages(data, { insightsPreview = false } = {}) {
   function add(path, label, description, body, metadata = {}) {
     pages.push({ path, label, description, body, ...metadata });
   }
-  const published = new Set((data.insights || []).filter(article => article.status === 'published')
-    .map(article => `/insights/${article.slug}/`));
+  const publishedInsights = new Map((data.insights || []).filter(article => article.status === 'published')
+    .map(article => [article.slug, article]));
+  const published = new Set([...publishedInsights.keys()].map(slug => `/insights/${slug}/`));
   const renderProse = text => insightLinks(text, glossary, published);
   const novel = findNovel(data.writing);
   const records = portfolioRecords(data, novel);
@@ -482,7 +486,7 @@ export function createPages(data, { insightsPreview = false } = {}) {
     ['capabilities', 'Capabilities', capabilitiesCards(data.capabilities, records)],
   ].filter(([, , body]) => body);
   collectionPages(add, data, data.projects, 'work', 'Experiences', {
-    evidence: evidenceMap(records), records: workRecords, renderProse,
+    evidence: evidenceMap(records), records: workRecords, renderProse, publishedInsights,
   });
   pages.push(...createInsights(data, { preview: insightsPreview, authorPath }));
   if (novel) {

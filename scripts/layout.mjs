@@ -70,7 +70,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/styles.css?v=${about && data.memberships?.length ? 'about-memberships-2' : 'native-mobile'}">
+  <link rel="stylesheet" href="/styles.css?v=${home ? 'reading-paths' : about && data.memberships?.length ? 'about-memberships-2' : 'native-mobile'}">
   ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}
   ${insightsStylesheet ? `<link rel="stylesheet" href="/${escape(insightsStylesheet)}">\n  ` : ''}<link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
@@ -79,7 +79,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${journey ? journeyAssets : ''}
   ${home ? '<link rel="stylesheet" href="/intro.css?v=name-handoff">\n  <script src="/intro.js?v=name-handoff" defer blocking="render"></script>' : ''}
   ${contact ? '<link rel="stylesheet" href="/contact.css">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
-  ${data.now ? commandAssets : ''}
+  ${page.path === '/insights/' ? '<script src="/insights-search.js" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
   ${home && data.now ? '<script src="/now-editor.js" defer></script>' : ''}
   <script src="/site.js?v=${home || about ? 'section-scroll' : 'scroll-motion'}" defer></script>
   ${headerAssets}

@@ -184,6 +184,11 @@ function indexMarkup(articles, preview) {
   })).filter(topic => topic.items.length);
   return `<div class="insights-page insights-index">
     <header class="insights-heading"><h1>Insights</h1><p class="lead">${indexDescription}</p></header>
+    <div class="insights-search" role="search" aria-label="Insights" hidden>
+      <label for="insights-query">Search Insights</label>
+      <input id="insights-query" type="search" placeholder="Article title or topic" maxlength="160" aria-controls="insights-archive">
+      <p class="insights-search-status" role="status"></p>
+    </div>
     <nav class="insights-topics" aria-label="Browse by topic">
       <ul role="list">${topics.map(topic => `<li><a data-topic="${topic.id}" href="#topic-${topic.id}">${escape(topic.category)}</a></li>`).join('')}</ul>
     </nav>
@@ -191,7 +196,7 @@ function indexMarkup(articles, preview) {
       ${articleCard(featured[0], { feature: true, eager: true, heading: 'h2' })}
       ${featured.length > 1 ? `<div class="insights-feature-picks">${featured.slice(1).map(article => articleCard(article, { heading: 'h2' })).join('')}</div>` : ''}
     </section>` : ''}
-    <div class="insights-archive">
+    <div class="insights-archive" id="insights-archive">
       ${topics.map(topic => `<section class="insights-topic-section" id="topic-${topic.id}" data-topic="${topic.id}" aria-labelledby="title-${topic.id}">
         <h2 id="title-${topic.id}">${escape(topic.category)}</h2>
         <ol class="insights-grid" role="list" aria-label="${preview ? 'Articles in preview' : 'Published articles'}">

@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/icons.css">
   <link rel="stylesheet" href="/styles.css?v=native-mobile">
 
-  <link rel="stylesheet" href="/insights.965e19feaf33.css">
+  <link rel="stylesheet" href="/insights.6108c21813c6.css">
   <link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
 
@@ -36,6 +36,7 @@
 
 
 
+  <script src="/insights-search.js" type="module"></script>
   <link rel="stylesheet" href="/commands.css">
   <script src="/commands.js" defer></script>
 
@@ -62,6 +63,11 @@
   </header>
   <main class="container" id="main" tabindex="-1"><div class="insights-page insights-index">
     <header class="insights-heading"><h1>Insights</h1><p class="lead">Independent research and commentary on law, business, technology, aviation and other interests.</p></header>
+    <div class="insights-search" role="search" aria-label="Insights" hidden>
+      <label for="insights-query">Search Insights</label>
+      <input id="insights-query" type="search" placeholder="Article title or topic" maxlength="160" aria-controls="insights-archive">
+      <p class="insights-search-status" role="status"></p>
+    </div>
     <nav class="insights-topics" aria-label="Browse by topic">
       <ul role="list"><li><a data-topic="law-and-business" href="#topic-law-and-business">Law &amp; Business</a></li><li><a data-topic="technology" href="#topic-technology">Technology</a></li><li><a data-topic="aviation" href="#topic-aviation">Aviation</a></li><li><a data-topic="personal-perspectives" href="#topic-personal-perspectives">Personal Perspectives</a></li><li><a data-topic="society-and-innovation" href="#topic-society-and-innovation">Society &amp; Innovation</a></li></ul>
     </nav>
@@ -102,7 +108,7 @@
     </div>
   </article></div>
     </section>
-    <div class="insights-archive">
+    <div class="insights-archive" id="insights-archive">
       <section class="insights-topic-section" id="topic-law-and-business" data-topic="law-and-business" aria-labelledby="title-law-and-business">
         <h2 id="title-law-and-business">Law &amp; Business</h2>
         <ol class="insights-grid" role="list" aria-label="Published articles">

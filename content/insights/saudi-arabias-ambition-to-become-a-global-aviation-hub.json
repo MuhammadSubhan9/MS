@@ -9,10 +9,12 @@
     {
       "type": "paragraph",
       "text": [
-        "Saudi Arabia’s airports handled 140.9 million passenger movements in 2025, according to the General Authority for Statistics. International passenger traffic accounted for 75.8 million and domestic traffic for 65.1 million. The figures establish the scale of activity across the Kingdom. They do not identify how many journeys involved changing planes, or establish that any one airport has become a global hub. That distinction matters when a development strategy is assessed using headline passenger totals. ",
+        "Saudi Arabia’s airports handled 140.9 million passenger movements in 2025. International passenger traffic accounted for 75.8 million and domestic traffic for 65.1 million.",
         {
-          "cite": "gastat"
-        }
+          "cite": "gastat",
+          "direct": true
+        },
+        " The figures establish the scale of activity across the Kingdom. They do not identify how many journeys involved changing planes, or establish that any one airport has become a global hub. That distinction matters when a development strategy is assessed using headline passenger totals."
       ]
     },
     {
@@ -161,8 +163,9 @@
   "references": [
     {
       "id": "gastat",
-      "author": "General Authority for Statistics",
+      "author": "GASTAT",
       "title": "Passenger traffic at the Kingdom’s airports increases to 140.9 million passengers during 2025",
+      "date": "2026-05-18",
       "url": "https://stats.gov.sa/en/w/news/191"
     },
     {
@@ -185,6 +188,7 @@
     "why-aviation-is-more-than-transportation"
   ],
   "published": "2026-12-07",
+  "updated": "2026-12-09",
   "cover": {
     "src": "/images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub.webp",
     "alt": "An aerial view of airliners and branching taxiways at a desert airport.",

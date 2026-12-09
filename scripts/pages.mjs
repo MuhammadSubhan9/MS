@@ -8,9 +8,9 @@ import { nowSection, parseNow, renderNowPreview } from './now.mjs';
 import { capabilitiesCards, evidenceMap, portfolioRecords } from './portfolio-features.mjs';
 import { journeyPage } from './journey.mjs';
 import { identityProfiles } from './seo.mjs';
-import { createInsights } from './insights.mjs';
+import { createInsights, insightEntryLinks, insightPath } from './insights.mjs';
 
-function homePage(data, { hasAbout, hasContact, selected }) {
+function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
   const { education, projects, portrait, writing, contact } = data;
   const portraitMarkup = image(portrait, {
     eager: true,
@@ -118,7 +118,7 @@ function homePage(data, { hasAbout, hasContact, selected }) {
         ${renderNowPreview(note)}
       </div>
     </div>` : ''}
-    ${profile}${now}${work}${writingFeature}${contactFeature}
+    ${profile}${now}${work}${insightPages}${writingFeature}${contactFeature}
   `;
 }
 
@@ -410,7 +410,7 @@ function collectionPages(add, data, items, path, label, { evidence = '', records
           ${photoReference ? `<p class="photo-reference"><a href="#photo-1">${escape(photoReference.label)} <span>(Photo 1)</span></a></p>` : ''}
           ${parts && !isWriting ? `<div class="work-detail-parts">${parts}</div>` : parts}
           ${item.url ? action(item.url, 'View supporting material') : ''}${sources}
-          ${insight ? `<section class="article-section"><h2>Related reading</h2>${action('/insights/' + insight.slug + '/', insight.title)}</section>` : ''}
+          ${insight ? `<section class="article-section"><h2>Related reading</h2>${action(insightPath(insight), insight.title)}</section>` : ''}
         </div>
         ${!isWriting && item.related ? relatedExperience(item, detailed) : ''}
         ${neighbours.length ? `<nav class="article-nav" aria-label="More writing">${neighbours.map(([entry, direction]) =>
@@ -453,7 +453,7 @@ export function createPages(data, { insightsPreview = false } = {}) {
   }
   const publishedInsights = new Map((data.insights || []).filter(article => article.status === 'published')
     .map(article => [article.slug, article]));
-  const published = new Set([...publishedInsights.keys()].map(slug => `/insights/${slug}/`));
+  const published = new Set([...publishedInsights.values()].map(insightPath));
   const renderProse = text => insightLinks(text, glossary, published);
   const novel = findNovel(data.writing);
   const records = portfolioRecords(data, novel);
@@ -469,11 +469,17 @@ export function createPages(data, { insightsPreview = false } = {}) {
   ].filter(([, , body]) => body);
   const hasAbout = data.biography.length || background.length || data.memberships?.length;
   const authorPath = hasAbout ? '/about/' : '/';
+  const insights = createInsights(data, { preview: insightsPreview, authorPath });
+  const readingLinks = insightEntryLinks(insights.map(page => page.path));
+  const insightPages = readingLinks ? `<section class="home-section home-insights container" aria-labelledby="home-insights-title">
+    <h2 id="home-insights-title">Insights</h2>
+    ${readingLinks}
+  </section>` : '';
   const contact = data.contact;
   const hasContact = contact.email || contact.phone || contact.links.length || contact.cv || contact.formEndpoint;
   const selected = data.projects.filter(item => item.selected);
 
-  add('/', 'Home', data.seo.description, homePage(data, { hasAbout, hasContact, selected }),
+  add('/', 'Home', data.seo.description, homePage(data, { hasAbout, hasContact, selected, insightPages }),
     { authorPath, sitemapImage: data.portrait?.src });
   if (hasAbout) {
     add('/about/', 'About', data.seo.about || `Background, education and interests of ${data.name}.`, aboutPage(data, background),
@@ -488,7 +494,7 @@ export function createPages(data, { insightsPreview = false } = {}) {
   collectionPages(add, data, data.projects, 'work', 'Experiences', {
     evidence: evidenceMap(records), records: workRecords, renderProse, publishedInsights,
   });
-  pages.push(...createInsights(data, { preview: insightsPreview, authorPath }));
+  pages.push(...insights);
   if (novel) {
     pages.push({
       path: novelPath, label: novel.title, description: novel.seoDescription || novel.description,

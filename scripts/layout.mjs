@@ -79,7 +79,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${journey ? journeyAssets : ''}
   ${home ? '<link rel="stylesheet" href="/intro.css?v=name-handoff">\n  <script src="/intro.js?v=name-handoff" defer blocking="render"></script>' : ''}
   ${contact ? '<link rel="stylesheet" href="/contact.css">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
-  ${page.path === '/insights/' ? '<script src="/insights-search.js" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
+  ${page.path === '/insights/' ? '<script src="/insights-search.js?v=reference-library" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
   ${home && data.now ? '<script src="/now-editor.js" defer></script>' : ''}
   <script src="/site.js?v=${home || about ? 'section-scroll' : 'scroll-motion'}" defer></script>
   ${headerAssets}

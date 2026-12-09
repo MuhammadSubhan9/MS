@@ -8,8 +8,10 @@ function personIdentity(name, origin, authorPath = '/') {
   return { '@type': 'Person', '@id': origin + '/#person', name, url: new URL(authorPath, origin).href };
 }
 
-function insightGraph(article, origin, canonical, authorPath) {
-  const breadcrumbs = [['Home', origin + '/'], ['Insights', origin + '/insights/'], [article.title, canonical]];
+function insightGraph(article, origin, canonical, authorPath, collection) {
+  const breadcrumbs = [['Home', origin + '/'], ['Insights', origin + '/insights/']];
+  if (collection) breadcrumbs.push([collection.label, origin + collection.path]);
+  breadcrumbs.push([article.title, canonical]);
   const articleCover = article.cover || article.seo.image;
   return [{
     '@type': 'Article',
@@ -39,7 +41,7 @@ function jsonLd(graph) {
 }
 
 function structuredData(data, page, origin, canonical) {
-  if (page.insight) return jsonLd(insightGraph(page.insight, origin, canonical, page.authorPath));
+  if (page.insight) return jsonLd(insightGraph(page.insight, origin, canonical, page.authorPath, page.collection));
   const home = page.path === '/';
   if (!home && page.path !== '/about/') return '';
 

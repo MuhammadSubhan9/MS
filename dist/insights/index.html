@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/icons.css">
   <link rel="stylesheet" href="/styles.css?v=native-mobile">
 
-  <link rel="stylesheet" href="/insights.6108c21813c6.css">
+  <link rel="stylesheet" href="/insights.1c5671fbb3c9.css">
   <link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
 
@@ -36,7 +36,7 @@
 
 
 
-  <script src="/insights-search.js" type="module"></script>
+  <script src="/insights-search.js?v=reference-library" type="module"></script>
   <link rel="stylesheet" href="/commands.css">
   <script src="/commands.js" defer></script>
 
@@ -63,11 +63,29 @@
   </header>
   <main class="container" id="main" tabindex="-1"><div class="insights-page insights-index">
     <header class="insights-heading"><h1>Insights</h1><p class="lead">Independent research and commentary on law, business, technology, aviation and other interests.</p></header>
+    <nav class="insights-entry-links" aria-label="Ways to read Insights"><ul role="list">
+    <li><a href="/insights/reference/">Look up a question</a></li><li><a href="/insights/guides/">Explore a topic</a></li><li><a href="#insights-archive">Browse articles</a></li>
+  </ul></nav>
     <div class="insights-search" role="search" aria-label="Insights" hidden>
       <label for="insights-query">Search Insights</label>
-      <input id="insights-query" type="search" placeholder="Article title or topic" maxlength="160" aria-controls="insights-archive">
+      <input id="insights-query" type="search" placeholder="Title or topic" maxlength="160" aria-controls="insights-library-results insights-archive">
       <p class="insights-search-status" role="status"></p>
     </div>
+    <section id="insights-library-results" class="insights-library-group" data-insight-search-group="query" hidden>
+      <h2>Guides and reference</h2><ul class="insights-library-list" role="list"><li data-insight-search-item>
+    <p class="insights-library-type">Topic guide <span>· Law &amp; Business</span></p>
+    <h3><a href="/insights/guides/how-company-acquisitions-work/">How company acquisitions work</a></h3>
+    <p>Follow a private company acquisition from the initial offer through due diligence, pricing, signing, closing and the first handover.</p>
+  </li><li data-insight-search-item>
+    <p class="insights-library-type">Reference <span>· Law &amp; Business</span></p>
+    <h3><a href="/insights/reference/what-does-a-buyer-pay-in-an-acquisition/">What does a buyer actually pay in an acquisition?</a></h3>
+    <p>A worked example separates the amount paid at closing, later price adjustments and an earn-out tied to future performance.</p>
+  </li><li data-insight-search-item>
+    <p class="insights-library-type">Comparison <span>· Law &amp; Business</span></p>
+    <h3><a href="/insights/comparisons/share-purchase-vs-asset-purchase/">Share purchase vs. asset purchase</a></h3>
+    <p>Compare what changes hands in a share or asset purchase, where liabilities sit and what to check about contracts and employees.</p>
+  </li></ul>
+    </section>
     <nav class="insights-topics" aria-label="Browse by topic">
       <ul role="list"><li><a data-topic="law-and-business" href="#topic-law-and-business">Law &amp; Business</a></li><li><a data-topic="technology" href="#topic-technology">Technology</a></li><li><a data-topic="aviation" href="#topic-aviation">Aviation</a></li><li><a data-topic="personal-perspectives" href="#topic-personal-perspectives">Personal Perspectives</a></li><li><a data-topic="society-and-innovation" href="#topic-society-and-innovation">Society &amp; Innovation</a></li></ul>
     </nav>
@@ -109,10 +127,10 @@
   </article></div>
     </section>
     <div class="insights-archive" id="insights-archive">
-      <section class="insights-topic-section" id="topic-law-and-business" data-topic="law-and-business" aria-labelledby="title-law-and-business">
+      <section class="insights-topic-section" id="topic-law-and-business" data-topic="law-and-business" aria-labelledby="title-law-and-business" data-insight-search-group>
         <h2 id="title-law-and-business">Law &amp; Business</h2>
         <ol class="insights-grid" role="list" aria-label="Published articles">
-          <li><article class="insights-card" data-topic="law-and-business">
+          <li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-anatomy-of-a-corporate-acquisition.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-anatomy-of-a-corporate-acquisition-384.webp 384w, /images/insights/the-anatomy-of-a-corporate-acquisition.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -123,7 +141,7 @@
       <p class="insights-card-deck">An acquisition allocates uncertainty as much as ownership. A contract, a price mechanism and a closing plan solve different parts of that problem.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-12-05">5 December 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>5 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="law-and-business">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-business-behind-formula-1.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-business-behind-formula-1-384.webp 384w, /images/insights/the-business-behind-formula-1.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -134,7 +152,7 @@
       <p class="insights-card-deck">Formula 1 makes a sporting calendar into a rights business. The teams, commercial rights holder and race promoters each face different economics.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-23">23 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="law-and-business">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/artificial-intelligence-and-the-future-of-corporate-law.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/artificial-intelligence-and-the-future-of-corporate-law-384.webp 384w, /images/insights/artificial-intelligence-and-the-future-of-corporate-law.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -145,7 +163,7 @@
       <p class="insights-card-deck">AI can make corporate legal work faster. The lasting advantage will come from keeping evidence, review and responsibility visible in the workflow.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-20">20 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>6 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="law-and-business">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/why-im-pursuing-corporate-law-as-a-stem-student.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/why-im-pursuing-corporate-law-as-a-stem-student-384.webp 384w, /images/insights/why-im-pursuing-corporate-law-as-a-stem-student.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -156,7 +174,7 @@
       <p class="insights-card-deck">A student’s account of how mathematics, physics and computer science inform an interest in company law, transactions and the allocation of risk.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-30">30 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>6 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="law-and-business">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/should-corporate-lawyers-understand-technology.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/should-corporate-lawyers-understand-technology-384.webp 384w, /images/insights/should-corporate-lawyers-understand-technology.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -167,7 +185,7 @@
       <p class="insights-card-deck">Corporate lawyers need enough technical understanding to find the dependencies and control points that must be tested in a transaction or contract.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-09">9 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="law-and-business">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/why-businesses-need-lawyers-before-they-need-litigation.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/why-businesses-need-lawyers-before-they-need-litigation-384.webp 384w, /images/insights/why-businesses-need-lawyers-before-they-need-litigation.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -178,7 +196,7 @@
       <p class="insights-card-deck">Good legal work happens while a decision can still be changed, long before a conflict calls for a formal remedy.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-09-28">28 September 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="law-and-business">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-legal-foundations-of-saudi-arabias-economic-transformation.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-legal-foundations-of-saudi-arabias-economic-transformation-384.webp 384w, /images/insights/the-legal-foundations-of-saudi-arabias-economic-transformation.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -189,7 +207,7 @@
       <p class="insights-card-deck">Saudi company forms, investment rules and public-private contracting matter because they determine how projects can be financed and operated.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-09-21">21 September 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>5 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="law-and-business">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="law-and-business">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/private-equity-beyond-the-headlines.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/private-equity-beyond-the-headlines-384.webp 384w, /images/insights/private-equity-beyond-the-headlines.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -202,10 +220,10 @@
     </div>
   </article></li>
         </ol>
-      </section><section class="insights-topic-section" id="topic-technology" data-topic="technology" aria-labelledby="title-technology">
+      </section><section class="insights-topic-section" id="topic-technology" data-topic="technology" aria-labelledby="title-technology" data-insight-search-group>
         <h2 id="title-technology">Technology</h2>
         <ol class="insights-grid" role="list" aria-label="Published articles">
-          <li><article class="insights-card" data-topic="technology">
+          <li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/can-artificial-intelligence-be-truly-independent.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/can-artificial-intelligence-be-truly-independent-384.webp 384w, /images/insights/can-artificial-intelligence-be-truly-independent.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -216,7 +234,7 @@
       <p class="insights-card-deck">An AI system can choose how to act within a task. That operational freedom says little about the independence of its goals, resources or accountability.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-12-02">2 December 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="technology">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-future-of-personal-computing.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-future-of-personal-computing-384.webp 384w, /images/insights/the-future-of-personal-computing.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -227,7 +245,7 @@
       <p class="insights-card-deck">The next shift in personal computing may be less about a single device than about which tasks can move safely between local software and remote services.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-27">27 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="technology">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/beyond-chatbots-the-rise-of-personal-ai-agents-384.webp 384w, /images/insights/beyond-chatbots-the-rise-of-personal-ai-agents.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -238,7 +256,7 @@
       <p class="insights-card-deck">Personal AI agents can act across several services. The useful test is whether the person can inspect, limit and revoke the authority they delegate.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-19">19 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>7 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="technology">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/building-a-personal-intelligence-system.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/building-a-personal-intelligence-system-384.webp 384w, /images/insights/building-a-personal-intelligence-system.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -249,7 +267,7 @@
       <p class="insights-card-deck">A private research system earns its value by preserving evidence, showing uncertainty and making it easy to recover the original material.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-22">22 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="technology">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/who-really-owns-your-digital-identity.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/who-really-owns-your-digital-identity-384.webp 384w, /images/insights/who-really-owns-your-digital-identity.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -260,7 +278,7 @@
       <p class="insights-card-deck">Digital identity separates the person, the account and the credential. Control depends on the rights each participant can exercise when things go wrong.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-17">17 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="technology">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-price-of-convenience-in-the-digital-age.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-price-of-convenience-in-the-digital-age-384.webp 384w, /images/insights/the-price-of-convenience-in-the-digital-age.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -271,7 +289,7 @@
       <p class="insights-card-deck">Convenient digital services reduce work for users. Their true cost depends on who has to notice a mistake, reverse a decision or leave the service.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-09-23">23 September 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="technology">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-hidden-infrastructure-behind-the-internet.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-hidden-infrastructure-behind-the-internet-384.webp 384w, /images/insights/the-hidden-infrastructure-behind-the-internet.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -282,7 +300,7 @@
       <p class="insights-card-deck">Opening a web page depends on separate naming, connection security and hosting systems. Understanding the boundaries helps explain what can fail.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-09-12">12 September 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="technology">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="technology">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one-384.webp 384w, /images/insights/cybersecurity-is-a-business-problem-not-just-a-technical-one.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -295,10 +313,10 @@
     </div>
   </article></li>
         </ol>
-      </section><section class="insights-topic-section" id="topic-aviation" data-topic="aviation" aria-labelledby="title-aviation">
+      </section><section class="insights-topic-section" id="topic-aviation" data-topic="aviation" aria-labelledby="title-aviation" data-insight-search-group>
         <h2 id="title-aviation">Aviation</h2>
         <ol class="insights-grid" role="list" aria-label="Published articles">
-          <li><article class="insights-card" data-topic="aviation">
+          <li data-insight-search-item><article class="insights-card" data-topic="aviation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub-384.webp 384w, /images/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -309,7 +327,7 @@
       <p class="insights-card-deck">Saudi airport traffic has grown. The case for a global aviation hub also rests on useful connections, airline economics and reliability at peak times.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-12-06">6 December 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>6 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="aviation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="aviation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-economics-of-airport-mega-projects.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-economics-of-airport-mega-projects-384.webp 384w, /images/insights/the-economics-of-airport-mega-projects.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -320,7 +338,7 @@
       <p class="insights-card-deck">A mega-airport can create room for growth. Its investment case depends on whether facilities remove the bottlenecks that travellers and operators actually face.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-17">17 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="aviation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="aviation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/why-aviation-is-more-than-transportation.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/why-aviation-is-more-than-transportation-384.webp 384w, /images/insights/why-aviation-is-more-than-transportation.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -331,7 +349,7 @@
       <p class="insights-card-deck">Aviation makes time, distance and coordination tradable. Its contribution is visible in the connections and services it makes possible.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-15">15 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>5 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="aviation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="aviation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/airbus-vs-boeing-beyond-the-aircraft.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/airbus-vs-boeing-beyond-the-aircraft-384.webp 384w, /images/insights/airbus-vs-boeing-beyond-the-aircraft.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -342,7 +360,7 @@
       <p class="insights-card-deck">Deliveries tell only one part of the Airbus–Boeing comparison. Backlogs, programme risk and airline fleet choices explain why aircraft sales take years to play out.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-01">1 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="aviation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="aviation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/riyadh-air-and-the-economics-of-building-an-airline.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/riyadh-air-and-the-economics-of-building-an-airline-384.webp 384w, /images/insights/riyadh-air-and-the-economics-of-building-an-airline.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -353,7 +371,7 @@
       <p class="insights-card-deck">Riyadh Air’s economics depend on how quickly a new airline can build a reliable network while keeping the costs of growth manageable.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-26">26 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>6 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="aviation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="aviation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-business-of-private-aviation.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-business-of-private-aviation-384.webp 384w, /images/insights/the-business-of-private-aviation.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -364,7 +382,7 @@
       <p class="insights-card-deck">Business aviation buys control over a trip. The right measure is the full cost and usable availability of the itinerary, including when the operator cannot fly it.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-10">10 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="aviation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="aviation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-future-of-long-haul-air-travel.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-future-of-long-haul-air-travel-384.webp 384w, /images/insights/the-future-of-long-haul-air-travel.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -377,10 +395,10 @@
     </div>
   </article></li>
         </ol>
-      </section><section class="insights-topic-section" id="topic-personal-perspectives" data-topic="personal-perspectives" aria-labelledby="title-personal-perspectives">
+      </section><section class="insights-topic-section" id="topic-personal-perspectives" data-topic="personal-perspectives" aria-labelledby="title-personal-perspectives" data-insight-search-group>
         <h2 id="title-personal-perspectives">Personal Perspectives</h2>
         <ol class="insights-grid" role="list" aria-label="Published articles">
-          <li><article class="insights-card" data-topic="personal-perspectives">
+          <li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/education-beyond-examination-results.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/education-beyond-examination-results-384.webp 384w, /images/insights/education-beyond-examination-results.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -391,7 +409,7 @@
       <p class="insights-card-deck">Examinations can support fair comparisons within a defined purpose. A fuller education requires evidence of what students can explain, transfer and revise.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-12-03">3 December 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>5 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="personal-perspectives">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/what-writing-fiction-has-taught-me-about-human-behaviour.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/what-writing-fiction-has-taught-me-about-human-behaviour-384.webp 384w, /images/insights/what-writing-fiction-has-taught-me-about-human-behaviour.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -402,7 +420,7 @@
       <p class="insights-card-deck">A reflection on motive, memory and agency through the published opening of The Eleventh Rehearsal, with a measured look at fiction and social cognition.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-14">14 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>5 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="personal-perspectives">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/choosing-a-career-before-knowing-the-world.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/choosing-a-career-before-knowing-the-world-384.webp 384w, /images/insights/choosing-a-career-before-knowing-the-world.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -413,7 +431,7 @@
       <p class="insights-card-deck">Choosing a career early is useful when it directs exploration and leaves room to revise the decision as the evidence improves.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-11-07">7 November 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="personal-perspectives">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-value-of-intellectual-curiosity.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-value-of-intellectual-curiosity-384.webp 384w, /images/insights/the-value-of-intellectual-curiosity.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -424,7 +442,7 @@
       <p class="insights-card-deck">Curiosity earns its value when it improves the quality of a question, helps someone learn and survives the discipline of checking an answer.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-29">29 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="personal-perspectives">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/growing-up-between-pakistan-and-saudi-arabia.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/growing-up-between-pakistan-and-saudi-arabia-384.webp 384w, /images/insights/growing-up-between-pakistan-and-saudi-arabia.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -435,7 +453,7 @@
       <p class="insights-card-deck">A Pakistani student in Riyadh reflects on how nationality, everyday institutions and language can shape belonging in different ways.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-28">28 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>5 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="personal-perspectives">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/what-industry-conferences-teach-beyond-the-classroom.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/what-industry-conferences-teach-beyond-the-classroom-384.webp 384w, /images/insights/what-industry-conferences-teach-beyond-the-classroom.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -446,7 +464,7 @@
       <p class="insights-card-deck">A conference can reveal how an industry reasons about constraints. A student gets more from comparing its claims with evidence than from collecting names or impressions.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-09-30">30 September 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>4 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="personal-perspectives">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/why-i-built-my-own-digital-portfolio.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/why-i-built-my-own-digital-portfolio-384.webp 384w, /images/insights/why-i-built-my-own-digital-portfolio.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -457,7 +475,7 @@
       <p class="insights-card-deck">A student’s portfolio is useful when a reader can trace a claim to an example, find the source and understand how the record has changed.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-09-24">24 September 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>6 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="personal-perspectives">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="personal-perspectives">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-relationship-between-ambition-and-discipline.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-relationship-between-ambition-and-discipline-384.webp 384w, /images/insights/the-relationship-between-ambition-and-discipline.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -470,10 +488,10 @@
     </div>
   </article></li>
         </ol>
-      </section><section class="insights-topic-section" id="topic-society-and-innovation" data-topic="society-and-innovation" aria-labelledby="title-society-and-innovation">
+      </section><section class="insights-topic-section" id="topic-society-and-innovation" data-topic="society-and-innovation" aria-labelledby="title-society-and-innovation" data-insight-search-group>
         <h2 id="title-society-and-innovation">Society &amp; Innovation</h2>
         <ol class="insights-grid" role="list" aria-label="Published articles">
-          <li><article class="insights-card" data-topic="society-and-innovation">
+          <li data-insight-search-item><article class="insights-card" data-topic="society-and-innovation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/the-future-of-public-infrastructure-in-saudi-arabia.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/the-future-of-public-infrastructure-in-saudi-arabia-384.webp 384w, /images/insights/the-future-of-public-infrastructure-in-saudi-arabia.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -484,7 +502,7 @@
       <p class="insights-card-deck">Saudi Arabia’s infrastructure plans put long-term service quality, fiscal risk and contract design at the centre of the investment decision.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-15">15 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>6 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="society-and-innovation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="society-and-innovation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/riyadh-in-2050-designing-a-city-for-extreme-heat.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/riyadh-in-2050-designing-a-city-for-extreme-heat-384.webp 384w, /images/insights/riyadh-in-2050-designing-a-city-for-extreme-heat.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -495,7 +513,7 @@
       <p class="insights-card-deck">For a hotter Riyadh, count shade and viable journeys at street level. Tree planting and regional climate projections answer different parts of the question.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-10-14">14 October 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>9 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="society-and-innovation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="society-and-innovation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/should-cities-be-designed-around-people-or-cars.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/should-cities-be-designed-around-people-or-cars-384.webp 384w, /images/insights/should-cities-be-designed-around-people-or-cars.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>
@@ -506,7 +524,7 @@
       <p class="insights-card-deck">A street can carry through traffic and still fail the people who need to cross it. Riyadh makes the case for measuring access, crossings and shade together.</p>
       <p class="insights-card-meta">Archive <time datetime="2026-09-29">29 September 2026</time><span aria-hidden="true"> · </span><span class="visually-hidden">, </span>6 min read</p>
     </div>
-  </article></li><li><article class="insights-card" data-topic="society-and-innovation">
+  </article></li><li data-insight-search-item><article class="insights-card" data-topic="society-and-innovation">
     <div class="insights-card-image" aria-hidden="true"><figure><div class="media-window"><img src="/images/insights/can-technology-solve-problems-it-helped-create.webp" alt=""
     width="768" height="512" loading="lazy" decoding="async"
     srcset="/images/insights/can-technology-solve-problems-it-helped-create-384.webp 384w, /images/insights/can-technology-solve-problems-it-helped-create.webp 768w" sizes="(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px"></div>

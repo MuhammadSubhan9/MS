@@ -16,7 +16,73 @@
     },
     {
       "type": "paragraph",
-      "text": "In a share acquisition, the buyer takes shares in the target and typically gains indirect exposure to its assets and liabilities. The target remains a legal entity with its own contracts. Some of those contracts can nevertheless require notice or consent on a change of control. In an asset acquisition, the work is to identify what will transfer and how. A permission, agreement or obligation that belongs to a particular entity might need to be transferred by agreement, replaced, or left behind. The tax and employment consequences depend on the jurisdiction and facts."
+      "text": [
+        "In a share acquisition, the buyer takes shares in the target and typically gains indirect exposure to its assets and liabilities. The target remains a legal entity with its own contracts. Some of those contracts can nevertheless require notice or consent on a change of control. In an asset acquisition, the work is to identify what will transfer and how. A permission, agreement or obligation that belongs to a particular entity might need to be transferred by agreement, replaced, or left behind. The tax and employment consequences depend on the jurisdiction and facts.",
+        {
+          "cite": "sale-structure",
+          "direct": true
+        }
+      ],
+      "note": {
+        "term": "Share acquisition",
+        "text": "A purchase of shares in the target company. The company remains a separate legal entity."
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful diligence question follows directly from the structure. What must be in the buyer’s control at completion for the business to operate on the assumptions in its valuation? The answer might be an agreement with a large customer, a licence for software or access to the people who understand the target’s production process. A report that records the existence of these items without addressing whether the buyer can keep using them has left the commercial question open."
+    },
+    {
+      "type": "heading",
+      "text": "Price and contract are connected"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Imagine the parties negotiate a price on a cash-free, debt-free basis with a normal level of working capital. The calculation often needs rules about balances and definitions. If the parties use completion accounts, they can adjust the price for the agreed items by reference to closing figures. A locked-box approach can instead start from a historical balance sheet and control transfers of value to the seller after that date. Neither mechanism answers every valuation problem. Both need clear boundaries, sound base information and a method to resolve disputes.",
+        {
+          "cite": "completion-accounts",
+          "direct": true
+        }
+      ],
+      "note": {
+        "term": "Working capital",
+        "text": "In this example, selected short-term operating assets less selected short-term operating liabilities, as defined in the agreement."
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": "Warranties record assurances about defined matters. A buyer may seek a separate indemnity for a known risk, such as a claim already identified during review. Disclosure against a warranty can change what the buyer can later claim. Once a risk is understood well enough, parties might choose to price it, insure it, leave it with the seller or make resolution a condition of closing. There is little value in drafting a remedy whose benefit depends on a party being able to pay several years later without considering that possibility."
+    },
+    {
+      "type": "heading",
+      "text": "Signing and closing can be different events"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A purchase agreement may be signed before the parties can complete. Financing, third-party consent and regulatory clearance can occupy that interval. The contract must address what happens to the business while both sides are waiting and under what conditions they can walk away. Changing the commercial strategy before clearance may create problems of its own. The analysis of competitive effects, reflected in the CMA’s merger guidance, is distinct from the UK’s National Security and Investment screening regime, which has specific notification rules for certain acquisitions in defined areas. A competition analysis alone does not resolve what the separate security regime might require. ",
+        {
+          "cite": "cma-text",
+          "direct": true
+        },
+        {
+          "cite": "nsi",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The handover deserves its own plan. If payroll, finance or IT depends on the seller, a transition service can give the buyer time to replace it. The service needs a scope, duration and exit arrangement. A team that checks only the legal steps of completion may discover that the new owner cannot produce the first month’s accounts without support it never contracted for."
+    },
+    {
+      "type": "heading",
+      "text": "Put the purchase price through a closing example"
+    },
+    {
+      "type": "paragraph",
+      "text": "Suppose the parties agree an enterprise value of £100 million and define net debt at closing as £18 million. If working capital is £2 million below the agreed target and the contract deducts that shortfall, the illustrative amount payable for equity is £80 million. The calculation is simple because the definitions have been supplied. An actual purchase agreement needs to explain which cash balances can be used, whether particular leases or transaction bonuses count as debt-like items and which seasonal working-capital movements belong in the target. Assigning the same liability to two adjustments would charge the seller twice."
     },
     {
       "type": "explainer",
@@ -40,50 +106,6 @@
     },
     {
       "type": "paragraph",
-      "text": "A useful diligence question follows directly from the structure. What must be in the buyer’s control at completion for the business to operate on the assumptions in its valuation? The answer might be an agreement with a large customer, a licence for software or access to the people who understand the target’s production process. A report that records the existence of these items without addressing whether the buyer can keep using them has left the commercial question open."
-    },
-    {
-      "type": "heading",
-      "text": "Price and contract are connected"
-    },
-    {
-      "type": "paragraph",
-      "text": "Imagine the parties negotiate a price on a cash-free, debt-free basis with a normal level of working capital. The calculation often needs rules about balances and definitions. If the parties use completion accounts, they can adjust the price for the agreed items by reference to closing figures. A locked-box approach can instead start from a historical balance sheet and control transfers of value to the seller after that date. Neither mechanism answers every valuation problem. Both need clear boundaries, sound base information and a method to resolve disputes."
-    },
-    {
-      "type": "paragraph",
-      "text": "Warranties record assurances about defined matters. A buyer may seek a separate indemnity for a known risk, such as a claim already identified during review. Disclosure against a warranty can change what the buyer can later claim. Once a risk is understood well enough, parties might choose to price it, insure it, leave it with the seller or make resolution a condition of closing. There is little value in drafting a remedy whose benefit depends on a party being able to pay several years later without considering that possibility."
-    },
-    {
-      "type": "heading",
-      "text": "Signing and closing can be different events"
-    },
-    {
-      "type": "paragraph",
-      "text": [
-        "A purchase agreement may be signed before the parties can complete. Financing, third-party consent and regulatory clearance can occupy that interval. The contract must address what happens to the business while both sides are waiting and under what conditions they can walk away. Changing the commercial strategy before clearance may create problems of its own. The analysis of competitive effects, reflected in the CMA’s merger guidance, is distinct from the UK’s National Security and Investment screening regime, which has specific notification rules for certain acquisitions in defined areas. A competition analysis alone does not resolve what the separate security regime might require. ",
-        {
-          "cite": "cma-text"
-        },
-        {
-          "cite": "nsi"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "The handover deserves its own plan. If payroll, finance or IT depends on the seller, a transition service can give the buyer time to replace it. The service needs a scope, duration and exit arrangement. A team that checks only the legal steps of completion may discover that the new owner cannot produce the first month’s accounts without support it never contracted for."
-    },
-    {
-      "type": "heading",
-      "text": "Put the purchase price through a closing example"
-    },
-    {
-      "type": "paragraph",
-      "text": "Suppose the parties agree an enterprise value of £100 million and define net debt at closing as £18 million. If working capital is £2 million below the agreed target and the contract deducts that shortfall, the illustrative amount payable for equity is £80 million. The calculation is simple because the definitions have been supplied. An actual purchase agreement needs to explain which cash balances can be used, whether particular leases or transaction bonuses count as debt-like items and which seasonal working-capital movements belong in the target. Assigning the same liability to two adjustments would charge the seller twice."
-    },
-    {
-      "type": "paragraph",
       "text": "A completion-accounts model leaves some of those numbers to be measured after closing. A locked-box approach can begin from a specified earlier balance sheet, define permitted payments to owners and give the buyer protection against prohibited leakage. Parties choosing between mechanisms should ask who has kept access to the records and how long any dispute can stay open. An adjustment that is theoretically precise may be expensive to reconstruct if the acquired team migrates systems after closing."
     },
     {
@@ -95,11 +117,13 @@
       "text": [
         "A completion checklist loses value when it mixes every routine document with conditions that can change the timetable. Place each major condition beside the party that must secure it, the evidence that will demonstrate completion and the last date the parties can tolerate. A buyer might need finance and a seller may depend on a landlord’s consent. Any applicable government process should have its own workstream because a contractual long-stop date does not bind the regulator. The CMA and the UK national security regime address different grounds for intervention. The relevance of each depends on the transaction’s actual activities and jurisdictional facts. ",
         {
-          "cite": "cma-text"
+          "cite": "cma-text",
+          "direct": true
         },
         " ",
         {
-          "cite": "nsi"
+          "cite": "nsi",
+          "direct": true
         }
       ]
     },
@@ -115,18 +139,37 @@
   "references": [
     {
       "id": "cma-text",
-      "author": "Competition and Markets Authority",
-      "title": "Merger Assessment Guidelines, full text",
-      "url": "https://assets.publishing.service.gov.uk/media/6a9839595a0c25165ae467fd/merger_assessment_guidelines.pdf"
+      "author": "CMA",
+      "title": "Merger assessment guidelines",
+      "date": "2026-09-03",
+      "url": "https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version#purpose-of-merger-control-and-the-cmas-role"
     },
     {
       "id": "nsi",
       "author": "UK Cabinet Office",
-      "title": "National Security and Investment Act: the 17 types of notifiable acquisitions",
-      "url": "https://www.gov.uk/government/publications/national-security-and-investment-act-guidance-on-notifiable-acquisitions"
+      "title": "Check if you need to tell the government about an acquisition",
+      "checked": "2026-12-09",
+      "url": "https://www.gov.uk/guidance/national-security-and-investment-act-guidance-on-acquisitions#check-if-you-need-to-tell-the-government-about-your-acquisition"
+    },
+    {
+      "id": "sale-structure",
+      "author": "Forsters LLP",
+      "title": "Selling a business: share sale vs asset sale",
+      "date": "as at 1 July 2025",
+      "url": "https://www.forsters.co.uk/news-and-views/selling-a-business-share-sale-vs-asset-sale"
+    },
+    {
+      "id": "completion-accounts",
+      "author": "PwC",
+      "title": "Share purchase agreements, completion accounts",
+      "date": "April 2024",
+      "url": "https://www.pwc.co.uk/legal/pdf/legal-academy-share-purchase-agreements.pdf#page=11"
     }
   ],
   "related": [
+    "how-company-acquisitions-work",
+    "what-does-a-buyer-pay-in-an-acquisition",
+    "share-purchase-vs-asset-purchase",
     "why-im-pursuing-corporate-law-as-a-stem-student",
     "private-equity-beyond-the-headlines",
     "why-businesses-need-lawyers-before-they-need-litigation"
@@ -157,5 +200,7 @@
       "height": 630
     }
   },
-  "archiveDate": "2026-12-05"
+  "archiveDate": "2026-12-05",
+  "answer": "Three questions shape a company acquisition. What will the buyer control, how does the agreement turn the valuation into the amount payable, and what could still stop ownership from changing? The answer to one often changes the others.",
+  "updated": "2026-12-09"
 }

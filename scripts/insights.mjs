@@ -4,7 +4,17 @@ import { escape, formatDate, image, safeLink } from './components.mjs';
 const indexPath = '/insights/';
 const indexDescription = 'Independent research and commentary on law, business, technology, aviation and other interests.';
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const insightPath = slug => indexPath + slug + '/';
+const kinds = {
+  guide: { directory: 'guides', label: 'Topic guide' },
+  reference: { directory: 'reference', label: 'Reference' },
+  comparison: { directory: 'comparisons', label: 'Comparison' },
+};
+const kindFor = value => Object.hasOwn(kinds, value) ? kinds[value] : null;
+export const insightPath = article => indexPath + (kindFor(article.kind) ? kinds[article.kind].directory + '/' : '') + article.slug + '/';
+const referencePath = indexPath + 'reference/';
+const guidePath = indexPath + 'guides/';
+const collectionFor = article => article.kind === 'guide' ? { path: guidePath, label: 'Topic guides' }
+  : article.kind ? { path: referencePath, label: 'Reference library' } : null;
 const topicId = category => category.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const topicOrder = ['Law & Business', 'Technology', 'Aviation', 'Personal Perspectives', 'Society & Innovation'];
 const isText = value => typeof value === 'string' && Boolean(value.trim());
@@ -42,9 +52,14 @@ function inline(content, citations) {
     html: parts.map(part => {
       if (typeof part === 'string') return escape(part);
       if (!part.cite) return `<a href="${safeLink(part.url)}">${escape(part.text)}</a>`;
-      const position = citations.get(part.cite);
-      if (!position) throw new Error(`Unknown article reference: ${part.cite}`);
-      return `<sup class="insights-citation"><a href="#insight-reference-${position}" aria-label="Reference ${position}">[${position}]</a></sup>`;
+      const source = citations.get(part.cite);
+      if (!source) throw new Error(`Unknown article reference: ${part.cite}`);
+      if (part.direct) {
+        const date = source.date || (source.checked ? 'checked ' + formatDate(source.checked) : '');
+        if (!date || !source.author) throw new Error(`Direct article references need a publisher and date: ${part.cite}`);
+        return ` <a class="insights-source-link" href="${safeLink(source.url)}" aria-label="Source: ${escape(source.title)} (${escape(date)})">${escape(source.author)}<span> · ${escape(date)}</span></a>`;
+      }
+      return `<sup class="insights-citation"><a href="#insight-reference-${source.number}" aria-label="Reference ${source.number}">[${source.number}]</a></sup>`;
     }).join(''),
   };
 }
@@ -58,6 +73,11 @@ function localImage(asset, options) {
 }
 
 function renderBlock(block, citations, headingId) {
+  if (block.type === 'example') {
+    if (!isText(block.caption)) throw new Error('An example needs a caption');
+    const { html, text } = inline(block.text, citations);
+    return { text: block.caption + ' ' + text, html: `<figure class="insights-example"><figcaption>${escape(block.caption)}</figcaption><p>${html}</p></figure>` };
+  }
   if (block.type === 'explainer') {
     const { caption, items, note, ordered = false } = block;
     if (!isText(caption) || !Array.isArray(items) || items.length < 2 || items.length > 4 ||
@@ -87,12 +107,21 @@ function renderBlock(block, citations, headingId) {
     const cells = rows.map(row => row.map(cell => inline(cell, citations)));
     const html = `<div class="insights-table" role="region" aria-label="${escape(caption)}" tabindex="0">
       <table><caption>${escape(caption)}</caption><thead><tr>${headers.map(text => `<th scope="col">${escape(text)}</th>`).join('')}</tr></thead>
-      <tbody>${cells.map(row => `<tr>${row.map(cell => `<td>${cell.html}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      <tbody>${cells.map(row => `<tr>${row.map((cell, index) => block.rowHeaders && index === 0 ?
+        `<th scope="row">${cell.html}</th>` : `<td>${cell.html}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return { html, text: [caption, ...headers, ...cells.flat().map(cell => cell.text)].join(' ') };
   }
   const { html, text } = inline(block.text, citations);
   switch (block.type) {
-    case 'paragraph': return { text, html: `<p>${html}</p>` };
+    case 'paragraph': {
+      if (!block.note) return { text, html: `<p>${html}</p>` };
+      if (!isText(block.note.term)) throw new Error('A definition needs a term');
+      const note = inline(block.note.text, citations);
+      return {
+        text: text + ' ' + block.note.term + ' ' + note.text,
+        html: `<div class="insights-annotated"><p>${html}</p><dl class="insights-definition"><dt>${escape(block.note.term)}</dt><dd>${note.html}</dd></dl></div>`,
+      };
+    }
     case 'heading': return { text, html: `<h2 id="${headingId}">${html}</h2>` };
     case 'quote':
       return {
@@ -106,13 +135,14 @@ function renderBlock(block, citations, headingId) {
 
 function prepareArticle(article, name) {
   const { title, slug, description, category, author = name, published, archiveDate, updated, body,
-    cover, featured, references = [], related = [], seo = {} } = article;
+    cover, featured, kind, answer, references = [], related = [], seo = {} } = article;
   const requiresDate = article.status === 'published' || published !== undefined;
   if (![title, description, category].every(isText) || typeof slug !== 'string' || !slugPattern.test(slug) || author !== name ||
       (requiresDate && !/^\d{4}-\d{2}-\d{2}$/.test(published)) ||
       (archiveDate !== undefined && (!published || !/^\d{4}-\d{2}-\d{2}$/.test(archiveDate) || archiveDate > published)) ||
       (updated !== undefined && (!published || !/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < published)) ||
       !Array.isArray(body) || !body.length || !Array.isArray(references) || !topicId(category) ||
+      (kind !== undefined && (!kindFor(kind) || answer === undefined || featured !== undefined)) ||
       (featured !== undefined && (!Number.isInteger(featured) || featured < 1 || featured > 3)) ||
       !Array.isArray(related) || related.some(value => typeof value !== 'string' || !slugPattern.test(value))) {
     throw new Error(`Invalid Insight: ${slug || 'missing slug'}`);
@@ -129,19 +159,21 @@ function prepareArticle(article, name) {
   const citations = new Map();
   const sources = references.map((source, index) => {
     const number = index + 1;
+    const title = source.title || source.label;
+    const date = source.date && /^\d{4}-\d{2}-\d{2}$/.test(source.date) ? formatDate(source.date) : source.date;
+    if (!isText(title) || (source.author !== undefined && !isText(source.author)) ||
+        (source.checked !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(source.checked)) ||
+        (source.doi && !/^10\.\d{4,9}\/\S+$/.test(source.doi))) {
+      throw new Error(`Invalid article reference: ${slug}`);
+    }
     if (source.id !== undefined) {
       if (!isText(source.id) || !slugPattern.test(source.id) || citations.has(source.id)) {
         throw new Error(`Invalid or duplicate article reference ID: ${slug}`);
       }
-      citations.set(source.id, number);
+      citations.set(source.id, { ...source, number, title, date });
     }
-    const title = source.title || source.label;
-    const date = source.date && /^\d{4}-\d{2}-\d{2}$/.test(source.date) ? formatDate(source.date) : source.date;
-    if (!isText(title) || (source.author !== undefined && !isText(source.author)) ||
-        (source.doi && !/^10\.\d{4,9}\/\S+$/.test(source.doi))) {
-      throw new Error(`Invalid article reference: ${slug}`);
-    }
-    return `<li id="insight-reference-${number}">${source.author ? `${escape(source.author)}. ` : ''}<a href="${safeLink(source.url)}">${escape(title)}</a>${date ? ` (${escape(date)})` : ''}${source.doi ? `. <a class="insights-doi" href="${safeLink('https://doi.org/' + source.doi)}">DOI ${escape(source.doi)}</a>` : ''}</li>`;
+    const sourceDate = date || (source.checked ? 'checked ' + formatDate(source.checked) : '');
+    return `<li id="insight-reference-${number}">${source.author ? `${escape(source.author)}. ` : ''}<a href="${safeLink(source.url)}">${escape(title)}</a>${sourceDate ? ` (${escape(sourceDate)})` : ''}${source.doi ? `. <a class="insights-doi" href="${safeLink('https://doi.org/' + source.doi)}">DOI ${escape(source.doi)}</a>` : ''}</li>`;
   }).join('');
   const headings = [];
   const blocks = body.map(block => {
@@ -150,9 +182,10 @@ function prepareArticle(article, name) {
     if (id) headings.push({ id, text: rendered.text });
     return rendered;
   });
-  const words = blocks.map(block => block.text).join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || [];
+  const standfirst = answer === undefined ? null : inline(answer, citations);
+  const words = [standfirst?.text, ...blocks.map(block => block.text)].join(' ').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || [];
   return { ...article, author, displayDate, displayDateLabel, updatedLabel, related, seo, coverMarkup, sources, headings, topic: topicId(category),
-    bodyMarkup: blocks.map(block => block.html).join('\n'), minutes: Math.max(1, Math.ceil(words.length / 225)) };
+    standfirst, bodyMarkup: blocks.map(block => block.html).join('\n'), minutes: Math.max(1, Math.ceil(words.length / 225)) };
 }
 
 function readingDetails(article) {
@@ -168,15 +201,46 @@ function articleCard(article, { feature = false, eager = false, heading = 'h3', 
   return `<article class="insights-card${feature ? ' insights-card-lead' : ''}" data-topic="${article.topic}">
     ${media ? `<div class="insights-card-image" aria-hidden="true">${media}</div>` : ''}
     <div class="insights-card-copy">
-      <p class="insights-topic">${escape(article.category)}</p>
-      <${heading}><a href="${insightPath(article.slug)}">${escape(article.title)}</a></${heading}>
+      <p class="insights-topic">${escape(article.kind ? kinds[article.kind].label : article.category)}</p>
+      <${heading}><a href="${insightPath(article)}">${escape(article.title)}</a></${heading}>
       ${short ? '' : `<p class="insights-card-deck">${escape(article.description)}</p>`}
       <p class="insights-card-meta">${readingDetails(article)}</p>
     </div>
   </article>`;
 }
 
-function indexMarkup(articles, preview) {
+export function insightEntryLinks(paths, { localArticles = false } = {}) {
+  const entries = [
+    [referencePath, 'Look up a question'],
+    [guidePath, 'Explore a topic'],
+  ].filter(([path]) => paths.includes(path));
+  if (!entries.length) return '';
+  entries.push([localArticles ? '#insights-archive' : indexPath + '#insights-archive', 'Browse articles']);
+  return `<nav class="insights-entry-links" aria-label="Ways to read Insights"><ul role="list">
+    ${entries.map(([path, label]) => `<li><a href="${path}">${label}</a></li>`).join('')}
+  </ul></nav>`;
+}
+
+function libraryItems(entries, { search = false } = {}) {
+  return `<ul class="insights-library-list" role="list">${entries.map(article => `<li${search ? ' data-insight-search-item' : ''}>
+    <p class="insights-library-type">${escape(kinds[article.kind].label)} <span>· ${escape(article.category)}</span></p>
+    <h3><a href="${insightPath(article)}">${escape(article.title)}</a></h3>
+    <p>${escape(article.description)}</p>
+  </li>`).join('')}</ul>`;
+}
+
+function collectionPage(path, label, description, groups) {
+  return { path, label, description, body: `<div class="insights-page insights-collection">
+    <nav class="insights-breadcrumb meta" aria-label="Breadcrumb"><a href="/">Home</a>
+      <span aria-hidden="true">/</span><a href="${indexPath}">Insights</a></nav>
+    <header class="insights-heading"><h1>${label}</h1><p class="lead">${description}</p></header>
+    ${groups.filter(([, entries]) => entries.length).map(([title, entries]) => `<section class="insights-library-group">
+      <h2>${escape(title)}</h2>${libraryItems(entries)}
+    </section>`).join('')}
+  </div>` };
+}
+
+function indexMarkup(articles, collections, preview) {
   const featured = articles.filter(article => article.featured).sort((left, right) => left.featured - right.featured);
   const categories = [...new Set([...topicOrder, ...articles.map(article => article.category)])];
   const topics = categories.map(category => ({
@@ -184,11 +248,15 @@ function indexMarkup(articles, preview) {
   })).filter(topic => topic.items.length);
   return `<div class="insights-page insights-index">
     <header class="insights-heading"><h1>Insights</h1><p class="lead">${indexDescription}</p></header>
+    ${insightEntryLinks(collections.paths, { localArticles: true })}
     <div class="insights-search" role="search" aria-label="Insights" hidden>
       <label for="insights-query">Search Insights</label>
-      <input id="insights-query" type="search" placeholder="Article title or topic" maxlength="160" aria-controls="insights-archive">
+      <input id="insights-query" type="search" placeholder="Title or topic" maxlength="160" aria-controls="${collections.items.length ? 'insights-library-results ' : ''}insights-archive">
       <p class="insights-search-status" role="status"></p>
     </div>
+    ${collections.items.length ? `<section id="insights-library-results" class="insights-library-group" data-insight-search-group="query" hidden>
+      <h2>Guides and reference</h2>${libraryItems(collections.items, { search: true })}
+    </section>` : ''}
     <nav class="insights-topics" aria-label="Browse by topic">
       <ul role="list">${topics.map(topic => `<li><a data-topic="${topic.id}" href="#topic-${topic.id}">${escape(topic.category)}</a></li>`).join('')}</ul>
     </nav>
@@ -197,10 +265,10 @@ function indexMarkup(articles, preview) {
       ${featured.length > 1 ? `<div class="insights-feature-picks">${featured.slice(1).map(article => articleCard(article, { heading: 'h2' })).join('')}</div>` : ''}
     </section>` : ''}
     <div class="insights-archive" id="insights-archive">
-      ${topics.map(topic => `<section class="insights-topic-section" id="topic-${topic.id}" data-topic="${topic.id}" aria-labelledby="title-${topic.id}">
+      ${topics.map(topic => `<section class="insights-topic-section" id="topic-${topic.id}" data-topic="${topic.id}" aria-labelledby="title-${topic.id}" data-insight-search-group>
         <h2 id="title-${topic.id}">${escape(topic.category)}</h2>
         <ol class="insights-grid" role="list" aria-label="${preview ? 'Articles in preview' : 'Published articles'}">
-          ${topic.items.map(article => `<li>${articleCard(article)}</li>`).join('')}
+          ${topic.items.map(article => `<li data-insight-search-item>${articleCard(article)}</li>`).join('')}
         </ol>
       </section>`).join('')}
     </div>
@@ -209,25 +277,29 @@ function indexMarkup(articles, preview) {
 
 function articlePage(article, articles, authorPath) {
   const links = articles.filter(item => item !== article);
+  const collection = collectionFor(article);
+  const categoryPath = !article.kind || articles.some(item => !item.kind && item.topic === article.topic)
+    ? indexPath + '#topic-' + article.topic : collection.path;
   const suggestions = [
     ...article.related.map(slug => links.find(item => item.slug === slug)).filter(Boolean),
-    ...links.filter(item => item.category.toLowerCase() === article.category.toLowerCase()),
+    ...links.filter(item => item.kind === article.kind && item.category.toLowerCase() === article.category.toLowerCase()),
   ];
   const related = [...new Set(suggestions)].slice(0, 3);
   const byline = `<a href="${authorPath}" rel="author">${escape(article.author)}</a>`;
   return {
-    path: insightPath(article.slug), label: article.title, title: article.seo.title && `${article.seo.title} | ${article.author}`,
-    description: article.seo.description || article.description, type: 'article', insight: article, authorPath,
+    path: insightPath(article), label: article.title, title: article.seo.title && `${article.seo.title} | ${article.author}`,
+    description: article.seo.description || article.description, type: 'article', insight: article, authorPath, collection,
     socialImage: article.seo.image || article.cover,
     socialTitle: article.seo.socialTitle, socialDescription: article.seo.socialDescription,
     body: `<div class="insights-page insights-detail" data-topic="${article.topic}">
       <nav class="insights-breadcrumb meta" aria-label="Breadcrumb"><a href="/">Home</a>
-        <span aria-hidden="true">/</span><a href="${indexPath}">Insights</a></nav>
+        <span aria-hidden="true">/</span><a href="${indexPath}">Insights</a>
+        ${collection ? `<span aria-hidden="true">/</span><a href="${collection.path}">${collection.label}</a>` : ''}</nav>
       <article>
         <header class="insights-article-heading">
-          <p class="insights-topic"><a href="${indexPath}#topic-${article.topic}">${escape(article.category)}</a></p>
+          <p class="insights-topic"><a href="${categoryPath}">${escape(article.category)}</a></p>
           <h1>${escape(article.title)}</h1>
-          <p class="lead">${escape(article.description)}</p>
+          <p class="insights-standfirst${article.standfirst ? ' insights-answer' : ''}">${article.standfirst?.html || escape(article.description)}</p>
           <div class="insights-byline meta">
             <p>By ${byline}</p>
             <p>${readingDetails(article)}</p>
@@ -278,8 +350,20 @@ export function createInsights(data, { preview = false, authorPath = '/' } = {})
   }
   if (!articles.length) return [];
   articles.sort((left, right) => (right.displayDate || '').localeCompare(left.displayDate || '') || left.slug.localeCompare(right.slug));
+  const guides = articles.filter(article => article.kind === 'guide');
+  const reference = articles.filter(article => article.kind === 'reference');
+  const comparisons = articles.filter(article => article.kind === 'comparison');
+  const collections = [];
+  if (reference.length || comparisons.length) collections.push(collectionPage(referencePath, 'Reference library',
+    'Short answers, worked examples and comparisons for questions worth looking up.', [['Questions', reference], ['Comparisons', comparisons]]));
+  if (guides.length) collections.push(collectionPage(guidePath, 'Topic guides',
+    'Start with a topic and follow it in order, from the main ideas to the details that change the answer.',
+    [...new Set(guides.map(article => article.category))].map(category =>
+      [category, guides.filter(article => article.category === category)])));
   return [{
     path: indexPath, label: 'Insights', description: indexDescription,
-    body: indexMarkup(articles, preview),
-  }, ...articles.map(article => articlePage(article, articles, authorPath))];
+    body: indexMarkup(articles.filter(article => !article.kind), {
+      paths: collections.map(page => page.path), items: [...guides, ...reference, ...comparisons],
+    }, preview),
+  }, ...collections, ...articles.map(article => articlePage(article, articles, authorPath))];
 }

@@ -1,0 +1,192 @@
+{
+  "kind": "guide",
+  "status": "published",
+  "category": "Law & Business",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "slug": "how-company-acquisitions-work",
+  "title": "How company acquisitions work",
+  "description": "Follow a private company acquisition from the initial offer through due diligence, pricing, signing, closing and the first handover.",
+  "answer": "A private acquisition starts with an offer for a business. Before ownership changes, the parties check what the buyer will get, agree how to calculate the price and identify the conditions that have to be met. The handover is a separate piece of work.",
+  "body": [
+    {
+      "type": "heading",
+      "text": "Decide what the buyer needs"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Start with what the buyer wants to control. It might need the whole company, or it might need one part of the business and the contracts that make it viable. A share purchase changes the owner of the company. An asset purchase transfers specified parts of its business. This choice changes which consents and transfer documents the parties need.",
+        {
+          "cite": "sale-structure",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Read the ",
+        {
+          "text": "share purchase and asset purchase comparison",
+          "url": "/insights/comparisons/share-purchase-vs-asset-purchase/"
+        },
+        " before treating a customer contract or licence as part of the deal."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Test the assumptions in due diligence"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Suppose the buyer values the company on the assumption that its largest customer will stay. The review needs to check when that contract expires and whether the deal triggers a consent, termination or other right. A finding like that can change the price, what the seller promises, or what must happen before closing.",
+        {
+          "cite": "deal-process",
+          "direct": true
+        }
+      ],
+      "note": {
+        "term": "Due diligence",
+        "text": "The investigation that tests what the buyer expects to acquire and what it needs to protect in the agreement."
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Agree what the price includes"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A buyer and seller can agree a headline value and still need rules to calculate the amount due. A completion-accounts mechanism can use closing cash, debt and working capital to adjust the price. An earn-out can make a later payment depend on performance after closing.",
+        {
+          "cite": "completion-accounts",
+          "direct": true
+        },
+        {
+          "cite": "earn-out",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "See ",
+        {
+          "text": "what a buyer actually pays",
+          "url": "/insights/reference/what-does-a-buyer-pay-in-an-acquisition/"
+        },
+        " for the £8 million worked example."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Sign the agreement and clear any conditions"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Signing is when the parties enter into the agreement. Closing, also called completion, is when they carry out the transfer. These can happen together. If a condition has to be met first, such as obtaining a required approval, closing comes later.",
+        {
+          "cite": "closing",
+          "direct": true
+        }
+      ],
+      "note": {
+        "term": "Condition to closing",
+        "text": "A requirement that must be satisfied or, where permitted, waived before the transfer can go ahead."
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "In the UK, competition review and national security screening are separate checks. The CMA’s guidance explains how it assesses the effect on competition. The Cabinet Office’s guidance explains when national security notification and approval may be mandatory.",
+        {
+          "cite": "cma-text",
+          "direct": true
+        },
+        {
+          "cite": "nsi",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Plan the first day under new ownership"
+    },
+    {
+      "type": "paragraph",
+      "text": "Imagine the seller’s finance team still runs payroll. Before closing, someone needs to decide who runs the next pay cycle, how they will access the files and when the buyer takes over. Apply the same question to other things the business needs to keep running."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Read ",
+        {
+          "text": "The Anatomy of a Corporate Acquisition",
+          "url": "/insights/the-anatomy-of-a-corporate-acquisition/"
+        },
+        " for a deeper look at how the contract, price and handover fit together."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "sale-structure",
+      "author": "Forsters LLP",
+      "title": "Selling a business: share sale vs asset sale",
+      "date": "as at 1 July 2025",
+      "url": "https://www.forsters.co.uk/news-and-views/selling-a-business-share-sale-vs-asset-sale"
+    },
+    {
+      "id": "deal-process",
+      "author": "AD Solicitors",
+      "title": "The legal steps in buying a business, what to check in due diligence",
+      "date": "2026-09-17",
+      "url": "https://www.adsolicitors.com/insights/buying-a-business#diligence"
+    },
+    {
+      "id": "closing",
+      "author": "AD Solicitors",
+      "title": "The legal steps in buying a business, completion and the first weeks of ownership",
+      "date": "2026-09-17",
+      "url": "https://www.adsolicitors.com/insights/buying-a-business#completion"
+    },
+    {
+      "id": "completion-accounts",
+      "author": "PwC",
+      "title": "Share purchase agreements, completion accounts",
+      "date": "April 2024",
+      "url": "https://www.pwc.co.uk/legal/pdf/legal-academy-share-purchase-agreements.pdf#page=11"
+    },
+    {
+      "id": "earn-out",
+      "author": "ICAEW",
+      "title": "Earn-out agreements, best-practice guideline 70",
+      "date": "2023",
+      "url": "https://www.icaew.com/-/media/corporate/files/technical/corporate-finance/guidelines/earn-out-agreements-guideline-70.ashx#page=4"
+    },
+    {
+      "id": "cma-text",
+      "author": "CMA",
+      "title": "Merger assessment guidelines",
+      "date": "2026-09-03",
+      "url": "https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version#purpose-of-merger-control-and-the-cmas-role"
+    },
+    {
+      "id": "nsi",
+      "author": "UK Cabinet Office",
+      "title": "Check if you need to tell the government about an acquisition",
+      "checked": "2026-12-09",
+      "url": "https://www.gov.uk/guidance/national-security-and-investment-act-guidance-on-acquisitions#check-if-you-need-to-tell-the-government-about-your-acquisition"
+    }
+  ],
+  "related": [
+    "what-does-a-buyer-pay-in-an-acquisition",
+    "share-purchase-vs-asset-purchase",
+    "the-anatomy-of-a-corporate-acquisition"
+  ]
+}

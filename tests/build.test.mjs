@@ -202,7 +202,7 @@ test('public build excludes fixture data and includes production SEO', async () 
       assert.ok(markup.includes(`<a href="/about/" rel="author">${escape(source.name)}</a>`), page.path);
     }
     if (page.path !== '/insights/') {
-      for (const [, target] of markup.matchAll(/<a\b[^>]*\bhref="(\/insights\/[a-z0-9-]+\/)/g)) {
+      for (const [, target] of markup.matchAll(/<a\b[^>]*\bhref="(\/insights\/(?:[a-z0-9-]+\/)+)(?:[#"])/g)) {
         if (target !== page.path) insightLinks.add(target);
       }
     }

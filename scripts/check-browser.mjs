@@ -38,6 +38,44 @@ try {
     })()`), true, `education overlaps the fade and clears the biography at ${width}px`);
   }
 
+  for (const width of [360, 1440]) {
+    await chrome.navigate(origin + '/insights/', width);
+    await waitFor(() => chrome.evaluate('!document.querySelector(".insights-search").hidden'), 'Insights search to load');
+    const search = query => chrome.evaluate(`(() => {
+      const input = document.querySelector('#insights-query');
+      input.value = ${JSON.stringify(query)};
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return [...document.querySelectorAll('[data-insight-search-group]:not([hidden]) [data-insight-search-item]:not([hidden]) h3 a')]
+        .map(link => link.getAttribute('href'));
+    })()`);
+    const results = await search('Law Business');
+    for (const path of [
+      '/insights/guides/how-company-acquisitions-work/',
+      '/insights/reference/what-does-a-buyer-pay-in-an-acquisition/',
+      '/insights/comparisons/share-purchase-vs-asset-purchase/',
+      '/insights/the-anatomy-of-a-corporate-acquisition/',
+    ]) assert.ok(results.includes(path), `${path} is searchable at ${width}px`);
+    assert.deepEqual(await search('zzzz nonmatching reference query'), []);
+    assert.match(await chrome.evaluate('document.querySelector(".insights-search-status").textContent'), /No results/);
+    await search('');
+    assert.equal(await chrome.evaluate('document.querySelector("#insights-library-results").hidden'), true);
+    assert.equal(await chrome.evaluate('document.querySelector(".insights-features").hidden'), false);
+
+    await chrome.navigate(origin + '/insights/reference/what-does-a-buyer-pay-in-an-acquisition/', width);
+    const { x, y, noteX, noteY, right, bottom, scrollWidth, source } = await chrome.evaluate(`(() => {
+      const paragraph = document.querySelector('.insights-annotated > p').getBoundingClientRect();
+      const note = document.querySelector('.insights-definition').getBoundingClientRect();
+      return { x: paragraph.x, y: paragraph.y, noteX: note.x, noteY: note.y, right: paragraph.right,
+        bottom: paragraph.bottom, scrollWidth: document.documentElement.scrollWidth,
+        source: document.querySelector('.insights-answer .insights-source-link').href };
+    })()`);
+    assert.ok(width < 500 ? Math.abs(noteX - x) < 2 && noteY >= bottom : noteX > right && Math.abs(noteY - y) < 2);
+    assert.ok(scrollWidth <= width, 'the definition note stays inside the viewport');
+    assert.match(source, /^https:\/\/www\.pwc\.co\.uk\/.*#page=11$/);
+    await chrome.navigate(origin + '/insights/comparisons/share-purchase-vs-asset-purchase/', width);
+    assert.ok(await chrome.evaluate('document.querySelectorAll("tbody th[scope=row]").length >= 5 && document.documentElement.scrollWidth <= innerWidth'));
+  }
+
   await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   await chrome.call('Emulation.setTouchEmulationEnabled', { enabled: true });
   await chrome.navigate(origin + '/journey/?touch=horizontal#milestone-global-airports-forum', 390, 844);

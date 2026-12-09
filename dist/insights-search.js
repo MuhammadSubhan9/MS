@@ -5,11 +5,11 @@ const featured = document.querySelector('.insights-features');
 const topics = document.querySelector('.insights-topics');
 
 const words = text => text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').match(/[\p{L}\p{N}]+/gu) || [];
-const sections = Array.from(document.querySelectorAll('.insights-topic-section'), section => ({
+const sections = Array.from(document.querySelectorAll('[data-insight-search-group]'), section => ({
   section,
-  articles: Array.from(section.querySelectorAll('.insights-grid > li'), item => ({
+  articles: Array.from(section.querySelectorAll('[data-insight-search-item]'), item => ({
     item,
-    text: words(item.querySelector('h3').textContent + ' ' + item.querySelector('.insights-topic').textContent).join(' '),
+    text: words(item.textContent).join(' '),
   })),
 }));
 
@@ -21,6 +21,10 @@ function filter() {
 
   let matches = 0;
   for (const { section, articles } of sections) {
+    if (!searching && section.dataset.insightSearchGroup === 'query') {
+      section.hidden = true;
+      continue;
+    }
     let visible = 0;
     for (const { item, text } of articles) {
       item.hidden = !terms.every(term => text.includes(term));
@@ -31,7 +35,7 @@ function filter() {
   }
 
   status.textContent = !searching ? '' :
-    matches === 0 ? 'No articles match your search.' : matches === 1 ? '1 article found.' : matches + ' articles found.';
+    matches === 0 ? 'No results match your search.' : matches === 1 ? '1 result found.' : matches + ' results found.';
 }
 
 input.addEventListener('input', filter);

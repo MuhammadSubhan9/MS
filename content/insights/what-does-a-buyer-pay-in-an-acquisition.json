@@ -1,0 +1,114 @@
+{
+  "kind": "reference",
+  "status": "published",
+  "category": "Law & Business",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "slug": "what-does-a-buyer-pay-in-an-acquisition",
+  "title": "What does a buyer actually pay in an acquisition?",
+  "description": "A worked example separates the amount paid at closing, later price adjustments and an earn-out tied to future performance.",
+  "answer": [
+    "In a cash acquisition, the amount paid at closing can differ from the final price. The agreement can adjust the price for balances at closing and make a further payment depend on an agreed result after the deal.",
+    {
+      "cite": "completion-accounts",
+      "direct": true
+    },
+    {
+      "cite": "earn-out",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "example",
+      "caption": "£8 million today, up to £10 million in total",
+      "text": "A buyer pays £8 million when it takes ownership. It agrees to pay another £2 million if the business meets a stated revenue target in its first year. If the target is met, the seller receives £10 million in total. If the target is missed, the seller keeps the £8 million already paid. This example assumes there are no other adjustments or payments."
+    },
+    {
+      "type": "heading",
+      "text": "What changes after closing?"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The £2 million in the example is an earn-out. Both parties need to agree how revenue is measured, which period counts and who checks the result. These details matter because the buyer may already be running the business by the time the target is measured.",
+        {
+          "cite": "earn-out",
+          "direct": true
+        }
+      ],
+      "note": {
+        "term": "Earn-out",
+        "text": "An additional payment due only if an agreed event or level of performance is reached after the sale."
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A completion-accounts adjustment answers a different question. It uses agreed figures at closing, such as cash, debt or working capital. If the final working-capital calculation reduces the base amount by £250,000 in the example, the base settles at £7.75 million. If the £2 million earn-out is also achieved, the total is £9.75 million.",
+        {
+          "cite": "completion-accounts",
+          "direct": true
+        }
+      ],
+      "note": {
+        "term": "Completion accounts",
+        "text": "Accounts drawn up by reference to the closing date to calculate any price adjustment under the agreement."
+      }
+    },
+    {
+      "type": "heading",
+      "text": "How to read a headline price"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Read “up to £10 million” as the upper amount under the stated terms. To understand the deal, look for the amount paid on closing, which later payments are conditional, and what changes the base price. A fixed payment due next year is deferred consideration. An earn-out is conditional.",
+        {
+          "cite": "earn-out",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "For the full transaction, see the ",
+        {
+          "text": "guide to company acquisitions",
+          "url": "/insights/guides/how-company-acquisitions-work/"
+        },
+        " and the ",
+        {
+          "text": "enterprise-to-equity price example",
+          "url": "/insights/the-anatomy-of-a-corporate-acquisition/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "completion-accounts",
+      "author": "PwC",
+      "title": "Share purchase agreements, completion accounts",
+      "date": "April 2024",
+      "url": "https://www.pwc.co.uk/legal/pdf/legal-academy-share-purchase-agreements.pdf#page=11"
+    },
+    {
+      "id": "earn-out",
+      "author": "ICAEW",
+      "title": "Earn-out agreements, best-practice guideline 70",
+      "date": "2023",
+      "url": "https://www.icaew.com/-/media/corporate/files/technical/corporate-finance/guidelines/earn-out-agreements-guideline-70.ashx#page=4"
+    }
+  ],
+  "related": [
+    "how-company-acquisitions-work",
+    "share-purchase-vs-asset-purchase",
+    "the-anatomy-of-a-corporate-acquisition"
+  ],
+  "seo": {
+    "title": "What Does a Buyer Pay in an Acquisition?"
+  }
+}

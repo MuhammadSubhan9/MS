@@ -1,0 +1,155 @@
+{
+  "kind": "comparison",
+  "status": "published",
+  "category": "Law & Business",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "slug": "share-purchase-vs-asset-purchase",
+  "title": "Share purchase vs. asset purchase",
+  "description": "Compare what changes hands in a share or asset purchase, where liabilities sit and what to check about contracts and employees.",
+  "answer": [
+    "In a share purchase, the buyer acquires shares in the company. The company keeps its assets, contracts and liabilities. In an asset purchase, the buyer acquires specified assets from the company. The parties have to work out how contracts and other rights transfer, and which obligations pass with the business.",
+    {
+      "cite": "sale-structure",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "text": "Compare the two structures"
+    },
+    {
+      "type": "table",
+      "caption": "Share and asset purchases in a UK private sale",
+      "rowHeaders": true,
+      "headers": [
+        "Question",
+        "Share purchase",
+        "Asset purchase"
+      ],
+      "rows": [
+        [
+          "What is sold?",
+          "The shareholders sell their shares. The company continues to own what it owned before.",
+          "The company sells the assets described in the agreement."
+        ],
+        [
+          "Where do liabilities sit?",
+          "Existing company liabilities stay with the company the buyer now owns.",
+          [
+            "The agreement sets out the liabilities taken on. Some obligations can pass by law.",
+            {
+              "cite": "sale-structure",
+              "direct": true
+            },
+            {
+              "cite": "tupe",
+              "direct": true
+            }
+          ]
+        ],
+        [
+          "What happens to contracts?",
+          "The company stays party to its contracts. Check any change-of-control provisions.",
+          [
+            "Contracts and rights may require individual transfer steps or consent.",
+            {
+              "cite": "sale-structure",
+              "direct": true
+            }
+          ]
+        ],
+        [
+          "What happens to staff?",
+          "A pure share sale leaves the company as the employer.",
+          [
+            "Employees may transfer on their existing terms when UK TUPE applies and the employer changes.",
+            {
+              "cite": "tupe",
+              "direct": true
+            }
+          ]
+        ],
+        [
+          "What should the buyer check?",
+          "Check the whole company’s obligations and what happens to important contracts when control changes.",
+          [
+            "Check exactly what can be transferred and whether the resulting business has everything it needs to operate.",
+            {
+              "cite": "deal-process",
+              "direct": true
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Take one customer contract"
+    },
+    {
+      "type": "example",
+      "caption": "A consent question can change with the structure",
+      "text": "Imagine one customer supplies a third of the target’s revenue. In a share deal, the target would still be the customer’s supplier. The buyer checks whether the contract gives the customer rights when control changes. In an asset deal, the buyer checks how it can become the supplier and whether the customer has to agree to that transfer."
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A change-of-control clause is worth reading even when the contract itself is staying with the same company.",
+        {
+          "cite": "deal-process",
+          "direct": true
+        }
+      ],
+      "note": {
+        "term": "Change of control",
+        "text": "A change in who controls the company. A contract may give the other party rights when that happens."
+      }
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Go back to the ",
+        {
+          "text": "guide to company acquisitions",
+          "url": "/insights/guides/how-company-acquisitions-work/"
+        },
+        " to see where this choice fits, or read ",
+        {
+          "text": "what a buyer pays",
+          "url": "/insights/reference/what-does-a-buyer-pay-in-an-acquisition/"
+        },
+        " for the pricing side of the deal."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "sale-structure",
+      "author": "Forsters LLP",
+      "title": "Selling a business: share sale vs asset sale",
+      "date": "as at 1 July 2025",
+      "url": "https://www.forsters.co.uk/news-and-views/selling-a-business-share-sale-vs-asset-sale"
+    },
+    {
+      "id": "tupe",
+      "author": "GOV.UK",
+      "title": "Business transfers, takeovers and TUPE",
+      "checked": "2026-12-09",
+      "url": "https://www.gov.uk/transfers-takeovers#tupe-protection"
+    },
+    {
+      "id": "deal-process",
+      "author": "AD Solicitors",
+      "title": "The legal steps in buying a business, what to check in due diligence",
+      "date": "2026-09-17",
+      "url": "https://www.adsolicitors.com/insights/buying-a-business#diligence"
+    }
+  ],
+  "related": [
+    "how-company-acquisitions-work",
+    "what-does-a-buyer-pay-in-an-acquisition",
+    "the-anatomy-of-a-corporate-acquisition"
+  ]
+}

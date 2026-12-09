@@ -1,0 +1,52 @@
+{
+  "slug": "what-are-completion-accounts",
+  "kind": "reference",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Law & Business",
+  "title": "What are completion accounts?",
+  "description": "A worked example shows why a purchase price can change after closing.",
+  "answer": [
+    "Completion accounts use agreed figures at the closing date to calculate the final amount due under the purchase agreement. The parties can agree an estimated amount for closing and settle the difference later.",
+    {
+      "cite": "price",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "example",
+      "caption": "A £200,000 adjustment",
+      "text": "Suppose the seller receives £8 million at closing. The contract calls for a pound-for-pound reduction if closing working capital is below target. The final accounts show a £200,000 shortfall. Under those illustrative terms, the final price is £7.8 million."
+    },
+    {
+      "type": "heading",
+      "text": "Read the definitions before doing the arithmetic"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The agreement determines what counts as working capital, who prepares the accounts, and how the other side can object. Check whether a balance has already been counted in another adjustment. For a price that also includes a contingent payment, see ",
+        {
+          "text": "what a buyer actually pays",
+          "url": "/insights/reference/what-does-a-buyer-pay-in-an-acquisition/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "price",
+      "author": "PwC",
+      "title": "Share purchase agreements, completion accounts and locked box",
+      "url": "https://www.pwc.co.uk/legal/pdf/legal-academy-share-purchase-agreements.pdf#page=11",
+      "date": "April 2024"
+    }
+  ],
+  "related": [
+    "what-does-a-buyer-pay-in-an-acquisition",
+    "how-company-acquisitions-work"
+  ]
+}

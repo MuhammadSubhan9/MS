@@ -1,0 +1,97 @@
+{
+  "slug": "how-airlines-assess-routes",
+  "kind": "guide",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Aviation",
+  "title": "How airlines assess routes",
+  "description": "Follow a route decision from passenger demand and connections to fares, costs and the use of the aircraft.",
+  "answer": [
+    "An airline needs to know who would fly, when they need to travel, what the service would earn, and how else it could use the same aircraft. The timetable matters because a flight can earn revenue from both local passengers and people connecting onward.",
+    {
+      "cite": "connect",
+      "direct": true
+    },
+    {
+      "cite": "load",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "text": "Find the passengers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Separate passengers travelling between the two cities from those who would connect. The alternatives are different. A local passenger may care most about the return flight. A connecting passenger may compare the whole journey through several hubs."
+    },
+    {
+      "type": "heading",
+      "text": "Build a usable timetable"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A useful departure needs workable arrival and return times. For a route feeding a hub, check which onward flights it can connect to and whether the timetable leaves enough transfer time. See ",
+        {
+          "text": "minimum connection time",
+          "url": "/insights/reference/what-is-minimum-connection-time/"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Check what the seats earn"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Estimate fares, other revenue and the cost of running the flight. A high share of occupied seats tells you how much capacity was used. It leaves the fare and cost questions open. See the ",
+        {
+          "text": "load factor example",
+          "url": "/insights/reference/what-is-airline-load-factor/"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Compare the alternatives"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The aircraft could fly a different route, or the same route could run less often or only during certain months. Compare those options alongside the value the service adds to connections. For an airport perspective, read ",
+        {
+          "text": "Saudi Arabia’s ambition to become a global aviation hub",
+          "url": "/insights/saudi-arabias-ambition-to-become-a-global-aviation-hub/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "connect",
+      "author": "IATA",
+      "title": "Station standard minimum connecting time",
+      "url": "https://www.iata.org/en/publications/manuals/station-standard-minimum-connecting-time-mct/",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "load",
+      "author": "IATA",
+      "title": "Air Passenger Market Analysis, December 2025",
+      "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2025/#page=3",
+      "date": "January 2026"
+    }
+  ],
+  "related": [
+    "what-is-airline-load-factor",
+    "what-is-minimum-connection-time",
+    "saudi-arabias-ambition-to-become-a-global-aviation-hub"
+  ]
+}

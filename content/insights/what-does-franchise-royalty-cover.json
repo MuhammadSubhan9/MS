@@ -1,0 +1,51 @@
+{
+  "slug": "what-does-franchise-royalty-cover",
+  "kind": "reference",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Law & Business",
+  "title": "What does a franchise royalty pay for?",
+  "description": "Separate royalties, initial fees, and advertising payments in a franchise agreement.",
+  "answer": [
+    "A franchise royalty is an ongoing payment tied to the rights and benefits in the franchise agreement. Under arrangements covered by the US FTC’s guide, it may be calculated on gross sales.",
+    {
+      "cite": "franchise",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "example",
+      "caption": "A royalty based on sales",
+      "text": "At 6% of $40,000 in monthly gross sales, the royalty is $2,400. If the agreement separately charges 2% for advertising on the same base, that adds $800. Neither amount includes rent, wages or suppliers."
+    },
+    {
+      "type": "heading",
+      "text": "Read the calculation as well as the rate"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Look at which sales count, whether a minimum applies and which services the franchisor has promised. The opening fee is another line in the budget. For the rest of the agreement, see the ",
+        {
+          "text": "franchising guide",
+          "url": "/insights/guides/how-franchise-agreements-work/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "franchise",
+      "author": "FTC",
+      "title": "A Consumer’s Guide to Buying a Franchise",
+      "url": "https://www.ftc.gov/business-guidance/resources/consumers-guide-buying-franchise",
+      "checked": "2026-12-09"
+    }
+  ],
+  "related": [
+    "how-franchise-agreements-work"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "what-is-an-app-permission-scope",
+  "kind": "reference",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Technology",
+  "title": "What is an app permission scope?",
+  "description": "A calendar example shows what delegated access lets an app see or change.",
+  "answer": [
+    "A scope describes the access an app requests or receives from a service. Under OAuth 2.0, the granted scope can be narrower than what the app requested.",
+    {
+      "cite": "scope",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "example",
+      "caption": "A calendar assistant",
+      "text": "An app that suggests meeting times might need availability information. Booking a meeting requires the ability to create an event. The exact names and powers of those permissions depend on the calendar service."
+    },
+    {
+      "type": "heading",
+      "text": "Separate permission from approval"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A service may allow the app to create an event. The workflow can still ask the user to check its time and attendees before it sends invitations. For more ways to review what an assistant can do, see the ",
+        {
+          "text": "AI workflow guide",
+          "url": "/insights/guides/how-to-review-an-ai-workflow/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "scope",
+      "author": "IETF",
+      "title": "OAuth 2.0, access token scope",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3",
+      "date": "October 2012"
+    }
+  ],
+  "related": [
+    "how-to-review-an-ai-workflow",
+    "beyond-chatbots-the-rise-of-personal-ai-agents"
+  ]
+}

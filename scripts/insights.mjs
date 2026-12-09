@@ -240,6 +240,11 @@ function collectionPage(path, label, description, groups) {
   </div>` };
 }
 
+function groupByTopic(items) {
+  const categories = [...new Set([...topicOrder, ...items.map(item => item.category)])];
+  return categories.map(category => [category, items.filter(item => item.category === category)]);
+}
+
 function indexMarkup(articles, collections, preview) {
   const featured = articles.filter(article => article.featured).sort((left, right) => left.featured - right.featured);
   const categories = [...new Set([...topicOrder, ...articles.map(article => article.category)])];
@@ -355,11 +360,11 @@ export function createInsights(data, { preview = false, authorPath = '/' } = {})
   const comparisons = articles.filter(article => article.kind === 'comparison');
   const collections = [];
   if (reference.length || comparisons.length) collections.push(collectionPage(referencePath, 'Reference library',
-    'Short answers, worked examples and comparisons for questions worth looking up.', [['Questions', reference], ['Comparisons', comparisons]]));
+    'Short answers, worked examples and comparisons across law, business, technology and aviation.',
+    groupByTopic([...reference, ...comparisons])));
   if (guides.length) collections.push(collectionPage(guidePath, 'Topic guides',
     'Start with a topic and follow it in order, from the main ideas to the details that change the answer.',
-    [...new Set(guides.map(article => article.category))].map(category =>
-      [category, guides.filter(article => article.category === category)])));
+    groupByTopic(guides)));
   return [{
     path: indexPath, label: 'Insights', description: indexDescription,
     body: indexMarkup(articles.filter(article => !article.kind), {

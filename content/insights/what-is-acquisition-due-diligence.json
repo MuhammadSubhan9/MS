@@ -1,0 +1,55 @@
+{
+  "slug": "what-is-acquisition-due-diligence",
+  "kind": "reference",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Law & Business",
+  "title": "What is acquisition due diligence?",
+  "description": "An example shows how a buyer tests assumptions before completing a deal.",
+  "answer": [
+    "Due diligence is the investigation that tests what a buyer thinks it is acquiring. Its findings can affect the price, the terms of the agreement or whether the deal proceeds.",
+    {
+      "cite": "deal",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "text": "Start with an assumption"
+    },
+    {
+      "type": "paragraph",
+      "text": "Suppose the buyer expects the target’s largest customer to stay for three years. Check when the customer’s contract ends, whether it can terminate early, and whether the sale triggers a consent or termination right. A revenue spreadsheet can show how important the customer is. It cannot tell you whether the relationship will survive the deal."
+    },
+    {
+      "type": "heading",
+      "text": "Decide what the finding changes"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "A missing consent might become a condition of closing. Uncertainty about a renewal might change the valuation. If the risk is already known, the agreement can allocate responsibility for it. For the sequence of a deal, see the ",
+        {
+          "text": "acquisitions guide",
+          "url": "/insights/guides/how-company-acquisitions-work/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "deal",
+      "author": "AD Solicitors",
+      "title": "What to check in due diligence",
+      "url": "https://www.adsolicitors.com/insights/buying-a-business#diligence",
+      "date": "2026-09-17"
+    }
+  ],
+  "related": [
+    "how-company-acquisitions-work",
+    "share-purchase-vs-asset-purchase"
+  ]
+}

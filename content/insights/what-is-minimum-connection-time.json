@@ -1,0 +1,52 @@
+{
+  "slug": "what-is-minimum-connection-time",
+  "kind": "reference",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Aviation",
+  "title": "What is minimum connection time?",
+  "description": "See what an airport transfer minimum means when the first flight runs late.",
+  "answer": [
+    "Minimum connecting time is the shortest standard interval for transferring a passenger and their luggage between flights at a specific airport.",
+    {
+      "cite": "connect",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "example",
+      "caption": "A 65-minute connection",
+      "text": "Suppose the applicable minimum is 50 minutes and the timetable gives the passenger 65. That leaves 15 minutes above the threshold. If the first flight arrives 20 minutes late and the second stays on schedule, only 45 minutes remain."
+    },
+    {
+      "type": "heading",
+      "text": "Look at the transfer you actually booked"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "The relevant transfer can depend on the terminals and type of connection. Extra time can absorb disruptions, but it also lengthens the trip. For how that trade-off affects an airline’s schedule, see ",
+        {
+          "text": "how airlines assess routes",
+          "url": "/insights/guides/how-airlines-assess-routes/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "connect",
+      "author": "IATA",
+      "title": "Station standard minimum connecting time",
+      "url": "https://www.iata.org/en/publications/manuals/station-standard-minimum-connecting-time-mct/",
+      "checked": "2026-12-09"
+    }
+  ],
+  "related": [
+    "how-airlines-assess-routes",
+    "what-is-airline-load-factor"
+  ]
+}

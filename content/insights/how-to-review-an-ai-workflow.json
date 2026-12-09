@@ -1,0 +1,89 @@
+{
+  "slug": "how-to-review-an-ai-workflow",
+  "kind": "guide",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Technology",
+  "title": "How to review an AI workflow",
+  "description": "Set the boundaries of an AI task, check how it handles mistakes, and decide where people need to approve an action.",
+  "answer": [
+    "Start by defining what the system can see, what it can change, and who can intervene. NIST’s framework organises AI risk work around governing, mapping, measuring and managing risk.",
+    {
+      "cite": "ai",
+      "direct": true
+    },
+    {
+      "cite": "scope",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "text": "Describe one job"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write “draft a reply for review” before deciding how to build the system. This gives you a clear output to inspect and identifies that the person still decides what gets sent. List the information needed to draft the reply."
+    },
+    {
+      "type": "heading",
+      "text": "Check access and approval separately"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Reading a document and sharing it exercise different powers. Check the permission granted by the service, then decide where the person needs to approve a specific action. See ",
+        {
+          "text": "what an app permission scope is",
+          "url": "/insights/reference/what-is-an-app-permission-scope/"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Test awkward inputs"
+    },
+    {
+      "type": "paragraph",
+      "text": "Try two records with similar names, an incomplete request and an action the service refuses. Check whether the system asks for missing information, whether the user can spot a wrong selection, and what it reports when the action fails."
+    },
+    {
+      "type": "heading",
+      "text": "Make a correction possible"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Give the operator a way to stop the workflow. Keep a record of the action and any approval so someone can reconstruct what happened. For more on delegated authority, read ",
+        {
+          "text": "Beyond Chatbots",
+          "url": "/insights/beyond-chatbots-the-rise-of-personal-ai-agents/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "ai",
+      "author": "NIST",
+      "title": "Artificial Intelligence Risk Management Framework",
+      "url": "https://doi.org/10.6028/NIST.AI.100-1",
+      "date": "January 2023"
+    },
+    {
+      "id": "scope",
+      "author": "IETF",
+      "title": "OAuth 2.0, access token scope",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3",
+      "date": "October 2012"
+    }
+  ],
+  "related": [
+    "what-is-an-app-permission-scope",
+    "beyond-chatbots-the-rise-of-personal-ai-agents"
+  ]
+}

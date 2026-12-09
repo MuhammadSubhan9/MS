@@ -1,0 +1,52 @@
+{
+  "slug": "what-is-airline-load-factor",
+  "kind": "reference",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Aviation",
+  "title": "What is airline load factor?",
+  "description": "A 180-seat example explains why a fuller flight can still earn less in fares.",
+  "answer": [
+    "Passenger load factor is the share of offered capacity used by paying passengers. For an airline network, IATA compares revenue passenger-kilometres with available seat-kilometres, so distance counts.",
+    {
+      "cite": "load",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "example",
+      "caption": "144 passengers on a 180-seat flight",
+      "text": "That flight has an 80% load factor. At an average fare of £90, it earns £12,960 in fares. A flight with 126 passengers at £120 earns £15,120 despite its 70% load factor. Neither figure includes costs or other revenue."
+    },
+    {
+      "type": "heading",
+      "text": "Ask what the seats earned"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "To assess a route, put load factor beside fares, other revenue and operating costs. Compare the same season and direction if the aim is to see what changed. Read the ",
+        {
+          "text": "guide to airline routes",
+          "url": "/insights/guides/how-airlines-assess-routes/"
+        },
+        "."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "load",
+      "author": "IATA",
+      "title": "Air Passenger Market Analysis, December 2025",
+      "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2025/#page=3",
+      "date": "January 2026"
+    }
+  ],
+  "related": [
+    "how-airlines-assess-routes",
+    "what-is-minimum-connection-time"
+  ]
+}

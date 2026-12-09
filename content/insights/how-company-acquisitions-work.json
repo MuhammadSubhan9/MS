@@ -53,6 +53,16 @@
       }
     },
     {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "See a worked example of acquisition due diligence",
+          "url": "/insights/reference/what-is-acquisition-due-diligence/"
+        },
+        "."
+      ]
+    },
+    {
       "type": "heading",
       "text": "Agree what the price includes"
     },
@@ -79,6 +89,16 @@
           "url": "/insights/reference/what-does-a-buyer-pay-in-an-acquisition/"
         },
         " for the £8 million worked example."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "See how completion accounts can change the price",
+          "url": "/insights/reference/what-are-completion-accounts/"
+        },
+        "."
       ]
     },
     {
@@ -188,5 +208,6 @@
     "what-does-a-buyer-pay-in-an-acquisition",
     "share-purchase-vs-asset-purchase",
     "the-anatomy-of-a-corporate-acquisition"
-  ]
+  ],
+  "updated": "2026-12-09"
 }

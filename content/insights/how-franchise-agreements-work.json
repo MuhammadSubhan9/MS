@@ -1,0 +1,71 @@
+{
+  "slug": "how-franchise-agreements-work",
+  "kind": "guide",
+  "status": "published",
+  "author": "Muhammad Subhan",
+  "published": "2026-12-09",
+  "category": "Law & Business",
+  "title": "How franchise agreements work",
+  "description": "Read a franchise agreement through the brand rights, payments, operating rules and the terms for leaving.",
+  "answer": [
+    "A franchise agreement lets someone run a business under an established brand and operating system. The operator pays agreed fees and takes on the cost of running the outlet. This guide uses the US Federal Trade Commission’s guidance.",
+    {
+      "cite": "franchise",
+      "direct": true
+    }
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "text": "Find out what the rights cover"
+    },
+    {
+      "type": "paragraph",
+      "text": "Look for the licence term, which locations or sales channels the operator may use and what training or support is included. If there is a protected territory, check what the protection covers and whether the agreement addresses online sales."
+    },
+    {
+      "type": "heading",
+      "text": "Calculate what it costs to operate"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "List the initial fee, opening costs, royalty and advertising payments. A royalty based on sales can be payable even in a month when the business loses money. See the ",
+        {
+          "text": "royalty example",
+          "url": "/insights/reference/what-does-franchise-royalty-cover/"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Check who makes operating decisions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Read the operating standards and the rules for suppliers, opening hours and marketing. These terms affect which costs the operator can change. Check which support the franchisor actually commits to provide."
+    },
+    {
+      "type": "heading",
+      "text": "Read the terms for renewal and exit"
+    },
+    {
+      "type": "paragraph",
+      "text": "Find out whether the operator can renew, sell the outlet to someone else or leave early. Check whose approval a transfer needs and what happens to signage, stock and premises if the agreement ends."
+    }
+  ],
+  "references": [
+    {
+      "id": "franchise",
+      "author": "FTC",
+      "title": "A Consumer’s Guide to Buying a Franchise",
+      "url": "https://www.ftc.gov/business-guidance/resources/consumers-guide-buying-franchise",
+      "checked": "2026-12-09"
+    }
+  ],
+  "related": [
+    "what-does-franchise-royalty-cover",
+    "the-anatomy-of-a-corporate-acquisition"
+  ]
+}

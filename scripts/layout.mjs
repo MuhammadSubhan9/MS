@@ -47,6 +47,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   const about = page.path === '/about/';
   const journey = page.path === '/journey/';
   const contact = page.path === '/contact/';
+  const insightsIndex = page.path === '/insights/';
   const portfolioFeatures = about || journey || /^(?:\/work\/|\/writing\/.+)/.test(page.path);
   const links = navigation.map(item => {
     const active = page.path === item.path || item.path !== '/' && page.path.startsWith(item.path);
@@ -64,7 +65,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#F2EDE3">
+  <meta name="theme-color" content="${insightsIndex ? '#34262b' : '#F2EDE3'}">
   ${searchMetadata({ data, page, origin, ready })}
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +80,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${journey ? journeyAssets : ''}
   ${home ? '<link rel="stylesheet" href="/intro.css?v=name-handoff">\n  <script src="/intro.js?v=name-handoff" defer blocking="render"></script>' : ''}
   ${contact ? '<link rel="stylesheet" href="/contact.css">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
-  ${page.path === '/insights/' ? '<script src="/insights-search.js?v=reference-library" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
+  ${insightsIndex ? '<script src="/insights-search.js?v=edition" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
   ${home && data.now ? '<script src="/now-editor.js" defer></script>' : ''}
   <script src="/site.js?v=${home || about ? 'section-scroll' : 'scroll-motion'}" defer></script>
   ${headerAssets}
@@ -87,17 +88,17 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${clarityTag(data, origin, ready && !privacy)}
   ${google.head}
 </head>
-<body${contact ? ' class="contact-document"' : journey ? ' class="journey-document"' : ''}>
+<body${contact ? ' class="contact-document"' : journey ? ' class="journey-document"' : insightsIndex ? ' class="insights-document"' : ''}>
   ${home ? welcome(data) : ''}
   <a class="skip" href="#main">Skip to content</a>
   ${preview ? '<aside class="preview-notice" aria-label="Development preview">' + (page.path.startsWith('/insights/') ? 'Private Insights preview' : 'Private design preview · Sample content for layout review') + '</aside>' : ''}
-  <header class="site-header" data-blended-header>
+  <header class="site-header" data-blended-header${insightsIndex ? ' data-header-dark' : ''}>
     <div class="container header-inner">
       <a class="wordmark" href="/"><span>${escape(data.name)}</span></a>
       ${navigation.length > 1 ? `<button class="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu${toggleIcon('list', 'x')}</button><div class="header-nav"><nav class="nav" id="navigation" aria-label="Primary">${links}</nav></div>` : ''}
     </div>
   </header>
-  <main class="${home ? 'home-page' : about ? 'about-main' : journey ? 'journey-main' : 'container'}" id="main" tabindex="-1">${page.body}</main>
+  <main class="${home ? 'home-page' : about ? 'about-main' : journey ? 'journey-main' : insightsIndex ? 'insights-main' : 'container'}" id="main" tabindex="-1">${page.body}</main>
   <footer class="site-footer"><div class="container footer-inner">
     <div class="footer-identity">
       <a class="footer-name" href="/">${escape(data.name)}</a>

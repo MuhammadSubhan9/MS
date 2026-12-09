@@ -45,7 +45,7 @@ try {
       const input = document.querySelector('#insights-query');
       input.value = ${JSON.stringify(query)};
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      return [...document.querySelectorAll('[data-insight-search-group]:not([hidden]) [data-insight-search-item]:not([hidden]) h3 a')]
+      return [...document.querySelectorAll('[data-insight-search-group]:not([hidden]) [data-insight-search-item]:not([hidden]) :is(h3,h4) a')]
         .map(link => link.getAttribute('href'));
     })()`);
     const results = await search('Law Business');
@@ -57,9 +57,18 @@ try {
     ]) assert.ok(results.includes(path), `${path} is searchable at ${width}px`);
     assert.deepEqual(await search('zzzz nonmatching reference query'), []);
     assert.match(await chrome.evaluate('document.querySelector(".insights-search-status").textContent'), /No results/);
-    await search('');
+    assert.equal(await chrome.evaluate('document.querySelector("#insights-archive").hidden'), true);
+    await chrome.evaluate('document.querySelector(".insights-search-clear").click()');
+    assert.equal(await chrome.evaluate('document.activeElement.id'), 'insights-query');
     assert.equal(await chrome.evaluate('document.querySelector("#insights-library-results").hidden'), true);
     assert.equal(await chrome.evaluate('document.querySelector(".insights-features").hidden'), false);
+    await chrome.evaluate('document.activeElement.blur(); scrollTo(0, 0)');
+    assert.equal(await chrome.evaluate(`(() => {
+      const hero = document.querySelector('.insights-opening-art img');
+      const story = document.querySelector('.insights-lead a');
+      return hero.naturalWidth > 0 && hero.getBoundingClientRect().top < innerHeight / 2 &&
+        story.getBoundingClientRect().top < innerHeight && document.documentElement.scrollWidth <= innerWidth;
+    })()`), true, 'featured story and artwork are visible in the first viewport');
 
     await chrome.navigate(origin + '/insights/reference/what-does-a-buyer-pay-in-an-acquisition/', width);
     const { x, y, noteX, noteY, right, bottom, scrollWidth, source } = await chrome.evaluate(`(() => {
@@ -261,6 +270,8 @@ try {
   assert.doesNotMatch(await chrome.evaluate("document.querySelector('#capabilities').textContent"), /web development/i);
   assert.equal(await chrome.evaluate("document.querySelector('.capability .capability-example > a').getAttribute('href')"), '/work/lead-influence-workshop/');
   assert.match(await chrome.evaluate("document.querySelector('.capability p').textContent"), /workshop simulations/);
+  await waitFor(() => chrome.evaluate("document.querySelector('#course-business-finance .entry-preview')?.hidden === false"), 'certificate preview control is ready');
+  await chrome.evaluate('document.fonts.ready.then(() => true)');
   const previewPoint = await chrome.evaluate(`(() => {
     const button = document.querySelector('#course-business-finance .entry-preview');
     button.scrollIntoView({ block: 'center', behavior: 'instant' });

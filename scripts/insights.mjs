@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { escape, formatDate, image, safeLink } from './components.mjs';
+import { action, escape, formatDate, icon, image, safeLink } from './components.mjs';
 
 const indexPath = '/insights/';
 const indexDescription = 'Independent research and commentary on law, business, technology, aviation and other interests.';
@@ -194,11 +194,10 @@ function readingDetails(article) {
   return `${date}${article.minutes} min read`;
 }
 
-function articleCard(article, { feature = false, eager = false, heading = 'h3', short = false } = {}) {
-  const sizes = feature ? '(max-width: 640px) 92vw, (max-width: 1000px) 56vw, 680px'
-    : '(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px';
-  const media = article.cover ? localImage({ ...article.cover, caption: undefined }, { eager, sizes, decorative: true }) : '';
-  return `<article class="insights-card${feature ? ' insights-card-lead' : ''}" data-topic="${article.topic}">
+function articleCard(article, { heading = 'h3', short = false, compact = false } = {}) {
+  const sizes = compact ? '(max-width: 520px) 88px, 152px' : '(max-width: 560px) 92vw, (max-width: 850px) 44vw, 350px';
+  const media = article.cover ? localImage({ ...article.cover, caption: undefined }, { sizes, decorative: true }) : '';
+  return `<article class="insights-card" data-topic="${article.topic}">
     ${media ? `<div class="insights-card-image" aria-hidden="true">${media}</div>` : ''}
     <div class="insights-card-copy">
       <p class="insights-topic">${escape(article.kind ? kinds[article.kind].label : article.category)}</p>
@@ -211,11 +210,11 @@ function articleCard(article, { feature = false, eager = false, heading = 'h3', 
 
 export function insightEntryLinks(paths, { localArticles = false } = {}) {
   const entries = [
-    [referencePath, 'Look up a question'],
-    [guidePath, 'Explore a topic'],
+    [referencePath, localArticles ? 'Reference library' : 'Look up a question'],
+    [guidePath, localArticles ? 'Topic guides' : 'Explore a topic'],
   ].filter(([path]) => paths.includes(path));
-  if (!entries.length) return '';
-  entries.push([localArticles ? '#insights-archive' : indexPath + '#insights-archive', 'Browse articles']);
+  if (!entries.length && !localArticles) return '';
+  entries.push(localArticles ? ['#insights-archive', 'Article archive'] : [indexPath + '#insights-archive', 'Browse articles']);
   return `<nav class="insights-entry-links" aria-label="Ways to read Insights"><ul role="list">
     ${entries.map(([path, label]) => `<li><a href="${path}">${label}</a></li>`).join('')}
   </ul></nav>`;
@@ -245,37 +244,70 @@ function groupByTopic(items) {
   return categories.map(category => [category, items.filter(item => item.category === category)]);
 }
 
-function indexMarkup(articles, collections, preview) {
-  const featured = articles.filter(article => article.featured).sort((left, right) => left.featured - right.featured);
-  const categories = [...new Set([...topicOrder, ...articles.map(article => article.category)])];
-  const topics = categories.map(category => ({
-    category, id: topicId(category), items: articles.filter(article => article.category === category),
-  })).filter(topic => topic.items.length);
-  return `<div class="insights-page insights-index">
-    <header class="insights-heading"><h1>Insights</h1><p class="lead">${indexDescription}</p></header>
-    ${insightEntryLinks(collections.paths, { localArticles: true })}
-    <div class="insights-search" role="search" aria-label="Insights" hidden>
-      <label for="insights-query">Search Insights</label>
-      <input id="insights-query" type="search" placeholder="Title or topic" maxlength="160" aria-controls="${collections.items.length ? 'insights-library-results ' : ''}insights-archive">
-      <p class="insights-search-status" role="status"></p>
+function openingStory(lead) {
+  const art = lead?.cover ? localImage(lead.cover, {
+    eager: true, sizes: '(max-width: 760px) calc(100vw - 40px), (max-width: 1300px) 54vw, 700px',
+  }) : '';
+  return `<section class="insights-opening" aria-labelledby="insights-title" data-header-surface="dark">
+    <div class="container insights-opening-grid${art ? ' insights-opening-with-art' : ''}">
+      <header class="insights-masthead">
+        <h1 id="insights-title">Insights</h1>
+        <p>Independent research and commentary on law, business, technology, aviation and society.</p>
+      </header>
+      ${lead ? `<article class="insights-lead">
+        <p class="insights-lead-section">${escape(lead.category)}</p>
+        <h2>${escape(lead.title)}</h2>
+        <p class="insights-lead-deck">${escape(lead.description)}</p>
+        ${action(insightPath(lead), 'Read the article', 'action-link insights-lead-link', 'on ' + lead.title)}
+      </article>` : ''}
+      ${art ? `<div class="insights-opening-art">${art}</div>` : ''}
     </div>
-    ${collections.items.length ? `<section id="insights-library-results" class="insights-library-group" data-insight-search-group="query" hidden>
-      <h2>Guides and reference</h2>${libraryItems(collections.items, { search: true })}
-    </section>` : ''}
-    <nav class="insights-topics" aria-label="Browse by topic">
-      <ul role="list">${topics.map(topic => `<li><a data-topic="${topic.id}" href="#topic-${topic.id}">${escape(topic.category)}</a></li>`).join('')}</ul>
-    </nav>
-    ${featured.length ? `<section class="insights-features" aria-label="Featured articles">
-      ${articleCard(featured[0], { feature: true, eager: true, heading: 'h2' })}
-      ${featured.length > 1 ? `<div class="insights-feature-picks">${featured.slice(1).map(article => articleCard(article, { heading: 'h2' })).join('')}</div>` : ''}
-    </section>` : ''}
-    <div class="insights-archive" id="insights-archive">
-      ${topics.map(topic => `<section class="insights-topic-section" id="topic-${topic.id}" data-topic="${topic.id}" aria-labelledby="title-${topic.id}" data-insight-search-group>
-        <h2 id="title-${topic.id}">${escape(topic.category)}</h2>
-        <ol class="insights-grid" role="list" aria-label="${preview ? 'Articles in preview' : 'Published articles'}">
-          ${topic.items.map(article => `<li data-insight-search-item>${articleCard(article)}</li>`).join('')}
-        </ol>
-      </section>`).join('')}
+  </section>`;
+}
+
+function indexMarkup(articles, collections, preview) {
+  const [lead = articles.find(article => article.cover) || articles[0], ...featured] = articles
+    .filter(article => article.featured).sort((left, right) => left.featured - right.featured);
+  const topics = groupByTopic(articles).filter(([, entries]) => entries.length)
+    .map(([category, items]) => ({ category, id: topicId(category), items }));
+  return `<div class="insights-page insights-index">
+    ${openingStory(lead)}
+    <div class="container insights-edition">
+      <div class="insights-desk">
+        ${insightEntryLinks(collections.paths, { localArticles: true })}
+        <div class="insights-search" role="search" aria-label="Insights" hidden>
+          <label class="visually-hidden" for="insights-query">Search Insights</label>
+          <div class="insights-search-field">
+            <span class="insights-search-icon" aria-hidden="true"></span>
+            <input id="insights-query" type="search" placeholder="Search Insights" maxlength="160" aria-controls="${collections.items.length ? 'insights-library-results ' : ''}insights-archive">
+            <button class="insights-search-clear" type="button" aria-label="Clear search" hidden>${icon('x')}</button>
+          </div>
+        </div>
+      </div>
+      <p class="insights-search-status" role="status"></p>
+      ${collections.items.length ? `<section id="insights-library-results" class="insights-library-group" data-insight-search-group="query" hidden>
+        <h2>Guides and reference</h2>${libraryItems(collections.items, { search: true })}
+      </section>` : ''}
+      ${featured.length ? `<section class="insights-features" aria-labelledby="insights-featured-title">
+        <h2 id="insights-featured-title">Also featured</h2>
+        <div class="insights-feature-picks">${featured.map(article => articleCard(article, { compact: true })).join('')}</div>
+      </section>` : ''}
+      <section class="insights-archive" id="insights-archive" aria-labelledby="insights-archive-title">
+        <h2 id="insights-archive-title">Article archive</h2>
+        <div class="insights-archive-layout">
+          ${topics.length ? `<nav class="insights-topics" aria-label="Browse by topic">
+            <ul role="list">${topics.map(topic => `<li><a href="#topic-${topic.id}">${escape(topic.category)}</a></li>`).join('')}</ul>
+          </nav>` : ''}
+          <div class="insights-topic-list">
+            ${topics.map(topic => `<section class="insights-topic-section" id="topic-${topic.id}" data-topic="${topic.id}" aria-labelledby="title-${topic.id}" data-insight-search-group>
+              <h3 id="title-${topic.id}">${escape(topic.category)}</h3>
+              <ol class="insights-archive-stories" role="list" aria-label="${preview ? 'Articles in preview' : 'Published articles'}">
+              ${topic.items.map(article => `<li data-insight-search-item>${articleCard(article, { heading: 'h4', compact: true })}</li>`).join('')}
+              </ol>
+            </section>`).join('')}
+          </div>
+        </div>
+      </section>
     </div>
   </div>`;
 }

@@ -112,7 +112,7 @@ test('The actual build keeps drafts private and publishes article metadata only 
     assert.equal((await read(output, 'insights.css')).replace(/\r\n/g, '\n'), stylesheet);
     const navigation = index.match(/<nav class="nav"[^>]+>(.*?)<\/nav>/s)[1];
     assert.match(navigation, /href="\/work\/".*href="\/insights\/".*href="\/writing\/"/s);
-    assert.match(index, /<h1>Insights<\/h1>/);
+    assert.match(index, /<h1 id="insights-title">Insights<\/h1>/);
     assert.match(index, /rel="canonical" href="https:\/\/msubhan\.me\/insights\/"/);
     assert.doesNotMatch(index + html, /field-note-fixture|Related insights|github\.com/i);
     assert.match(html, /<title>Article search title \| Muhammad Subhan<\/title>/);
@@ -187,7 +187,8 @@ test('Insights groups illustrated cards by topic and exposes article section lin
   const [index, page] = render(article);
   assert.match(index.body, /aria-label="Browse by topic"/);
   assert.match(index.body, /href="#topic-law-and-business"/);
-  assert.match(index.body, /class="insights-card insights-card-lead"/);
+  assert.match(index.body, /class="insights-opening"[\s\S]+class="insights-lead"/);
+  assert.match(index.body, /class="insights-opening-art"[\s\S]+fetchpriority="high"/);
   assert.match(index.body, /class="insights-card-image" aria-hidden="true"/);
   assert.match(index.body, /id="topic-law-and-business"/);
   assert.match(page.body, /href="\/insights\/#topic-law-and-business"/);

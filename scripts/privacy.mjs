@@ -7,7 +7,7 @@ export const privacyPage = {
   body: `<article class="privacy-policy">
     <header class="privacy-heading">
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated <time datetime="2026-12-02">2 December 2026</time></p>
+      <p class="meta">Last updated <time datetime="2026-12-10">10 December 2026</time></p>
       <p class="lead">I’m Muhammad Subhan. This policy covers my personal portfolio at msubhan.me, my private correspondence dashboard at mail.msubhan.me and my private research workspace at research.msubhan.me.</p>
     </header>
     <div class="privacy-body">
@@ -16,6 +16,7 @@ export const privacyPage = {
         <p>The portfolio is public and does not require an account. If you use the contact form, SilentForms receives your name, email address, message and any other fields you fill in, then emails the submission to me. I use it to reply and manage the correspondence. If you email me directly, I receive your email address, message and any attachments you send.</p>
         <p>If you request a novel release announcement, Cloudflare D1 stores your email address, subscription date, confirmation and delivery status, and an unsubscribe token. I use that address to confirm your request and send the release announcement. You can unsubscribe through the link in the announcement or ask me to remove you by email. The signup system also uses a short-lived, keyed digest of the originating IP address to limit abuse.</p>
         <p>The portfolio uses Google Analytics for visit measurement. It can set analytics cookies, with advertising storage and personalisation disabled in the site configuration. Microsoft Clarity measures interactions and may produce heatmaps or recordings, with its cookie storage disabled by the site. Simple Analytics measures visits without cookies on msubhan.me. Cloudflare processes traffic and performance information. This may include the page visited, browser or device information and network information. The site’s Google Analytics, Clarity and Simple Analytics scripts honour Global Privacy Control and Do Not Track.</p>
+        <p>The portfolio keeps a private daily total of Insights page opens. This counter stores only the article path, the date and the total. It honours Global Privacy Control and Do Not Track.</p>
       </section>
       <section aria-labelledby="google-sign-in">
         <h2 id="google-sign-in">Clerk and Google sign-in</h2>

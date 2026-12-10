@@ -412,8 +412,19 @@ try {
   await waitFor(() => chrome.evaluate("document.querySelector('[data-editor-status]').textContent.includes('unlocked')"), 'owner unlock');
   assert.equal(await chrome.evaluate("document.querySelector('#now-editor-code').value"), '');
   assert.ok(await chrome.evaluate("Number(localStorage.getItem('portfolio-tools-expires')) > Date.now()"));
-  await chrome.evaluate("sessionStorage.removeItem('portfolio-tools-expires')");
+  await chrome.evaluate(`
+    window.fetch = async (_url, options) => {
+      if (JSON.parse(options.body).command !== 'insights views') throw new Error('Unexpected request');
+      return Response.json({ articles: [{title: 'Example article', week: 3, month: 11, total: 42}] });
+    };
+    document.querySelector('[data-open-article-views]').click();
+  `);
+  await waitFor(() => chrome.evaluate("document.querySelector('.command-views tbody tr')?.innerText.includes('42')"), 'article view report on mobile');
+  assert.deepEqual(await chrome.evaluate("[...document.querySelector('.command-views tbody tr').cells].map(cell => cell.textContent)"), ['Example article', '3', '11', '42']);
+  assert.equal(await chrome.evaluate("document.querySelector('.command-views-scroll').scrollWidth <= document.querySelector('.command-views-scroll').clientWidth"), true);
   await chrome.key('Escape', 'Escape', 27);
+  await waitFor(() => chrome.evaluate("!document.querySelector('.command-views tbody').children.length"), 'clearing private rows on close');
+  await chrome.evaluate("sessionStorage.removeItem('portfolio-tools-expires')");
   await waitFor(() => chrome.evaluate("location.hash === '#now'"), 'closing editor after unlock');
   await chrome.navigate(origin + '/writing/', 390);
   await command('preview now');

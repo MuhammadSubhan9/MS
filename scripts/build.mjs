@@ -134,6 +134,8 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
     ? `User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: ${origin}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n');
   if (ready) {
+    const articles = pages.filter(page => page.insight).map(({ path, label }) => ({ path, title: label }));
+    if (articles.length) await writeFile(`${output}/insight-view-index.json`, JSON.stringify({ origin, articles }) + '\n');
     const indexable = rendered.filter(page => page.indexable);
     const urls = indexable.map(({ path, sitemapImage }) => {
       const loc = `<loc>${escape(new URL(path, origin).href)}</loc>`;

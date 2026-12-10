@@ -17,3 +17,6 @@
 /indexnow-manifest.json
   Cache-Control: no-cache
   X-Robots-Tag: noindex
+
+/insight-view-index.json
+  X-Robots-Tag: noindex

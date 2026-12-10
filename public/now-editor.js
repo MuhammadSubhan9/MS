@@ -6,6 +6,7 @@ const code = form.querySelector('#now-editor-code');
 const message = form.querySelector('[data-editor-status]');
 const publish = form.querySelector('[type="submit"]');
 const unlock = form.querySelector('.command-unlock');
+const articleViews = form.querySelector('[data-open-article-views]');
 const heading = form.querySelector('#now-editor-title');
 const preview = form.querySelector('.now-draft-preview');
 const copy = snapshot?.querySelector('.now-copy');
@@ -27,6 +28,7 @@ function openEditor() {
     if (!text.value) text.value = [...copy.querySelectorAll('p')].map(p => p.textContent).join('\n\n');
   }
   editor.toggleAttribute('data-preview', previewing);
+  articleViews.hidden = !(readCommandExpiry() > Date.now());
   heading.textContent = previewing ? 'Preview Now draft' : 'Edit Now';
   if (previewing) {
     preview.hidden = false;
@@ -86,6 +88,7 @@ unlock.addEventListener('click', async () => {
       return;
     }
     rememberCommandExpiry(result.expiresAt);
+    articleViews.hidden = false;
     code.value = '';
     message.textContent = 'Ctrl+K unlocked for 30 minutes in this browser. Close the editor to use it.';
   } catch {

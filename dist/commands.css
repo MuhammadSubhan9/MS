@@ -72,3 +72,19 @@
 .command-palette :focus-visible { outline: 2px solid #285547; outline-offset: 3px; }
 .command-feedback { margin: 0; color: #62594f; }
 .command-feedback:empty { margin-block-start: -.85rem; }
+.command-palette[data-views] { width: min(52rem, calc(100% - 2rem)); }
+.command-views { min-width: 0; }
+.command-views h3 { margin: 0 0 .6rem; font: 400 1.3rem var(--serif, Georgia, serif); }
+.command-views-scroll {
+  max-height: min(50dvh, 29rem);
+  overflow: auto;
+  border-block: 1px solid #c7b9a7;
+}
+.command-views table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .88rem; }
+.command-views :is(th, td) { padding: .55rem .4rem; border-block-end: 1px solid #d9ccba; }
+.command-views thead { position: sticky; top: 0; background: #f2ede3; }
+.command-views thead th { white-space: nowrap; }
+.command-views th:first-child { text-align: start; }
+.command-views tbody th { font-weight: 500; }
+.command-views tr > :not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; }
+.command-views tbody tr:last-child > * { border-block-end: 0; }

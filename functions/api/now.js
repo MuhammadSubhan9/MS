@@ -2,6 +2,7 @@ import { logStorageFailure } from '../../scripts/storage-errors.mjs';
 import { limitAction, readSubscriptionBody } from '../../scripts/subscriptions.mjs';
 import { formatDate } from '../../scripts/components.mjs';
 import { nowLimit, nowParagraphs, nowPreview } from '../../scripts/now.mjs';
+import { articleViewReport, insightViewIndex } from '../../scripts/article-views.mjs';
 
 const encoder = new TextEncoder();
 const publishingCodePattern = /^[!-~]{8,128}$/;
@@ -107,6 +108,11 @@ export async function onRequestPost({ request, env }) {
         "SELECT COUNT(*) AS total, COUNT(CASE WHEN consent_version = 'novel-release-confirmed-v1' THEN 1 END) AS confirmed, COUNT(notified_at) AS notified FROM novel_subscribers",
       ).first();
       return json({ pending: totals.total - totals.confirmed, confirmed: totals.confirmed, notified: totals.notified });
+    }
+    if (command === 'insights views') {
+      const articles = await insightViewIndex(request, env);
+      if (!articles) return json({ error: 'View counts are available on the portfolio’s main address.' }, 404);
+      return json({ articles: await articleViewReport(env.NOW_DB, articles) });
     }
     return json({ error: 'No command found.' }, 400);
   } catch (error) {

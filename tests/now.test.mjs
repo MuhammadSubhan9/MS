@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost, onRequestPut } from '../functions/api/now.js';
+import { onRequestPost as trackOpen } from '../functions/api/article-view.js';
 import { onRequestGet } from '../functions/index.js';
+import { recordArticleView } from '../scripts/article-views.mjs';
 import { renderNowContent, renderNowPreview } from '../scripts/now.mjs';
 
 const schema = await readFile(new URL('../scripts/now-schema.sql', import.meta.url), 'utf8');
@@ -15,14 +17,27 @@ test('Now requires the shared code and rejects stale writes without replacing ne
   try {
     database.exec(schema);
     database.exec(await readFile(new URL('../scripts/novel-subscriptions.sql', import.meta.url), 'utf8'));
+    database.exec(await readFile(new URL('../scripts/article-views.sql', import.meta.url), 'utf8'));
+    const article = { path: '/insights/example/', title: 'Example article' };
+    const guide = { path: '/insights/guides/example/', title: 'Example guide' };
     const env = {
       NOW_EDITOR_CODE: editorCode,
+      ASSETS: {
+        async fetch(url) {
+          assert.equal(url.pathname, '/insight-view-index.json');
+          return Response.json({ origin, articles: [article, guide] });
+        },
+      },
       NOW_DB: {
         prepare(sql) {
           const statement = database.prepare(sql);
           return {
             first: async () => statement.get(),
-            bind: (...args) => ({ first: async () => statement.get(...args), run: async () => ({ meta: statement.run(...args) }) }),
+            bind: (...args) => ({
+              first: async () => statement.get(...args),
+              run: async () => ({ meta: statement.run(...args) }),
+              all: async () => ({ results: statement.all(...args) }),
+            }),
           };
         },
       },
@@ -81,9 +96,39 @@ test('Now requires the shared code and rejects stale writes without replacing ne
     insert.run('b', 'confirmed@example.test', 'b-token', 'novel-release-confirmed-v1', null);
     insert.run('c', 'notified@example.test', 'c-token', 'novel-release-confirmed-v1', '2026-11-19');
     assert.deepEqual(await (await tool('novel signups', { cookie })).json(), { pending: 1, confirmed: 2, notified: 1 });
+
+    function articleOpen(path, headers) {
+      const request = new Request(origin + '/api/article-view', {
+        method: 'POST',
+        headers: { Origin: origin, 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'same-origin', ...headers },
+        body: JSON.stringify({ path }),
+      });
+      return trackOpen({ request, env });
+    }
+
+    assert.equal((await articleOpen(article.path, { Origin: 'https://elsewhere.example' })).status, 403);
+    assert.equal((await articleOpen('/insights/unpublished/')).status, 404);
+    assert.equal((await articleOpen('/insights/')).status, 400);
+    assert.equal((await articleOpen(article.path, { 'Sec-GPC': '1' })).status, 204);
+    assert.equal((await articleOpen(article.path, { DNT: '1' })).status, 204);
+    assert.equal((await articleOpen(article.path)).status, 204);
+    assert.equal((await articleOpen(article.path)).status, 204);
+    const daysAgo = days => new Date(Date.now() - days * 86_400_000);
+    await recordArticleView(env.NOW_DB, article.path, daysAgo(12));
+    await recordArticleView(env.NOW_DB, article.path, daysAgo(40));
+    await recordArticleView(env.NOW_DB, '/insights/retired/');
+    assert.equal((await tool('insights views')).status, 401);
+    const report = await tool('insights views', { cookie });
+    assert.equal(report.status, 200);
+    assert.equal(report.headers.get('Cache-Control'), 'no-store');
+    assert.deepEqual(await report.json(), { articles: [
+      { ...article, week: 2, month: 3, total: 4 },
+      { ...guide, week: 0, month: 0, total: 0 },
+    ] });
     assert.equal((await tool('unknown command', { cookie })).status, 400);
     assert.match((await tool('lock', { cookie })).headers.get('Set-Cookie'), /^__Host-portfolio-tools=; Path=\/; Max-Age=0;/);
     assert.equal((await tool('now status', { cookie })).status, 401);
+    assert.equal((await tool('insights views', { cookie })).status, 401);
 
     const request = new Request(origin + '/', { headers: { 'If-None-Match': 'old-asset-tag' } });
     const snapshot = { date: '2026-11-17', text: 'Static fallback.' };

@@ -38,9 +38,10 @@
   <link rel="stylesheet" href="/intro.css?v=name-handoff">
   <script src="/intro.js?v=name-handoff" defer blocking="render"></script>
 
-  <link rel="stylesheet" href="/commands.css">
-  <script src="/commands.js" defer></script>
-  <script src="/now-editor.js" defer></script>
+  <link rel="stylesheet" href="/commands.css?v=article-views">
+  <script src="/commands.js?v=article-views" defer></script>
+
+  <script src="/now-editor.js?v=article-views" defer></script>
   <script src="/site.js?v=section-scroll" defer></script>
   <link rel="stylesheet" href="/header-surface.css">
   <script src="/header-surface.js" defer blocking="render"></script>
@@ -151,6 +152,7 @@
         <input id="now-editor-code" type="password" maxlength="128" autocomplete="off" required>
         <button class="command-submit" type="submit">Publish update</button>
         <button class="command-unlock" type="button">Unlock Ctrl+K</button>
+        <button class="command-unlock" type="button" data-open-article-views hidden>View article opens</button>
         <p class="command-feedback" role="status" data-editor-status></p>
       </form>
     </dialog><section class="home-section home-work" id="selected-work" aria-labelledby="home-work-title" tabindex="-1" data-header-surface>
@@ -263,6 +265,15 @@
       <label class="command-label" for="command-input">Type a command</label>
       <input id="command-input" type="text" placeholder="Type a command…" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
       <p class="command-feedback" role="status"></p>
+      <section class="command-views" aria-labelledby="command-views-title" hidden>
+        <h3 id="command-views-title">Article opens</h3>
+        <div class="command-views-scroll" role="region" aria-label="Article view counts" tabindex="0">
+          <table aria-labelledby="command-views-title">
+            <thead><tr><th scope="col">Article</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">All time</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
     </form>
   </dialog>
   <script src="/simple-analytics.js" data-analytics-origin="https://msubhan.me" defer></script>

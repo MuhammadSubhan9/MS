@@ -28,6 +28,9 @@ if (typeof palette?.showModal === 'function') {
   const form = palette.querySelector('form');
   const input = palette.querySelector('input');
   const feedback = palette.querySelector('.command-feedback');
+  const views = palette.querySelector('.command-views');
+  const viewRows = views.querySelector('tbody');
+  const countFormat = new Intl.NumberFormat('en');
   const destinations = new Map([
     ['edit now', '/?owner=1#edit'],
     ['clg upd', '/?owner=1#edit'],
@@ -42,6 +45,37 @@ if (typeof palette?.showModal === 'function') {
   function lock() {
     rememberCommandExpiry(0);
     palette.close();
+  }
+
+  function clearViews() {
+    views.hidden = true;
+    viewRows.replaceChildren();
+    palette.removeAttribute('data-views');
+  }
+
+  function showViews(articles) {
+    viewRows.replaceChildren(...articles.map(article => {
+      const row = document.createElement('tr');
+      const title = document.createElement('th');
+      title.scope = 'row';
+      title.textContent = article.title;
+      row.append(title);
+      for (const count of [article.week, article.month, article.total]) {
+        const cell = row.insertCell();
+        cell.textContent = countFormat.format(count);
+      }
+      return row;
+    }));
+    palette.setAttribute('data-views', '');
+    views.hidden = false;
+    feedback.textContent = countFormat.format(articles.length) + ' articles · Dates in Riyadh time';
+  }
+
+  function open() {
+    form.reset();
+    feedback.textContent = '';
+    clearViews();
+    palette.showModal();
   }
 
   document.addEventListener('keydown', event => {
@@ -59,12 +93,30 @@ if (typeof palette?.showModal === 'function') {
       openUnlock();
       return;
     }
-    form.reset();
-    feedback.textContent = '';
-    palette.showModal();
+    open();
   });
 
-  input.addEventListener('input', () => { feedback.textContent = ''; });
+  input.addEventListener('input', () => {
+    feedback.textContent = '';
+    clearViews();
+  });
+  palette.addEventListener('close', () => {
+    feedback.textContent = '';
+    clearViews();
+  });
+  document.querySelector('[data-open-article-views]')?.addEventListener('click', event => {
+    const editor = event.currentTarget.closest('dialog');
+    if (readCommandExpiry() <= Date.now()) {
+      event.currentTarget.hidden = true;
+      editor.querySelector('[data-editor-status]').textContent = 'Unlock Ctrl+K again to see article opens.';
+      editor.querySelector('#now-editor-code').focus();
+      return;
+    }
+    editor.close();
+    open();
+    input.value = 'insights views';
+    form.requestSubmit();
+  });
 
   let running = false;
   form.addEventListener('submit', async event => {
@@ -82,12 +134,13 @@ if (typeof palette?.showModal === 'function') {
       location.assign(destinations.get(command));
       return;
     }
-    if (!['novel signups', 'now status', 'lock tools'].includes(command)) {
+    if (!['novel signups', 'now status', 'lock tools', 'insights views'].includes(command)) {
       feedback.textContent = 'No command found.';
       return;
     }
     running = true;
     input.readOnly = true;
+    clearViews();
     feedback.textContent = 'Checking…';
     try {
       const response = await fetch('/api/now', {
@@ -110,6 +163,8 @@ if (typeof palette?.showModal === 'function') {
       } else if (command === 'novel signups') {
         feedback.textContent = result.pending + ' awaiting confirmation · ' + result.confirmed +
           ' confirmed · ' + result.notified + ' notified';
+      } else if (command === 'insights views') {
+        showViews(result.articles);
       } else {
         feedback.textContent = result.revision
           ? 'Live revision ' + result.revision + ' · Published ' + result.date

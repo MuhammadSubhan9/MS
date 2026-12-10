@@ -68,6 +68,7 @@ export function nowSection(note) {
         <input id="now-editor-code" type="password" maxlength="128" autocomplete="off" required>
         <button class="command-submit" type="submit">Publish update</button>
         <button class="command-unlock" type="button">Unlock Ctrl+K</button>
+        <button class="command-unlock" type="button" data-open-article-views hidden>View article opens</button>
         <p class="command-feedback" role="status" data-editor-status></p>
       </form>
     </dialog>`;

@@ -63,6 +63,8 @@ The **Notify IndexNow** GitHub Actions workflow runs for `main` pushes. The buil
 
 To update the Now section, go to `/#edit`. The link opens the editor in a fresh page that blocks third-party scripts. Edit the text, enter the publishing code and select **Publish update**. Saving updates the date in Riyadh time. The same publishing code unlocks Ctrl+K for 30 minutes across tabs in that browser. After the session expires, Ctrl+K opens the Now editor so the owner can unlock again. **Lock tools** also ends that session on the server.
 
+After unlocking, choose **View article opens** in the editor or run `insights views` from Ctrl+K. Counts are grouped by article and Riyadh calendar day. Apply `scripts/article-views.sql` to the production `NOW_DB` binding before the first deploy of the counter.
+
 The production Pages project needs a D1 binding named `NOW_DB` provisioned with `scripts/now-schema.sql`, and an encrypted secret named `NOW_EDITOR_CODE`. The editor accepts 8 to 128 printable ASCII characters without whitespace. Prefer a long random code and keep it out of the repository. Short codes also require a separate `NOVEL_SIGNUP_SECRET` of at least 24 characters to sign Ctrl+K sessions. The build uses `content/now.txt` for the initial page. The deployed editor stores later updates in D1.
 
 The novel release form stores opt-ins in the same D1 database, using `scripts/novel-subscriptions.sql`. It requires an encrypted `NOVEL_SIGNUP_SECRET` for the signup limits. Apply both SQL files before deploying any Functions changes, including upgrades of existing databases.

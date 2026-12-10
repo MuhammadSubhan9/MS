@@ -149,30 +149,28 @@ function membershipCards(memberships = []) {
 }
 
 function aboutPage(data, background) {
-  const portrait = image(data.aboutPortrait || data.portrait, {
-    eager: true, sizes: '(max-width: 700px) min(100vw - 2.5rem, 90vw), min(56.7vw, 731px)',
-  });
+  const portrait = image(data.aboutPortrait || data.portrait, { sizes: '(max-width: 600px) 64px, 80px' });
   const profiles = identityProfiles(data);
   const memberships = section('memberships', 'Memberships & Affiliations', membershipCards(data.memberships));
   return `<div class="profile-page">
-    <div class="about-opening${portrait ? ' about-opening-with-portrait" data-header-surface="about' : ''}">
-      <header class="about-hero container${portrait ? ' about-hero-with-portrait' : ''}">
-        <div class="about-hero-copy">
-          <div class="about-hero-heading">
-            <p class="eyebrow">About</p>
-            <h1>${escape(data.name)}</h1>
-          </div>
-          ${data.biography.length ? `<div class="about-biography">${paragraphs(data.biography, glossary)}</div>` : ''}
+    <article class="about-letter" aria-labelledby="about-title">
+      <h1 id="about-title">About</h1>
+      ${data.biography.length ? `<div class="about-biography">${paragraphs(data.biography, glossary)}</div>` : ''}
+      <div class="about-signature">
+        ${portrait}
+        <div>
+          <p>${escape(data.name)}</p>
           ${profiles.length ? `<nav class="identity-links" aria-label="Public profiles">${profiles.map(link =>
             `<a class="action-link" href="${safeLink(link.url)}" rel="me">${escape(link.label)}</a>`).join(' ')}</nav>` : ''}
         </div>
-        ${portrait}
-      </header>
-    </div>
-    ${background.length || memberships ? `<div class="container about-continuation">${background.length ? `<nav class="about-jumps" aria-label="On this page"><ul>
+      </div>
+    </article>
+    ${background.length || memberships ? `<details class="container about-continuation">
+      <summary>Education, experience and other details</summary>
+      ${background.length ? `<nav class="about-jumps" aria-label="On this page"><ul>
       ${background.map(([id, title]) => `<li>${action('#' + id, title, 'action-link', '', sectionIcons[id])}</li>`).join('')}
     </ul></nav>` : ''}
-    <div class="about-records">${background.map(([id, title, body]) => section(id, title, body)).join('')}${memberships}</div></div>` : ''}
+    <div class="about-records">${background.map(([id, title, body]) => section(id, title, body)).join('')}${memberships}</div></details>` : ''}
   </div>`;
 }
 

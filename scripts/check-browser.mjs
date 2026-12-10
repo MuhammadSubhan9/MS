@@ -33,9 +33,11 @@ try {
     await chrome.navigate(origin + '/about/', width);
     assert.equal(await chrome.evaluate(`(() => {
       const bounds = selector => document.querySelector(selector).getBoundingClientRect();
-      return bounds('.about-hero').bottom < bounds('.about-continuation').top &&
-        bounds('#education').top < bounds('.about-opening').bottom;
-    })()`), true, `education overlaps the fade and clears the biography at ${width}px`);
+      return document.querySelector('.about-biography p').textContent.includes('corporate law') &&
+        bounds('.about-biography').bottom <= bounds('.about-signature').top &&
+        bounds('.about-letter').right <= innerWidth &&
+        !document.querySelector('.about-continuation').open;
+    })()`), true, `the About letter shows law first and the signature below the copy at ${width}px`);
   }
 
   for (const width of [360, 1440]) {
@@ -207,6 +209,7 @@ try {
     assert.equal(neighbour, position.neighbour, 'the neighbouring column stays in place');
   }
   await chrome.navigate(origin + '/about/#education', 390);
+  await waitFor(() => chrome.evaluate("document.querySelector('.about-continuation').open"), 'opening About details from an education link');
   assert.equal(await chrome.evaluate("document.querySelectorAll('#experience .entry').length"), 1);
   assert.equal(await chrome.evaluate("document.querySelector('#courses, #capabilities')"), null);
   assert.deepEqual(await chrome.evaluate("[...document.querySelectorAll('.education-school .entry')].map(item => item.id)"), ['igcses', 'international-a-levels']);

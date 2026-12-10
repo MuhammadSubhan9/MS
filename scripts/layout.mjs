@@ -80,6 +80,8 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${journey ? journeyAssets : ''}
   ${home ? '<link rel="stylesheet" href="/intro.css?v=name-handoff">\n  <script src="/intro.js?v=name-handoff" defer blocking="render"></script>' : ''}
   ${contact ? '<link rel="stylesheet" href="/contact.css">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
+  <link rel="stylesheet" href="/text-selection.css">
+  <script src="/text-selection.js" defer></script>
   ${insightsIndex ? '<script src="/insights-search.js?v=edition" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
   ${page.insight && ready ? '<script src="/article-views.js" defer></script>' : ''}
   ${home && data.now ? '<script src="/now-editor.js?v=article-views" defer></script>' : ''}

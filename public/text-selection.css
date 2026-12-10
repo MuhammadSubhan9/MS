@@ -1,0 +1,48 @@
+:root {
+  --selection-fill: #663447;
+  --selection-text: #fff6e8;
+  --selection-bracket: #663447;
+}
+
+:is(.about-hero-with-portrait, .insights-opening, .home-work .featured-project, .home-writing-novel) {
+  --selection-fill: #e9bd87;
+  --selection-text: #331e23;
+  --selection-bracket: #f4d3a7;
+}
+
+::selection {
+  color: var(--selection-text);
+  background-color: var(--selection-fill);
+  text-shadow: none;
+}
+
+.selection-brackets {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.selection-bracket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-block: 1px solid currentColor;
+  width: 4px;
+  transform: translate(var(--selection-x), var(--selection-y));
+}
+
+.selection-bracket[data-side="left"] { border-left: 2px solid currentColor; }
+.selection-bracket[data-side="right"] { border-right: 2px solid currentColor; }
+.selection-brackets[hidden], .selection-bracket[hidden] { display: none; }
+
+@media (forced-colors: active) {
+  ::selection { color: HighlightText; background-color: Highlight; }
+  .selection-brackets { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .selection-brackets:not([hidden]) { animation: selection-brackets-appear 150ms ease-out both; }
+  @keyframes selection-brackets-appear { from { opacity: 0; } to { opacity: 1; } }
+}

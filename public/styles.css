@@ -68,7 +68,6 @@ figure { margin: 0; }
 .media-link { display: block; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 figcaption { margin-top: var(--space-1); color: var(--muted); font-size: .875rem; }
-::selection { background: var(--stone); }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; top: -100px; left: var(--space-2); background: var(--paper); padding: var(--space-2); z-index: 10; }

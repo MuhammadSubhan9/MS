@@ -38,6 +38,30 @@ try {
     })()`), true, `education overlaps the fade and clears the biography at ${width}px`);
   }
 
+  const selection = await chrome.evaluate(`(() => {
+    const paragraph = document.querySelector('.about-biography p:last-child');
+    const text = paragraph.firstChild;
+    const range = new Range();
+    range.setStart(text, 0);
+    range.setEnd(text, Math.min(110, text.length));
+    window.getSelection().addRange(range);
+    const dark = getComputedStyle(paragraph, '::selection');
+    const light = getComputedStyle(document.querySelector('#education h2'), '::selection');
+    return {
+      dark: [dark.color, dark.backgroundColor],
+      light: [light.color, light.backgroundColor],
+      text: range.toString(),
+    };
+  })()`);
+  assert.deepEqual(selection.dark, ['rgb(51, 30, 35)', 'rgb(233, 189, 135)']);
+  assert.deepEqual(selection.light, ['rgb(255, 246, 232)', 'rgb(102, 52, 71)']);
+  await waitFor(() => chrome.evaluate("document.querySelector('.selection-brackets')?.hidden === false"), 'selection brackets');
+  assert.equal(await chrome.evaluate("document.querySelectorAll('.selection-bracket:not([hidden])').length"), 2);
+  assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-brackets')).pointerEvents"), 'none');
+  assert.equal(await chrome.evaluate('window.getSelection().toString()'), selection.text);
+  await chrome.evaluate('window.getSelection().removeAllRanges()');
+  await waitFor(() => chrome.evaluate("document.querySelector('.selection-brackets').hidden"), 'clearing selection brackets');
+
   for (const width of [360, 1440]) {
     await chrome.navigate(origin + '/insights/', width);
     await waitFor(() => chrome.evaluate('!document.querySelector(".insights-search").hidden'), 'Insights search to load');

@@ -357,57 +357,144 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
   --profile-bronze: #78563c;
   --profile-heading: #584335;
   --profile-rule: #bc9e8d;
+  --about-overlap: clamp(8.5rem, 15vw, 14rem);
 }
 
+.about-opening { padding-block-start: clamp(2rem, 5vw, 4rem); }
+.about-opening-with-portrait {
+  --portrait-brown: #2d1b15;
+  --portrait-fade: clamp(11rem, 20vw, 25rem);
+  position: relative;
+  isolation: isolate;
+  padding-block-end: var(--portrait-fade);
+}
+.about-opening-with-portrait::before {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--blended-header-height, 0px)) 0 0;
+  background: radial-gradient(ellipse at 95% 52%, #69462c, transparent 68%), var(--portrait-brown);
+  mask-image: linear-gradient(to bottom,
+    #000 calc(100% - var(--portrait-fade)),
+    #000e calc(100% - var(--portrait-fade) * .82),
+    #000b calc(100% - var(--portrait-fade) * .64),
+    #0008 calc(100% - var(--portrait-fade) * .46),
+    #0004 calc(100% - var(--portrait-fade) * .28),
+    #0001 calc(100% - var(--portrait-fade) * .12),
+    transparent calc(100% - .5rem));
+  content: '';
+  pointer-events: none;
+}
 .profile-page :focus-visible { outline-color: var(--profile-accent); }
-.about-letter {
-  width: min(calc(100% - 2rem), 44rem);
-  margin: clamp(1.5rem, 6vw, 5rem) auto 0;
-  padding: clamp(1.35rem, 6vw, 4.5rem);
-  border: 1px solid #c9b7a4;
-  border-top: 2px solid var(--profile-accent);
-  background: #fbf6ec;
+.about-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.75rem, 5.5vw, 5.25rem);
+  padding: clamp(1.55rem, 5.45vw, 4.75rem);
+  border: 1px solid var(--profile-rule);
+  background: linear-gradient(121deg, #f5e9da 48%, #edd4c8 100%);
 }
-.about-letter h1 {
-  margin: 0 0 clamp(1.2rem, 4vw, 2.5rem);
-  color: var(--profile-accent);
-  font: 650 .82rem/1.25 var(--sans);
-  text-transform: uppercase;
-  letter-spacing: .14em;
+
+.about-hero-with-portrait {
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(29rem, 48vw, 38rem);
+  border: 0;
+  color: #fbf0dd;
+  background: transparent;
 }
-.about-biography { font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.65; }
-.about-biography p:first-child {
-  color: #362923;
-  font: 400 clamp(1.36rem, 2.45vw, 1.95rem)/1.32 var(--serif);
+
+.about-hero-with-portrait::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 33%, var(--portrait-brown) 37%, #2d1b15f0 41%, #2d1b15ae 51%, #2d1b151b 63%, transparent 76%);
+  content: '';
+  pointer-events: none;
 }
-.about-biography p + p { margin-top: 1.1em; }
-.about-signature {
+
+.about-hero-with-portrait .about-hero-copy { max-width: 49%; container-type: inline-size; }
+.about-hero-with-portrait .about-biography p + p { color: #f0d8c6; }
+.about-hero-copy .eyebrow {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .95rem;
-  margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
+  gap: .65rem;
+  color: var(--profile-accent);
 }
-.about-signature figure { width: clamp(4rem, 7vw, 5rem); margin: 0; }
-.about-signature img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 35%; }
-.about-signature p { color: var(--profile-accent); font: italic 400 1.35rem/1.2 var(--serif); }
-.identity-links { display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
-.identity-links a { min-height: 44px; padding-inline: 0; font-size: .9rem; }
-.about-continuation { margin-block-start: 1rem; }
-.about-continuation > summary {
-  width: min(100%, 44rem);
-  margin-inline: auto;
-  padding: .75rem 0;
-  color: var(--profile-heading);
-  border-block-end: 1px solid var(--profile-rule);
-  cursor: pointer;
+
+.about-hero-copy .eyebrow::before {
+  width: 1.4rem;
+  height: 1px;
+  background: currentColor;
+  content: '';
 }
+
+.about-hero h1 {
+  max-width: 10ch;
+  margin-block: .48rem 1.2rem;
+  color: var(--profile-accent);
+  font-size: clamp(2.9rem, 6.45vw, 6.4rem);
+  line-height: .95;
+  letter-spacing: -.047em;
+  text-wrap: initial;
+}
+
+.about-hero-with-portrait h1 {
+  max-width: none;
+  color: #fbf0dd;
+  font-size: clamp(2.55rem, 17.5cqi, 6rem);
+  overflow-wrap: normal;
+}
+.about-hero-with-portrait .eyebrow { color: #efc39e; }
+
+.about-biography p { max-width: 53ch; line-height: 1.58; }
+.about-biography p:first-child { font-size: clamp(1.02rem, 1.68vw, 1.24rem); }
+.about-biography p + p { margin-top: .8rem; color: #52423c; }
+.identity-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .65rem; }
+.identity-links a { color: inherit; text-decoration: underline; text-underline-offset: .22em; }
+.about-hero figure {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 37%;
+  mask-image: linear-gradient(90deg, #000 88%, transparent), linear-gradient(180deg, transparent, #000 3%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+.about-hero .media-window { height: 100%; }
+.about-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; }
 .about-jumps { margin-block: 1rem clamp(1.9rem, 4.2vw, 3.6rem); border-bottom: 1px solid var(--profile-rule); }
 .about-jumps ul { display: flex; flex-wrap: wrap; gap: 0 clamp(.85rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
 .about-jumps a, .about-records .entry-certificate { color: var(--profile-heading); }
 .about-jumps a { padding-block: .4rem; }
 .about-jumps .link-label { text-decoration-color: #997c60; }
 .about-jumps a:hover { background: #f0e1d6; }
+.about-opening-with-portrait + .about-continuation {
+  position: relative;
+  margin-block-start: calc(-1 * var(--about-overlap));
+}
+.about-opening-with-portrait + .about-continuation .about-jumps {
+  margin-block: 0 clamp(.85rem, 2vw, 1.7rem);
+  padding: .4rem clamp(.75rem, 2.4vw, 1.6rem);
+  border: 1px solid #c7aa92;
+  background: #f0e4d4;
+}
+.about-opening-with-portrait + .about-continuation :is(#education, #experience) {
+  box-shadow: 0 .6rem 1.8rem #3a20151a;
+}
+
+@media (width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .about-opening-with-portrait + .about-continuation #education {
+      animation: education-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 72%;
+    }
+    @keyframes education-settle {
+      from { box-shadow: 0 1.25rem 2.35rem #3a20152e; }
+      to { box-shadow: 0 .6rem 1.8rem #3a20151a; }
+    }
+  }
+}
 
 .about-records { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.75rem, 4vw, 3.8rem) 1rem; }
 .about-records > .section { grid-column: 1 / -1; margin: 0; }
@@ -1061,6 +1148,35 @@ details p { padding: .2rem 0; }
   .home-work .featured-with-image .media-window { height: auto; min-height: 0; }
   .home-work .featured-with-image img { height: auto; position: static; }
   .home-writing figure { width: min(100%, 210px); justify-self: start; }
+  .profile-page { --about-overlap: clamp(13.7rem, 47vw, 15rem); }
+  .about-opening-with-portrait { --portrait-fade: calc(var(--about-overlap) + 3.1rem); }
+  .about-hero-with-portrait {
+    --portrait-height: clamp(18rem, 98vw, 30rem);
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .about-hero-with-portrait .about-hero-copy { max-width: none; }
+  .about-hero-with-portrait .about-hero-heading {
+    display: flex;
+    min-height: var(--portrait-height);
+    flex-direction: column;
+    justify-content: end;
+    padding: 1.25rem;
+  }
+  .about-hero-with-portrait h1 { margin-bottom: 0; font-size: clamp(2.5rem, 15cqi, 4.2rem); }
+  .about-hero-with-portrait .about-biography { padding: .5rem 1.25rem 1.5rem; }
+  .about-hero-with-portrait .identity-links { padding: 0 1.25rem .6rem; margin-top: 0; }
+  .about-hero figure {
+    inset: 0 0 auto;
+    height: var(--portrait-height);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(180deg, transparent, #000 6%, #000 92%, transparent);
+  }
+  .about-hero-with-portrait::after {
+    inset: 0 0 auto;
+    height: var(--portrait-height);
+    background: linear-gradient(180deg, transparent 37%, #2d1b1533 53%, #2d1b15d9 80%, transparent 100%);
+  }
   .about-records:has(> #education):has(> #experience) > :is(#education, #experience) { grid-column: 1 / -1; }
   .entry { grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr); gap: .55rem; }
   .project-entry { gap: .4rem; }

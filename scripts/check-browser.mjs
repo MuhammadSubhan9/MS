@@ -53,14 +53,18 @@ try {
       text: range.toString(),
     };
   })()`);
-  assert.deepEqual(selection.dark, ['rgb(51, 30, 35)', 'rgb(233, 189, 135)']);
-  assert.deepEqual(selection.light, ['rgb(255, 246, 232)', 'rgb(102, 52, 71)']);
-  await waitFor(() => chrome.evaluate("document.querySelector('.selection-brackets')?.hidden === false"), 'selection brackets');
-  assert.equal(await chrome.evaluate("document.querySelectorAll('.selection-bracket:not([hidden])').length"), 2);
-  assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-brackets')).pointerEvents"), 'none');
+  assert.deepEqual(selection.dark, ['rgb(19, 8, 21)', 'rgb(245, 204, 146)']);
+  assert.deepEqual(selection.light, ['rgb(255, 248, 240)', 'rgb(45, 29, 69)']);
+  await waitFor(() => chrome.evaluate("document.querySelector('.selection-ribbon')?.hidden === false"), 'selection ribbon');
+  assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-ribbon')).pointerEvents"), 'none');
+  assert.equal(await chrome.evaluate(`(() => {
+    const canvas = document.querySelector('.selection-ribbon canvas');
+    const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+    return pixels.some((value, index) => index % 4 === 3 && value > 100);
+  })()`), true);
   assert.equal(await chrome.evaluate('window.getSelection().toString()'), selection.text);
   await chrome.evaluate('window.getSelection().removeAllRanges()');
-  await waitFor(() => chrome.evaluate("document.querySelector('.selection-brackets').hidden"), 'clearing selection brackets');
+  await waitFor(() => chrome.evaluate("document.querySelector('.selection-ribbon').hidden"), 'clearing the selection ribbon');
 
   for (const width of [360, 1440]) {
     await chrome.navigate(origin + '/insights/', width);

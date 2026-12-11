@@ -53,8 +53,10 @@ try {
       text: range.toString(),
     };
   })()`);
-  assert.deepEqual(selection.dark, ['rgb(19, 8, 21)', 'rgb(245, 204, 146)']);
-  assert.deepEqual(selection.light, ['rgb(255, 248, 240)', 'rgb(45, 29, 69)']);
+  assert.equal(selection.dark[0], 'rgb(23, 11, 25)');
+  assert.match(selection.dark[1], /^rgba\(247, 206, 153, /);
+  assert.equal(selection.light[0], 'rgb(255, 249, 244)');
+  assert.match(selection.light[1], /^rgba\(48, 32, 71, /);
   await waitFor(() => chrome.evaluate("document.querySelector('.selection-ribbon')?.hidden === false"), 'selection ribbon');
   assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-ribbon')).pointerEvents"), 'none');
   assert.equal(await chrome.evaluate(`(() => {
@@ -65,6 +67,33 @@ try {
   assert.equal(await chrome.evaluate('window.getSelection().toString()'), selection.text);
   await chrome.evaluate('window.getSelection().removeAllRanges()');
   await waitFor(() => chrome.evaluate("document.querySelector('.selection-ribbon').hidden"), 'clearing the selection ribbon');
+  const points = await chrome.evaluate(`(() => {
+    const paragraph = document.querySelector('.about-biography p:last-child');
+    paragraph.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const text = paragraph.firstChild;
+    return [3, 42, 114].map(offset => {
+      const range = new Range();
+      range.setStart(text, offset);
+      range.setEnd(text, offset + 1);
+      const box = range.getBoundingClientRect();
+      return { x: Math.round(box.right), y: Math.round(box.top + box.height / 2) };
+    });
+  })()`);
+  await chrome.call('Input.dispatchMouseEvent', { type: 'mousePressed', ...points[0], button: 'left', buttons: 1, clickCount: 1 });
+  for (const point of points.slice(1)) {
+    await chrome.call('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point, button: 'left', buttons: 1 });
+    await waitFor(() => chrome.evaluate(`(() => {
+      const lens = document.querySelector('.selection-lens');
+      if (!lens || lens.hidden || !window.getSelection().toString()) return false;
+      const box = lens.getBoundingClientRect();
+      return Math.abs(box.left + box.width / 2 - ${point.x}) < 2;
+    })()`), 'glass lens tracks the held pointer');
+  }
+  assert.match(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-lens'), '::before').backdropFilter"), /portfolio-selection-refraction/);
+  const draggedText = await chrome.evaluate('window.getSelection().toString()');
+  await chrome.call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...points.at(-1), button: 'left', buttons: 0, clickCount: 1 });
+  await waitFor(() => chrome.evaluate("document.querySelector('.selection-lens').hidden"), 'glass lens clears on release');
+  assert.equal(await chrome.evaluate('window.getSelection().toString()'), draggedText);
 
   for (const width of [360, 1440]) {
     await chrome.navigate(origin + '/insights/', width);

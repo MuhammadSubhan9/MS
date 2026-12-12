@@ -3,7 +3,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = performance.getEntriesByType('navigation')[0];
   const storageKey = 'subhan-intro-seen';
-  const openingDuration = 3200;
+  const openingDuration = 620;
   if (document.documentElement.classList.contains('page-transitioning')) return;
   if (!intro?.showModal || reducedMotion.matches || location.hash || navigation?.type === 'back_forward') return;
 
@@ -94,12 +94,12 @@
       if (focusContent) enterPortfolio();
       return;
     }
-    const exitDuration = focusContent ? 180 : 470;
+    const exitDuration = focusContent ? 125 : 295;
     clearTimeout(hold);
     intro.style.setProperty('--opening-exit', exitDuration + 'ms');
     root.classList.replace('intro-playing', 'intro-leaving');
     intro.classList.add('leaving');
-    const travelDuration = 780;
+    const travelDuration = 430;
     const carrying = !focusContent && carryName(travelDuration);
     cleanup = setTimeout(focusContent ? enterPortfolio : closeIntro, carrying ? travelDuration : exitDuration);
   }

@@ -126,6 +126,29 @@ try {
         story.getBoundingClientRect().top < innerHeight && document.documentElement.scrollWidth <= innerWidth;
     })()`), true, 'featured story and artwork are visible in the first viewport');
 
+    await search('Law Business');
+    const lookup = '[data-insight-search-item]:not([hidden]) a[href="/insights/the-anatomy-of-a-corporate-acquisition/"]';
+    const scroll = await chrome.evaluate(`(() => {
+      const result = document.querySelector(${JSON.stringify(lookup)});
+      result.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return scrollY;
+    })()`);
+    assert.ok(scroll > 50, 'the search result is below the top of the page');
+    const history = await chrome.call('Page.getNavigationHistory');
+    await chrome.evaluate('document.querySelector(' + JSON.stringify(lookup) + ').click()');
+    await waitFor(() => chrome.evaluate("location.pathname === '/insights/the-anatomy-of-a-corporate-acquisition/'"), 'opening an Insights result');
+    await chrome.call('Page.navigateToHistoryEntry', { entryId: history.entries[history.currentIndex].id });
+    const restoredSearch = () => chrome.evaluate(`
+      location.pathname === '/insights/' &&
+      document.querySelector('#insights-query')?.value === 'Law Business' &&
+      !!document.querySelector(${JSON.stringify(lookup)}) &&
+      document.querySelector('.insights-features').hidden &&
+      Math.abs(scrollY - ${scroll}) < 3
+    `).catch(() => false);
+    await waitFor(restoredSearch, 'Back restores the Insights results and scroll position');
+    await chrome.call('Page.reload', { ignoreCache: true });
+    await waitFor(restoredSearch, 'a rebuilt Insights page restores the same history entry');
+
     await chrome.navigate(origin + '/insights/reference/what-does-a-buyer-pay-in-an-acquisition/', width);
     const { x, y, noteX, noteY, right, bottom, scrollWidth, source } = await chrome.evaluate(`(() => {
       const paragraph = document.querySelector('.insights-annotated > p').getBoundingClientRect();

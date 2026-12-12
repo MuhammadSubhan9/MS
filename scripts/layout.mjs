@@ -78,11 +78,11 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${portfolioFeatures ? portfolioAssets : ''}
   ${page.path === '/work/' && data.courses?.some(course => course.certificateUrl && course.certificatePreview) ? '<script src="/certificate-viewer.js" type="module"></script>' : ''}
   ${journey ? journeyAssets : ''}
-  ${home ? '<link rel="stylesheet" href="/intro.css?v=frame-budget">\n  <script src="/intro.js?v=name-handoff" defer blocking="render"></script>' : ''}
+  ${home ? '<link rel="stylesheet" href="/intro.css?v=quick-intro">\n  <script src="/intro.js?v=quick-intro" defer blocking="render"></script>' : ''}
   ${contact ? '<link rel="stylesheet" href="/contact.css?v=frame-budget">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
   <script src="/text-selection.js?v=frame-budget" defer></script>
-  ${insightsIndex ? '<script src="/insights-search.js?v=edition" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
+  ${insightsIndex ? '<script src="/insights-search.js?v=back-position" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
   ${page.insight && ready ? '<script src="/article-views.js" defer></script>' : ''}
   ${home && data.now ? '<script src="/now-editor.js?v=article-views" defer></script>' : ''}
   <script src="/site.js?v=frame-budget" defer></script>

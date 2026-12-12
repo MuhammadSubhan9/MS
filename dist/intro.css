@@ -33,7 +33,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   --opening-bronze: #806047;
   --opening-rule: #b6a18a;
   --opening-ease: cubic-bezier(.22, .82, .26, 1);
-  --opening-slide-duration: 620ms;
+  --opening-slide-duration: 225ms;
   position: fixed;
   inset: 0;
   display: block;
@@ -59,7 +59,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
 
 .opening::backdrop {
   background-color: var(--emerald, #263d35);
-  animation: opening-stage var(--opening-slide-duration, 620ms) step-end both;
+  animation: opening-stage var(--opening-slide-duration, 225ms) step-end both;
   transition: background-color var(--opening-exit, 180ms) ease;
 }
 .opening.leaving::backdrop { background-color: transparent; }
@@ -99,7 +99,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   background: var(--opening-rule);
   content: '';
   transform-origin: left;
-  animation: opening-rule 850ms var(--opening-ease) .32s both;
+  animation: opening-rule 330ms var(--opening-ease) 65ms both;
 }
 
 .opening-label, .opening-bottom p {
@@ -159,7 +159,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   background: linear-gradient(var(--opening-bronze), var(--opening-rule) 75%, transparent);
   content: '';
   transform-origin: top;
-  animation: opening-vertical 1100ms var(--opening-ease) .42s both;
+  animation: opening-vertical 360ms var(--opening-ease) 80ms both;
 }
 
 .opening-name {
@@ -178,7 +178,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
 
 .opening-name > span > span {
   display: block;
-  animation: opening-name 930ms var(--opening-ease) .5s both;
+  animation: opening-name 345ms var(--opening-ease) 90ms both;
 }
 
 .opening-name > span:nth-child(2) {
@@ -186,7 +186,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   color: #674b37;
   font-style: italic;
 }
-.opening-name > span:nth-child(2) > span { animation-delay: .64s; }
+.opening-name > span:nth-child(2) > span { animation-delay: 140ms; }
 
 .opening-caption {
   max-width: 32ch;
@@ -195,7 +195,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   font-size: clamp(1.08rem, 1.75vw, 1.45rem);
   line-height: 1.36;
   text-wrap: pretty;
-  animation: opening-rise 690ms var(--opening-ease) .92s both;
+  animation: opening-rise 290ms var(--opening-ease) 215ms both;
 }
 
 .opening-portrait {
@@ -211,7 +211,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   inset: -.58rem .58rem .58rem -.58rem;
   border: 1px solid #587063;
   content: '';
-  animation: opening-frame 1150ms var(--opening-ease) .46s both;
+  animation: opening-frame 390ms var(--opening-ease) 105ms both;
 }
 
 .opening-portrait figure {
@@ -220,7 +220,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   margin: 0;
   overflow: hidden;
   background: linear-gradient(128deg, #c69a68, #593c2d 76%);
-  animation: opening-aperture 1080ms var(--opening-ease) .54s both;
+  animation: opening-aperture 375ms var(--opening-ease) 125ms both;
 }
 
 .opening-portrait .media-window { height: 100%; }
@@ -229,7 +229,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
-  animation: opening-portrait 1800ms var(--opening-ease) .54s both;
+  animation: opening-portrait 470ms var(--opening-ease) 125ms both;
 }
 
 .opening-portrait figure::after {

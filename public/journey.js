@@ -21,6 +21,8 @@
   });
 
   const canPin = matchMedia('(min-height: 620px) and (prefers-reduced-motion: no-preference)');
+  const nativeTimeline = CSS.supports('animation-timeline', 'scroll(root block)') &&
+    CSS.supports('animation-range', '1px 2px');
   let horizontal = 0;
   let travel = 0;
   let pinTop = 0;
@@ -28,6 +30,7 @@
   let frame = 0;
   let selected = -1;
   let positions = [];
+  let lastOffset;
   let currentYear;
   let swipe;
   let initialHash = location.hash;
@@ -63,10 +66,14 @@
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     if (!travel) return;
-    const progress = Math.min(1, Math.max(0, (pinTop - stage.getBoundingClientRect().top) / travel));
+    const progress = Math.min(1, Math.max(0, (scrollY - measuredStart) / travel));
     const offset = progress * horizontal;
-    track.style.translate = (-offset).toFixed(2) + 'px 0';
-    stage.style.setProperty('--journey-progress', progress.toFixed(4));
+    if (offset === lastOffset) return;
+    lastOffset = offset;
+    if (!nativeTimeline) {
+      track.style.translate = (-offset).toFixed(2) + 'px 0';
+      stage.style.setProperty('--journey-progress', progress.toFixed(4));
+    }
     const closest = positions.reduce((best, position, index) =>
       Math.abs(position - offset) < Math.abs(positions[best] - offset) ? index : best, 0);
     setActive(closest);
@@ -86,6 +93,7 @@
     horizontal = canPin.matches && spare >= 16 ? track.scrollWidth - viewport.clientWidth : 0;
     if (horizontal <= 0) {
       stage.removeAttribute('data-journey-pinned');
+      stage.removeAttribute('data-journey-native');
       stage.style.removeProperty('--journey-travel');
       stage.style.removeProperty('--journey-top');
       stage.style.removeProperty('--journey-progress');
@@ -107,6 +115,13 @@
     stage.style.setProperty('--journey-travel', travel + 'px');
     stage.style.setProperty('--journey-top', pinTop + 'px');
     measuredStart = start();
+    lastOffset = undefined;
+    if (nativeTimeline) {
+      stage.style.setProperty('--journey-start', measuredStart + 'px');
+      stage.style.setProperty('--journey-end', measuredStart + travel + 'px');
+      stage.style.setProperty('--journey-horizontal', -horizontal + 'px');
+      stage.setAttribute('data-journey-native', '');
+    }
     if (oldProgress !== null && (travel !== oldRange || Math.abs(measuredStart - oldStart) > 1)) {
       scrollTo({ top: measuredStart + oldProgress * travel, behavior: 'instant' });
     }

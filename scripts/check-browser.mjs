@@ -60,9 +60,8 @@ try {
   await waitFor(() => chrome.evaluate("document.querySelector('.selection-ribbon')?.hidden === false"), 'selection ribbon');
   assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-ribbon')).pointerEvents"), 'none');
   assert.equal(await chrome.evaluate(`(() => {
-    const canvas = document.querySelector('.selection-ribbon canvas');
-    const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-    return pixels.some((value, index) => index % 4 === 3 && value > 100);
+    const strip = document.querySelector('.selection-ribbon-strip');
+    return strip.getBoundingClientRect().width > 0 && getComputedStyle(strip).backgroundImage.includes('linear-gradient');
   })()`), true);
   assert.equal(await chrome.evaluate('window.getSelection().toString()'), selection.text);
   await chrome.evaluate('window.getSelection().removeAllRanges()');
@@ -83,16 +82,15 @@ try {
   for (const point of points.slice(1)) {
     await chrome.call('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point, button: 'left', buttons: 1 });
     await waitFor(() => chrome.evaluate(`(() => {
-      const edge = document.querySelector('.selection-refraction');
-      if (!edge || edge.hidden || !edge.style.clipPath.includes(' Q ') || !window.getSelection().toString()) return false;
-      const box = edge.getBoundingClientRect();
+      const edge = document.querySelector('.selection-ribbon[data-dragging] .selection-ribbon-opening');
+      if (!edge || !edge.style.clipPath.includes(' Q ') || !window.getSelection().toString()) return false;
+      const box = edge.firstElementChild.getBoundingClientRect();
       return Math.abs(box.left + box.width / 2 - ${point.x}) < 2;
     })()`), 'glass edge tracks the held pointer');
   }
-  assert.match(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-refraction')).backdropFilter"), /portfolio-selection-refraction/);
   const draggedText = await chrome.evaluate('window.getSelection().toString()');
   await chrome.call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...points.at(-1), button: 'left', buttons: 0, clickCount: 1 });
-  await waitFor(() => chrome.evaluate("document.querySelector('.selection-refraction').hidden"), 'glass edge settles on release');
+  await waitFor(() => chrome.evaluate("!document.querySelector('.selection-ribbon').hasAttribute('data-dragging')"), 'glass edge settles on release');
   assert.equal(await chrome.evaluate("document.querySelector('.selection-ribbon').hidden"), false);
   assert.equal(await chrome.evaluate('window.getSelection().toString()'), draggedText);
 
@@ -167,7 +165,7 @@ try {
   }
   await chrome.call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await waitFor(() => chrome.evaluate(`scrollY > ${beforeSwipe.scroll + 55} &&
-    parseFloat(document.querySelector('.journey-track').style.translate) < -55`), 'a phone scroll down advances the strip sideways');
+    parseFloat(getComputedStyle(document.querySelector('.journey-track')).translate) < -55`), 'a phone scroll down advances the strip sideways');
   await chrome.call('Emulation.setTouchEmulationEnabled', { enabled: false });
 
   await chrome.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -381,12 +379,12 @@ try {
   assert.ok(journey.travel > 2200 && journey.horizontal > journey.travel);
   assert.equal(await chrome.evaluate("document.querySelector('[data-journey-active]').id"), 'milestone-course-crew-management');
   await chrome.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: journey.wheelY, deltaX: 0, deltaY: 360 });
-  await waitFor(() => chrome.evaluate("parseFloat(document.querySelector('.journey-track').style.translate) < -200"), 'a downwards mouse wheel moves the milestone strip sideways');
+  await waitFor(() => chrome.evaluate("parseFloat(getComputedStyle(document.querySelector('.journey-track')).translate) < -200"), 'a downwards mouse wheel moves the milestone strip sideways');
   await waitFor(() => chrome.evaluate("!document.documentElement.classList.contains('lenis-scrolling')"), 'the wheel scroll settles');
   assert.ok(await chrome.evaluate(`Math.abs(document.querySelector('.journey-heading').getBoundingClientRect().top - ${journey.pin}) < 3`));
 
   await chrome.evaluate(`scrollTo({top: ${journey.start + journey.travel * .52}, behavior: 'instant'})`);
-  await waitFor(() => chrome.evaluate(`Math.abs(parseFloat(document.querySelector('.journey-track').style.translate) + ${journey.horizontal * .52}) < 4 &&
+  await waitFor(() => chrome.evaluate(`Math.abs(parseFloat(getComputedStyle(document.querySelector('.journey-track')).translate) + ${journey.horizontal * .52}) < 4 &&
     document.querySelector('[data-journey-chapter-link][aria-current]').hash === '#journey-year-2025'`), 'continuous scroll crosses years without a chapter click');
   await chrome.evaluate(`scrollTo({top: ${journey.start + journey.travel + 150}, behavior: 'instant'})`);
   await waitFor(() => chrome.evaluate(`document.querySelector('[data-journey-active]').id === 'milestone-unesco-ai-forum' &&

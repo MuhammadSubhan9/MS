@@ -73,8 +73,8 @@ for (const link of document.querySelectorAll('.media-link')) {
       const bounds = link.getBoundingClientRect();
       const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
       const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
-      link.style.setProperty('--light-x', `${x * 100}%`);
-      link.style.setProperty('--light-y', `${y * 100}%`);
+      link.style.setProperty('--light-x', `${(x - .5) * 66}%`);
+      link.style.setProperty('--light-y', `${(y - .5) * 66}%`);
       link.style.setProperty('--image-x', `${(0.5 - x) * 12}px`);
       link.style.setProperty('--image-y', `${(0.5 - y) * 10}px`);
     });

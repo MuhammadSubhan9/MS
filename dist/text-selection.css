@@ -26,7 +26,27 @@
 
 .selection-ribbon[hidden],
 .selection-refraction[hidden] { display: none; }
-.selection-ribbon canvas { display: block; width: 100%; height: 100%; }
+.selection-ribbon { overflow: clip; }
+.selection-ribbon-strip {
+  --glass-rim: #d5ad93 #8a5362 #462734;
+  --glass-face: linear-gradient(#fff3de9e, #fff3de53 9%, #e7b7a01e 23%, #6e3b4700 48%, #371b2724 82%, #2f182a72);
+  position: absolute;
+  inset: 0 auto auto 0;
+  background: var(--glass-face);
+}
+.selection-ribbon-strip[data-tone="amber"] {
+  --glass-rim: #f3e1c0 #c6a077 #835738;
+  --glass-face: linear-gradient(#fffdf3e0, #fff8e48a 9%, #fff3db26 23%, #c5996700 48%, #97613a2d 82%, #5f361a71);
+}
+.selection-ribbon-strip::before {
+  position: absolute;
+  inset: -4px -2.5px;
+  border: solid;
+  border-width: 4px 2.5px;
+  border-color: var(--glass-rim);
+  border-radius: 5px;
+  content: '';
+}
 
 .selection-ribbon-opening {
   position: absolute;
@@ -46,7 +66,7 @@
 
 .selection-ribbon[data-dragging] .selection-ribbon-light { opacity: 1; }
 
-.selection-refraction { backdrop-filter: url(#portfolio-selection-refraction) blur(.4px); }
+.selection-refraction { backdrop-filter: url(#portfolio-selection-refraction); }
 
 @media (forced-colors: active) {
   ::selection { color: HighlightText; background-color: Highlight; }

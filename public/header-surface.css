@@ -11,21 +11,27 @@ body { --blended-header-height: 78px; }
   box-shadow: none;
   backdrop-filter: none;
 }
-[data-blended-header]::before {
+[data-blended-header] > .header-wash {
   position: absolute;
   z-index: -1;
   inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.header-wash::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-wash-height, 100%);
   background-color: var(--header-wash-color, transparent);
   background-image: var(--header-wash-image, none);
-  background-size: 100% var(--header-wash-height, 0px);
-  background-position-y: var(--header-wash-offset, 0px);
+  background-size: 100% 100%;
   background-repeat: no-repeat;
   mask-image: var(--header-wash-mask, none);
-  mask-size: 100% var(--header-wash-height, 0px);
-  mask-position: 0 var(--header-wash-offset, 0px);
+  mask-size: 100% 100%;
   mask-repeat: no-repeat;
   content: '';
-  pointer-events: none;
+  transform: translate3d(0, var(--header-wash-offset, 0px), 0);
 }
 
 .site-header[data-blended-header] {

@@ -12,13 +12,13 @@ for (const menu of document.querySelectorAll('.site-header .nav, .novel-header .
   let velocity = [0, 0, 0, 0];
   let frame = 0;
   let previousTime;
+  let baseWidth;
+  let baseHeight;
 
   function paint() {
     const [left, top, width, height] = position;
     const stretch = Math.min(.31, Math.abs(velocity[0]) / 1800);
-    highlight.style.width = `${width}px`;
-    highlight.style.height = `${height}px`;
-    highlight.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${1 + stretch}, ${1 - stretch * .56})`;
+    highlight.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${width / baseWidth * (1 + stretch)}, ${height / baseHeight * (1 - stretch * .56)})`;
   }
 
   function stop() {
@@ -59,6 +59,10 @@ for (const menu of document.querySelectorAll('.site-header .nav, .novel-header .
     if (!position || instant) {
       stop();
       position = destination;
+      baseWidth = bounds.width;
+      baseHeight = bounds.height;
+      highlight.style.width = `${baseWidth}px`;
+      highlight.style.height = `${baseHeight}px`;
       paint();
       highlight.dataset.visible = '';
     } else if (!frame && position.some((value, axis) => value !== destination[axis])) {

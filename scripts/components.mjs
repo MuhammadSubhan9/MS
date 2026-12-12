@@ -34,13 +34,13 @@ export const pageIcons = {
   '/work/': 'notebook', '/insights/': 'books', '/writing/': 'pen-nib', '/contact/': 'envelope-simple',
 };
 
-export const headerAssets = `<link rel="stylesheet" href="/header-surface.css">
-  <script src="/header-surface.js" defer blocking="render"></script>`;
+export const headerAssets = `<link rel="stylesheet" href="/header-surface.css?v=frame-budget">
+  <script src="/header-surface.js?v=frame-budget" defer blocking="render"></script>`;
 
-export const motionAssets = `<link rel="stylesheet" href="/site-motion.css?v=native-mobile">
-  <script src="/top-menu-motion.js" type="module"></script>
+export const motionAssets = `<link rel="stylesheet" href="/site-motion.css?v=frame-budget">
+  <script src="/top-menu-motion.js?v=frame-budget" type="module"></script>
   <script src="/scroll-momentum.js?v=native-mobile" type="module"></script>
-  <script src="/scroll-reveals.js?v=native-mobile" type="module"></script>`;
+  <script src="/scroll-reveals.js?v=frame-budget" type="module"></script>`;
 
 export const sectionIcons = {
   education: 'graduation-cap', experience: 'briefcase', languages: 'translate',

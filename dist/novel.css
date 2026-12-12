@@ -856,6 +856,14 @@ html:has(.novel-reader-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .novel-hero[data-entrance] .shelf-world { animation: shelf-exposure 2050ms var(--cut) both; }
+  .novel-hero[data-entrance] .novel-shelf::after {
+    position: absolute;
+    inset: 0;
+    background: #110f0c;
+    content: '';
+    pointer-events: none;
+    animation: shelf-light-in 2050ms var(--cut) both;
+  }
   .novel-hero[data-entrance] .shelf-book-object { animation: pull-from-shelf 1860ms var(--cut) 500ms both; }
   .novel-hero[data-entrance] .novel-hero-copy { animation: reveal-title 1200ms var(--cut) 180ms both; }
   .novel-hero[data-entrance] h1 span { animation: title-mask 960ms var(--cut) 320ms both; }
@@ -879,8 +887,13 @@ html:has(.novel-reader-dialog[open]) { overflow: hidden; }
 }
 
 @keyframes shelf-exposure {
-  from { filter: brightness(.12); scale: 1.047; }
-  to { filter: none; scale: 1; }
+  from { scale: 1.047; }
+  to { scale: 1; }
+}
+
+@keyframes shelf-light-in {
+  from { opacity: .9; }
+  to { opacity: 0; }
 }
 
 @keyframes pull-from-shelf {
@@ -896,8 +909,8 @@ html:has(.novel-reader-dialog[open]) { overflow: hidden; }
 }
 
 @keyframes title-mask {
-  from { clip-path: inset(105% -6% -25% -8%); translate: 0 .22em; }
-  to { clip-path: inset(-23% -6% -25% -8%); translate: 0; }
+  from { opacity: 0; translate: 0 .22em; }
+  to { opacity: 1; translate: 0; }
 }
 
 @keyframes pass-the-glass {

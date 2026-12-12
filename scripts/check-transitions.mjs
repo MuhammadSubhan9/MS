@@ -290,7 +290,7 @@ try {
   })()`);
   assert.ok(scene.travel > 600, 'desktop experiences have sideways travel ' + JSON.stringify(scene));
   await chrome.evaluate(`scrollTo({top: ${scene.start + scene.travel / 2}, behavior: 'instant'})`);
-  await waitFor(() => chrome.evaluate(`Math.abs(parseFloat(document.querySelector('.experience-track').style.translate) + ${scene.travel / 2}) < 3`), 'scrolling moves the experience track sideways');
+  await waitFor(() => chrome.evaluate(`Math.abs(parseFloat(getComputedStyle(document.querySelector('.experience-track')).translate) + ${scene.travel / 2}) < 3`), 'scrolling moves the experience track sideways');
   assert.ok(await chrome.evaluate(`Math.abs(document.querySelector('.home-section-heading').getBoundingClientRect().top - ${scene.pin}) < 3`), 'the Selected experiences heading stays in view');
   await chrome.evaluate(`scrollTo({top: ${scene.start}, behavior: 'instant'}); document.querySelector('.experience-track .featured-project .project-action').focus({preventScroll: true})`);
   await chrome.key('Tab', 'Tab', 9);

@@ -20,6 +20,7 @@
     display: block;
     opacity: 0;
     pointer-events: none;
+    transform-origin: left top;
     transition: opacity 220ms var(--motion-interactive);
   }
 
@@ -60,25 +61,25 @@
   .scroll-reveal { transition: opacity 550ms var(--motion-enter); }
   .reveal-pending:not(:focus-within, :target, :has(:target)) { opacity: .48; }
   .reveal-part {
-    clip-path: inset(-.2em -.2em -.35em);
-    transition: translate 660ms var(--motion-enter), clip-path 720ms var(--motion-enter);
+    opacity: 1;
+    transition: transform 660ms var(--motion-enter), opacity 550ms var(--motion-enter);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
   .reveal-pending:not(:focus-within, :target, :has(:target)) .reveal-part {
-    translate: 0 .65em;
-    clip-path: inset(0 -.2em 100%);
+    transform: translateY(.65em);
+    opacity: 0;
   }
 
   .scroll-reveal:is(:focus-within, :target, :has(:target), .route-shared-settled),
   .scroll-reveal:is(:focus-within, :target, :has(:target), .route-shared-settled) .reveal-part { transition: none; }
   .scroll-reveal:not(.reveal-pending, :focus-within, .route-shared-settled):is(figure, .featured-project) .media-window {
-    animation: photo-unmask 780ms var(--motion-enter) both;
+    animation: photo-reveal 780ms var(--motion-enter) both;
   }
 
-  @keyframes photo-unmask {
-    from { clip-path: inset(9% 4% 18% 4% round 4px); }
-    to { clip-path: inset(0); }
+  @keyframes photo-reveal {
+    from { opacity: .58; transform: translateY(.5rem) scale(.98); }
+    to { opacity: 1; transform: none; }
   }
 
   @supports (animation-timeline: view()) {
@@ -118,12 +119,22 @@
     top: var(--experience-top);
   }
 
-  .experience-stage[data-pinned] .experience-window { overflow: clip; }
+  .experience-stage[data-pinned] .experience-window { overflow: clip; contain: paint; }
 
   .experience-stage[data-pinned] .experience-track {
     position: relative;
     display: flex;
     gap: 1.2rem;
+  }
+
+  [data-experience-native] .experience-track {
+    animation: experience-slide linear both;
+    animation-timeline: scroll(root block);
+    animation-range: var(--experience-start) var(--experience-end);
+  }
+  @keyframes experience-slide {
+    from { translate: 0 0; }
+    to { translate: calc(0px - var(--experience-travel)) 0; }
   }
 
   .experience-stage[data-pinned] .experience-track > * { flex: 0 0 100%; min-width: 0; }

@@ -3,8 +3,8 @@ import {
 } from './components.mjs';
 import { recordLink } from './portfolio-features.mjs';
 
-export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=inline-links">
-  <script src="/journey.js?v=milestone-track" defer></script>`;
+export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=frame-budget">
+  <script src="/journey.js?v=frame-budget" defer></script>`;
 
 function journeyChapters(journey, records) {
   const chapters = new Map();

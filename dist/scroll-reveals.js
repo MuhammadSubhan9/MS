@@ -48,9 +48,12 @@ if (track?.children.length > 1 && CSS.supports('overflow', 'clip')) {
   const stops = [...jumps.querySelectorAll('a')].map(link => ({ link, card: document.getElementById(link.hash.slice(1)), position: 0 }));
   const desktop = matchMedia('(min-width: 1100px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
   const coarsePointer = matchMedia('(pointer: coarse)');
+  const nativeTimeline = CSS.supports('animation-timeline', 'scroll(root block)') &&
+    CSS.supports('animation-range', '1px 2px');
   let travel = 0;
   let pinTop = 0;
-  let offset = 0;
+  let start = 0;
+  let offset;
   let frame = 0;
   let currentLink = null;
 
@@ -65,17 +68,15 @@ if (track?.children.length > 1 && CSS.supports('overflow', 'clip')) {
     cancelAnimationFrame(frame);
     frame = 0;
     if (!travel) return;
-    const next = Math.min(travel, Math.max(0, pinTop - stage.getBoundingClientRect().top));
-    if (next !== offset) {
-      offset = next;
-      track.style.translate = `${-offset}px 0`;
-    }
+    const next = Math.min(travel, Math.max(0, scrollY - start));
+    if (next === offset) return;
+    offset = next;
+    if (!nativeTimeline) track.style.translate = `${-offset}px 0`;
     const nearest = stops.reduce((best, stop) => Math.abs(stop.position - offset) < Math.abs(best.position - offset) ? stop : best);
     activeStop(nearest.link);
   }
 
   function goTo(stop, behavior) {
-    const start = scrollY + stage.getBoundingClientRect().top - pinTop;
     scrollTo({ top: start + stop.position, behavior });
     if (behavior === 'instant') render();
   }
@@ -100,9 +101,17 @@ if (track?.children.length > 1 && CSS.supports('overflow', 'clip')) {
         const card = stop.card.getBoundingClientRect();
         stop.position = Math.max(0, Math.min(travel, card.left - trackLeft + (card.width - viewport.clientWidth) / 2));
       }
+      start = scrollY + stage.getBoundingClientRect().top - pinTop;
+      offset = undefined;
+      if (nativeTimeline) {
+        stage.style.setProperty('--experience-start', `${start}px`);
+        stage.style.setProperty('--experience-end', `${start + travel}px`);
+        stage.setAttribute('data-experience-native', '');
+      }
       render();
     } else {
       stage.removeAttribute('data-pinned');
+      stage.removeAttribute('data-experience-native');
       stage.style.removeProperty('--experience-travel');
       stage.style.removeProperty('--experience-top');
       track.style.removeProperty('translate');
@@ -133,13 +142,18 @@ if (track?.children.length > 1 && CSS.supports('overflow', 'clip')) {
   });
   viewport.addEventListener('focusin', event => {
     if (!travel || !event.target.matches(':focus-visible')) return;
-    // A scroll and focus change can arrive before the next animation frame.
-    render();
-    const target = event.target.getBoundingClientRect();
-    const windowBox = viewport.getBoundingClientRect();
-    if (target.left >= windowBox.left && target.right <= windowBox.right) return;
-    const stop = stops.find(({ card }) => card.contains(event.target));
-    if (stop) goTo(stop, 'instant');
+    requestAnimationFrame(() => {
+      if (!travel || document.activeElement !== event.target) return;
+      // Scroll-driven transforms can still be showing the previous scroll position after Tab.
+      render();
+      const displayed = parseFloat(getComputedStyle(track).translate) || 0;
+      const adjust = -offset - displayed;
+      const target = event.target.getBoundingClientRect();
+      const windowBox = viewport.getBoundingClientRect();
+      if (target.left + adjust >= windowBox.left && target.right + adjust <= windowBox.right) return;
+      const stop = stops.find(({ card }) => card.contains(event.target));
+      if (stop) goTo(stop, 'instant');
+    });
   });
   measure();
 }

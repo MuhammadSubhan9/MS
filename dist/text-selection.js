@@ -1,17 +1,15 @@
 (() => {
   const main = document.querySelector('#main');
-  if (!main || !window.Path2D?.prototype.roundRect) return;
+  if (!main) return;
 
   const forcedColors = matchMedia('(forced-colors: active)');
   const ribbon = document.createElement('div');
-  const canvas = document.createElement('canvas');
+  const strips = document.createElement('div');
   const opening = document.createElement('div');
   const light = document.createElement('div');
   const refraction = document.createElement('div');
   const refractionWidth = 144;
   const refractionHeight = 52;
-  const paint = canvas.getContext('2d');
-  if (!paint) return;
   ribbon.className = 'selection-ribbon';
   opening.className = 'selection-ribbon-opening';
   light.className = 'selection-ribbon-light';
@@ -23,49 +21,22 @@
   refraction.style.width = refractionWidth + 'px';
   refraction.style.height = refractionHeight + 'px';
   opening.append(light);
-  ribbon.append(canvas, opening);
-
-  const tones = {
-    wine: {
-      rim: ['#f0ceb0', '#ae7980', '#744252', '#3e222e'],
-      face: ['#fff3de9e', '#fff3de53', '#e7b7a01e', '#6e3b4700', '#371b2724', '#2f182a72'],
-      glow: '#65354557',
-    },
-    amber: {
-      rim: ['#fff1d1', '#f7dfb7', '#b48b60', '#775035'],
-      face: ['#fffdf3e0', '#fff8e48a', '#fff3db26', '#c5996700', '#97613a2d', '#5f361a71'],
-      glow: '#3f231b54',
-    },
-  };
+  ribbon.append(strips, opening);
   let frame = 0;
   let geometry;
   let needsGeometry = false;
   let drag;
   let supportsRefraction;
+  let refractionTooSlow = false;
+  let frameCheck = 0;
+  let previousFrame = 0;
+  let missedFrames = 0;
+  let resumeRefraction = 0;
+  const surfaceTones = new WeakMap();
 
   function installRefraction() {
     if (!/\b(?:Chrome|Chromium|HeadlessChrome)\//.test(navigator.userAgent) ||
         !CSS.supports('backdrop-filter', 'url(#portfolio-selection-refraction)')) return false;
-    const map = document.createElement('canvas');
-    map.width = refractionWidth;
-    map.height = refractionHeight;
-    const context = map.getContext('2d');
-    if (!context) return false;
-    const pixels = context.createImageData(refractionWidth, refractionHeight);
-    // The curved lip is strongest under the pointer and flattens at either end.
-    for (let y = 0; y < refractionHeight; y++) {
-      const vertical = (y + .5) * 2 / refractionHeight - 1;
-      const bevel = Math.sign(vertical) * Math.max(0, 1 - ((Math.abs(vertical) - .59) / .42) ** 2) ** 2;
-      for (let x = 0; x < refractionWidth; x++) {
-        const horizontal = (x + .5) * 2 / refractionWidth - 1;
-        const curve = (1 - horizontal * horizontal) ** 2;
-        const offset = (y * refractionWidth + x) * 4;
-        pixels.data[offset] = 128 - horizontal * Math.abs(bevel) * curve * 26;
-        pixels.data[offset + 1] = 128 - bevel * curve * 114;
-        pixels.data[offset + 3] = 255;
-      }
-    }
-    context.putImageData(pixels, 0, 0);
     const ns = 'http://www.w3.org/2000/svg';
     function element(tag, attributes) {
       const node = document.createElementNS(ns, tag);
@@ -77,7 +48,7 @@
     const filter = element('filter', { id: 'portfolio-selection-refraction', x: '0%', y: '0%',
       width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' });
     filter.append(
-      element('feImage', { href: map.toDataURL(), width: refractionWidth, height: refractionHeight,
+      element('feImage', { href: '/images/selection-refraction.png', width: refractionWidth, height: refractionHeight,
         preserveAspectRatio: 'none', result: 'refraction-map' }),
       element('feDisplacementMap', { in: 'SourceGraphic', in2: 'refraction-map',
         scale: 13, xChannelSelector: 'R', yChannelSelector: 'G' }),
@@ -100,7 +71,12 @@
         box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth);
       if (!boxes.length) return;
 
-      const tone = getComputedStyle(node.parentElement).getPropertyValue('--selection-glass').trim();
+      const parent = node.parentElement;
+      let tone = surfaceTones.get(parent);
+      if (!tone) {
+        tone = getComputedStyle(parent).getPropertyValue('--selection-glass').trim() || 'wine';
+        surfaceTones.set(parent, tone);
+      }
       for (const { left, top, right, bottom } of boxes) {
         fragments.push({ left: Math.max(0, left), top: Math.max(0, top),
           right: Math.min(innerWidth, right), bottom: Math.min(innerHeight, bottom), tone });
@@ -133,12 +109,6 @@
     return lines;
   }
 
-  function ramp(ctx, x, y, colors) {
-    const gradient = ctx.createLinearGradient(0, 0, x, y);
-    colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color));
-    return gradient;
-  }
-
   function bevelPath(line, pointerX, left, top, depth) {
     const start = Math.max(line.left, pointerX - 81) - left;
     const end = Math.min(line.right, pointerX + 81) - left;
@@ -161,48 +131,26 @@
     const top = Math.max(0, Math.floor(Math.min(...lines.map(box => box.top)) - 12));
     const width = Math.min(innerWidth, Math.ceil(Math.max(...lines.map(box => box.right))) + 12) - left;
     const height = Math.min(innerHeight, Math.ceil(Math.max(...lines.map(box => box.bottom))) + 12) - top;
-    const scale = Math.min(devicePixelRatio || 1, 2);
-    const paths = Object.entries(tones).map(([tone, palette]) => {
-      const inner = new Path2D();
-      const outer = new Path2D();
-      for (const box of lines.filter(box => (box.tone === 'amber' ? 'amber' : 'wine') === tone)) {
-        const x = box.left - left;
-        const y = box.top - top;
-        const w = box.right - box.left;
-        const h = box.bottom - box.top;
-        inner.rect(x, y, w, h);
-        outer.roundRect(x - 2.5, y - 4, w + 5, h + 8, 4.5);
-      }
-      return { inner, outer, palette };
-    });
-
-    canvas.width = Math.ceil(width * scale);
-    canvas.height = Math.ceil(height * scale);
     Object.assign(ribbon.style, {
       width: width + 'px', height: height + 'px',
       transform: 'translate3d(' + left + 'px,' + top + 'px,0)',
     });
-    paint.setTransform(scale, 0, 0, scale, 0, 0);
-    paint.shadowBlur = 9 * scale;
-    for (const { outer, palette } of paths) {
-      paint.shadowColor = palette.glow;
-      paint.fillStyle = ramp(paint, width * 0.24, height, palette.rim);
-      paint.fill(outer);
-    }
-    paint.shadowBlur = 0;
-    paint.globalCompositeOperation = 'destination-out';
-    paint.fillStyle = '#000';
-    for (const { inner } of paths) paint.fill(inner);
-    paint.globalCompositeOperation = 'source-over';
-    for (const box of lines) {
-      const y = box.top - top;
-      const h = box.bottom - box.top;
-      const materials = tones[box.tone] || tones.wine;
-      const face = paint.createLinearGradient(0, y, 0, y + h);
-      [0, .09, .23, .48, .82, 1].forEach((stop, index) => face.addColorStop(stop, materials.face[index]));
-      paint.fillStyle = face;
-      paint.fillRect(box.left - left, y, box.right - box.left, h);
-    }
+    lines.forEach((box, index) => {
+      let strip = strips.children[index];
+      if (!strip) {
+        strip = document.createElement('span');
+        strip.className = 'selection-ribbon-strip';
+        strips.append(strip);
+      }
+      const width = box.right - box.left + 'px';
+      const height = box.bottom - box.top + 'px';
+      const transform = 'translate3d(' + (box.left - left) + 'px,' + (box.top - top) + 'px,0px)';
+      if (strip.style.width !== width) strip.style.width = width;
+      if (strip.style.height !== height) strip.style.height = height;
+      if (strip.style.transform !== transform) strip.style.transform = transform;
+      if (strip.dataset.tone !== box.tone) strip.dataset.tone = box.tone;
+    });
+    while (strips.children.length > lines.length) strips.lastElementChild.remove();
     return { left, top, lines };
   }
 
@@ -217,9 +165,29 @@
     ribbon.hidden = !geometry;
   }
 
+  function pauseRefraction() {
+    refraction.hidden = true;
+    cancelAnimationFrame(frameCheck);
+    frameCheck = previousFrame = missedFrames = 0;
+  }
+
   function clearRefraction() {
     ribbon.removeAttribute('data-dragging');
-    refraction.hidden = true;
+    pauseRefraction();
+  }
+
+  function checkFrameBudget(now) {
+    const gap = previousFrame ? now - previousFrame : 0;
+    previousFrame = now;
+    missedFrames = gap > 23 ? missedFrames + 1 : Math.max(0, missedFrames - .25);
+    if (gap > 48 || missedFrames >= 2) {
+      // Keep the moving glass edge if live backdrop sampling misses the display cadence.
+      refractionTooSlow = true;
+      refraction.hidden = true;
+      frameCheck = 0;
+      return;
+    }
+    frameCheck = requestAnimationFrame(checkFrameBudget);
   }
 
   function drawEdge() {
@@ -250,13 +218,13 @@
     light.style.transform = 'translate3d(' + (x - geometry.left - 88) + 'px,' +
       (center - geometry.top - 40) + 'px,0)';
     ribbon.toggleAttribute('data-dragging', Boolean(opening.style.clipPath));
-    supportsRefraction ??= installRefraction();
-    if (!supportsRefraction) return;
+    if (!supportsRefraction || refractionTooSlow || drag.moving) return;
     const left = x - refractionWidth / 2;
     const top = center - refractionHeight / 2;
     refraction.style.clipPath = bevelPath(closest, x, left, top, 0);
     refraction.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
     refraction.hidden = false;
+    if (!frameCheck) frameCheck = requestAnimationFrame(checkFrameBudget);
   }
 
   function schedule(rebuild = true) {
@@ -275,6 +243,7 @@
   function stopDrag(event) {
     if (drag && (event.type === 'blur' || event.pointerId === drag.id)) {
       drag = null;
+      clearTimeout(resumeRefraction);
       schedule(false);
     }
   }
@@ -292,6 +261,17 @@
     }
     drag.x = event.clientX;
     drag.y = event.clientY;
+    // Backdrop sampling waits for a pause in the gesture. The bevel follows every drag frame.
+    drag.moving = true;
+    if (!refraction.hidden) pauseRefraction();
+    clearTimeout(resumeRefraction);
+    if (supportsRefraction && !refractionTooSlow) {
+      resumeRefraction = setTimeout(() => {
+        if (!drag) return;
+        drag.moving = false;
+        schedule(false);
+      }, 200);
+    }
     schedule(false);
   }, { passive: true });
   window.addEventListener('pointerup', stopDrag, { capture: true, passive: true });
@@ -306,4 +286,9 @@
   window.addEventListener('scroll', () => {
     if (geometry || document.getSelection()?.type === 'Range') schedule();
   }, { capture: true, passive: true });
+  const prepareRefraction = () => {
+    if (!forcedColors.matches) supportsRefraction ??= installRefraction();
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(prepareRefraction);
+  else window.addEventListener('load', prepareRefraction, { once: true });
 })();

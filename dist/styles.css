@@ -412,7 +412,11 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
   pointer-events: none;
 }
 
-.about-hero-with-portrait .about-hero-copy { max-width: 49%; container-type: inline-size; }
+.about-hero-with-portrait .about-hero-copy {
+  max-width: 49%;
+  container-type: inline-size;
+  transform: translateZ(0);
+}
 .about-hero-with-portrait .about-biography p + p { color: #f0d8c6; }
 .about-hero-copy .eyebrow {
   display: flex;
@@ -479,20 +483,6 @@ body:has(.profile-page) .nav a[aria-current="page"] { background: #e1d2bb; color
 }
 .about-opening-with-portrait + .about-continuation :is(#education, #experience) {
   box-shadow: 0 .6rem 1.8rem #3a20151a;
-}
-
-@media (width > 760px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .about-opening-with-portrait + .about-continuation #education {
-      animation: education-settle linear both;
-      animation-timeline: view();
-      animation-range: entry 8% entry 72%;
-    }
-    @keyframes education-settle {
-      from { box-shadow: 0 1.25rem 2.35rem #3a20152e; }
-      to { box-shadow: 0 .6rem 1.8rem #3a20151a; }
-    }
-  }
 }
 
 .about-records { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.75rem, 4vw, 3.8rem) 1rem; }
@@ -1287,8 +1277,9 @@ details p { padding: .2rem 0; }
     .media-link .media-window { position: relative; isolation: isolate; }
     .media-link img { transition: translate 330ms var(--motion-cut), scale 400ms var(--motion-cut); }
     .media-link .media-window::after {
-      position: absolute; inset: 0; opacity: 0; content: ''; pointer-events: none;
-      background: radial-gradient(ellipse at var(--light-x, 50%) var(--light-y, 50%), #fff2d52e, transparent 65%);
+      position: absolute; inset: -24%; opacity: 0; content: ''; pointer-events: none;
+      background: radial-gradient(ellipse, #fff2d52e, transparent 65%);
+      transform: translate3d(var(--light-x, 0%), var(--light-y, 0%), 0);
       transition: opacity 380ms ease;
     }
     .media-link:hover img { translate: var(--image-x, 0px) var(--image-y, 0px); scale: 1.04; }

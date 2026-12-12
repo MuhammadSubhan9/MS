@@ -2,6 +2,10 @@
   const header = document.querySelector('[data-blended-header]');
   if (!header) return;
   const body = document.body;
+  const wash = document.createElement('div');
+  wash.className = 'header-wash';
+  wash.setAttribute('aria-hidden', 'true');
+  header.prepend(wash);
   const wordmark = header.querySelector('.wordmark');
   const journey = document.querySelector('[data-header-surface="journey"]');
   const selector = '[data-header-surface]';
@@ -37,13 +41,14 @@
       header.style.setProperty('--header-wash-image', mirrored ? style.backgroundImage : 'none');
       header.style.setProperty('--header-wash-color', kind === 'about' ? style.backgroundColor : 'transparent');
       header.style.setProperty('--header-wash-mask', kind === 'about' ? style.maskImage : 'none');
-      header.style.setProperty('--header-wash-height', mirrored ? `${length}px` : '0px');
+      header.style.setProperty('--header-wash-height', mirrored ? `${length}px` : '100%');
+      if (!mirrored) wash.style.removeProperty('--header-wash-offset');
       current = { region, height: bounds.height, length, top, fade, mirrored, offset: undefined };
     }
 
     const offset = Math.max(0, Math.min(current.length, bar.top - bounds.top - current.top));
     if (current.mirrored && current.offset !== offset) {
-      header.style.setProperty('--header-wash-offset', `${-offset}px`);
+      wash.style.setProperty('--header-wash-offset', `${-offset}px`);
       current.offset = offset;
     }
     const darkUntil = current.length - current.fade * .5;

@@ -313,6 +313,8 @@
   inset: 0;
 }
 
+.journey-stage[data-journey-pinned] .journey-visual figure { content-visibility: auto; }
+
 .journey-visual img {
   width: 100%;
   height: 100%;
@@ -458,6 +460,7 @@
 
 .journey-stage[data-journey-pinned] .journey-window {
   overflow: clip;
+  contain: paint;
   touch-action: pan-y pinch-zoom;
 }
 
@@ -490,6 +493,21 @@
   background: var(--journey-bronze);
   transform: scaleX(var(--journey-progress, 0));
   transform-origin: left;
+}
+
+[data-journey-native] :is(.journey-track, .journey-scroll-line span) {
+  animation: journey-slide linear both;
+  animation-timeline: scroll(root block);
+  animation-range: var(--journey-start) var(--journey-end);
+}
+[data-journey-native] .journey-scroll-line span { animation-name: journey-fill; }
+@keyframes journey-slide {
+  from { translate: 0 0; }
+  to { translate: var(--journey-horizontal) 0; }
+}
+@keyframes journey-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .journey-continuation {

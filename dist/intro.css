@@ -52,10 +52,9 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   background:
     radial-gradient(ellipse at 78% 55%, #c0956950, transparent 54%),
     linear-gradient(114deg, #f8f1e6 12%, #f0e5d4 60%, #e2cfb5);
-  clip-path: inset(0);
   font: 1rem/1.45 var(--sans);
   animation: opening-slide var(--opening-slide-duration) cubic-bezier(.36, 0, .22, 1) both;
-  transition: opacity var(--opening-exit) ease, clip-path var(--opening-exit) var(--opening-ease);
+  transition: opacity var(--opening-exit) ease, translate var(--opening-exit) var(--opening-ease);
 }
 
 .opening::backdrop {
@@ -260,7 +259,7 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
 
 .opening[open].leaving {
   opacity: 0;
-  clip-path: inset(0 0 5% 0);
+  translate: 0 -1.25rem;
 }
 
 .intro-playing :is(.home-title .eyebrow, .name-line > span, .home-intro-copy > .lead, .text-actions,
@@ -289,12 +288,12 @@ html.intro-name-settled:not(.page-transitioning) .home-title .name-line > span {
   from { transform: scaleY(0); }
 }
 @keyframes opening-frame {
-  from { opacity: 0; clip-path: inset(0 100% 0 0); }
-  to { opacity: 1; clip-path: inset(0); }
+  from { opacity: 0; transform: translateX(-.8rem); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes opening-aperture {
-  from { opacity: 0; clip-path: inset(0 0 0 68%); }
-  to { opacity: 1; clip-path: inset(0); }
+  from { opacity: 0; transform: translateX(.8rem); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes opening-portrait {
   from { transform: scale(1.075) translateX(-1%); }

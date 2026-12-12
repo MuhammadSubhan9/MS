@@ -27,14 +27,14 @@
 
   const tones = {
     wine: {
-      rim: ['#dcb99b', '#9b6973', '#744252', '#492733'],
-      wash: ['#fff1dc19', '#d8b3930a', '#49273317'],
-      glow: '#65354535',
+      rim: ['#f0ceb0', '#ae7980', '#744252', '#3e222e'],
+      face: ['#fff3de9e', '#fff3de53', '#e7b7a01e', '#6e3b4700', '#371b2724', '#2f182a72'],
+      glow: '#65354557',
     },
     amber: {
-      rim: ['#fff4dd', '#f0d7ad', '#bc8f63', '#805338'],
-      wash: ['#fff3d71c', '#f0d7ad03', '#84563719'],
-      glow: '#e8bc853c',
+      rim: ['#fff1d1', '#f7dfb7', '#b48b60', '#775035'],
+      face: ['#fffdf3e0', '#fff8e48a', '#fff3db26', '#c5996700', '#97613a2d', '#5f361a71'],
+      glow: '#3f231b54',
     },
   };
   let frame = 0;
@@ -139,19 +139,21 @@
     return gradient;
   }
 
-  function bevelPath(lines, left, top, inset) {
-    function band(x, y, right, bottom) {
-      return 'M ' + x + ' ' + y + ' H ' + right + ' V ' + bottom + ' H ' + x + ' Z';
-    }
-    const bands = lines.map(box => {
-      const x = box.left - left;
-      const right = box.right - left;
-      const upper = box.top - top;
-      const lower = box.bottom - top;
-      return band(x, upper - 2.5, right, upper + inset) + ' ' +
-        band(x, lower - inset, right, lower + 2.5);
-    });
-    return 'path("' + bands.join(' ') + '")';
+  function bevelPath(line, pointerX, left, top, depth) {
+    const start = Math.max(line.left, pointerX - 81) - left;
+    const end = Math.min(line.right, pointerX + 81) - left;
+    const focus = Math.max(start, Math.min(end, pointerX - left));
+    const upper = line.top - top;
+    const lower = line.bottom - top;
+    const lift = Math.min(5, (end - start) * .2);
+    // The crest stays attached to the selected line and tapers into its resting edge.
+    const crown = 'M ' + start + ' ' + (upper - 1) +
+      ' Q ' + focus + ' ' + (upper - 4 - lift) + ' ' + end + ' ' + (upper - 1) +
+      ' L ' + end + ' ' + (upper + depth) + ' H ' + start + ' Z';
+    const heel = 'M ' + start + ' ' + (lower - depth) + ' H ' + end +
+      ' L ' + end + ' ' + (lower + 1) + ' Q ' + focus + ' ' + (lower + 3 + lift) +
+      ' ' + start + ' ' + (lower + 1) + ' Z';
+    return 'path("' + crown + ' ' + heel + '")';
   }
 
   function build(lines) {
@@ -169,7 +171,7 @@
         const w = box.right - box.left;
         const h = box.bottom - box.top;
         inner.rect(x, y, w, h);
-        outer.roundRect(x - 2.5, y - 2, w + 5, h + 4, 3.5);
+        outer.roundRect(x - 2.5, y - 4, w + 5, h + 8, 4.5);
       }
       return { inner, outer, palette };
     });
@@ -181,7 +183,7 @@
       transform: 'translate3d(' + left + 'px,' + top + 'px,0)',
     });
     paint.setTransform(scale, 0, 0, scale, 0, 0);
-    paint.shadowBlur = 7 * scale;
+    paint.shadowBlur = 9 * scale;
     for (const { outer, palette } of paths) {
       paint.shadowColor = palette.glow;
       paint.fillStyle = ramp(paint, width * 0.24, height, palette.rim);
@@ -192,11 +194,15 @@
     paint.fillStyle = '#000';
     for (const { inner } of paths) paint.fill(inner);
     paint.globalCompositeOperation = 'source-over';
-    for (const { inner, palette } of paths) {
-      paint.fillStyle = ramp(paint, 0, height, palette.wash);
-      paint.fill(inner);
+    for (const box of lines) {
+      const y = box.top - top;
+      const h = box.bottom - box.top;
+      const materials = tones[box.tone] || tones.wine;
+      const face = paint.createLinearGradient(0, y, 0, y + h);
+      [0, .09, .23, .48, .82, 1].forEach((stop, index) => face.addColorStop(stop, materials.face[index]));
+      paint.fillStyle = face;
+      paint.fillRect(box.left - left, y, box.right - box.left, h);
     }
-    opening.style.clipPath = bevelPath(lines, left, top, 1.5);
     return { left, top, lines };
   }
 
@@ -240,6 +246,7 @@
     }
 
     const center = (closest.top + closest.bottom) / 2;
+    opening.style.clipPath = bevelPath(closest, x, geometry.left, geometry.top, 2.7);
     light.style.transform = 'translate3d(' + (x - geometry.left - 88) + 'px,' +
       (center - geometry.top - 40) + 'px,0)';
     ribbon.toggleAttribute('data-dragging', Boolean(opening.style.clipPath));
@@ -247,7 +254,7 @@
     if (!supportsRefraction) return;
     const left = x - refractionWidth / 2;
     const top = center - refractionHeight / 2;
-    refraction.style.clipPath = bevelPath([closest], left, top, 0);
+    refraction.style.clipPath = bevelPath(closest, x, left, top, 0);
     refraction.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
     refraction.hidden = false;
   }

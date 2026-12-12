@@ -1,11 +1,11 @@
 :root {
-  --selection-fill: #653545f3;
+  --selection-fill: #5a303fe6;
   --selection-text: #fff6e8;
   --selection-glass: wine;
 }
 
 :is(.about-hero-with-portrait, .insights-opening, .home-work .featured-project, .home-writing-novel) {
-  --selection-fill: #eac89bf5;
+  --selection-fill: #edcfa5df;
   --selection-text: #2d1b15;
   --selection-glass: amber;
 }
@@ -40,8 +40,8 @@
   width: 176px;
   height: 80px;
   opacity: 0;
-  background: radial-gradient(ellipse at center,
-    #fff4ddf0, #eac89bba 26%, #eac89b45 48%, transparent 70%);
+  background: radial-gradient(ellipse 50% 68% at center,
+    #fff8e8 0%, #fff4dfdb 23%, #efd9a895 45%, #efd9a82e 66%, transparent 84%);
 }
 
 .selection-ribbon[data-dragging] .selection-ribbon-light { opacity: 1; }

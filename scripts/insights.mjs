@@ -173,7 +173,7 @@ function prepareArticle(article, name) {
       citations.set(source.id, { ...source, number, title, date });
     }
     const sourceDate = date || (source.checked ? 'checked ' + formatDate(source.checked) : '');
-    return `<li id="insight-reference-${number}">${source.author ? `${escape(source.author)}. ` : ''}<a href="${safeLink(source.url)}">${escape(title)}</a>${sourceDate ? ` (${escape(sourceDate)})` : ''}${source.doi ? `. <a class="insights-doi" href="${safeLink('https://doi.org/' + source.doi)}">DOI ${escape(source.doi)}</a>` : ''}</li>`;
+    return `<li id="insight-reference-${number}">${source.author ? `<span class="insights-reference-publisher">${escape(source.author)}</span>. ` : ''}<a class="insights-reference-title" href="${safeLink(source.url)}">${escape(title)}</a>${sourceDate ? ` (<span class="insights-reference-date">${escape(sourceDate)}</span>)` : ''}${source.doi ? `. <a class="insights-doi" href="${safeLink('https://doi.org/' + source.doi)}">DOI ${escape(source.doi)}</a>` : ''}</li>`;
   }).join('');
   const headings = [];
   const blocks = body.map(block => {
@@ -273,7 +273,7 @@ function indexMarkup(articles, collections, preview) {
   return `<div class="insights-page insights-index">
     ${openingStory(lead)}
     <div class="container insights-edition">
-      <div class="insights-desk">
+      <div class="insights-desk" id="insights-search">
         ${insightEntryLinks(collections.paths, { localArticles: true })}
         <div class="insights-search" role="search" aria-label="Insights" hidden>
           <label class="visually-hidden" for="insights-query">Search Insights</label>
@@ -284,7 +284,11 @@ function indexMarkup(articles, collections, preview) {
           </div>
         </div>
       </div>
-      <p class="insights-search-status" role="status"></p>
+      <div class="insights-search-meta">
+        <p class="insights-search-status" role="status"></p>
+        <button type="button" class="insights-search-share" hidden>${icon('link-simple')}<span>Copy search link</span></button>
+        <p class="visually-hidden insights-search-copy-status" role="status"></p>
+      </div>
       ${collections.items.length ? `<section id="insights-library-results" class="insights-library-group" data-insight-search-group="query" hidden>
         <h2>Guides and reference</h2>${libraryItems(collections.items, { search: true })}
       </section>` : ''}
@@ -354,7 +358,13 @@ function articlePage(article, articles, authorPath) {
           <div class="insights-reading-column">
             <div class="insights-prose">${article.bodyMarkup}</div>
             ${article.sources ? `<section class="insights-references" aria-labelledby="insights-source-title">
-              <h2 id="insights-source-title">References</h2><ol>${article.sources}</ol></section>` : ''}
+              <h2 id="insights-source-title">References</h2><ol>${article.sources}</ol></section>
+              <dialog id="insights-source-preview" class="insights-source-preview" aria-labelledby="insights-preview-title" popover>
+                <button class="insights-preview-close" type="button" aria-label="Close source preview">${icon('x')}</button>
+                <p id="insights-preview-title"></p>
+                <p class="insights-preview-meta"></p>
+                <a class="insights-preview-link" target="_blank" rel="noopener noreferrer">Open source${icon('arrow-up-right')}<span class="visually-hidden"> in a new tab</span></a>
+              </dialog>` : ''}
           </div>
         </div>
       </article>

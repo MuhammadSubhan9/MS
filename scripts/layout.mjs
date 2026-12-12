@@ -82,8 +82,8 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${contact ? '<link rel="stylesheet" href="/contact.css?v=frame-budget">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
   <script src="/text-selection.js?v=frame-budget" defer></script>
-  ${insightsIndex ? '<script src="/insights-search.js?v=back-position" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
-  ${page.insight && ready ? '<script src="/article-views.js" defer></script>' : ''}
+  ${insightsIndex ? '<script src="/insights-search.js?v=share-link" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
+  ${page.insight?.sources ? '<script src="/insights-citations.js" type="module"></script>\n  ' : ''}${page.insight && ready ? '<script src="/article-views.js" defer></script>' : ''}
   ${home && data.now ? '<script src="/now-editor.js?v=article-views" defer></script>' : ''}
   <script src="/site.js?v=frame-budget" defer></script>
   ${headerAssets}

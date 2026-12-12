@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/icons.css">
   <link rel="stylesheet" href="/styles.css?v=frame-budget">
 
-  <link rel="stylesheet" href="/insights.a0abad3a3b53.css">
+  <link rel="stylesheet" href="/insights.5d3cbb8ce867.css">
   <link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
 
@@ -38,7 +38,7 @@
 
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
   <script src="/text-selection.js?v=frame-budget" defer></script>
-  <script src="/insights-search.js?v=back-position" type="module"></script>
+  <script src="/insights-search.js?v=share-link" type="module"></script>
   <link rel="stylesheet" href="/commands.css?v=article-views">
   <script src="/commands.js?v=article-views" defer></script>
 
@@ -84,7 +84,7 @@
     </div>
   </section>
     <div class="container insights-edition">
-      <div class="insights-desk">
+      <div class="insights-desk" id="insights-search">
         <nav class="insights-entry-links" aria-label="Ways to read Insights"><ul role="list">
     <li><a href="/insights/reference/">Reference library</a></li><li><a href="/insights/guides/">Topic guides</a></li><li><a href="#insights-archive">Article archive</a></li>
   </ul></nav>
@@ -97,7 +97,11 @@
           </div>
         </div>
       </div>
-      <p class="insights-search-status" role="status"></p>
+      <div class="insights-search-meta">
+        <p class="insights-search-status" role="status"></p>
+        <button type="button" class="insights-search-share" hidden><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#link-simple"></use></svg><span>Copy search link</span></button>
+        <p class="visually-hidden insights-search-copy-status" role="status"></p>
+      </div>
       <section id="insights-library-results" class="insights-library-group" data-insight-search-group="query" hidden>
         <h2>Guides and reference</h2><ul class="insights-library-list" role="list"><li data-insight-search-item>
     <p class="insights-library-type">Topic guide <span>· Aviation</span></p>

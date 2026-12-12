@@ -149,6 +149,60 @@ try {
     await chrome.call('Page.reload', { ignoreCache: true });
     await waitFor(restoredSearch, 'a rebuilt Insights page restores the same history entry');
 
+    const sharedQuery = 'Law & Business';
+    const expectedResults = await search(sharedQuery);
+    await waitFor(() => chrome.evaluate("new URL(location.href).searchParams.get('q') === 'Law & Business'"),
+      'the address bar reflects the active query');
+    await chrome.evaluate(`
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true, value: { writeText: async text => { window.copiedSearch = text; } },
+      });
+      document.querySelector('.insights-search-share').click();
+    `);
+    const sharedUrl = await waitFor(() => chrome.evaluate('window.copiedSearch'), 'copying the Insights search');
+    assert.equal(new URL(sharedUrl).searchParams.get('q'), sharedQuery);
+    await chrome.navigate(origin + '/contact/', width);
+    await chrome.navigate(sharedUrl, width);
+    await waitFor(() => chrome.evaluate(`
+      document.querySelector('#insights-query')?.value === 'Law & Business' &&
+      document.querySelector('.insights-search').getBoundingClientRect().top < innerHeight / 2
+    `), 'a shared search opens at the search controls');
+    const sharedResults = await chrome.evaluate(`
+      [...document.querySelectorAll('[data-insight-search-group]:not([hidden]) [data-insight-search-item]:not([hidden]) :is(h3,h4) a')]
+        .map(link => link.getAttribute('href'))
+    `);
+    assert.deepEqual(sharedResults, expectedResults);
+    await chrome.evaluate("document.querySelector('.insights-search-clear').click()");
+    assert.ok(await chrome.evaluate("!new URL(location.href).searchParams.has('q') && document.querySelector('.insights-search-share').hidden"));
+
+    await chrome.navigate(origin + '/insights/should-corporate-lawyers-understand-technology/', width);
+    const sourcePosition = await chrome.evaluate(`(() => {
+      const citation = document.querySelector('.insights-citation a');
+      citation.scrollIntoView({ block: 'center', behavior: 'instant' });
+      citation.focus({ preventScroll: true });
+      return scrollY;
+    })()`);
+    await chrome.call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\\r' });
+    await chrome.call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    assert.ok(await chrome.evaluate(`(() => {
+      const citation = document.querySelector('.insights-citation a');
+      const reference = document.getElementById(citation.hash.slice(1));
+      const preview = document.querySelector('#insights-source-preview');
+      const link = preview.querySelector('.insights-preview-link');
+      const box = preview.getBoundingClientRect();
+      return preview.matches(':popover-open') && scrollY === ${sourcePosition} && !location.hash &&
+        preview.querySelector('#insights-preview-title').textContent === reference.querySelector('.insights-reference-title').textContent &&
+        link.href === reference.querySelector('.insights-reference-title').href && link.target === '_blank' &&
+        preview.querySelector('.insights-preview-meta').textContent.includes(reference.querySelector('.insights-reference-publisher').textContent) &&
+        preview.querySelector('.insights-preview-meta').textContent.includes(reference.querySelector('.insights-reference-date').textContent) &&
+        box.width > 0 && box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
+    })()`), 'opening a citation shows its source against the same reading position');
+    await chrome.call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await waitFor(() => chrome.evaluate(`
+      !document.querySelector('#insights-source-preview').matches(':popover-open') &&
+      document.activeElement === document.querySelector('.insights-citation a') && scrollY === ${sourcePosition}
+    `), 'Escape returns focus to the citation at the same position');
+
     await chrome.navigate(origin + '/insights/reference/what-does-a-buyer-pay-in-an-acquisition/', width);
     const { x, y, noteX, noteY, right, bottom, scrollWidth, source } = await chrome.evaluate(`(() => {
       const paragraph = document.querySelector('.insights-annotated > p').getBoundingClientRect();

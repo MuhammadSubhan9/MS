@@ -166,7 +166,7 @@ test('Undated drafts keep their reading time and numbered citations in private p
   assert.match(page.body, /1 min read/);
   assert.match(page.body, /href="#insight-reference-1" aria-label="Reference 1">\[1\]/);
   assert.match(page.body, /href="#insight-reference-2" aria-label="Reference 2">\[2\]/);
-  assert.match(page.body, /id="insight-reference-1">Research team\. <a href="https:\/\/example\.org\/study">Published study<\/a> \(2 April 2024\)/);
+  assert.match(page.body, /id="insight-reference-1"><span class="insights-reference-publisher">Research team<\/span>\. <a class="insights-reference-title" href="https:\/\/example\.org\/study">Published study<\/a> \(<span class="insights-reference-date">2 April 2024<\/span>\)/);
   assert.match(page.body, /href="https:\/\/doi\.org\/10\.1234\/study"/);
   assert.throws(() => render({ ...article, references: article.references.slice(1) }), /Unknown article reference: study/);
   assert.throws(() => render({ ...article, references: [article.references[0], article.references[0]] }), /duplicate article reference ID/);

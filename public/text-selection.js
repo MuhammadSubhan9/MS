@@ -3,66 +3,65 @@
   if (!main || !window.Path2D?.prototype.roundRect) return;
 
   const forcedColors = matchMedia('(forced-colors: active)');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const ribbon = document.createElement('div');
   const canvas = document.createElement('canvas');
   const opening = document.createElement('div');
   const light = document.createElement('div');
-  const lens = document.createElement('div');
-  const lensWidth = 116;
-  const lensHeight = 46;
+  const refraction = document.createElement('div');
+  const refractionWidth = 144;
+  const refractionHeight = 52;
   const paint = canvas.getContext('2d');
   if (!paint) return;
   ribbon.className = 'selection-ribbon';
   opening.className = 'selection-ribbon-opening';
   light.className = 'selection-ribbon-light';
-  lens.className = 'selection-lens';
+  refraction.className = 'selection-refraction';
   ribbon.setAttribute('aria-hidden', 'true');
-  lens.setAttribute('aria-hidden', 'true');
+  refraction.setAttribute('aria-hidden', 'true');
   ribbon.hidden = true;
-  lens.hidden = true;
+  refraction.hidden = true;
+  refraction.style.width = refractionWidth + 'px';
+  refraction.style.height = refractionHeight + 'px';
   opening.append(light);
   ribbon.append(canvas, opening);
 
   const tones = {
-    ink: {
-      rim: ['#bea4ff', '#657ee3', '#a654af', '#c87891'],
-      wash: ['#836bea22', '#2e52c528', '#926bdb29', '#a646812a'],
-      glow: '#4a29a85d',
+    wine: {
+      rim: ['#dcb99b', '#9b6973', '#744252', '#492733'],
+      wash: ['#fff1dc19', '#d8b3930a', '#49273317'],
+      glow: '#65354535',
     },
-    gold: {
-      rim: ['#fff1b8', '#ffa5c3', '#adc4ff', '#ffe295'],
-      wash: ['#fffce21b', '#db58a922', '#486de62b', '#ff9c4023'],
-      glow: '#ff9f958c',
+    amber: {
+      rim: ['#fff4dd', '#f0d7ad', '#bc8f63', '#805338'],
+      wash: ['#fff3d71c', '#f0d7ad03', '#84563719'],
+      glow: '#e8bc853c',
     },
   };
   let frame = 0;
   let geometry;
   let needsGeometry = false;
   let drag;
+  let supportsRefraction;
 
   function installRefraction() {
     if (!/\b(?:Chrome|Chromium|HeadlessChrome)\//.test(navigator.userAgent) ||
-        !CSS.supports('backdrop-filter', 'url(#portfolio-selection-refraction)')) return;
+        !CSS.supports('backdrop-filter', 'url(#portfolio-selection-refraction)')) return false;
     const map = document.createElement('canvas');
-    map.width = lensWidth;
-    map.height = lensHeight;
+    map.width = refractionWidth;
+    map.height = refractionHeight;
     const context = map.getContext('2d');
-    if (!context) return;
-    const pixels = context.createImageData(lensWidth, lensHeight);
-    const radius = lensHeight / 2;
-    // A rounded cross-section bends the backdrop most strongly near the rim.
-    for (let y = 0; y < lensHeight; y++) {
-      for (let x = 0; x < lensWidth; x++) {
-        const horizontal = x + .5 - lensWidth / 2;
-        const dx = Math.sign(horizontal) * Math.max(0, Math.abs(horizontal) - (lensWidth / 2 - radius));
-        const dy = y + .5 - radius;
-        const distance = Math.hypot(dx, dy) || 1;
-        const edge = distance / radius;
-        const bend = edge < 1 ? Math.max(0, 1 - ((edge - .83) / .29) ** 2) ** 2 : 0;
-        const offset = (y * lensWidth + x) * 4;
-        pixels.data[offset] = 128 - dx / distance * bend * 115;
-        pixels.data[offset + 1] = 128 - dy / distance * bend * 115;
+    if (!context) return false;
+    const pixels = context.createImageData(refractionWidth, refractionHeight);
+    // The curved lip is strongest under the pointer and flattens at either end.
+    for (let y = 0; y < refractionHeight; y++) {
+      const vertical = (y + .5) * 2 / refractionHeight - 1;
+      const bevel = Math.sign(vertical) * Math.max(0, 1 - ((Math.abs(vertical) - .59) / .42) ** 2) ** 2;
+      for (let x = 0; x < refractionWidth; x++) {
+        const horizontal = (x + .5) * 2 / refractionWidth - 1;
+        const curve = (1 - horizontal * horizontal) ** 2;
+        const offset = (y * refractionWidth + x) * 4;
+        pixels.data[offset] = 128 - horizontal * Math.abs(bevel) * curve * 26;
+        pixels.data[offset + 1] = 128 - bevel * curve * 114;
         pixels.data[offset + 3] = 255;
       }
     }
@@ -78,14 +77,14 @@
     const filter = element('filter', { id: 'portfolio-selection-refraction', x: '0%', y: '0%',
       width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' });
     filter.append(
-      element('feImage', { href: map.toDataURL(), width: lensWidth, height: lensHeight,
+      element('feImage', { href: map.toDataURL(), width: refractionWidth, height: refractionHeight,
         preserveAspectRatio: 'none', result: 'refraction-map' }),
       element('feDisplacementMap', { in: 'SourceGraphic', in2: 'refraction-map',
-        scale: 18, xChannelSelector: 'R', yChannelSelector: 'G' }),
+        scale: 13, xChannelSelector: 'R', yChannelSelector: 'G' }),
     );
     svg.append(filter);
-    document.body.append(svg);
-    lens.setAttribute('data-refraction', '');
+    document.body.append(svg, refraction);
+    return true;
   }
 
   function visibleLines(range) {
@@ -140,6 +139,21 @@
     return gradient;
   }
 
+  function bevelPath(lines, left, top, inset) {
+    function band(x, y, right, bottom) {
+      return 'M ' + x + ' ' + y + ' H ' + right + ' V ' + bottom + ' H ' + x + ' Z';
+    }
+    const bands = lines.map(box => {
+      const x = box.left - left;
+      const right = box.right - left;
+      const upper = box.top - top;
+      const lower = box.bottom - top;
+      return band(x, upper - 2.5, right, upper + inset) + ' ' +
+        band(x, lower - inset, right, lower + 2.5);
+    });
+    return 'path("' + bands.join(' ') + '")';
+  }
+
   function build(lines) {
     const left = Math.max(0, Math.floor(Math.min(...lines.map(box => box.left)) - 12));
     const top = Math.max(0, Math.floor(Math.min(...lines.map(box => box.top)) - 12));
@@ -149,7 +163,7 @@
     const paths = Object.entries(tones).map(([tone, palette]) => {
       const inner = new Path2D();
       const outer = new Path2D();
-      for (const box of lines.filter(box => (box.tone === 'gold' ? 'gold' : 'ink') === tone)) {
+      for (const box of lines.filter(box => (box.tone === 'amber' ? 'amber' : 'wine') === tone)) {
         const x = box.left - left;
         const y = box.top - top;
         const w = box.right - box.left;
@@ -167,10 +181,10 @@
       transform: 'translate3d(' + left + 'px,' + top + 'px,0)',
     });
     paint.setTransform(scale, 0, 0, scale, 0, 0);
-    paint.shadowBlur = 11 * scale;
+    paint.shadowBlur = 7 * scale;
     for (const { outer, palette } of paths) {
       paint.shadowColor = palette.glow;
-      paint.fillStyle = ramp(paint, width, height * 0.8, palette.rim);
+      paint.fillStyle = ramp(paint, width * 0.24, height, palette.rim);
       paint.fill(outer);
     }
     paint.shadowBlur = 0;
@@ -179,26 +193,10 @@
     for (const { inner } of paths) paint.fill(inner);
     paint.globalCompositeOperation = 'source-over';
     for (const { inner, palette } of paths) {
-      paint.fillStyle = ramp(paint, width, height * 0.85, palette.wash);
+      paint.fillStyle = ramp(paint, 0, height, palette.wash);
       paint.fill(inner);
     }
-    const facet = paint.createLinearGradient(0, height, width * 0.7, 0);
-    facet.addColorStop(0, '#fff6e500');
-    facet.addColorStop(0.47, '#fff6e508');
-    facet.addColorStop(0.48, '#fff6e512');
-    facet.addColorStop(0.66, '#b9e4ff08');
-    facet.addColorStop(1, '#b9e4ff00');
-    paint.fillStyle = facet;
-    for (const { inner } of paths) paint.fill(inner);
-    // The moving light is clipped to the selected lines.
-    const outline = lines.map(box => {
-      const x = box.left - left - 1;
-      const y = box.top - top - 1;
-      const right = box.right - left + 1;
-      const bottom = box.bottom - top + 1;
-      return 'M ' + x + ' ' + y + ' H ' + right + ' V ' + bottom + ' H ' + x + ' Z';
-    }).join(' ');
-    opening.style.clipPath = 'path("' + outline + '")';
+    opening.style.clipPath = bevelPath(lines, left, top, 1.5);
     return { left, top, lines };
   }
 
@@ -213,14 +211,18 @@
     ribbon.hidden = !geometry;
   }
 
-  function drawLens() {
+  function clearRefraction() {
+    ribbon.removeAttribute('data-dragging');
+    refraction.hidden = true;
+  }
+
+  function drawEdge() {
     if (!drag || !geometry) {
-      ribbon.removeAttribute('data-dragging');
-      lens.hidden = true;
+      clearRefraction();
       return;
     }
 
-    const { x, y, speed } = drag;
+    const { x, y } = drag;
     let distance = Infinity;
     let closest;
     for (const line of geometry.lines) {
@@ -233,25 +235,21 @@
       }
     }
     if (distance > 55 * 55) {
-      ribbon.removeAttribute('data-dragging');
-      lens.hidden = true;
+      clearRefraction();
       return;
     }
 
-    if (!lens.isConnected) {
-      installRefraction();
-      document.body.append(lens);
-    }
     const center = (closest.top + closest.bottom) / 2;
-    const lensY = center + Math.max(-7, Math.min(7, (y - center) * .45));
-    const stretch = reducedMotion.matches ? 0 : Math.min(.20, speed * .1);
-    lens.dataset.tone = closest.tone;
-    lens.style.transform = 'translate3d(' + (x - lensWidth / 2) + 'px,' +
-      (lensY - lensHeight / 2) + 'px,0) scale(' + (1 + stretch) + ',' + (1 - stretch * .3) + ')';
-    light.style.transform = 'translate3d(' + (x - geometry.left - 81) + 'px,' +
-      (y - geometry.top - 42) + 'px,0)';
+    light.style.transform = 'translate3d(' + (x - geometry.left - 88) + 'px,' +
+      (center - geometry.top - 40) + 'px,0)';
     ribbon.toggleAttribute('data-dragging', Boolean(opening.style.clipPath));
-    lens.hidden = false;
+    supportsRefraction ??= installRefraction();
+    if (!supportsRefraction) return;
+    const left = x - refractionWidth / 2;
+    const top = center - refractionHeight / 2;
+    refraction.style.clipPath = bevelPath([closest], left, top, 0);
+    refraction.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
+    refraction.hidden = false;
   }
 
   function schedule(rebuild = true) {
@@ -263,7 +261,7 @@
         needsGeometry = false;
         updateGeometry();
       }
-      drawLens();
+      drawEdge();
     });
   }
 
@@ -277,7 +275,7 @@
   main.addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.pointerType === 'touch' ||
         !(event.target instanceof Element) || event.target.closest('input, textarea, button, [contenteditable]')) return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, speed: 0 };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
   }, { passive: true });
   window.addEventListener('pointermove', event => {
     if (!drag || event.pointerId !== drag.id) return;
@@ -285,10 +283,8 @@
       stopDrag(event);
       return;
     }
-    const x = event.clientX;
-    const y = event.clientY;
-    const speed = Math.hypot(x - drag.x, y - drag.y) / Math.max(event.timeStamp - drag.time, 8);
-    Object.assign(drag, { x, y, time: event.timeStamp, speed });
+    drag.x = event.clientX;
+    drag.y = event.clientY;
     schedule(false);
   }, { passive: true });
   window.addEventListener('pointerup', stopDrag, { capture: true, passive: true });
@@ -299,7 +295,6 @@
   document.addEventListener('focusin', () => {
     if (geometry) schedule();
   });
-  reducedMotion.addEventListener('change', () => schedule(false));
   window.addEventListener('resize', () => schedule());
   window.addEventListener('scroll', () => {
     if (geometry || document.getSelection()?.type === 'Range') schedule();

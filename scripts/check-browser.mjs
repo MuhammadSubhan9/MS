@@ -53,10 +53,10 @@ try {
       text: range.toString(),
     };
   })()`);
-  assert.equal(selection.dark[0], 'rgb(23, 11, 25)');
-  assert.match(selection.dark[1], /^rgba\(247, 206, 153, /);
-  assert.equal(selection.light[0], 'rgb(255, 249, 244)');
-  assert.match(selection.light[1], /^rgba\(48, 32, 71, /);
+  assert.equal(selection.dark[0], 'rgb(45, 27, 21)');
+  assert.match(selection.dark[1], /^rgba\(234, 200, 155, /);
+  assert.equal(selection.light[0], 'rgb(255, 246, 232)');
+  assert.match(selection.light[1], /^rgba\(101, 53, 69, /);
   await waitFor(() => chrome.evaluate("document.querySelector('.selection-ribbon')?.hidden === false"), 'selection ribbon');
   assert.equal(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-ribbon')).pointerEvents"), 'none');
   assert.equal(await chrome.evaluate(`(() => {
@@ -83,16 +83,16 @@ try {
   for (const point of points.slice(1)) {
     await chrome.call('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point, button: 'left', buttons: 1 });
     await waitFor(() => chrome.evaluate(`(() => {
-      const lens = document.querySelector('.selection-lens');
-      if (!lens || lens.hidden || !window.getSelection().toString()) return false;
-      const box = lens.getBoundingClientRect();
+      const edge = document.querySelector('.selection-refraction');
+      if (!edge || edge.hidden || !edge.style.clipPath || !window.getSelection().toString()) return false;
+      const box = edge.getBoundingClientRect();
       return Math.abs(box.left + box.width / 2 - ${point.x}) < 2;
-    })()`), 'glass lens tracks the held pointer');
+    })()`), 'glass edge tracks the held pointer');
   }
-  assert.match(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-lens'), '::before').backdropFilter"), /portfolio-selection-refraction/);
+  assert.match(await chrome.evaluate("getComputedStyle(document.querySelector('.selection-refraction')).backdropFilter"), /portfolio-selection-refraction/);
   const draggedText = await chrome.evaluate('window.getSelection().toString()');
   await chrome.call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...points.at(-1), button: 'left', buttons: 0, clickCount: 1 });
-  await waitFor(() => chrome.evaluate("document.querySelector('.selection-lens').hidden"), 'glass lens clears on release');
+  await waitFor(() => chrome.evaluate("document.querySelector('.selection-refraction').hidden"), 'glass edge settles on release');
   assert.equal(await chrome.evaluate('window.getSelection().toString()'), draggedText);
 
   for (const width of [360, 1440]) {

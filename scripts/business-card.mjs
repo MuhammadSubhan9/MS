@@ -15,6 +15,7 @@ export function businessCard(data, origin, ready) {
   const photoPath = photo?.sources?.find(source => source.width >= 384)?.src || photo?.src;
   const linkedIn = contact.links.find(link => link.label === 'LinkedIn' && link.identity);
   const currentEducation = education?.find(entry => entry.current);
+  const cardAffiliations = (memberships || []).filter(membership => membership.abbreviation !== 'SAME');
   const educationDetails = [currentEducation?.description?.replace(/\.$/, ''), currentEducation?.date].filter(Boolean);
   const description = 'International A Level student in Riyadh with an interest in corporate and commercial law, especially mergers and acquisitions.';
   const title = name + ' | Contact Card';
@@ -74,10 +75,10 @@ export function businessCard(data, origin, ready) {
         <dd>Corporate and commercial law<span>Mergers and acquisitions · Private equity</span></dd>
       </div>
     </dl>
-    ${memberships?.length ? `<section class="card-affiliations" aria-labelledby="card-affiliations-title">
+    ${cardAffiliations.length ? `<section class="card-affiliations" aria-labelledby="card-affiliations-title">
       <h2 id="card-affiliations-title">Affiliations</h2>
       <ul role="list">
-        ${memberships.map(({ name: organisation, grade, chapter }) => {
+        ${cardAffiliations.map(({ name: organisation, grade, chapter }) => {
           const membership = [grade, chapter].filter(Boolean).join(' · ');
           return `<li><span>${escape(organisation)}</span>${membership ? `<small>${escape(membership)}</small>` : ''}</li>`;
         }).join('\n        ')}

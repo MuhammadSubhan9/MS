@@ -5,6 +5,12 @@ const skip = document.querySelector('#skip-letter');
 const card = document.querySelector('.card');
 const identity = card.querySelector('.identity');
 
+history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) window.scrollTo(0, 0);
+});
+
 if (typeof qr.showModal === 'function') {
   show.hidden = false;
   document.querySelector('#qr-link').hidden = true;
@@ -40,6 +46,7 @@ if (!motion.matches && !document.hidden) {
     cancelAnimationFrame(paintFrame);
     letter.hidden = true;
     card.inert = false;
+    root.removeAttribute('data-letter-ready');
     root.removeAttribute('data-letter-opening');
     root.removeAttribute('data-letter-playing');
     motion.removeEventListener('change', finishOpening);
@@ -63,6 +70,7 @@ if (!motion.matches && !document.hidden) {
   document.addEventListener('keydown', skipWithEscape);
   window.addEventListener('resize', finishOpening);
   card.inert = true;
+  root.setAttribute('data-letter-opening', '');
   letter.hidden = false;
 
   // Compute the flight from the envelope to the real header before transforming it.
@@ -85,7 +93,7 @@ if (!motion.matches && !document.hidden) {
   identity.style.setProperty('--letter-inside', `translate3d(${envelopeX}px, ${insideY}px, 0) scale(${scale}) rotate(0deg)`);
   identity.style.setProperty('--letter-clear', `translate3d(${envelopeX}px, ${clearY}px, 0) scale(${scale}) rotate(0deg)`);
   identity.style.setProperty('--letter-bank', `translate3d(${bankX}px, ${bankY}px, 0) scale(${bankScale}) rotate(${bankAngle}deg)`);
-  root.setAttribute('data-letter-opening', '');
+  root.setAttribute('data-letter-ready', '');
   if (paintObserver) {
     paintFallback = setTimeout(startOpening, 800);
     paintObserver.observe({ type: 'paint', buffered: true });

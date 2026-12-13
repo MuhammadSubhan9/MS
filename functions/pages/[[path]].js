@@ -1,16 +1,12 @@
-import data from '../../content/site.json' with { type: 'json' };
 import { isStudioPage } from '../../public/studio-config.js';
 import { escape } from '../../scripts/components.mjs';
-import { renderPage } from '../../scripts/layout.mjs';
-import { reorderStudioSections, studioSectionStart } from '../../scripts/studio-markup.mjs';
+import { reorderStudioSections, studioPageShell, studioSectionStart } from '../../scripts/studio-markup.mjs';
+import { studioPreviewRewriter } from '../../scripts/studio-render.mjs';
 import { liveStudioPage, missingStudioSchema } from '../../scripts/studio-storage.mjs';
 import { logStorageFailure } from '../../scripts/storage-errors.mjs';
 
-const navigation = [
-  ['/', 'Home'], ['/about/', 'About'], ['/journey/', 'Journey'], ['/work/', 'Experiences'],
-  ['/insights/', 'Insights'], ['/writing/', 'Writing'], ['/contact/', 'Contact'],
-].map(([path, label]) => ({ path, label }));
 const noCache = { 'Cache-Control': 'no-store' };
+const htmlHeaders = { ...noCache, 'Content-Type': 'text/html; charset=utf-8' };
 
 export async function onRequest({ request, env, next }) {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...noCache, Allow: 'GET, HEAD' } });
@@ -34,16 +30,21 @@ export async function onRequest({ request, env, next }) {
     url.pathname = path;
     return new Response(null, { status: 308, headers: { ...noCache, Location: url.href } });
   }
+  if (request.method === 'HEAD') return new Response(null, { headers: htmlHeaders });
 
   const body = reorderStudioSections(`<header class="studio-created-heading">
     <h1 id="studio-created-title">${escape(content.title)}</h1>
     <p class="lead" id="studio-created-intro"${content.intro ? '' : ' hidden'}>${escape(content.intro)}</p>
   </header>${studioSectionStart}`, {}, content.order, content.blocks);
-  const page = { path, label: content.title, description: content.intro || content.title, body };
-  const html = renderPage({
-    data: { ...data, now: !preview }, page, navigation, origin: data.seo.origin, ready: !preview,
-  });
-  return new Response(request.method === 'HEAD' ? null : html, {
-    headers: { ...noCache, 'Content-Type': 'text/html; charset=utf-8' },
-  });
+  const template = await env.ASSETS.fetch(new Request(new URL(studioPageShell.asset, url)));
+  if (!template.ok) return new Response('This page is temporarily unavailable.', { status: 503, headers: noCache });
+  const values = {
+    [studioPageShell.path]: path,
+    [studioPageShell.title]: escape(content.title),
+    [studioPageShell.description]: escape(content.intro || content.title),
+    [studioPageShell.body]: body,
+  };
+  const html = (await template.text()).replace(/\/pages\/studio-template\/|__STUDIO_PAGE_(?:TITLE|DESCRIPTION)__|<!--studio-page-body-->/g, key => values[key]);
+  const response = new Response(html, { headers: htmlHeaders });
+  return preview ? studioPreviewRewriter(new HTMLRewriter()).transform(response) : response;
 }

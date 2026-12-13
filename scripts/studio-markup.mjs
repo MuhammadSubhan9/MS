@@ -1,6 +1,13 @@
 import { renderStudioBlock } from '../public/studio-block.js';
 
 export const studioSectionStart = '<!--studio-insert-->';
+export const studioPageShell = {
+  asset: '/studio-page-shell/',
+  path: '/pages/studio-template/',
+  title: '__STUDIO_PAGE_TITLE__',
+  description: '__STUDIO_PAGE_DESCRIPTION__',
+  body: '<!--studio-page-body-->',
+};
 
 export function studioSection(key, html) {
   return html ? `<!--studio:${key}-->${html}<!--/studio:${key}-->` : '';

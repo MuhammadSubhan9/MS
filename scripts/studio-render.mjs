@@ -9,6 +9,11 @@ const previewScripts = [
   '/now-editor.js', '/commands.js', '/contact.js', '/contact-card.js',
 ];
 
+export function studioPreviewRewriter(rewriter) {
+  for (const src of previewScripts) rewriter.on(`script[src^="${src}"]`, { element: element => element.remove() });
+  return rewriter;
+}
+
 export async function studioPageResponse({ request, env = {}, next }, path, preview) {
   let patch;
   if (!preview && env.NOW_DB) {
@@ -36,9 +41,7 @@ export async function studioPageResponse({ request, env = {}, next }, path, prev
   if (preview || patch?.blocks?.length) {
     rewriter.on('head', { element: head => head.append('<link rel="stylesheet" href="/studio-section.css?v=2">', { html: true }) });
   }
-  if (preview) {
-    for (const src of previewScripts) rewriter.on(`script[src^="${src}"]`, { element: element => element.remove() });
-  }
+  if (preview) studioPreviewRewriter(rewriter);
   for (const [id, value] of Object.entries(patch?.text || {})) {
     const field = config.text[id];
     if (!field) continue;

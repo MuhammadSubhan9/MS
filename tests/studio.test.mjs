@@ -44,7 +44,13 @@ function binding(database) {
 test('Studio keeps drafts and draft images private, publishes together, checks revisions and restores a published version', async () => {
   const database = new DatabaseSync(':memory:');
   const origin = 'https://portfolio.example';
-  const env = { NOW_DB: binding(database), NOW_EDITOR_CODE: 'studio-test-code-not-for-production' };
+  const env = {
+    NOW_DB: binding(database), NOW_EDITOR_CODE: 'studio-test-code-not-for-production',
+    ASSETS: { fetch: async request => {
+      assert.equal(new URL(request.url).pathname, '/studio-page-shell/');
+      return new Response('<title>__STUDIO_PAGE_TITLE__</title><main><!--studio-page-body--></main>');
+    } },
+  };
   const headers = new Headers({ Origin: origin, 'Content-Type': 'application/json' });
   const dispatch = (handler, path, method = 'GET', payload, requestHeaders = headers) => handler({
     env,

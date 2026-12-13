@@ -13,9 +13,12 @@ export async function onRequest(context) {
   const studioPreview = (studioPage || isStudioPage(url.pathname.endsWith('/') ? url.pathname : url.pathname + '/')) &&
     url.searchParams.get('studio-preview') === '1';
   const studioShell = /^\/studio\/?$/.test(url.pathname);
+  const studioTemplate = url.pathname === '/studio-page-shell' || url.pathname.startsWith('/studio-page-shell/');
   let response;
   if (retiredSearch) {
     response = new Response('This page has been removed.', { status: 410, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  } else if (studioTemplate) {
+    response = new Response('Page not found.', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   } else if (studioPreview && !await ownerSessionIsActive(request, env).catch(() => false)) {
     response = new Response('Unlock Studio to open this preview.', { status: 401 });
   } else {

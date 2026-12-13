@@ -8,6 +8,7 @@ import { loadInsights } from './insights.mjs';
 import { renderPage } from './layout.mjs';
 import { privacyPage } from './privacy.mjs';
 import { documentTitle } from './seo.mjs';
+import { studioPageShell } from './studio-markup.mjs';
 export { escape, createPages };
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -124,6 +125,14 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
     await copyFile(resolve(publicRoot, name), target);
   }
   if (insightsStylesheet) await writeFile(resolve(output, insightsStylesheet), insightsCss);
+  const studioOutput = output + studioPageShell.asset;
+  await mkdir(studioOutput, { recursive: true });
+  const studioTemplate = renderPage({
+    data, page: { path: studioPageShell.path, label: studioPageShell.title,
+      description: studioPageShell.description, body: studioPageShell.body },
+    navigation, origin, ready, preview: false, insightsStylesheet,
+  }).replace(/^[\t ]+$/gm, '');
+  await writeFile(studioOutput + 'index.html', studioTemplate);
   for (const page of rendered) {
     const destination = page.path.endsWith('/') && page.path !== '/404/'
       ? `${output}${page.path}index.html` : `${output}${page.path.replace(/\/$/, '')}.html`;

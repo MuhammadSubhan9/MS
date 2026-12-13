@@ -58,8 +58,8 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-velvet-salon.webp" as="image" media="(orientation: landscape)">
   <link rel="preload" href="/images/card-velvet-salon-mobile.webp" as="image" media="(orientation: portrait)">
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
-  <link rel="stylesheet" href="/business-card.css?v=13">
-  <script src="/business-card.js?v=8" defer blocking="render"></script>
+  <link rel="stylesheet" href="/business-card.css?v=14">
+  <script src="/business-card.js?v=9" defer blocking="render"></script>
 </head>
 <body>
   <div class="salon" aria-hidden="true">
@@ -175,6 +175,14 @@ export function businessCard(data, origin, ready) {
     </div>
     <a class="qr-download" href="${qrPath}" download="Muhammad-Subhan-QR.png">${icon('download-simple')} Download QR PNG</a>
   </dialog>
+  <div id="card-context" class="card-context" popover="manual" role="menu" aria-label="Card actions" hidden>
+    <button type="button" role="menuitem" data-action="copy-selection">Copy selected text</button>
+    <button type="button" role="menuitem" data-action="copy-link">Copy card link</button>
+    <button type="button" role="menuitem" data-action="profile">Professional profile</button>
+    <button type="button" role="menuitem" data-action="qr">Show QR</button>
+    <button type="button" role="menuitem" data-action="skip">Skip intro</button>
+  </div>
+  <p id="card-feedback" class="card-feedback" popover="manual" role="status" hidden></p>
 </body>
 </html>`.replace(/^[\t ]+$/gm, '') };
 }

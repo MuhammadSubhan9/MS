@@ -21,7 +21,14 @@ function wireDialog(dialog, triggerSelector, fallbackSelector) {
   const trigger = document.querySelector(triggerSelector);
   trigger.hidden = false;
   document.querySelector(fallbackSelector).hidden = true;
-  trigger.addEventListener('click', () => dialog.showModal());
+  trigger.addEventListener('click', () => {
+    const origin = trigger.getBoundingClientRect();
+    const x = Math.min(55, Math.max(-55, (origin.left + origin.width / 2 - innerWidth / 2) * .25));
+    const y = Math.min(50, Math.max(-50, (origin.top + origin.height / 2 - innerHeight / 2) * .25));
+    dialog.style.setProperty('--dialog-start-x', x + 'px');
+    dialog.style.setProperty('--dialog-start-y', y + 'px');
+    dialog.showModal();
+  });
   dialog.querySelector('.card-dialog-close').addEventListener('click', dismiss);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
@@ -49,6 +56,151 @@ function wireDialog(dialog, triggerSelector, fallbackSelector) {
     else close();
   }
 }
+
+const menu = document.querySelector('#card-context');
+const feedback = document.querySelector('#card-feedback');
+
+if (typeof menu.showPopover === 'function') {
+  const items = Array.from(menu.querySelectorAll('button'));
+  const copySelection = menu.querySelector('[data-action="copy-selection"]');
+  const copyLink = menu.querySelector('[data-action="copy-link"]');
+  let lastFocus;
+  let selectedText = '';
+  let selectedLink = '';
+  let feedbackTimer;
+
+  document.addEventListener('contextmenu', event => {
+    if ((event.shiftKey && event.button === 2) || event.defaultPrevented) return;
+    event.preventDefault();
+    const target = event.target instanceof Element ? event.target : document.body;
+    if (menu.contains(target)) return;
+
+    closeMenu();
+    lastFocus = document.activeElement;
+    selectedText = getSelection()?.toString() || '';
+    const link = target.closest('a[href]');
+    selectedLink = link?.href || location.origin + location.pathname;
+    copySelection.hidden = !selectedText || !navigator.clipboard;
+    copyLink.hidden = !navigator.clipboard;
+    copyLink.textContent = link ? 'Copy link address' : 'Copy card link';
+
+    const canOpenCardActions = !card.inert && !document.querySelector('.card-dialog[open]');
+    items.find(item => item.dataset.action === 'profile').hidden = !canOpenCardActions || profile.open || typeof profile.showModal !== 'function';
+    items.find(item => item.dataset.action === 'qr').hidden = !canOpenCardActions || qr.open || typeof qr.showModal !== 'function';
+    items.find(item => item.dataset.action === 'skip').hidden = letter.hidden;
+    const visible = visibleItems();
+    if (!visible.length) return;
+
+    const bounds = target.getBoundingClientRect();
+    const pointer = event.clientX || event.clientY;
+    (target.closest('.card-dialog[open]') || document.body).append(menu);
+    menu.hidden = false;
+    menu.showPopover();
+    const x = pointer ? event.clientX : Math.max(12, bounds.left);
+    const y = pointer ? event.clientY : Math.max(12, bounds.bottom);
+    menu.style.left = Math.max(8, Math.min(x, innerWidth - menu.offsetWidth - 8)) + 'px';
+    menu.style.top = Math.max(8, Math.min(y, innerHeight - menu.offsetHeight - 8)) + 'px';
+    visible[0].focus({ preventScroll: true });
+  });
+
+  menu.addEventListener('click', async event => {
+    const action = event.target.closest('button')?.dataset.action;
+    if (!action) return;
+    closeMenu(true);
+
+    const controls = { profile: '#show-profile', qr: '#show-qr', skip: '#skip-letter' };
+    if (controls[action]) {
+      document.querySelector(controls[action]).click();
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(action === 'copy-selection' ? selectedText : selectedLink);
+      showFeedback(action === 'copy-selection' ? 'Text copied' : 'Link copied');
+    } catch {
+      showFeedback('Copy unavailable');
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (menu.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeMenu(true);
+      return;
+    }
+    if (event.key === 'Tab') {
+      closeMenu(true);
+      return;
+    }
+    const visible = visibleItems();
+    const index = visible.indexOf(document.activeElement);
+    if (event.key === 'Home') {
+      event.preventDefault();
+      visible[0].focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      visible.at(-1).focus();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      visible[(index + step + visible.length) % visible.length].focus();
+    }
+  }, true);
+  document.addEventListener('pointerdown', event => {
+    if (!menu.contains(event.target)) closeMenu();
+  });
+  window.addEventListener('resize', () => closeMenu());
+  window.addEventListener('scroll', () => closeMenu(), { passive: true });
+
+  function visibleItems() {
+    return items.filter(item => !item.hidden);
+  }
+
+  function closeMenu(restoreFocus = false) {
+    if (menu.hidden) return;
+    if (menu.matches(':popover-open')) menu.hidePopover();
+    menu.hidden = true;
+    if (restoreFocus && lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
+  }
+
+  function showFeedback(message) {
+    clearTimeout(feedbackTimer);
+    if (feedback.matches(':popover-open')) feedback.hidePopover();
+    (document.querySelector('.card-dialog[open]') || document.body).append(feedback);
+    feedback.textContent = message;
+    feedback.hidden = false;
+    feedback.showPopover();
+    if (!motion.matches) feedback.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], 200);
+    feedbackTimer = setTimeout(() => {
+      if (feedback.matches(':popover-open')) feedback.hidePopover();
+      feedback.hidden = true;
+      feedback.textContent = '';
+    }, 2000);
+  }
+}
+
+let destinationPending = false;
+document.addEventListener('click', event => {
+  const control = event.target.closest('button, a[href]');
+  if (!control || motion.matches || event.defaultPrevented) return;
+  control.animate([{ scale: '.965' }, { scale: '1.018', offset: .6 }, { scale: '1' }], {
+    duration: 255, easing: 'cubic-bezier(.2, .72, .25, 1)',
+  });
+  if (!control.matches('a[href]:not(.save):not([download])') || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || (control.target && control.target !== '_self')) return;
+  if (control.protocol !== 'https:' && control.protocol !== 'http:') return;
+  if (control.hash && control.origin === location.origin && control.pathname === location.pathname) return;
+
+  event.preventDefault();
+  if (destinationPending) return;
+  destinationPending = true;
+  setTimeout(() => {
+    destinationPending = false;
+    location.assign(control.href);
+  }, 155);
+});
 
 if (!motion.matches && !document.hidden) {
   const root = document.documentElement;

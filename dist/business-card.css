@@ -12,6 +12,7 @@
 
 :root {
   color-scheme: dark;
+  scrollbar-color: #a56375 #270b16;
   --ink: #faebe6;
   --muted: #dfc0c4;
   --line: #b67c8659;
@@ -75,7 +76,8 @@ body {
 
 a, button { color: inherit; font: inherit; }
 button { cursor: pointer; }
-button, a { -webkit-tap-highlight-color: #fff2; }
+button, a { -webkit-tap-highlight-color: #c77b8b44; }
+::selection { color: #fff1e4; background: #87374c; }
 :focus-visible { outline: 2px solid #f3c5ce; outline-offset: 4px; }
 .card {
   --card-edge: #92606b;
@@ -347,6 +349,52 @@ html[data-letter-opening] .card-ornaments {
 .card-affiliations li { padding-block: .55rem; line-height: 1.3; }
 .card-affiliations li:nth-child(n+3) { border-block-start: 1px solid var(--line); }
 .card-affiliations small { display: block; margin-block-start: .16rem; color: var(--muted); font-size: .91rem; }
+.card-context, .card-feedback {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 1px solid #ae7b70;
+  border-radius: .55rem;
+  color: var(--ink);
+  background: linear-gradient(138deg, #3a101c 2%, #210912 90%);
+  box-shadow: 0 .7rem 2.2rem #0c0309b0, inset 0 0 0 2px #ab756120;
+}
+.card-context {
+  z-index: 10;
+  width: min(13.4rem, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  padding: .28rem;
+  overflow: auto;
+  transform-origin: left top;
+  animation: card-menu-arrive 230ms cubic-bezier(.17, .76, .22, 1) both;
+}
+.card-context button {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  padding: .38rem .6rem;
+  border: 0;
+  border-radius: .29rem;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+}
+.card-context button:is(:hover, :focus-visible) {
+  color: #ffe8d3;
+  background: #5e2637;
+  outline: 1px solid #c39478a0;
+  outline-offset: -1px;
+}
+.card-feedback {
+  inset: auto max(.8rem, env(safe-area-inset-right)) max(.8rem, env(safe-area-inset-bottom)) auto;
+  padding: .45rem .83rem;
+  pointer-events: none;
+}
+@keyframes card-menu-arrive {
+  from { opacity: 0; transform: translateY(-5px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 .card-dialog {
   width: min(calc(100% - 1.75rem), 24rem);
   max-height: calc(100dvh - 1.75rem);
@@ -382,7 +430,7 @@ html[data-letter-opening] .card-ornaments {
 .qr-download { justify-content: center; }
 
 .card-dialog[open] {
-  animation: dialog-arrive 420ms cubic-bezier(.2, .8, .22, 1) both;
+  animation: dialog-arrive 540ms cubic-bezier(.2, .79, .23, 1) both;
 }
 .card-dialog[open]::backdrop { animation: letter-paper-visible 250ms ease-out both; }
 .card-dialog[open] .qr-print {
@@ -415,9 +463,12 @@ html[data-letter-opening] .card-ornaments {
 #show-profile .site-icon { width: .82rem; height: .82rem; }
 
 @keyframes dialog-arrive {
-  0% { opacity: 0; transform: perspective(55rem) translateY(26px) scale(.93) rotateX(9deg); }
-  73% { opacity: 1; transform: perspective(55rem) translateY(-3px) scale(1.008) rotateX(-1deg); }
-  100% { opacity: 1; transform: perspective(55rem) translateY(0) scale(1) rotateX(0); }
+  0% {
+    opacity: 0;
+    transform: perspective(55rem) translate(var(--dialog-start-x, 0px), var(--dialog-start-y, 24px)) scale(.84) rotateX(12deg);
+  }
+  73% { opacity: 1; transform: perspective(55rem) translate(0, -3px) scale(1.01) rotateX(-1deg); }
+  100% { opacity: 1; transform: perspective(55rem) translate(0, 0) scale(1) rotateX(0); }
 }
 @keyframes dialog-dismiss {
   from { opacity: var(--dialog-exit-opacity, 1); transform: var(--dialog-exit-transform, none); }
@@ -924,7 +975,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .salon-art, .salon-light, .letter-opening *,
+  .salon-art, .salon-light, .letter-opening *, .card-context,
   :is(.letter-opening, .letter-scene, .seal-sparks, .identity, .card, .card-content)::before,
   :is(.actions a, .qr-download):hover::after,
   html[data-letter-opening] :is(.identity, .identity *, .card-content *, .card-ornaments),

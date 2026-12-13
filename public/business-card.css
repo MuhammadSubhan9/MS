@@ -18,6 +18,8 @@
   --line: #b67c8659;
   --accent: #e8b9bc;
   --foil: url('/images/card-engraved-foil.webp');
+  --lacquer: url('/images/card-oxblood-lacquer.webp');
+  --gilt: #dbad65;
   --serif: Card Serif, Georgia, serif;
   font: 1rem/1.45 Card Sans, system-ui, sans-serif;
   color: var(--ink);
@@ -53,7 +55,9 @@ body {
 .salon-light {
   position: absolute;
   inset: -24%;
-  background: radial-gradient(ellipse at center, #9e35422f, #84243a14 32%, transparent 61%);
+  background: var(--lacquer) center 44% / cover;
+  opacity: .47;
+  mask-image: radial-gradient(ellipse at 50% 46%, #000 24%, #000b 53%, transparent 73%);
   animation: salon-light-drift 11s ease-in-out infinite alternate;
 }
 .salon::after {
@@ -70,8 +74,8 @@ body {
   to { transform: scale(1.052) translate3d(0, .55%, 0); }
 }
 @keyframes salon-light-drift {
-  from { opacity: .4; transform: translate3d(-11%, 5%, 0) scale(.94); }
-  to { opacity: 1; transform: translate3d(13%, -6%, 0) scale(1.19); }
+  from { opacity: .32; transform: translate3d(-7%, 4%, 0) scale(.98); }
+  to { opacity: .54; transform: translate3d(8%, -4%, 0) scale(1.1); }
 }
 
 a, button { color: inherit; font: inherit; }
@@ -174,15 +178,15 @@ html[data-letter-opening] .card-ornaments {
   border-radius: .75rem .75rem 0 0;
   color: #faebe6;
   background:
-    radial-gradient(ellipse at 28% 53%, #290910 11%, #330a15fc 25%, #380d19ec 44%, #41121ad1 82%),
-    var(--foil) center 47% / cover #3a0c19;
-  box-shadow: inset 0 -1px #ac6677, inset 0 0 1.4rem #16081073;
+    linear-gradient(105deg, #24060cc7 0%, #2b0813be 36%, #320c162c 70%, #29091320 94%),
+    var(--lacquer) center 52% / cover #3a0c19;
+  box-shadow: inset 0 -1px #c48b50, inset 0 0 1.4rem #16081073;
 }
 .identity::after {
   position: absolute;
   inset: .42rem;
   border: 3px double #a675806e;
-  border-block-start-color: #ca9b6984;
+  border-block-start-color: #dbad658f;
   border-radius: .52rem .52rem .12rem .12rem;
   pointer-events: none;
   content: '';
@@ -219,9 +223,9 @@ html[data-letter-opening] .card-ornaments {
   position: relative;
   padding: .22rem;
   border: 3px double #ac817a;
-  border-block-start-color: #c59a7a;
+  border-block-start-color: var(--gilt);
   border-radius: 50% 50% .35rem .35rem / 28% 28% .35rem .35rem;
-  background: linear-gradient(156deg, #8e5661, #370e1d 40%, #9e6570 77%, #45212d);
+  background: linear-gradient(156deg, #d7a35b, #4f251c 39%, #b98558 76%, #45212d);
   box-shadow: 0 .5rem 1.15rem #1a040abb, 0 0 0 1px #46151c;
 }
 .portrait {
@@ -272,7 +276,7 @@ html[data-letter-opening] .card-ornaments {
 .actions a::after, .qr-download::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(109deg, transparent 28%, #f5c7cc21 48%, #ffe6e54f 52%, transparent 66%);
+  background: linear-gradient(109deg, transparent 28%, #e6ad662b 48%, #ffdf9d65 52%, transparent 66%);
   opacity: 0;
   transform: translate3d(-101%, 0, 0);
   pointer-events: none;
@@ -282,7 +286,7 @@ html[data-letter-opening] .card-ornaments {
 .actions .save {
   grid-column: 1 / -1;
   color: #fff2f0;
-  border-color: #ae687b;
+  border-color: #ba8a5b;
   background-color: #641a2d;
   background-image: linear-gradient(112deg, #862e42, transparent 63%, #390b1e);
   box-shadow: inset 0 0 0 1px #e09dae40;
@@ -543,7 +547,7 @@ html[data-letter-opening] .card-content::before {
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #a7576b 20%, #f4c0c4 50%, #a7576b 80%, transparent);
+  background: linear-gradient(90deg, transparent, #a76645 20%, #fce0a7 50%, #a76645 80%, transparent);
   box-shadow: 0 2px 10px #da8f9d6e;
   animation: letter-landing-glow 730ms cubic-bezier(.15, .66, .23, 1) 3220ms both;
   pointer-events: none;
@@ -615,7 +619,7 @@ html[data-letter-opening] :is(.actions a, .card-share, .card-details > div, .car
   border-radius: 50%;
   background: radial-gradient(circle,
     transparent 48.8%, #a45e756b 49% 49.3%, transparent 49.6% 57.9%,
-    #c38b9b91 58.1% 58.5%, transparent 58.9% 62.7%, #9f5b726e 63% 63.2%,
+    #d6a35c9c 58.1% 58.5%, transparent 58.9% 62.7%, #9f5b726e 63% 63.2%,
     transparent 63.45% 67.7%, #ba758c78 68% 68.25%, transparent 68.5%);
   will-change: transform, opacity;
   animation: letter-foil-orbit 3780ms cubic-bezier(.2, .6, .26, 1) 50ms both;
@@ -683,9 +687,8 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
 .envelope-lid-front { z-index: 6; }
 .envelope-lid-front::before {
   background:
-    linear-gradient(155deg, #984256, #74304b 46%, #3e1029),
-    var(--foil) center 42% / 100% auto #411124;
-  background-blend-mode: multiply, normal;
+    linear-gradient(155deg, #5f172344, #390a2028 46%, #2d091a88),
+    var(--lacquer) center 40% / 100% auto #411124;
 }
 .envelope-lid-back {
   --flap-start: -180deg;

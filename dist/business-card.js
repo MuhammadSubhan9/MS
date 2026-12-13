@@ -221,16 +221,17 @@ if (!motion.matches && !document.hidden) {
     paintObserver?.disconnect();
     clearTimeout(paintFallback);
 
-    // Resolve the two artwork textures while the envelope is still sealed.
+    // Resolve the artwork textures while the envelope is still sealed.
     const portraitLayout = matchMedia('(orientation: portrait)').matches;
     const backdrop = portraitLayout ? 'card-velvet-salon-mobile.webp' : 'card-velvet-salon.webp';
-    const images = [backdrop, 'card-engraved-foil.webp'].map(filename => {
+    const images = [backdrop, 'card-engraved-foil.webp', 'card-oxblood-lacquer.webp'].map(filename => {
       const texture = new Image();
       texture.src = '/images/' + filename;
       return texture.decode();
     });
     artworkFallback = setTimeout(queuePlayback, 640);
-    Promise.allSettled([...images, document.fonts.ready]).then(queuePlayback);
+    const portraitReady = identity.querySelector('.portrait img')?.decode();
+    Promise.allSettled([...images, portraitReady, document.fonts.ready]).then(queuePlayback);
   }
 
   function queuePlayback() {

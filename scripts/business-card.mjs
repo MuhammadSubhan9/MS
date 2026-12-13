@@ -58,8 +58,9 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-velvet-salon.webp" as="image" media="(orientation: landscape)">
   <link rel="preload" href="/images/card-velvet-salon-mobile.webp" as="image" media="(orientation: portrait)">
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
-  <link rel="stylesheet" href="/business-card.css?v=14">
-  <script src="/business-card.js?v=9" defer blocking="render"></script>
+  <link rel="preload" href="/images/card-oxblood-lacquer.webp" as="image">
+  <link rel="stylesheet" href="/business-card.css?v=15">
+  <script src="/business-card.js?v=10" defer blocking="render"></script>
 </head>
 <body>
   <div class="salon" aria-hidden="true">

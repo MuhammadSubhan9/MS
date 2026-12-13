@@ -662,6 +662,12 @@
     "email": "contact@msubhan.me",
     "vcard": "/muhammad-subhan.vcf",
     "cardPhone": "+966591496707",
+    "cardPortrait": {
+      "src": "/images/muhammad-subhan-card-portrait.webp",
+      "alt": "Muhammad Subhan beside a lamppost and yellow flowers.",
+      "width": 1280,
+      "height": 1707
+    },
     "cardAffiliations": [
       { "name": "Young Institute of Modern Arbitration (Young IMA)", "grade": "Member" }
     ],

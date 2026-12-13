@@ -11,7 +11,8 @@ function contactText(value) {
 export function businessCard(data, origin, ready) {
   const { name, aboutPortrait, portrait, contact, education, memberships } = data;
   const address = new URL(businessCardPath, origin).href;
-  const photo = aboutPortrait || portrait;
+  const cardPortrait = contact.cardPortrait;
+  const photo = cardPortrait || aboutPortrait || portrait;
   const photoPath = photo?.sources?.find(source => source.width >= 384)?.src || photo?.src;
   const linkedIn = contact.links.find(link => link.label === 'LinkedIn' && link.identity);
   const currentEducation = education?.find(entry => entry.current);
@@ -57,7 +58,7 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-velvet-salon.webp" as="image" media="(orientation: landscape)">
   <link rel="preload" href="/images/card-velvet-salon-mobile.webp" as="image" media="(orientation: portrait)">
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
-  <link rel="stylesheet" href="/business-card.css?v=12">
+  <link rel="stylesheet" href="/business-card.css?v=13">
   <script src="/business-card.js?v=8" defer blocking="render"></script>
 </head>
 <body>
@@ -86,7 +87,11 @@ export function businessCard(data, origin, ready) {
         <h1 id="card-name">${names.length ? `<span class="name-given">${escape(names.join(' '))}</span> ` : ''}<span class="name-family">${escape(family)}</span></h1>
         <p>${escape(location)}</p>
       </div>
-      ${photoPath ? `<div class="portrait-frame"><img class="portrait" src="${safeLink(photoPath)}" alt="Portrait of ${escape(name)}" width="${photo.width}" height="${photo.height}" decoding="async"></div>` : ''}
+      ${photoPath ? `<div class="portrait-frame">
+        <div class="portrait${cardPortrait ? ' portrait-close' : ''}">
+          <img src="${safeLink(photoPath)}" alt="${escape(cardPortrait?.alt || 'Portrait of ' + name)}" width="${photo.width}" height="${photo.height}" decoding="async" fetchpriority="high">
+        </div>
+      </div>` : ''}
     </header>
     <div class="card-content">
     <nav class="actions" aria-label="Professional links">

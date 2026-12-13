@@ -43,7 +43,7 @@ export function businessCard(data, origin, ready) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111c22">
+  <meta name="theme-color" content="#240a12">
   <meta name="description" content="${escape(description)}">
   ${ready ? `<link rel="canonical" href="${safeLink(address)}">` : '<meta name="robots" content="noindex,nofollow">'}
   <meta property="og:type" content="website">
@@ -53,31 +53,40 @@ export function businessCard(data, origin, ready) {
   ${photoPath ? `<meta property="og:image" content="${escape(new URL(photoPath, origin).href)}">` : ''}
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/business-card.css?v=8">
-  <script src="/business-card.js?v=6" defer blocking="render"></script>
+  <link rel="preload" href="/fonts/welcome-editorial.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/images/card-velvet-salon.webp" as="image" media="(orientation: landscape)">
+  <link rel="preload" href="/images/card-velvet-salon-mobile.webp" as="image" media="(orientation: portrait)">
+  <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
+  <link rel="stylesheet" href="/business-card.css?v=9">
+  <script src="/business-card.js?v=7" defer blocking="render"></script>
 </head>
 <body>
+  <div class="salon" aria-hidden="true">
+    <div class="salon-art"></div>
+    <div class="salon-light"></div>
+  </div>
   <div id="letter-opening" class="letter-opening" hidden>
+    <div class="salon-wings" aria-hidden="true"><i></i><i></i></div>
     <div class="letter-scene" aria-hidden="true">
+      <div class="foil-orbit"></div>
       <div class="envelope">
         <div class="envelope-back"></div>
         <div class="envelope-lid envelope-lid-front"></div>
         <div class="envelope-lid envelope-lid-back"></div>
         <div class="envelope-pocket"></div>
         <div class="envelope-seal">${escape(initials)}</div>
-        <div class="seal-sparks"><i></i><i></i><i></i><i></i></div>
+        <div class="seal-sparks">${'<i></i>'.repeat(12)}</div>
       </div>
     </div>
     <button id="skip-letter" type="button">Skip intro</button>
   </div>
   <main class="card" aria-labelledby="card-name">
     <header class="identity">
-      <div>
-        <h1 id="card-name">${escape(name)}</h1>
+      <div class="identity-copy">
+        <h1 id="card-name">${names.length ? `<span class="name-given">${escape(names.join(' '))}</span> ` : ''}<span class="name-family">${escape(family)}</span></h1>
         <p>${escape(location)}</p>
       </div>
-      ${photoPath ? `<img class="portrait" src="${safeLink(photoPath)}" alt="Portrait of ${escape(name)}" width="${photo.width}" height="${photo.height}" decoding="async">` : ''}
+      ${photoPath ? `<div class="portrait-frame"><img class="portrait" src="${safeLink(photoPath)}" alt="Portrait of ${escape(name)}" width="${photo.width}" height="${photo.height}" decoding="async"></div>` : ''}
     </header>
     <div class="card-content">
     <nav class="actions" aria-label="Professional links">

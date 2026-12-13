@@ -54,12 +54,47 @@ if (!motion.matches && !document.hidden) {
   let paintFallback;
   let finishAfter;
   let paintFrame;
+  let artworkFallback;
+  let preparing = false;
 
   function startOpening() {
+    if (preparing || letter.hidden) return;
+    preparing = true;
     paintObserver?.disconnect();
     clearTimeout(paintFallback);
-    root.setAttribute('data-letter-playing', '');
-    finishAfter = setTimeout(finishOpening, 3000);
+
+    // Resolve the two artwork textures while the envelope is still sealed.
+    const portraitLayout = matchMedia('(orientation: portrait)').matches;
+    const backdrop = portraitLayout ? 'card-velvet-salon-mobile.webp' : 'card-velvet-salon.webp';
+    const images = [backdrop, 'card-engraved-foil.webp'].map(filename => {
+      const texture = new Image();
+      texture.src = '/images/' + filename;
+      return texture.decode();
+    });
+    artworkFallback = setTimeout(queuePlayback, 640);
+    Promise.allSettled([...images, document.fonts.ready]).then(queuePlayback);
+  }
+
+  function queuePlayback() {
+    if (letter.hidden || root.hasAttribute('data-letter-playing') || !artworkFallback) return;
+    clearTimeout(artworkFallback);
+    artworkFallback = undefined;
+    // Let the first frames render before starting the choreography.
+    const readyBy = performance.now() + 500;
+    let previousFrame = 0;
+    let stableFrames = 0;
+
+    function waitForFrame(time) {
+      stableFrames = previousFrame && time - previousFrame < 34 ? stableFrames + 1 : 0;
+      previousFrame = time;
+      if (stableFrames < 5 && time < readyBy) {
+        paintFrame = requestAnimationFrame(waitForFrame);
+        return;
+      }
+      root.setAttribute('data-letter-playing', '');
+      finishAfter = setTimeout(finishOpening, 3250);
+    }
+    paintFrame = requestAnimationFrame(waitForFrame);
   }
 
   function finishOpening() {
@@ -67,6 +102,7 @@ if (!motion.matches && !document.hidden) {
     paintObserver?.disconnect();
     clearTimeout(paintFallback);
     clearTimeout(finishAfter);
+    clearTimeout(artworkFallback);
     cancelAnimationFrame(paintFrame);
     letter.hidden = true;
     card.inert = false;
@@ -107,16 +143,16 @@ if (!motion.matches && !document.hidden) {
   const insideY = envelope.top + envelope.height * .57 - centerY;
   const clearY = envelope.top - heading.height * scale / 2 - 10 - centerY;
   const bankScale = scale + (1 - scale) * .56;
-  const bankAngle = root.clientWidth < 540 ? 7 : 10;
+  const bankAngle = root.clientWidth < 540 ? 8 : 13;
   const radians = bankAngle * Math.PI / 180;
   const bankHalfWidth = bankScale * (heading.width * Math.cos(radians) + heading.height * Math.sin(radians)) / 2;
   const bankHalfHeight = bankScale * (heading.height * Math.cos(radians) + heading.width * Math.sin(radians)) / 2;
-  const bankX = Math.min(84, envelope.width * .24, root.clientWidth - centerX - bankHalfWidth - 10);
+  const bankX = Math.min(104, envelope.width * .29, root.clientWidth - centerX - bankHalfWidth - 10);
   const bankY = Math.max(bankHalfHeight + 10 - centerY, Math.min(-12, clearY * .62 - 18));
 
   identity.style.setProperty('--letter-inside', `perspective(1100px) translate3d(${envelopeX}px, ${insideY}px, 0) scale(${scale}) rotateZ(0deg) rotateX(0deg) rotateY(0deg)`);
   identity.style.setProperty('--letter-clear', `perspective(1100px) translate3d(${envelopeX}px, ${clearY}px, 0) scale(${scale}) rotateZ(-3deg) rotateX(0deg) rotateY(0deg)`);
-  identity.style.setProperty('--letter-bank', `perspective(1100px) translate3d(${bankX}px, ${bankY}px, 0) scale(${bankScale}) rotateZ(${bankAngle}deg) rotateX(9deg) rotateY(-14deg)`);
+  identity.style.setProperty('--letter-bank', `perspective(1100px) translate3d(${bankX}px, ${bankY}px, 0) scale(${bankScale}) rotateZ(${bankAngle}deg) rotateX(11deg) rotateY(-19deg)`);
   root.setAttribute('data-letter-ready', '');
   if (paintObserver) {
     paintFallback = setTimeout(startOpening, 800);

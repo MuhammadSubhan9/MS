@@ -661,6 +661,9 @@
     "location": "Riyadh, Saudi Arabia",
     "email": "contact@msubhan.me",
     "vcard": "/muhammad-subhan.vcf",
+    "cardAffiliations": [
+      { "name": "Young Institute of Modern Arbitration (Young IMA)", "grade": "Member" }
+    ],
     "formEndpoint": "https://silentforms.com/f/cc9fb4c9fb048c8db57557dfc690892fec5c79b845b9a106bf6100f83e434f6c",
     "phone": "",
     "links": [

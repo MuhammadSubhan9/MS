@@ -15,7 +15,10 @@ export function businessCard(data, origin, ready) {
   const photoPath = photo?.sources?.find(source => source.width >= 384)?.src || photo?.src;
   const linkedIn = contact.links.find(link => link.label === 'LinkedIn' && link.identity);
   const currentEducation = education?.find(entry => entry.current);
-  const cardAffiliations = (memberships || []).filter(membership => membership.abbreviation !== 'SAME');
+  const cardAffiliations = [
+    ...(memberships || []).filter(membership => membership.abbreviation !== 'SAME'),
+    ...(contact.cardAffiliations || []),
+  ];
   const educationDetails = [currentEducation?.description?.replace(/\.$/, ''), currentEducation?.date].filter(Boolean);
   const description = 'International A Level student in Riyadh with an interest in corporate and commercial law, especially mergers and acquisitions.';
   const title = name + ' | Contact Card';

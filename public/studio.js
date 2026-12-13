@@ -1,4 +1,5 @@
 import { sectionOrder, studioImageLimit, studioImageUrl, studioPages, studioTextLimit } from './studio-config.js';
+import { renderStudioBlock, studioBlockLimit, studioBlockLink } from './studio-block.js';
 
 const el = id => document.getElementById(id);
 const frame = el('studio-frame');
@@ -6,6 +7,7 @@ const pagePicker = el('studio-page');
 const fieldText = el('field-text');
 const fieldAlt = el('field-alt');
 const confirmation = el('studio-confirm');
+const blockDialog = el('studio-block-dialog');
 const status = el('studio-status');
 const url = new URL(location.href);
 let page = Object.hasOwn(studioPages, url.searchParams.get('page')) ? url.searchParams.get('page') : '/';
@@ -13,6 +15,9 @@ let state;
 let draft = {};
 let fields = [];
 let sections = [];
+let sectionStart;
+let blockNodes = new Map();
+let editingBlock;
 let selected;
 let device = 'desktop';
 let pending = false;
@@ -140,6 +145,8 @@ function showPage(path) {
   history.replaceState(null, '', url);
   fields = [];
   sections = [];
+  sectionStart = null;
+  blockNodes = new Map();
   selected = null;
   renderFields();
   renderSections();
@@ -217,13 +224,28 @@ frame.addEventListener('load', () => {
   }
   sections = Object.entries(layout).map(([id, [label, selector]]) => ({ id, label, node: preview.querySelector(selector) }))
     .filter(section => section.node).sort(byPosition);
+  const comments = preview.createTreeWalker(preview.body, NodeFilter.SHOW_COMMENT);
+  sectionStart = null;
+  blockNodes = new Map();
+  while (comments.nextNode()) {
+    if (comments.currentNode.data === 'studio-insert') {
+      sectionStart = comments.currentNode;
+      break;
+    }
+  }
   preview.addEventListener('submit', event => event.preventDefault(), true);
   preview.addEventListener('click', event => {
     const target = event.target;
+    const custom = el('edit-targets').checked && target.closest?.('.studio-added-section');
     const active = el('edit-targets').checked && fields.find(field => field.node.contains(target));
-    if (active || target.closest?.('a[href]')) event.preventDefault();
-    if (!active) return;
+    if (custom || active || target.closest?.('a[href]')) event.preventDefault();
+    if (!custom && !active) return;
     event.stopImmediatePropagation();
+    if (custom) {
+      setPanel('sections');
+      openBlock(custom.id);
+      return;
+    }
     setPanel('content');
     chooseField(active, false);
     (active.type === 'text' ? fieldText : el('field-file')).focus({ preventScroll: !matchMedia('(max-width: 750px)').matches });
@@ -269,15 +291,45 @@ function applyField(field) {
   }
 }
 
+function pageSections() {
+  const blocks = (draft[page]?.blocks || []).map(block => ({
+    id: block.id, label: block.title, node: blockNodes.get(block.id)?.node, custom: true,
+  })).filter(block => block.node);
+  return [...sections, ...blocks];
+}
+
 function orderedSections() {
-  return sectionOrder(sections.map(section => section.id), draft[page]?.order);
+  return sectionOrder(pageSections().map(section => section.id), draft[page]?.order);
+}
+
+function applyBlocks() {
+  if (!sectionStart) return;
+  const blocks = draft[page]?.blocks || [];
+  for (const [id, item] of blockNodes) {
+    if (blocks.some(block => block.id === id)) continue;
+    item.node.remove();
+    blockNodes.delete(id);
+  }
+  for (const block of blocks) {
+    const previous = blockNodes.get(block.id);
+    const markup = renderStudioBlock(block);
+    if (previous?.markup === markup) continue;
+    const template = sectionStart.ownerDocument.createElement('template');
+    template.innerHTML = markup;
+    const node = template.content.firstElementChild;
+    node.setAttribute('data-studio-target', '');
+    if (previous) previous.node.replaceWith(node);
+    else sectionStart.before(node);
+    blockNodes.set(block.id, { node, markup });
+  }
 }
 
 function applyOrder() {
   const wanted = orderedSections();
-  const current = [...sections].sort(byPosition);
+  const available = pageSections();
+  const current = [...available].sort(byPosition);
   if (wanted.every((id, index) => id === current[index].id)) return;
-  const nodes = new Map(sections.map(section => [section.id, section.node]));
+  const nodes = new Map(available.map(section => [section.id, section.node]));
   const slots = current.map(({ node }) => {
     const slot = node.ownerDocument.createComment('studio position');
     node.before(slot);
@@ -288,6 +340,7 @@ function applyOrder() {
 
 function applyDraft() {
   fields.forEach(applyField);
+  applyBlocks();
   applyOrder();
 }
 
@@ -401,7 +454,7 @@ el('field-file').addEventListener('change', async event => {
 });
 
 function changeOrder(order) {
-  const original = sections.map(section => section.id);
+  const original = pageSections().map(section => section.id);
   if (order.every((id, index) => id === original[index])) {
     if (draft[page]) delete draft[page].order;
     tidy();
@@ -423,19 +476,22 @@ function renderSections() {
   const list = el('section-list');
   list.replaceChildren();
   const order = orderedSections();
+  const available = pageSections();
+  el('add-studio-section').disabled = !sectionStart || (draft[page]?.blocks?.length || 0) >= studioBlockLimit;
   el('reset-order').hidden = order.length < 2;
   el('reset-order').disabled = !draft[page]?.order;
-  if (order.length < 2) {
+  if (!order.length) {
     add(list, 'li', 'There are no movable sections on this page.');
     return;
   }
   order.forEach((id, index) => {
-    const section = sections.find(item => item.id === id);
+    const section = available.find(item => item.id === id);
     const row = add(list, 'li');
-    row.draggable = true;
+    row.draggable = order.length > 1;
     add(row, 'span', section.label);
     const controls = add(row, 'span');
     controls.className = 'studio-order-buttons';
+    if (section.custom) button(controls, 'Edit', () => openBlock(id));
     for (const [step, symbol, direction] of [[-1, '↑', 'up'], [1, '↓', 'down']]) {
       const destination = index + step;
       const control = button(controls, symbol, () => {
@@ -472,7 +528,128 @@ function renderSections() {
   });
 }
 
-el('reset-order').addEventListener('click', () => changeOrder(sections.map(section => section.id)));
+el('reset-order').addEventListener('click', () => changeOrder(pageSections().map(section => section.id)));
+
+function updateBlockImage() {
+  const image = editingBlock?.image;
+  el('block-image-preview').hidden = !image;
+  if (image) el('block-image-thumb').src = studioImageUrl(image.id);
+  else el('block-image-thumb').removeAttribute('src');
+  el('apply-studio-block').disabled = uploading;
+}
+
+function openBlock(id) {
+  if (!sectionStart || blockDialog.open) return;
+  const existing = (draft[page]?.blocks || []).find(block => block.id === id);
+  if (!existing && (draft[page]?.blocks?.length || 0) >= studioBlockLimit) return;
+  editingBlock = { id: existing?.id || 'studio-section-' + crypto.randomUUID().replaceAll('-', '').slice(0, 16), image: existing?.image };
+  el('studio-block-heading').textContent = existing ? 'Edit section' : 'Add section';
+  el('delete-studio-block').hidden = !existing;
+  el('block-title').value = existing?.title || '';
+  el('block-body').value = existing?.body || '';
+  el('block-link-label').value = existing?.label || '';
+  el('block-link-url').value = existing?.url || '';
+  el('block-link').open = Boolean(existing?.url);
+  el('block-image').open = Boolean(existing?.image);
+  el('block-image-file').value = '';
+  el('block-image-alt').value = existing?.image?.alt || '';
+  el('block-status').textContent = '';
+  updateBlockImage();
+  blockDialog.showModal();
+}
+
+el('add-studio-section').addEventListener('click', () => openBlock());
+el('close-studio-block').addEventListener('click', () => blockDialog.close());
+blockDialog.addEventListener('close', () => { editingBlock = null; });
+
+el('block-image-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file || uploading || !editingBlock) return;
+  const editing = editingBlock;
+  const message = el('block-status');
+  uploading = true;
+  updateBlockImage();
+  updateControls();
+  message.textContent = 'Preparing image…';
+  try {
+    const { blob, width, height } = await prepareImage(file);
+    const { id } = await api('/api/studio-image', { method: 'POST', body: blob });
+    if (editingBlock !== editing) return;
+    editing.image = { id, width, height };
+    message.textContent = '';
+  } catch (error) {
+    if (editingBlock === editing) failure(error, message);
+  } finally {
+    uploading = false;
+    event.target.value = '';
+    updateBlockImage();
+    updateControls();
+  }
+});
+
+el('block-image-remove').addEventListener('click', () => {
+  editingBlock.image = undefined;
+  el('block-image-alt').value = '';
+  updateBlockImage();
+});
+
+function changeBlocks(blocks) {
+  const patch = draft[page] ??= {};
+  if (blocks.length) patch.blocks = blocks;
+  else delete patch.blocks;
+  if (patch.order) {
+    const ids = [...Object.keys(studioPages[page].sections), ...blocks.map(block => block.id)];
+    patch.order = patch.order.filter(id => ids.includes(id));
+    if (!patch.order.length) delete patch.order;
+  }
+  tidy();
+  applyDraft();
+  renderSections();
+  updateControls();
+  status.textContent = isDirty() ? 'Unsaved changes' : '';
+}
+
+el('studio-block-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (uploading || !editingBlock) return;
+  const title = el('block-title').value.trim();
+  const body = el('block-body').value.trim();
+  const label = el('block-link-label').value.trim();
+  const address = el('block-link-url').value.trim();
+  const alt = el('block-image-alt').value.trim();
+  const message = el('block-status');
+  if (!title || !body) {
+    message.textContent = 'Enter a heading and some text.';
+    return;
+  }
+  if ((label || address) && (!label || !studioBlockLink(address))) {
+    el('block-link').open = true;
+    message.textContent = 'Enter link text and a valid site path or HTTPS address.';
+    el('block-link-url').focus();
+    return;
+  }
+  if (editingBlock.image && !alt) {
+    el('block-image').open = true;
+    message.textContent = 'Add a short image description.';
+    el('block-image-alt').focus();
+    return;
+  }
+  const block = { id: editingBlock.id, title, body };
+  if (label) Object.assign(block, { label, url: address });
+  if (editingBlock.image) block.image = { ...editingBlock.image, alt };
+  const previous = draft[page]?.blocks || [];
+  const updated = previous.some(item => item.id === block.id)
+    ? previous.map(item => item.id === block.id ? block : item)
+    : [...previous, block];
+  changeBlocks(updated);
+  blockDialog.close();
+  blockNodes.get(block.id)?.node.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+});
+
+el('delete-studio-block').addEventListener('click', () => {
+  changeBlocks((draft[page]?.blocks || []).filter(block => block.id !== editingBlock.id));
+  blockDialog.close();
+});
 
 function confirm(title, copy, label, action) {
   el('confirm-title').textContent = title;
@@ -544,6 +721,13 @@ async function writeDraft(publish) {
 }
 
 el('save-draft').addEventListener('click', () => writeDraft(false));
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 's' &&
+      !el('studio-workspace').hidden && !document.querySelector('dialog[open]')) {
+    event.preventDefault();
+    if (isDirty()) writeDraft(false);
+  }
+});
 el('review-publish').addEventListener('click', () => {
   confirm('Publish the draft?', 'All changes in this draft will go live together. You can load an earlier version from History.', 'Publish changes', () => writeDraft(true));
 });

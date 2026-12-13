@@ -6,7 +6,7 @@ import { onRequestPost as unlock } from '../functions/api/now.js';
 import { onRequest as studio } from '../functions/api/studio.js';
 import { onRequest as image } from '../functions/api/studio-image/[[path]].js';
 import { liveStudioPage } from '../scripts/studio-storage.mjs';
-import { reorderStudioSections, studioSection } from '../scripts/studio-markup.mjs';
+import { reorderStudioSections, studioSection, studioSectionStart } from '../scripts/studio-markup.mjs';
 
 function binding(database) {
   const prepare = (sql, args = []) => {
@@ -74,8 +74,12 @@ test('Studio keeps drafts and draft images private, publishes together, checks r
     assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 404);
     assert.equal((await dispatch(image, imagePath)).status, 200);
 
+    const section = {
+      id: 'studio-section-f0123456789abcde', title: 'A new section', body: 'First paragraph.\n\nSecond paragraph.',
+      label: 'About me', url: '/about/', image: { id, alt: 'Portfolio photo', width: 384, height: 500 },
+    };
     const draft = {
-      '/': { order: ['selected-work', 'background', 'home-contact'], text: { descriptor: 'An edited heading' } },
+      '/': { order: [section.id, 'selected-work', 'background', 'home-contact'], text: { descriptor: 'An edited heading' }, blocks: [section] },
       '/about/': { images: { portrait: { id, alt: 'Updated portrait', width: 384, height: 500 } } },
     };
     const saved = await (await write('PUT', 0, draft)).json();
@@ -85,6 +89,8 @@ test('Studio keeps drafts and draft images private, publishes together, checks r
     assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 404);
     assert.equal((await write('POST', 0, {})).status, 409);
     assert.equal((await write('POST', 1, { '/insights/': draft['/'] })).status, 400);
+    assert.equal((await write('PUT', 1, { '/': { blocks: [{ ...section, url: 'javascript:alert(1)' }] } })).status, 400);
+    assert.equal((await write('PUT', 1, { '/': { blocks: [{ ...section, image: { ...section.image, id: '0'.repeat(64) } }] } })).status, 400);
     const foreign = new Headers(headers);
     foreign.set('Origin', 'https://another.example');
     assert.equal((await write('POST', 1, draft, foreign)).status, 403);
@@ -114,4 +120,17 @@ test('Studio reorders only permitted sections and keeps surrounding markup ancho
   assert.ok(result.indexOf('Second') < result.indexOf('Fixed'));
   assert.ok(result.indexOf('Fixed') < result.indexOf('First'));
   assert.equal(reorderStudioSections(html, {}, ['selected-work']), html);
+});
+
+test('A custom section uses the same insertion point, order, and escaped content as the Studio preview', () => {
+  const block = {
+    id: 'studio-section-f0123456789abcde', title: 'Research & plans', body: 'A <script> tag.\n\nAnother paragraph.',
+    label: 'About me', url: '/about/',
+  };
+  const html = '<main>' + studioSection('background', '<section>Original</section>') + studioSectionStart + '</main>';
+  const result = reorderStudioSections(html, { background: [] }, [block.id, 'background'], [block]);
+  assert.ok(result.indexOf('Research &amp; plans') < result.indexOf('Original'));
+  assert.match(result, /<p>A &lt;script&gt; tag\.<\/p><p>Another paragraph\.<\/p>/);
+  assert.match(result, /href="\/about\/">About me/);
+  assert.doesNotMatch(result, /<!--studio-insert-->/);
 });

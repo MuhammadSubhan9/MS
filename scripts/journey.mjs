@@ -2,7 +2,7 @@ import {
   action, copySectionButton, escape, glossary, icon, image, paragraphs, publicationDate, safeLink,
 } from './components.mjs';
 import { recordLink } from './portfolio-features.mjs';
-import { studioSection } from './studio-markup.mjs';
+import { studioSection, studioSectionStart } from './studio-markup.mjs';
 
 export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=frame-budget">
   <script src="/journey.js?v=frame-budget" defer></script>`;
@@ -162,6 +162,7 @@ export function journeyPage(data, records, renderProse = glossary) {
             <p>${renderProse(data.futureDirection)}</p>
           </div>
         </section>` : '')}
+        ${studioSectionStart}
       </div>
     </div>` : ''}
   </div>`;

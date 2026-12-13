@@ -1,4 +1,5 @@
 import { action, escape, icon, safeLink } from './components.mjs';
+import { studioSectionStart } from './studio-markup.mjs';
 
 function field(name, label, { type = 'text', autocomplete, limit, error } = {}) {
   const id = `contact-${name}`;
@@ -98,5 +99,5 @@ export function contactPage(contact, name) {
         <a class="contact-card-plain" href="${safeLink(vcard)}" download>Save without note ${icon('download-simple', 'contact-card-icon')}</a>
       </div>
     </form>
-  </dialog>` : ''}`;
+  </dialog>` : ''}${studioSectionStart}`;
 }

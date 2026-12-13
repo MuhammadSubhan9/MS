@@ -7,8 +7,8 @@ export function onRequestGet() {
   <meta name="robots" content="noindex,nofollow">
   <title>Portfolio Studio</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="/studio.css?v=1">
-  <script src="/studio.js?v=1" type="module"></script>
+  <link rel="stylesheet" href="/studio.css?v=2">
+  <script src="/studio.js?v=2" type="module"></script>
 </head>
 <body>
   <header class="studio-top">
@@ -60,6 +60,7 @@ export function onRequestGet() {
         </div>
       </section>
       <section id="panel-sections" aria-label="Section order" hidden>
+        <button id="add-studio-section" class="studio-primary" type="button">Add section</button>
         <p>Drag sections to reorder or use the arrow buttons.</p>
         <ol id="section-list" class="studio-order"></ol>
         <button id="reset-order" type="button">Use original order</button>
@@ -92,6 +93,42 @@ export function onRequestGet() {
       <div class="studio-actions">
         <button type="submit" value="cancel" autofocus>Cancel</button>
         <button id="confirm-action" class="studio-primary" type="submit" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="studio-block-dialog" aria-labelledby="studio-block-heading">
+    <form id="studio-block-form">
+      <div class="studio-field-head">
+        <h2 id="studio-block-heading">Add section</h2>
+        <button id="close-studio-block" type="button" aria-label="Close section editor">Close</button>
+      </div>
+      <label for="block-title">Heading</label>
+      <input id="block-title" type="text" maxlength="120" required autofocus>
+      <label for="block-body">Text</label>
+      <textarea id="block-body" rows="5" maxlength="3500" required aria-describedby="block-body-help"></textarea>
+      <p id="block-body-help">Separate paragraphs with a blank line.</p>
+      <details id="block-link">
+        <summary>Add a link</summary>
+        <label for="block-link-label">Link text</label>
+        <input id="block-link-label" type="text" maxlength="80">
+        <label for="block-link-url">Link address</label>
+        <input id="block-link-url" type="text" maxlength="1000" inputmode="url" placeholder="/about/ or https://…">
+      </details>
+      <details id="block-image">
+        <summary>Add an image</summary>
+        <div id="block-image-preview" hidden>
+          <img id="block-image-thumb" alt="">
+          <button id="block-image-remove" type="button">Remove image</button>
+        </div>
+        <label for="block-image-file">Image file</label>
+        <input id="block-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+        <label for="block-image-alt">Image description</label>
+        <input id="block-image-alt" type="text" maxlength="300">
+      </details>
+      <p id="block-status" role="status"></p>
+      <div class="studio-actions">
+        <button id="delete-studio-block" type="button" hidden>Remove section</button>
+        <button id="apply-studio-block" class="studio-primary" type="submit">Apply to draft</button>
       </div>
     </form>
   </dialog>

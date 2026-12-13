@@ -29,7 +29,7 @@ export async function onRequest({ request, env }) {
         return json(await studioState(db));
       }
     }
-    const body = await readSubscriptionBody(request, 128 * 1024);
+    const body = await readSubscriptionBody(request, 512 * 1024);
     if (body.error) return json({ error: 'The draft could not be read or is too large.' }, body.status);
     const { revision, draft } = body.fields;
     if (!Number.isSafeInteger(revision) || revision < 0 || revision >= Number.MAX_SAFE_INTEGER || !validStudioDraft(draft)) {

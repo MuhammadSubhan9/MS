@@ -9,7 +9,7 @@ import { capabilitiesCards, evidenceMap, portfolioRecords } from './portfolio-fe
 import { journeyPage } from './journey.mjs';
 import { identityProfiles } from './seo.mjs';
 import { createInsights, insightEntryLinks, insightPath } from './insights.mjs';
-import { studioSection } from './studio-markup.mjs';
+import { studioSection, studioSectionStart } from './studio-markup.mjs';
 
 function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
   const { education, projects, portrait, writing, contact } = data;
@@ -119,7 +119,7 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
         ${renderNowPreview(note)}
       </div>
     </div>` : ''}
-    ${studioSection('background', profile)}${now}${studioSection('selected-work', work)}${insightPages}${writingFeature}${studioSection('home-contact', contactFeature)}
+    ${studioSection('background', profile)}${now}${studioSection('selected-work', work)}${insightPages}${writingFeature}${studioSection('home-contact', contactFeature)}${studioSectionStart}
   `;
 }
 
@@ -177,7 +177,7 @@ function aboutPage(data, background) {
     ${background.length || memberships ? `<div class="container about-continuation">${background.length ? `<nav class="about-jumps" aria-label="On this page"><ul>
       ${background.map(([id, title]) => `<li>${action('#' + id, title, 'action-link', '', sectionIcons[id])}</li>`).join('')}
     </ul></nav>` : ''}
-    <div class="about-records">${background.map(([id, title, body]) => studioSection(id, section(id, title, body))).join('')}${studioSection('memberships', memberships)}</div></div>` : ''}
+    <div class="about-records">${background.map(([id, title, body]) => studioSection(id, section(id, title, body))).join('')}${studioSection('memberships', memberships)}${studioSectionStart}</div></div>` : ''}
   </div>`;
 }
 
@@ -348,7 +348,7 @@ function workIndex(items, label, introduction, evidence, records, viewer) {
       })).join('')}</div>
     </section>`)).join('')}
     ${records.map(([id, title, body]) => studioSection(id, section(id, title, body, { share: id === 'courses' }))).join('')}
-    ${viewer}
+    ${studioSectionStart}${viewer}
   </div>`;
 }
 

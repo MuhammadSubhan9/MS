@@ -18,7 +18,7 @@ export async function studioPageResponse({ request, env = {}, next }, path, prev
     }
   }
   const hasChanges = patch && (Object.keys(patch.text || {}).length ||
-    Object.keys(patch.images || {}).length || patch.order?.length);
+    Object.keys(patch.images || {}).length || patch.order?.length || patch.blocks?.length);
   if (!hasChanges && !preview) return next();
 
   const sourceHeaders = new Headers(request.headers);
@@ -31,8 +31,11 @@ export async function studioPageResponse({ request, env = {}, next }, path, prev
   if (request.method === 'HEAD') return new Response(null, { status: response.status, headers });
   const config = studioPages[path];
   const html = await response.text();
-  const body = reorderStudioSections(html, config.sections, patch?.order);
+  const body = reorderStudioSections(html, config.sections, patch?.order, patch?.blocks);
   const rewriter = new HTMLRewriter();
+  if (preview || patch?.blocks?.length) {
+    rewriter.on('head', { element: head => head.append('<link rel="stylesheet" href="/studio-section.css?v=2">', { html: true }) });
+  }
   if (preview) {
     for (const src of previewScripts) rewriter.on(`script[src^="${src}"]`, { element: element => element.remove() });
   }

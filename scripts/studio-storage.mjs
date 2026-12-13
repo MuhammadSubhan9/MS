@@ -1,4 +1,5 @@
 import { studioImageId, studioPages, studioTextLimit } from '../public/studio-config.js';
+import { studioBlockId, studioBlockLimit, studioBlockLink } from '../public/studio-block.js';
 
 const schema = [
   'CREATE TABLE IF NOT EXISTS studio_releases (id INTEGER PRIMARY KEY, snapshot TEXT NOT NULL, published_at TEXT NOT NULL)',
@@ -11,20 +12,38 @@ function record(value) {
   return value && typeof value === 'object' && !Array.isArray(value);
 }
 
+function validImage(value, decorative = false) {
+  return record(value) && typeof value.id === 'string' && studioImageId.test(value.id) &&
+    typeof value.alt === 'string' && value.alt.length <= 300 && (decorative || value.alt.trim()) &&
+    [value.width, value.height].every(size => Number.isInteger(size) && size > 0 && size <= 1800);
+}
+
+function validBlock(block) {
+  return record(block) && Object.keys(block).every(key => ['id', 'title', 'body', 'label', 'url', 'image'].includes(key)) &&
+    typeof block.id === 'string' && studioBlockId.test(block.id) &&
+    typeof block.title === 'string' && block.title.trim() && block.title.length <= 120 &&
+    typeof block.body === 'string' && block.body.trim() && block.body.length <= studioTextLimit &&
+    (block.url === undefined && block.label === undefined ||
+      studioBlockLink(block.url) && typeof block.label === 'string' && block.label.trim() && block.label.length <= 80) &&
+    (block.image === undefined || validImage(block.image));
+}
+
 export function validStudioDraft(draft) {
   if (!record(draft)) return false;
   for (const [path, page] of Object.entries(draft)) {
     if (!Object.hasOwn(studioPages, path) || !record(page)) return false;
     const config = studioPages[path];
-    if (Object.keys(page).some(key => !['text', 'images', 'order'].includes(key))) return false;
+    if (Object.keys(page).some(key => !['text', 'images', 'order', 'blocks'].includes(key))) return false;
     if (page.text !== undefined && (!record(page.text) || Object.entries(page.text).some(([key, value]) =>
       !Object.hasOwn(config.text, key) || typeof value !== 'string' || !value.trim() || value.length > studioTextLimit))) return false;
     if (page.images !== undefined && (!record(page.images) || Object.entries(page.images).some(([key, value]) =>
-      !Object.hasOwn(config.images, key) || !record(value) || typeof value.id !== 'string' || !studioImageId.test(value.id) ||
-      typeof value.alt !== 'string' || value.alt.length > 300 || (!value.alt.trim() && config.images[key][2] !== 'decorative') ||
-      ![value.width, value.height].every(size => Number.isInteger(size) && size > 0 && size <= 1800)))) return false;
+      !Object.hasOwn(config.images, key) || !validImage(value, config.images[key][2] === 'decorative')))) return false;
+    if (page.blocks !== undefined && (!Array.isArray(page.blocks) || page.blocks.length > studioBlockLimit ||
+      page.blocks.some(block => !validBlock(block)))) return false;
+    const blockIds = new Set((page.blocks || []).map(block => block.id));
+    if (blockIds.size !== (page.blocks || []).length) return false;
     if (page.order !== undefined && (!Array.isArray(page.order) || new Set(page.order).size !== page.order.length ||
-      page.order.some(key => typeof key !== 'string' || !Object.hasOwn(config.sections, key)))) return false;
+      page.order.some(key => typeof key !== 'string' || (!Object.hasOwn(config.sections, key) && !blockIds.has(key))))) return false;
   }
   return true;
 }
@@ -57,7 +76,10 @@ export async function liveStudioPage(db, path) {
 }
 
 export async function saveStudioDraft(db, revision, draft, publish) {
-  const refs = [...new Set(Object.values(draft).flatMap(page => Object.values(page.images || {}).map(image => image.id)))];
+  const refs = [...new Set(Object.values(draft).flatMap(page => [
+    ...Object.values(page.images || {}).map(image => image.id),
+    ...(page.blocks || []).filter(block => block.image).map(block => block.image.id),
+  ]))];
   if (refs.length) {
     const { results } = await db.prepare('SELECT id FROM studio_images WHERE id IN (SELECT value FROM json_each(?))')
       .bind(JSON.stringify(refs)).all();

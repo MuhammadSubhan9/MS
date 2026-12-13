@@ -15,7 +15,6 @@ export function businessCard(data, origin, ready) {
   const photoPath = photo?.sources?.find(source => source.width >= 384)?.src || photo?.src;
   const linkedIn = contact.links.find(link => link.label === 'LinkedIn' && link.identity);
   const currentEducation = education?.find(entry => entry.current);
-  const legalMembership = memberships?.find(entry => entry.abbreviation === 'SJLD');
   const educationDetails = [currentEducation?.description?.replace(/\.$/, ''), currentEducation?.date].filter(Boolean);
   const description = 'International A Level student in Riyadh with an interest in corporate and commercial law, especially mergers and acquisitions.';
   const title = name + ' | Contact Card';
@@ -43,7 +42,7 @@ export function businessCard(data, origin, ready) {
   ${photoPath ? `<meta property="og:image" content="${escape(new URL(photoPath, origin).href)}">` : ''}
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="/business-card.css?v=2">
+  <link rel="stylesheet" href="/business-card.css?v=3">
   <script src="/business-card.js?v=1" defer></script>
 </head>
 <body>
@@ -60,6 +59,11 @@ export function businessCard(data, origin, ready) {
       ${linkedIn ? `<a href="${safeLink(linkedIn.url)}">${icon('linkedin-logo')}<span>LinkedIn</span>${icon('arrow-up-right', 'trailing')}</a>` : ''}
       <a href="${safeLink(origin + '/')}">${icon('user-circle')}<span>Portfolio</span>${icon('arrow-up-right', 'trailing')}</a>
     </nav>
+    <div class="card-share">
+      <span>${escape(new URL(address).host + businessCardPath)}</span>
+      <a id="qr-link" href="${qrPath}" download="Muhammad-Subhan-QR.png">Download QR</a>
+      <button id="show-qr" type="button" hidden>Show QR</button>
+    </div>
     <dl class="card-details">
       ${currentEducation ? `<div>
         <dt>Education</dt>
@@ -69,16 +73,16 @@ export function businessCard(data, origin, ready) {
         <dt>Professional focus</dt>
         <dd>Corporate and commercial law<span>Mergers and acquisitions · Private equity</span></dd>
       </div>
-      ${legalMembership ? `<div>
-        <dt>Affiliation</dt>
-        <dd>${escape(legalMembership.name)}${legalMembership.grade ? `<span>${escape(legalMembership.grade)}</span>` : ''}</dd>
-      </div>` : ''}
     </dl>
-    <footer class="card-footer">
-      <span>${escape(new URL(address).host + businessCardPath)}</span>
-      <a id="qr-link" href="${qrPath}" download="Muhammad-Subhan-QR.png">Download QR</a>
-      <button id="show-qr" type="button" hidden>Show QR</button>
-    </footer>
+    ${memberships?.length ? `<section class="card-affiliations" aria-labelledby="card-affiliations-title">
+      <h2 id="card-affiliations-title">Affiliations</h2>
+      <ul role="list">
+        ${memberships.map(({ name: organisation, grade, chapter }) => {
+          const membership = [grade, chapter].filter(Boolean).join(' · ');
+          return `<li><span>${escape(organisation)}</span>${membership ? `<small>${escape(membership)}</small>` : ''}</li>`;
+        }).join('\n        ')}
+      </ul>
+    </section>` : ''}
   </main>
   <dialog id="card-qr" aria-labelledby="qr-title">
     <div class="qr-heading">

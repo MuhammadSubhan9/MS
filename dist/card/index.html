@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://msubhan.me/images/muhammad-subhan-portrait-480.webp">
   <title>Muhammad Subhan | Contact Card</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="/business-card.css?v=2">
+  <link rel="stylesheet" href="/business-card.css?v=3">
   <script src="/business-card.js?v=1" defer></script>
 </head>
 <body>
@@ -30,6 +30,11 @@
       <a href="https://www.linkedin.com/in/muhammadsubhan9"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#linkedin-logo"></use></svg><span>LinkedIn</span><svg class="site-icon trailing" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-up-right"></use></svg></a>
       <a href="https://msubhan.me/"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#user-circle"></use></svg><span>Portfolio</span><svg class="site-icon trailing" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-up-right"></use></svg></a>
     </nav>
+    <div class="card-share">
+      <span>msubhan.me/card/</span>
+      <a id="qr-link" href="/muhammad-subhan-card-qr.png" download="Muhammad-Subhan-QR.png">Download QR</a>
+      <button id="show-qr" type="button" hidden>Show QR</button>
+    </div>
     <dl class="card-details">
       <div>
         <dt>Education</dt>
@@ -39,16 +44,16 @@
         <dt>Professional focus</dt>
         <dd>Corporate and commercial law<span>Mergers and acquisitions · Private equity</span></dd>
       </div>
-      <div>
-        <dt>Affiliation</dt>
-        <dd>Surrey Junior Lawyers Division<span>Member</span></dd>
-      </div>
     </dl>
-    <footer class="card-footer">
-      <span>msubhan.me/card/</span>
-      <a id="qr-link" href="/muhammad-subhan-card-qr.png" download="Muhammad-Subhan-QR.png">Download QR</a>
-      <button id="show-qr" type="button" hidden>Show QR</button>
-    </footer>
+    <section class="card-affiliations" aria-labelledby="card-affiliations-title">
+      <h2 id="card-affiliations-title">Affiliations</h2>
+      <ul role="list">
+        <li><span>Society of American Military Engineers</span><small>Student Member · United Kingdom Post</small></li>
+        <li><span>UN Major Group for Children and Youth</span><small>Individual Member</small></li>
+        <li><span>American Institute of Aeronautics and Astronautics</span><small>High School Student Member</small></li>
+        <li><span>Surrey Junior Lawyers Division</span><small>Member</small></li>
+      </ul>
+    </section>
   </main>
   <dialog id="card-qr" aria-labelledby="qr-title">
     <div class="qr-heading">

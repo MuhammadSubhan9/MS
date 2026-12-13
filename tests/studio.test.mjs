@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import { onRequestPost as unlock } from '../functions/api/now.js';
 import { onRequest as studio } from '../functions/api/studio.js';
 import { onRequest as image } from '../functions/api/studio-image/[[path]].js';
+import { onRequestGet as menu } from '../functions/api/studio-menu.js';
+import { onRequest as customPage } from '../functions/pages/[[path]].js';
 import { liveStudioPage } from '../scripts/studio-storage.mjs';
 import { reorderStudioSections, studioSection, studioSectionStart } from '../scripts/studio-markup.mjs';
 
@@ -60,7 +62,7 @@ test('Studio keeps drafts and draft images private, publishes together, checks r
     headers.set('Cookie', session.headers.get('Set-Cookie').split(';')[0]);
     headers.delete('Authorization');
     assert.deepEqual(await (await dispatch(studio, '/api/studio')).json(), {
-      revision: 0, draft: {}, liveId: null, unpublished: false, history: [],
+      revision: 0, draft: {}, liveId: null, unpublished: false, history: [], livePages: [],
     });
 
     // A small local WebP, sent exactly as the Studio canvas sends it.
@@ -81,12 +83,16 @@ test('Studio keeps drafts and draft images private, publishes together, checks r
     const draft = {
       '/': { order: [section.id, 'selected-work', 'background', 'home-contact'], text: { descriptor: 'An edited heading' }, blocks: [section] },
       '/about/': { images: { portrait: { id, alt: 'Updated portrait', width: 384, height: 500 } } },
+      '/pages/visible/': { title: 'Visible page', intro: 'A page introduction.', menu: true, blocks: [section] },
+      '/pages/unlisted/': { title: 'Unlisted page', intro: '', menu: false },
     };
     const saved = await (await write('PUT', 0, draft)).json();
     assert.equal(saved.revision, 1);
     assert.equal(saved.unpublished, true);
     assert.equal(await liveStudioPage(env.NOW_DB, '/'), null);
     assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 404);
+    assert.equal((await dispatch(customPage, '/pages/visible/', 'GET', undefined, anonymous)).status, 404);
+    assert.deepEqual(await (await dispatch(menu, '/api/studio-menu', 'GET', undefined, anonymous)).json(), { pages: [] });
     assert.equal((await write('POST', 0, {})).status, 409);
     assert.equal((await write('POST', 1, { '/insights/': draft['/'] })).status, 400);
     assert.equal((await write('PUT', 1, { '/': { blocks: [{ ...section, url: 'javascript:alert(1)' }] } })).status, 400);
@@ -99,11 +105,23 @@ test('Studio keeps drafts and draft images private, publishes together, checks r
     assert.equal(published.liveId, 2);
     assert.equal(published.unpublished, false);
     assert.deepEqual(await liveStudioPage(env.NOW_DB, '/'), draft['/']);
+    assert.deepEqual(published.livePages, ['/pages/visible/', '/pages/unlisted/']);
+    assert.deepEqual(await (await dispatch(menu, '/api/studio-menu', 'GET', undefined, anonymous)).json(), {
+      pages: [{ path: '/pages/visible/', title: 'Visible page' }],
+    });
+    const visible = await dispatch(customPage, '/pages/visible/', 'GET', undefined, anonymous);
+    assert.equal(visible.status, 200);
+    assert.match(await visible.text(), /<h1 id="studio-created-title">Visible page<\/h1>/);
+    assert.equal((await dispatch(customPage, '/pages/unlisted/', 'GET', undefined, anonymous)).status, 200);
+    const redirect = await dispatch(customPage, '/pages/visible', 'GET', undefined, anonymous);
+    assert.equal(redirect.status, 308);
+    assert.equal(redirect.headers.get('Location'), origin + '/pages/visible/');
     const imageResponse = await dispatch(image, imagePath, 'GET', undefined, anonymous);
     assert.equal(imageResponse.headers.get('Content-Type'), 'image/webp');
     assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()), bytes);
     assert.equal((await write('POST', 2, {})).status, 200);
     assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 404);
+    assert.equal((await dispatch(customPage, '/pages/unlisted/', 'GET', undefined, anonymous)).status, 404);
     const historical = await (await dispatch(studio, '/api/studio?version=2')).json();
     assert.deepEqual(historical.draft, draft);
     assert.equal((await write('POST', 3, historical.draft)).status, 200);

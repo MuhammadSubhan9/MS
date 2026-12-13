@@ -87,6 +87,12 @@ export const studioPages = {
 export const studioImageLimit = 1000000;
 export const studioImageId = /^[0-9a-f]{64}$/;
 export const studioTextLimit = 3500;
+export const studioPageLimit = 12;
+export const studioPagePath = /^\/pages\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
+
+export function isStudioPage(path) {
+  return typeof path === 'string' && path.length <= 56 && studioPagePath.test(path);
+}
 
 export function studioImageUrl(id) {
   return '/api/studio-image/' + id;

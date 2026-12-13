@@ -1,4 +1,4 @@
-import { studioPages } from '../public/studio-config.js';
+import { isStudioPage, studioPages } from '../public/studio-config.js';
 import { studioPageResponse } from '../scripts/studio-render.mjs';
 import { ownerSessionIsActive } from './api/now.js';
 
@@ -10,7 +10,8 @@ export async function onRequest(context) {
   const retiredSearch = url.pathname === '/search' || url.pathname.startsWith('/search/') ||
     ['/search-index.json', '/search.js', '/search-core.js', '/search.css'].includes(url.pathname);
   const studioPage = Object.hasOwn(studioPages, url.pathname) && ['GET', 'HEAD'].includes(request.method);
-  const studioPreview = studioPage && url.searchParams.get('studio-preview') === '1';
+  const studioPreview = (studioPage || isStudioPage(url.pathname.endsWith('/') ? url.pathname : url.pathname + '/')) &&
+    url.searchParams.get('studio-preview') === '1';
   const studioShell = /^\/studio\/?$/.test(url.pathname);
   let response;
   if (retiredSearch) {

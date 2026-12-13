@@ -7,8 +7,8 @@ export function onRequestGet() {
   <meta name="robots" content="noindex,nofollow">
   <title>Portfolio Studio</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="/studio.css?v=2">
-  <script src="/studio.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="/studio.css?v=3">
+  <script src="/studio.js?v=3" type="module"></script>
 </head>
 <body>
   <header class="studio-top">
@@ -34,6 +34,10 @@ export function onRequestGet() {
       <div class="studio-page-picker">
         <label for="studio-page">Page</label>
         <select id="studio-page"></select>
+        <div class="studio-page-actions">
+          <button id="new-studio-page" type="button">New page</button>
+          <button id="edit-studio-page" type="button" hidden>Page settings</button>
+        </div>
         <p id="studio-status" role="status"></p>
       </div>
       <nav class="studio-tabs" aria-label="Studio controls">
@@ -129,6 +133,30 @@ export function onRequestGet() {
       <div class="studio-actions">
         <button id="delete-studio-block" type="button" hidden>Remove section</button>
         <button id="apply-studio-block" class="studio-primary" type="submit">Apply to draft</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="studio-page-dialog" aria-labelledby="studio-page-heading">
+    <form id="studio-page-form">
+      <div class="studio-field-head">
+        <h2 id="studio-page-heading">New page</h2>
+        <button id="close-studio-page" type="button" aria-label="Close page settings">Close</button>
+      </div>
+      <label for="new-page-title">Page title</label>
+      <input id="new-page-title" type="text" maxlength="120" required autofocus>
+      <label for="new-page-slug">Page address</label>
+      <div class="studio-page-address"><span aria-hidden="true">/pages/</span>
+        <input id="new-page-slug" type="text" maxlength="48" required spellcheck="false" autocomplete="off"
+               aria-describedby="page-address-help">
+      </div>
+      <p id="page-address-help">Use lowercase letters, numbers and hyphens.</p>
+      <label for="new-page-intro">Introduction <span>(optional)</span></label>
+      <textarea id="new-page-intro" rows="3" maxlength="360"></textarea>
+      <label class="studio-menu-toggle"><input id="new-page-menu" type="checkbox"> Show in the portfolio menu</label>
+      <p id="page-form-status" role="status"></p>
+      <div class="studio-actions">
+        <button id="delete-studio-page" type="button" hidden>Remove page</button>
+        <button id="apply-studio-page" class="studio-primary" type="submit">Create draft page</button>
       </div>
     </form>
   </dialog>

@@ -1,5 +1,6 @@
-import { sectionOrder, studioImageLimit, studioImageUrl, studioPages, studioTextLimit } from './studio-config.js';
+import { isStudioPage, sectionOrder, studioImageLimit, studioImageUrl, studioPageLimit, studioPages, studioTextLimit } from './studio-config.js?v=3';
 import { renderStudioBlock, studioBlockLimit, studioBlockLink } from './studio-block.js';
+import { renderStudioMenu } from './studio-menu.js?v=1';
 
 const el = id => document.getElementById(id);
 const frame = el('studio-frame');
@@ -8,9 +9,10 @@ const fieldText = el('field-text');
 const fieldAlt = el('field-alt');
 const confirmation = el('studio-confirm');
 const blockDialog = el('studio-block-dialog');
+const pageDialog = el('studio-page-dialog');
 const status = el('studio-status');
 const url = new URL(location.href);
-let page = Object.hasOwn(studioPages, url.searchParams.get('page')) ? url.searchParams.get('page') : '/';
+let page = url.searchParams.get('page') || '/';
 let state;
 let draft = {};
 let fields = [];
@@ -18,6 +20,8 @@ let sections = [];
 let sectionStart;
 let blockNodes = new Map();
 let editingBlock;
+let editingPage;
+let customSlug = false;
 let selected;
 let device = 'desktop';
 let pending = false;
@@ -45,6 +49,36 @@ function isDirty() {
 function updateControls() {
   el('save-draft').disabled = pending || uploading || !isDirty();
   el('review-publish').disabled = pending || uploading || !state || (!isDirty() && !state.unpublished);
+}
+
+function pageConfig(path = page) {
+  if (Object.hasOwn(studioPages, path)) return studioPages[path];
+  if (isStudioPage(path) && Object.hasOwn(draft, path)) return { label: draft[path].title, text: {}, images: {}, sections: {} };
+  return null;
+}
+
+function createdPages() {
+  return Object.entries(draft).filter(([path]) => isStudioPage(path));
+}
+
+function updatePageControls() {
+  const custom = isStudioPage(page);
+  el('new-studio-page').disabled = createdPages().length >= studioPageLimit;
+  el('edit-studio-page').hidden = !custom;
+  el('view-live').hidden = custom && !state.livePages?.includes(page);
+  el('view-live').href = page;
+  el('preview-title').textContent = pageConfig().label + ' preview';
+  document.querySelector('[data-panel="content"]').hidden = custom;
+  if (custom && !el('panel-content').hidden) setPanel('sections');
+}
+
+function refreshPagePicker() {
+  pagePicker.replaceChildren();
+  for (const [path, config] of [...Object.entries(studioPages), ...createdPages().map(([path, entry]) => [path, { label: entry.title }])]) {
+    const option = add(pagePicker, 'option', config.label);
+    option.value = path;
+  }
+  pagePicker.value = page;
 }
 
 function changeSet(type, path = page) {
@@ -93,11 +127,6 @@ async function openStudio() {
   updateControls();
 }
 
-for (const [path, config] of Object.entries(studioPages)) {
-  const option = add(pagePicker, 'option', config.label);
-  option.value = path;
-}
-
 el('studio-unlock-form').addEventListener('submit', async event => {
   event.preventDefault();
   const control = event.submitter;
@@ -137,10 +166,9 @@ function loadFrame() {
 }
 
 function showPage(path) {
-  page = path;
-  pagePicker.value = page;
-  el('view-live').href = page;
-  el('preview-title').textContent = studioPages[page].label + ' preview';
+  page = pageConfig(path) ? path : '/';
+  refreshPagePicker();
+  updatePageControls();
   url.searchParams.set('page', page);
   history.replaceState(null, '', url);
   fields = [];
@@ -199,7 +227,7 @@ frame.addEventListener('load', () => {
     status.textContent = 'The page preview could not be opened. Unlock Studio again if your session expired.';
     return;
   }
-  const { text, images, sections: layout } = studioPages[page];
+  const { text, images, sections: layout } = pageConfig();
   const style = preview.createElement('style');
   style.textContent = `
     html[data-studio-targets] [data-studio-target]:hover,
@@ -342,6 +370,19 @@ function applyDraft() {
   fields.forEach(applyField);
   applyBlocks();
   applyOrder();
+  const preview = frame.contentDocument;
+  if (!preview || preview.location.pathname !== page) return;
+  if (isStudioPage(page)) {
+    const title = preview.getElementById('studio-created-title');
+    const intro = preview.getElementById('studio-created-intro');
+    if (title && intro) {
+      title.textContent = draft[page].title;
+      intro.textContent = draft[page].intro;
+      intro.hidden = !draft[page].intro;
+    }
+  }
+  const menu = createdPages().filter(([, entry]) => entry.menu).map(([path, entry]) => ({ path, title: entry.title }));
+  renderStudioMenu(preview, menu, page);
 }
 
 function renderFields() {
@@ -598,7 +639,7 @@ function changeBlocks(blocks) {
   if (blocks.length) patch.blocks = blocks;
   else delete patch.blocks;
   if (patch.order) {
-    const ids = [...Object.keys(studioPages[page].sections), ...blocks.map(block => block.id)];
+    const ids = [...Object.keys(pageConfig().sections), ...blocks.map(block => block.id)];
     patch.order = patch.order.filter(id => ids.includes(id));
     if (!patch.order.length) delete patch.order;
   }
@@ -651,6 +692,78 @@ el('delete-studio-block').addEventListener('click', () => {
   blockDialog.close();
 });
 
+function openPageSettings(path) {
+  const entry = path && draft[path];
+  editingPage = entry ? path : null;
+  customSlug = Boolean(entry);
+  el('studio-page-heading').textContent = entry ? 'Page settings' : 'New page';
+  el('new-page-title').value = entry?.title || '';
+  el('new-page-slug').value = entry ? path.slice('/pages/'.length, -1) : '';
+  el('new-page-slug').readOnly = Boolean(entry);
+  el('page-address-help').textContent = entry
+    ? 'This address stays the same when you rename the page.'
+    : 'Use lowercase letters, numbers and hyphens.';
+  el('new-page-intro').value = entry?.intro || '';
+  el('new-page-menu').checked = entry?.menu || false;
+  el('delete-studio-page').hidden = !entry;
+  el('apply-studio-page').textContent = entry ? 'Apply to draft' : 'Create draft page';
+  el('page-form-status').textContent = '';
+  pageDialog.showModal();
+}
+
+el('new-studio-page').addEventListener('click', () => openPageSettings());
+el('edit-studio-page').addEventListener('click', () => openPageSettings(page));
+el('close-studio-page').addEventListener('click', () => pageDialog.close());
+el('new-page-slug').addEventListener('input', () => { customSlug = true; });
+el('new-page-title').addEventListener('input', event => {
+  if (customSlug) return;
+  el('new-page-slug').value = event.target.value.normalize('NFKD').replace(/\p{M}/gu, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48).replace(/^-|-$/g, '');
+});
+
+el('studio-page-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const title = el('new-page-title').value.trim();
+  const path = editingPage || '/pages/' + el('new-page-slug').value.trim() + '/';
+  const message = el('page-form-status');
+  if (!title || !isStudioPage(path)) {
+    message.textContent = 'Enter a title and an address using lowercase letters, numbers and hyphens.';
+    return;
+  }
+  if (!editingPage && Object.hasOwn(draft, path)) {
+    message.textContent = 'A page already uses that address.';
+    el('new-page-slug').focus();
+    return;
+  }
+  draft[path] = {
+    ...draft[path], title,
+    intro: el('new-page-intro').value.trim(),
+    menu: el('new-page-menu').checked,
+  };
+  pageDialog.close();
+  if (path === page) {
+    refreshPagePicker();
+    updatePageControls();
+    applyDraft();
+  } else {
+    showPage(path);
+    setPanel('sections');
+  }
+  updateControls();
+  status.textContent = isDirty() ? 'Unsaved changes' : '';
+});
+
+el('delete-studio-page').addEventListener('click', () => {
+  const path = editingPage;
+  pageDialog.close();
+  confirm('Remove this page from the draft?', 'Publishing this draft removes the page and its menu link from the public site. You can recover it from an earlier version.', 'Remove page', () => {
+    delete draft[path];
+    showPage('/');
+    updateControls();
+    status.textContent = 'Page removed from the draft.';
+  });
+});
+
 function confirm(title, copy, label, action) {
   el('confirm-title').textContent = title;
   el('confirm-copy').textContent = copy;
@@ -683,9 +796,14 @@ function requestVersion(id) {
     updateControls();
     try {
       draft = id ? (await api('/api/studio?version=' + id)).draft : {};
-      applyDraft();
-      renderSections();
-      if (selected) chooseField(selected, false);
+      if (!pageConfig()) showPage('/');
+      else {
+        refreshPagePicker();
+        updatePageControls();
+        applyDraft();
+        renderSections();
+        if (selected) chooseField(selected, false);
+      }
       status.textContent = 'Version loaded into the draft.';
     } catch (error) {
       failure(error);
@@ -710,6 +828,7 @@ async function writeDraft(publish) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ revision: state.revision, draft: snapshot }),
     });
+    updatePageControls();
     renderHistory();
     status.textContent = publish ? 'Published to the live site.' : 'Private draft saved.';
   } catch (error) {

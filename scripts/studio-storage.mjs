@@ -1,4 +1,4 @@
-import { studioImageId, studioPages, studioTextLimit } from '../public/studio-config.js';
+import { isStudioPage, studioImageId, studioPageLimit, studioPages, studioTextLimit } from '../public/studio-config.js';
 import { studioBlockId, studioBlockLimit, studioBlockLink } from '../public/studio-block.js';
 
 const schema = [
@@ -30,10 +30,16 @@ function validBlock(block) {
 
 export function validStudioDraft(draft) {
   if (!record(draft)) return false;
+  const paths = Object.keys(draft).filter(isStudioPage);
+  if (paths.length > studioPageLimit) return false;
   for (const [path, page] of Object.entries(draft)) {
-    if (!Object.hasOwn(studioPages, path) || !record(page)) return false;
-    const config = studioPages[path];
-    if (Object.keys(page).some(key => !['text', 'images', 'order', 'blocks'].includes(key))) return false;
+    const custom = isStudioPage(path);
+    if ((!Object.hasOwn(studioPages, path) && !custom) || !record(page)) return false;
+    const config = custom ? { text: {}, images: {}, sections: {} } : studioPages[path];
+    const keys = custom ? ['title', 'intro', 'menu', 'order', 'blocks'] : ['text', 'images', 'order', 'blocks'];
+    if (Object.keys(page).some(key => !keys.includes(key))) return false;
+    if (custom && (typeof page.title !== 'string' || !page.title.trim() || page.title.length > 120 ||
+      typeof page.intro !== 'string' || page.intro.length > 360 || typeof page.menu !== 'boolean')) return false;
     if (page.text !== undefined && (!record(page.text) || Object.entries(page.text).some(([key, value]) =>
       !Object.hasOwn(config.text, key) || typeof value !== 'string' || !value.trim() || value.length > studioTextLimit))) return false;
     if (page.images !== undefined && (!record(page.images) || Object.entries(page.images).some(([key, value]) =>
@@ -58,15 +64,23 @@ export function missingStudioSchema(error) {
 
 export async function studioState(db) {
   const [state, releases] = await db.batch([
-    db.prepare(`SELECT s.revision, s.draft, s.live_id, s.draft != COALESCE(r.snapshot, '{}') AS unpublished
+    db.prepare(`SELECT s.revision, s.draft, s.live_id, s.draft != COALESCE(r.snapshot, '{}') AS unpublished,
+      COALESCE((SELECT json_group_array(p.key) FROM json_each(r.snapshot) p WHERE p.key LIKE '/pages/%'), '[]') AS live_pages
       FROM studio_state s LEFT JOIN studio_releases r ON r.id = s.live_id WHERE s.id = 1`),
     db.prepare('SELECT id, published_at AS publishedAt FROM studio_releases ORDER BY id DESC'),
   ]);
   const row = state.results[0];
   return {
     revision: row.revision, draft: JSON.parse(row.draft), liveId: row.live_id,
-    unpublished: Boolean(row.unpublished), history: releases.results,
+    unpublished: Boolean(row.unpublished), history: releases.results, livePages: JSON.parse(row.live_pages),
   };
+}
+
+export async function liveStudioMenu(db) {
+  const { results } = await db.prepare(`SELECT p.key AS path, json_extract(p.value, '$.title') AS title
+    FROM studio_state s JOIN studio_releases r ON r.id = s.live_id, json_each(r.snapshot) p
+    WHERE s.id = 1 AND p.key LIKE '/pages/%' AND json_extract(p.value, '$.menu') = 1`).all();
+  return results.filter(item => isStudioPage(item.path));
 }
 
 export async function liveStudioPage(db, path) {

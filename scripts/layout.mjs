@@ -6,6 +6,7 @@ import { portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
 import { journeyAssets } from './journey.mjs';
 import { privacyPath } from './privacy.mjs';
 import { searchMetadata } from './seo.mjs';
+import { isStudioPage } from '../public/studio-config.js';
 
 function welcome(data) {
   const nameLines = data.name.trim().split(/\s+(?=\S+$)/);
@@ -48,6 +49,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   const journey = page.path === '/journey/';
   const contact = page.path === '/contact/';
   const insightsIndex = page.path === '/insights/';
+  const studioCustom = isStudioPage(page.path);
   const portfolioFeatures = about || journey || /^(?:\/work\/|\/writing\/.+)/.test(page.path);
   const links = navigation.map(item => {
     const active = page.path === item.path || item.path !== '/' && page.path.startsWith(item.path);
@@ -72,6 +74,8 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
   <link rel="stylesheet" href="/styles.css?v=experience-topics">
+  ${studioCustom ? '<link rel="stylesheet" href="/studio-page.css?v=1">\n  <link rel="stylesheet" href="/studio-section.css?v=2">' : ''}
+  ${!missing && !privacy ? '<script src="/studio-menu.js?v=1" type="module"></script>' : ''}
   ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}
   ${insightsStylesheet ? `<link rel="stylesheet" href="/${escape(insightsStylesheet)}">\n  ` : ''}<link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>

@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/", "/about/", "/journey/", "/work/", "/contact/", "/studio", "/studio/", "/api/studio", "/api/studio-image", "/api/studio-image/*", "/api/now", "/api/novel/*", "/api/article-view", "/search", "/search/*", "/search-index.json", "/search.js", "/search-core.js", "/search.css"],
+  "include": ["/", "/about/", "/journey/", "/work/", "/contact/", "/pages/*", "/studio", "/studio/", "/api/studio", "/api/studio-menu", "/api/studio-image", "/api/studio-image/*", "/api/now", "/api/novel/*", "/api/article-view", "/search", "/search/*", "/search-index.json", "/search.js", "/search-core.js", "/search.css"],
   "exclude": []
 }

@@ -57,7 +57,7 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-velvet-salon.webp" as="image" media="(orientation: landscape)">
   <link rel="preload" href="/images/card-velvet-salon-mobile.webp" as="image" media="(orientation: portrait)">
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
-  <link rel="stylesheet" href="/business-card.css?v=11">
+  <link rel="stylesheet" href="/business-card.css?v=12">
   <script src="/business-card.js?v=8" defer blocking="render"></script>
 </head>
 <body>
@@ -126,6 +126,11 @@ export function businessCard(data, origin, ready) {
         }).join('\n        ')}
       </ul>
     </section>` : ''}
+    </div>
+    <div class="card-ornaments" aria-hidden="true">
+      <i class="card-scroll card-scroll-left"></i>
+      <i class="card-scroll card-scroll-right"></i>
+      <i class="card-crest"></i>
     </div>
   </main>
   <dialog id="card-profile" class="card-dialog" aria-labelledby="profile-title">

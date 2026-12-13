@@ -29,7 +29,10 @@ body {
   min-height: 100dvh;
   margin: 0;
   place-items: center;
-  padding: clamp(.5rem, 2.5dvh, 1.5rem) clamp(.7rem, 4vw, 2rem);
+  --page-top: clamp(.5rem, 2.5dvh, 1.5rem);
+  --page-bottom: var(--page-top);
+  --page-inline: clamp(.7rem, 4vw, 2rem);
+  padding: var(--page-top) var(--page-inline) var(--page-bottom);
   background: #19060d;
 }
 .salon {
@@ -85,6 +88,80 @@ button, a { -webkit-tap-highlight-color: #fff2; }
   background: var(--card-surface);
   box-shadow: var(--card-shadow);
 }
+.card-ornaments {
+  --frame-gutter: var(--page-inline);
+  --crest-overlap: 11px;
+  --scroll-overlap: 7px;
+  --scroll-width: clamp(2rem, 6.5vw, 5.75rem);
+  position: absolute;
+  z-index: 5;
+  inset: 0 calc(-1 * var(--frame-gutter)) calc(-1 * var(--page-bottom));
+  contain: paint;
+  pointer-events: none;
+}
+.card-ornaments::before {
+  position: absolute;
+  inset: 0 var(--frame-gutter) var(--page-bottom);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 32% 2.1rem at 50% 100%, #d49c492a, transparent 77%),
+    radial-gradient(ellipse 1.25rem 16% at 0 68%, #bd854d22, transparent),
+    radial-gradient(ellipse 1.25rem 16% at 100% 68%, #bd854d22, transparent);
+  content: '';
+}
+.card-crest, .card-scroll {
+  position: absolute;
+  background-image: linear-gradient(155deg, #b3896e, #8d514e), url('/images/card-velvet-salon.webp');
+  background-blend-mode: multiply, normal;
+  background-repeat: no-repeat;
+}
+.card-crest {
+  inset: auto auto 0 50%;
+  width: calc((var(--page-bottom) + var(--crest-overlap)) * 3.3);
+  height: calc(var(--page-bottom) + var(--crest-overlap));
+  transform: translateX(-50%);
+  background-size: 100% 100%, 340% 483%;
+  background-position: center, center bottom;
+  clip-path: polygon(
+    0 65%, 4% 61%, 5% 47%, 9% 51%, 16% 44%, 17% 39%, 24% 34%, 30% 35%, 33% 39%,
+    31% 27%, 33% 23%, 38% 19%, 37% 12%, 42% 11%, 46% 18%, 47% 10%, 49% 3%, 51% 1%,
+    53% 7%, 55% 17%, 59% 11%, 63% 13%, 64% 20%, 68% 21%, 69% 27%, 66% 38%,
+    74% 34%, 83% 40%, 90% 54%, 94% 48%, 97% 59%, 100% 64%, 100% 100%, 0 100%
+  );
+  mask-image: linear-gradient(#000 0 44%, #000b 76%, transparent 100%);
+}
+.card-scroll {
+  inset-block-end: calc(var(--page-bottom) + .55rem);
+  width: var(--scroll-width);
+  aspect-ratio: 1;
+  background-size: 100% 100%, 939% 541%;
+  background-position: center, left 88%;
+  clip-path: polygon(
+    0 14%, 13% 15%, 18% 18%, 23% 7%, 29% 10%, 36% 26%, 38% 12%, 43% 10%, 48% 16%,
+    52% 28%, 59% 15%, 64% 17%, 65% 36%, 70% 25%, 76% 27%, 82% 44%, 87% 46%, 91% 59%,
+    95% 73%, 90% 100%, 0 100%
+  );
+  mask-image:
+    radial-gradient(ellipse at 52% 50%, #000 44%, #000d 66%, transparent 89%),
+    linear-gradient(to right, transparent, #000 26%);
+  mask-composite: intersect;
+}
+.card-scroll-left {
+  inset-inline-start: calc(var(--frame-gutter) + var(--scroll-overlap) - var(--scroll-width));
+  transform: rotate(10deg);
+}
+.card-scroll-right {
+  inset-inline-end: calc(var(--frame-gutter) + var(--scroll-overlap) - var(--scroll-width));
+  transform: scaleX(-1) rotate(10deg);
+}
+html[data-letter-opening] .card-ornaments {
+  animation: card-ornaments-arrive 780ms cubic-bezier(.22, .64, .26, 1) 3580ms both;
+}
+@keyframes card-ornaments-arrive {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .identity {
   position: relative;
   display: grid;
@@ -103,6 +180,7 @@ button, a { -webkit-tap-highlight-color: #fff2; }
   position: absolute;
   inset: .42rem;
   border: 3px double #a675806e;
+  border-block-start-color: #ca9b6984;
   border-radius: .52rem .52rem .12rem .12rem;
   pointer-events: none;
   content: '';
@@ -139,6 +217,7 @@ button, a { -webkit-tap-highlight-color: #fff2; }
   position: relative;
   padding: .22rem;
   border: 3px double #ac817a;
+  border-block-start-color: #c59a7a;
   border-radius: 50% 50% .35rem .35rem / 28% 28% .35rem .35rem;
   background: linear-gradient(156deg, #8e5661, #370e1d 40%, #9e6570 77%, #45212d);
   box-shadow: 0 .5rem 1.15rem #1a040abb, 0 0 0 1px #46151c;
@@ -506,7 +585,7 @@ html[data-letter-opening] :is(.actions a, .card-share, .card-details > div, .car
   width: 100%;
   height: 100%;
 }
-html[data-letter-opening]:not([data-letter-playing]) :is(.letter-opening *, .identity, .identity *, .card-content *),
+html[data-letter-opening]:not([data-letter-playing]) :is(.letter-opening *, .identity, .identity *, .card-content *, .card-ornaments),
 html[data-letter-opening]:not([data-letter-playing]) :is(.letter-opening, .letter-scene, .identity, .card, .card-content)::before,
 html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   animation-play-state: paused;
@@ -777,7 +856,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   .card-affiliations { grid-column: 2; grid-row: 2 / 4; margin-block-start: .65rem; }
 }
 @media (max-width: 410px) and (max-height: 740px), (max-width: 540px) and (max-height: 670px) {
-  body { padding-block: .55rem; }
+  body { --page-top: .55rem; }
   .identity { padding-block: .66rem; }
   .identity p { margin-block-start: .3rem; }
   .actions .site-icon { display: none; }
@@ -794,7 +873,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
 }
 
 @media (min-width: 541px) and (max-height: 440px) {
-  body { padding: .4rem .85rem; }
+  body { --page-top: .4rem; --page-inline: .85rem; }
   .identity { padding: .48rem 1rem; }
   .identity h1 { font-size: clamp(1.8rem, 4.8vw, 2.55rem); }
   .name-given, .name-family { display: inline; }
@@ -824,11 +903,19 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   .card-details dd .card-subjects { display: none; }
 }
 
+@media (min-width: 900px) {
+  .card-ornaments { --frame-gutter: min(6rem, calc((100vw - 45rem) / 2 - 8px)); }
+}
+@media (min-width: 900px) and (min-height: 745px) {
+  body { --page-bottom: 2.1rem; }
+  .card-ornaments { --crest-overlap: 16px; --scroll-overlap: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .salon-art, .salon-light, .letter-opening *,
   :is(.letter-opening, .letter-scene, .seal-sparks, .identity, .card, .card-content)::before,
   :is(.actions a, .qr-download):hover::after,
-  html[data-letter-opening] :is(.identity, .identity *, .card-content *),
+  html[data-letter-opening] :is(.identity, .identity *, .card-content *, .card-ornaments),
   .card-dialog[open], .card-dialog[open]::backdrop, .card-dialog[open] .qr-print { animation: none; }
   :is(.actions a, .card-dialog-close, .qr-download, #skip-letter, .actions .trailing) {
     transition: none;

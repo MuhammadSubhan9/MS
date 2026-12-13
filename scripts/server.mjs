@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
 import { build } from './build.mjs';
+import { onRequestGet as studioMenu } from '../functions/api/studio-menu.js';
 
 const compress = promisify(gzip);
 
@@ -34,6 +35,11 @@ export function createSiteServer(output) {
     } catch {
       response.writeHead(400);
       return response.end('Invalid address');
+    }
+    if (pathname === '/api/studio-menu') {
+      const result = await studioMenu({ env: {} });
+      response.writeHead(result.status, Object.fromEntries(result.headers));
+      return response.end(request.method === 'HEAD' ? undefined : await result.text());
     }
     try {
       let file = resolve(output, '.' + (pathname === '/privacy' ? '/privacy.html' : pathname));

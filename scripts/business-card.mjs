@@ -24,6 +24,8 @@ export function businessCard(data, origin, ready) {
   const title = name + ' | Contact Card';
   const names = name.trim().split(/\s+/);
   const family = names.pop();
+  const initials = [names[0], family].map(part => part?.[0]).join('');
+  const location = contact.location || 'Riyadh, Saudi Arabia';
   const phone = contact.cardPhone;
   if (phone !== undefined && (typeof phone !== 'string' || !/^\+[1-9]\d{1,14}$/.test(phone))) {
     throw new Error('Card phone requires an international number with a leading +');
@@ -41,7 +43,7 @@ export function businessCard(data, origin, ready) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191c25">
+  <meta name="theme-color" content="#111c22">
   <meta name="description" content="${escape(description)}">
   ${ready ? `<link rel="canonical" href="${safeLink(address)}">` : '<meta name="robots" content="noindex,nofollow">'}
   <meta property="og:type" content="website">
@@ -51,18 +53,39 @@ export function businessCard(data, origin, ready) {
   ${photoPath ? `<meta property="og:image" content="${escape(new URL(photoPath, origin).href)}">` : ''}
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="/business-card.css?v=3">
-  <script src="/business-card.js?v=1" defer></script>
+  <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/business-card.css?v=4">
+  <script src="/business-card.js?v=2" defer blocking="render"></script>
 </head>
 <body>
+  <div id="letter-opening" class="letter-opening" hidden>
+    <div class="letter-scene" aria-hidden="true">
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-lid envelope-lid-front"></div>
+        <div class="envelope-lid envelope-lid-back"></div>
+        <div class="letter-preview">
+          <div>
+            <span class="letter-name">${escape(name)}</span>
+            <span class="letter-location">${escape(location)}</span>
+          </div>
+          ${photoPath ? `<img class="letter-portrait" src="${safeLink(photoPath)}" alt="" width="${photo.width}" height="${photo.height}" decoding="async">` : ''}
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-seal">${escape(initials)}</div>
+      </div>
+    </div>
+    <button id="skip-letter" type="button">Skip intro</button>
+  </div>
   <main class="card" aria-labelledby="card-name">
     <header class="identity">
       <div>
         <h1 id="card-name">${escape(name)}</h1>
-        <p>${escape(contact.location || 'Riyadh, Saudi Arabia')}</p>
+        <p>${escape(location)}</p>
       </div>
       ${photoPath ? `<img class="portrait" src="${safeLink(photoPath)}" alt="Portrait of ${escape(name)}" width="${photo.width}" height="${photo.height}" decoding="async">` : ''}
     </header>
+    <div class="card-content">
     <nav class="actions" aria-label="Professional links">
       <a class="save" href="${contactPath}">${icon('identification-card')}<span>Save contact</span>${icon('download-simple', 'trailing')}</a>
       ${linkedIn ? `<a href="${safeLink(linkedIn.url)}">${icon('linkedin-logo')}<span>LinkedIn</span>${icon('arrow-up-right', 'trailing')}</a>` : ''}
@@ -92,6 +115,7 @@ export function businessCard(data, origin, ready) {
         }).join('\n        ')}
       </ul>
     </section>` : ''}
+    </div>
   </main>
   <dialog id="card-qr" aria-labelledby="qr-title">
     <div class="qr-heading">

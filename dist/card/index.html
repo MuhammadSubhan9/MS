@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191c25">
+  <meta name="theme-color" content="#111c22">
   <meta name="description" content="International A Level student in Riyadh with an interest in corporate and commercial law, especially mergers and acquisitions.">
   <link rel="canonical" href="https://msubhan.me/card/">
   <meta property="og:type" content="website">
@@ -13,10 +13,30 @@
   <meta property="og:image" content="https://msubhan.me/images/muhammad-subhan-portrait-480.webp">
   <title>Muhammad Subhan | Contact Card</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="/business-card.css?v=3">
-  <script src="/business-card.js?v=1" defer></script>
+  <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/business-card.css?v=4">
+  <script src="/business-card.js?v=2" defer blocking="render"></script>
 </head>
 <body>
+  <div id="letter-opening" class="letter-opening" hidden>
+    <div class="letter-scene" aria-hidden="true">
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-lid envelope-lid-front"></div>
+        <div class="envelope-lid envelope-lid-back"></div>
+        <div class="letter-preview">
+          <div>
+            <span class="letter-name">Muhammad Subhan</span>
+            <span class="letter-location">Riyadh, Saudi Arabia</span>
+          </div>
+          <img class="letter-portrait" src="/images/muhammad-subhan-portrait-480.webp" alt="" width="1178" height="1334" decoding="async">
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-seal">MS</div>
+      </div>
+    </div>
+    <button id="skip-letter" type="button">Skip intro</button>
+  </div>
   <main class="card" aria-labelledby="card-name">
     <header class="identity">
       <div>
@@ -25,6 +45,7 @@
       </div>
       <img class="portrait" src="/images/muhammad-subhan-portrait-480.webp" alt="Portrait of Muhammad Subhan" width="1178" height="1334" decoding="async">
     </header>
+    <div class="card-content">
     <nav class="actions" aria-label="Professional links">
       <a class="save" href="/card/contact.vcf"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#identification-card"></use></svg><span>Save contact</span><svg class="site-icon trailing" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#download-simple"></use></svg></a>
       <a href="https://www.linkedin.com/in/muhammadsubhan9"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#linkedin-logo"></use></svg><span>LinkedIn</span><svg class="site-icon trailing" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-up-right"></use></svg></a>
@@ -54,6 +75,7 @@
         <li><span>Young Institute of Modern Arbitration (Young IMA)</span><small>Member</small></li>
       </ul>
     </section>
+    </div>
   </main>
   <dialog id="card-qr" aria-labelledby="qr-title">
     <div class="qr-heading">

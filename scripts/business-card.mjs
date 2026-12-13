@@ -43,7 +43,7 @@ export function businessCard(data, origin, ready) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#240a12">
+  <meta name="theme-color" content="#19060d">
   <meta name="description" content="${escape(description)}">
   ${ready ? `<link rel="canonical" href="${safeLink(address)}">` : '<meta name="robots" content="noindex,nofollow">'}
   <meta property="og:type" content="website">
@@ -57,7 +57,7 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-velvet-salon.webp" as="image" media="(orientation: landscape)">
   <link rel="preload" href="/images/card-velvet-salon-mobile.webp" as="image" media="(orientation: portrait)">
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
-  <link rel="stylesheet" href="/business-card.css?v=9">
+  <link rel="stylesheet" href="/business-card.css?v=10">
   <script src="/business-card.js?v=7" defer blocking="render"></script>
 </head>
 <body>

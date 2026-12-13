@@ -54,8 +54,8 @@ export function businessCard(data, origin, ready) {
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/business-card.css?v=7">
-  <script src="/business-card.js?v=5" defer blocking="render"></script>
+  <link rel="stylesheet" href="/business-card.css?v=8">
+  <script src="/business-card.js?v=6" defer blocking="render"></script>
 </head>
 <body>
   <div id="letter-opening" class="letter-opening" hidden>
@@ -66,6 +66,7 @@ export function businessCard(data, origin, ready) {
         <div class="envelope-lid envelope-lid-back"></div>
         <div class="envelope-pocket"></div>
         <div class="envelope-seal">${escape(initials)}</div>
+        <div class="seal-sparks"><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
     <button id="skip-letter" type="button">Skip intro</button>
@@ -115,7 +116,9 @@ export function businessCard(data, origin, ready) {
       <h2 id="qr-title">Scan to open my card</h2>
       <button id="close-qr" type="button" aria-label="Close QR code">${icon('x')}</button>
     </div>
-    <img src="${qrPath}" alt="QR code for ${escape(address)}" width="888" height="888" loading="lazy">
+    <div class="qr-print">
+      <img src="${qrPath}" alt="QR code for ${escape(address)}" width="888" height="888" loading="lazy">
+    </div>
     <a class="qr-download" href="${qrPath}" download="Muhammad-Subhan-QR.png">${icon('download-simple')} Download QR PNG</a>
   </dialog>
 </body>

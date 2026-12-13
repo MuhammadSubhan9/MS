@@ -4,6 +4,7 @@ const letter = document.querySelector('#letter-opening');
 const skip = document.querySelector('#skip-letter');
 const card = document.querySelector('.card');
 const identity = card.querySelector('.identity');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
@@ -15,11 +16,34 @@ if (typeof qr.showModal === 'function') {
   show.hidden = false;
   document.querySelector('#qr-link').hidden = true;
   show.addEventListener('click', () => qr.showModal());
-  document.querySelector('#close-qr').addEventListener('click', () => qr.close());
-  qr.addEventListener('close', () => show.focus());
+  document.querySelector('#close-qr').addEventListener('click', dismissQr);
+  qr.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismissQr();
+  });
+  qr.addEventListener('close', () => {
+    qr.removeAttribute('data-qr-closing');
+    show.focus({ preventScroll: true });
+  });
+
+  function dismissQr() {
+    if (qr.hasAttribute('data-qr-closing')) return;
+    if (motion.matches) {
+      qr.close();
+      return;
+    }
+    const panel = getComputedStyle(qr);
+    qr.style.setProperty('--qr-exit-transform', panel.transform);
+    qr.style.setProperty('--qr-exit-opacity', panel.opacity);
+    qr.style.setProperty('--qr-exit-backdrop', getComputedStyle(qr, '::backdrop').opacity);
+    qr.setAttribute('data-qr-closing', '');
+    const exit = qr.getAnimations().find(animation => animation.animationName === 'qr-dismiss');
+    const close = () => { if (qr.hasAttribute('data-qr-closing')) qr.close(); };
+    if (exit) exit.finished.then(close, close);
+    else close();
+  }
 }
 
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
 if (!motion.matches && !document.hidden) {
   const root = document.documentElement;
   const paintObserver = typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('paint')
@@ -35,7 +59,7 @@ if (!motion.matches && !document.hidden) {
     paintObserver?.disconnect();
     clearTimeout(paintFallback);
     root.setAttribute('data-letter-playing', '');
-    finishAfter = setTimeout(finishOpening, 2050);
+    finishAfter = setTimeout(finishOpening, 3000);
   }
 
   function finishOpening() {
@@ -81,18 +105,18 @@ if (!motion.matches && !document.hidden) {
   const centerY = heading.top + heading.height / 2;
   const envelopeX = envelope.left + envelope.width / 2 - centerX;
   const insideY = envelope.top + envelope.height * .57 - centerY;
-  const clearY = envelope.top - heading.height * scale / 2 - 6 - centerY;
+  const clearY = envelope.top - heading.height * scale / 2 - 10 - centerY;
   const bankScale = scale + (1 - scale) * .56;
-  const bankAngle = 5;
+  const bankAngle = root.clientWidth < 540 ? 7 : 10;
   const radians = bankAngle * Math.PI / 180;
   const bankHalfWidth = bankScale * (heading.width * Math.cos(radians) + heading.height * Math.sin(radians)) / 2;
   const bankHalfHeight = bankScale * (heading.height * Math.cos(radians) + heading.width * Math.sin(radians)) / 2;
-  const bankX = Math.min(56, envelope.width * .16, root.clientWidth - centerX - bankHalfWidth - 10);
+  const bankX = Math.min(84, envelope.width * .24, root.clientWidth - centerX - bankHalfWidth - 10);
   const bankY = Math.max(bankHalfHeight + 10 - centerY, Math.min(-12, clearY * .62 - 18));
 
-  identity.style.setProperty('--letter-inside', `translate3d(${envelopeX}px, ${insideY}px, 0) scale(${scale}) rotate(0deg)`);
-  identity.style.setProperty('--letter-clear', `translate3d(${envelopeX}px, ${clearY}px, 0) scale(${scale}) rotate(0deg)`);
-  identity.style.setProperty('--letter-bank', `translate3d(${bankX}px, ${bankY}px, 0) scale(${bankScale}) rotate(${bankAngle}deg)`);
+  identity.style.setProperty('--letter-inside', `perspective(1100px) translate3d(${envelopeX}px, ${insideY}px, 0) scale(${scale}) rotateZ(0deg) rotateX(0deg) rotateY(0deg)`);
+  identity.style.setProperty('--letter-clear', `perspective(1100px) translate3d(${envelopeX}px, ${clearY}px, 0) scale(${scale}) rotateZ(-3deg) rotateX(0deg) rotateY(0deg)`);
+  identity.style.setProperty('--letter-bank', `perspective(1100px) translate3d(${bankX}px, ${bankY}px, 0) scale(${bankScale}) rotateZ(${bankAngle}deg) rotateX(9deg) rotateY(-14deg)`);
   root.setAttribute('data-letter-ready', '');
   if (paintObserver) {
     paintFallback = setTimeout(startOpening, 800);

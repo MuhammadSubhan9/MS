@@ -83,7 +83,7 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
   </section>` : '';
   const note = data.now ? parseNow(data.now) : null;
   const now = note ? nowSection(note) : '';
-  const nextSection = profile ? '#background' : now ? '#now' : work ? '#selected-work' : writingFeature ? '#writing' : '';
+  const nextSection = work ? '#selected-work' : profile ? '#background' : now ? '#now' : writingFeature ? '#writing' : '';
   const contactFeature = hasContact ? `<section class="home-section home-contact container" aria-labelledby="home-contact-title">
     <div data-reveal>
       <h2 id="home-contact-title">Get in touch</h2>
@@ -95,7 +95,7 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
   </section>` : '';
   const actions = [
     hasAbout ? action('/about/', 'About me', 'button-link') : '',
-    nextSection ? action(nextSection, 'Explore the portfolio', 'button-link button-outline') : '',
+    nextSection ? action(nextSection, work ? 'See selected experiences' : 'Explore the portfolio', 'button-link button-outline') : '',
     !nextSection && hasContact ? action('/contact/', 'Get in touch') : '',
   ].join('');
   const nameLines = data.name.trim().split(/\s+(?=\S+$)/);
@@ -153,6 +153,8 @@ function aboutPage(data, background) {
     eager: true, sizes: '(max-width: 700px) min(100vw - 2.5rem, 90vw), min(56.7vw, 731px)',
   });
   const profiles = identityProfiles(data);
+  const profilePdf = data.contact.cv;
+  if (profilePdf && (!profilePdf.startsWith('/') || !/\.pdf$/i.test(profilePdf))) throw new Error('Profile requires a local PDF path');
   const memberships = section('memberships', 'Memberships & Affiliations', membershipCards(data.memberships));
   return `<div class="profile-page">
     <div class="about-opening${portrait ? ' about-opening-with-portrait" data-header-surface="about' : ''}">
@@ -163,8 +165,10 @@ function aboutPage(data, background) {
             <h1>${escape(data.name)}</h1>
           </div>
           ${data.biography.length ? `<div class="about-biography">${paragraphs(data.biography, glossary)}</div>` : ''}
-          ${profiles.length ? `<nav class="identity-links" aria-label="Public profiles">${profiles.map(link =>
-            `<a class="action-link" href="${safeLink(link.url)}" rel="me">${escape(link.label)}</a>`).join(' ')}</nav>` : ''}
+          ${profiles.length || profilePdf ? `<nav class="identity-links" aria-label="Profile links">${profiles.map(link =>
+            `<a class="action-link" href="${safeLink(link.url)}" rel="me">${escape(link.label)}</a>`).join(' ')}
+            ${profilePdf ? `<a class="action-link icon-label" href="${safeLink(profilePdf)}" download>Download profile (PDF)${icon('download-simple')}</a>` : ''}
+          </nav>` : ''}
         </div>
         ${portrait}
       </header>
@@ -285,10 +289,11 @@ function experienceIndex(items) {
     <ul>
       ${entries.map(item => {
         const destination = hasDetail(item) ? `/work/${item.slug}/` : item.url;
-        const detail = publicationDate(item.date) || escape(item.category?.split(' · ')[0]);
+        const topic = escape(item.indexTopic || item.category?.split(' · ')[0]);
+        const date = publicationDate(item.date);
         return `<li><a href="${safeLink(destination)}">
           <span>${escape(item.showcaseLabel || item.title)}</span>
-          ${detail ? `<span class="meta">${detail}</span>` : ''}
+          ${topic || date ? `<span class="meta">${topic ? `<span class="experience-index-topic">${topic}</span>` : ''}${date ? `<span>${date}</span>` : ''}</span>` : ''}
           ${icon('arrow-right', 'experience-index-arrow')}
         </a></li>`;
       }).join('')}
@@ -467,7 +472,7 @@ export function createPages(data, { insightsPreview = false } = {}) {
     ['achievements', 'Achievements', chronology(data.achievements)],
     ['interests', 'Interests', paragraphs(data.interests, renderProse)],
   ].filter(([, , body]) => body);
-  const hasAbout = data.biography.length || background.length || data.memberships?.length;
+  const hasAbout = data.biography.length || background.length || data.memberships?.length || data.contact.cv;
   const authorPath = hasAbout ? '/about/' : '/';
   const insights = createInsights(data, { preview: insightsPreview, authorPath });
   const readingLinks = insightEntryLinks(insights.map(page => page.path));
@@ -476,7 +481,7 @@ export function createPages(data, { insightsPreview = false } = {}) {
     ${readingLinks}
   </section>` : '';
   const contact = data.contact;
-  const hasContact = contact.email || contact.phone || contact.links.length || contact.cv || contact.formEndpoint;
+  const hasContact = contact.email || contact.phone || contact.links.length || contact.formEndpoint;
   const selected = data.projects.filter(item => item.selected);
 
   add('/', 'Home', data.seo.description, homePage(data, { hasAbout, hasContact, selected, insightPages }),

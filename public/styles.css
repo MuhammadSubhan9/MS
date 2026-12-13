@@ -787,7 +787,8 @@ details p { padding: .2rem 0; }
   text-decoration: none;
 }
 .experience-index a:is(:hover, :focus-visible) { background: #e9e2d3; }
-.experience-index .meta { grid-column: 2; font-weight: 400; text-align: end; }
+.experience-index .meta { display: grid; grid-column: 2; gap: .15rem; font-weight: 400; text-align: end; }
+.experience-index-topic { color: var(--accent); font-weight: 650; }
 .experience-index-arrow { grid-column: 3; }
 
 .work-lead .featured-project {

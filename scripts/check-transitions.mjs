@@ -58,16 +58,16 @@ try {
   }
 
   async function checkHomeAnchor(touch) {
-    const selector = '.home-opening a[href="#background"]';
+    const selector = '.home-opening a[href="#selected-work"]';
     const { start, end } = await chrome.evaluate(`(() => {
       document.querySelector(${JSON.stringify(selector)}).scrollIntoView({ block: 'center', behavior: 'instant' });
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      return { start: scrollY, end: scrollY + document.querySelector('#background').getBoundingClientRect().top - padding };
+      return { start: scrollY, end: scrollY + document.querySelector('#selected-work').getBoundingClientRect().top - padding };
     })()`);
     assert.ok(end > start + 40, 'the anchor test starts above the destination');
     await press(selector, touch);
-    await waitFor(() => chrome.evaluate(`location.hash === '#background' && scrollY > ${start + 3} && scrollY < ${end - 3}`), 'homepage shortcut scrolls through intermediate positions');
-    await waitFor(() => chrome.evaluate(`Math.abs(scrollY - ${end}) < 3 && document.activeElement.id === 'background'`), 'homepage shortcut settles below the header');
+    await waitFor(() => chrome.evaluate(`location.hash === '#selected-work' && scrollY > ${start + 3} && scrollY < ${end - 3}`), 'homepage shortcut scrolls through intermediate positions');
+    await waitFor(() => chrome.evaluate(`Math.abs(scrollY - ${end}) < 3 && document.activeElement.id === 'selected-work'`), 'homepage shortcut settles below the header');
   }
 
   async function clickRoute(selector, path, type, shared, width) {

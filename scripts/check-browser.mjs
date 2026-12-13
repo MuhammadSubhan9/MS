@@ -502,10 +502,19 @@ try {
     const contact = document.querySelector('.contact-form');
     contact.elements.message.value = 'Keep this draft.';
     contact.elements.reason.value = 'Student opportunities';
-    contact.elements.reason.dispatchEvent(new Event('change'));
+    contact.elements.company.value = 'Example organisation';
+    contact.elements._gotcha.value = 'Do not save the honeypot';
+    contact.elements.reason.dispatchEvent(new Event('change', { bubbles: true }));
   `);
+  assert.ok(await chrome.evaluate("!sessionStorage.getItem('portfolio-contact-draft').includes('_gotcha')"));
+  await chrome.call('Page.reload', { ignoreCache: true });
+  await waitFor(() => chrome.evaluate("document.querySelector('.contact-form-status')?.dataset.state === 'restored'"), 'the contact draft survives reloading');
+  await chrome.navigate(origin + '/about/', 390);
+  await chrome.navigate(origin + '/contact/', 390);
   assert.match(await chrome.evaluate("document.querySelector('#contact-message').placeholder"), /organisation.*deadline/);
   assert.equal(await chrome.evaluate("document.querySelector('#contact-message').value"), 'Keep this draft.');
+  assert.equal(await chrome.evaluate("document.querySelector('#contact-company').value"), 'Example organisation');
+  assert.equal(await chrome.evaluate("document.querySelector('.contact-form-details').open"), true);
   await chrome.evaluate("document.querySelector('.contact-form').reset()");
   assert.equal(await chrome.evaluate("document.querySelector('#contact-message').placeholder"), '');
   await chrome.evaluate(`(() => {
@@ -521,6 +530,29 @@ try {
   await waitFor(() => chrome.evaluate("document.querySelector('.contact-form-status').dataset.state === 'edited'"), 'separate confirmation for an edited message');
   assert.equal(await chrome.evaluate("document.querySelector('#contact-message').value"), 'Second version');
   assert.equal(await chrome.evaluate("document.querySelector('.contact-send').hidden"), false);
+  await chrome.call('Page.reload', { ignoreCache: true });
+  await waitFor(() => chrome.evaluate(`
+    document.querySelector('.contact-form-status')?.dataset.state === 'restored' &&
+    document.querySelector('#contact-message').value === 'Second version'
+  `), 'edits made during sending remain in the draft');
+  await chrome.evaluate(`
+    window.fetch = async () => Response.json({}, { status: 500 });
+    document.querySelector('.contact-form').requestSubmit();
+  `);
+  await waitFor(() => chrome.evaluate("document.querySelector('.contact-form-status').dataset.state === 'failure'"), 'contact send failure');
+  assert.ok(await chrome.evaluate("sessionStorage.getItem('portfolio-contact-draft').includes('Second version')"));
+  await chrome.evaluate(`
+    window.fetch = async () => Response.json({ ok: true });
+    document.querySelector('.contact-form').requestSubmit();
+  `);
+  await waitFor(() => chrome.evaluate("document.querySelector('.contact-form-status').dataset.state === 'sent'"), 'contact send success');
+  assert.equal(await chrome.evaluate("sessionStorage.getItem('portfolio-contact-draft')"), null);
+  await chrome.call('Page.reload', { ignoreCache: true });
+  await waitFor(() => chrome.evaluate(`
+    document.querySelector('.contact-form')?.noValidate &&
+    !document.querySelector('.contact-form-status').dataset.state
+  `), 'the cleared form reloads');
+  assert.equal(await chrome.evaluate("document.querySelector('#contact-message').value"), '');
 
   const commandShortcut = () => chrome.key('k', 'KeyK', 75, 2);
   const paletteOpen = () => chrome.evaluate("document.querySelector('[aria-labelledby=command-title]').open");

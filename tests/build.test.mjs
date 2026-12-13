@@ -110,8 +110,12 @@ test('public build excludes fixture data and includes production SEO', async () 
   await assert.rejects(readFile(`${output}/work/layout-study/index.html`), { code: 'ENOENT' });
   const work = await readFile(`${output}/work/index.html`, 'utf8');
   assert.match(work, /forum-delegates-800\.webp 800w, \/images\/forum-delegates\.jpg 1600w/);
+  assert.match(work, /<span class="experience-index-topic">Aviation<\/span><span>December 2025<\/span>/);
   assert.doesNotMatch(work + journey, /ChatGPT|Putting my portfolio together/);
   const about = await readFile(`${output}/about/index.html`, 'utf8');
+  assert.match(html, /href="#selected-work"><span class="link-label">See selected experiences<\/span>/);
+  assert.ok(about.includes(`href="${source.contact.cv}" download>Download profile (PDF)`));
+  assert.ok(!contact.includes(source.contact.cv));
   assert.ok(about.includes('<a href="/insights/what-writing-fiction-has-taught-me-about-human-behaviour/">memory and the stories people tell about the past</a>'));
   assert.doesNotMatch(about, /Web development/);
   const iconSprite = await readFile(`${output}/icons/phosphor-regular.svg`, 'utf8');

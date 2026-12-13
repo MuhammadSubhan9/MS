@@ -47,17 +47,15 @@ function messageForm(endpoint, topics) {
 }
 
 export function contactPage(contact, name) {
-  const { email, links, cv, phone, vcard, topics = [], formEndpoint } = contact;
+  const { email, links, phone, vcard, topics = [], formEndpoint } = contact;
   if (email && !/^[^\s@<>"?&#]+@[^\s@<>"?&#]+\.[^\s@<>"?&#]+$/.test(email)) throw new Error('Invalid email');
   const telephone = phone?.replace(/[\s()-]/g, '');
   if (phone && !/^\+?[0-9]{5,15}$/.test(telephone)) throw new Error('Invalid telephone number');
-  if (cv && (!cv.startsWith('/') || !/\.pdf$/i.test(cv))) throw new Error('CV requires a local PDF path');
   if (vcard && (!vcard.startsWith('/') || !/\.vcf$/i.test(vcard))) throw new Error('vCard requires a local VCF path');
   const mail = email ? `mailto:${escape(email)}` : '';
   const methods = [
     phone ? ['Telephone', 'phone', `<a href="tel:${telephone}">${escape(phone)}</a>`] : null,
     ...links.map(link => [link.label, link.label === 'LinkedIn' ? 'linkedin-logo' : 'link-simple', action(link.url, link.display || link.label)]),
-    cv ? ['Profile', 'notebook', `<a href="${safeLink(cv)}" download>Download profile (PDF)${icon('download-simple')}</a>`] : null,
   ].filter(Boolean);
   const form = email || formEndpoint ? messageForm(formEndpoint, topics) : '';
   return `<div class="contact-layout${form ? '' : ' contact-without-form'}">

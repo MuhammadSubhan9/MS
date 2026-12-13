@@ -37,15 +37,43 @@ if (contactForm) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const reason = contactForm.elements.namedItem('reason');
   const message = contactForm.elements.namedItem('message');
+  const draftKey = 'portfolio-contact-draft';
+  const draftFields = [...contactForm.querySelectorAll('.contact-field :is(input, select, textarea)')];
 
   function updateMessagePrompt() {
     message.placeholder = reason.selectedOptions[0]?.dataset.messagePrompt || '';
   }
 
-  reason.addEventListener('change', updateMessagePrompt);
-  contactForm.addEventListener('reset', () => queueMicrotask(updateMessagePrompt));
-  addEventListener('pageshow', updateMessagePrompt);
-  updateMessagePrompt();
+  function saveDraft() {
+    const fields = draftFields.map(({ name, value }) => [name, value]).filter(([, value]) => value.trim());
+    try {
+      if (fields.length) sessionStorage.setItem(draftKey, JSON.stringify(Object.fromEntries(fields)));
+      else sessionStorage.removeItem(draftKey);
+    } catch { /* The form still works without browser storage. */ }
+  }
+
+  function restoreDraft(replace = false) {
+    let fields;
+    try { fields = JSON.parse(sessionStorage.getItem(draftKey)) || {}; }
+    catch { return; }
+
+    let restored = false;
+    for (const field of draftFields) {
+      if (!replace && field.value) continue;
+      const value = typeof fields[field.name] === 'string' ? fields[field.name] : '';
+      if (field === reason) {
+        field.value = [...reason.options].some(option => option.value === value) ? value : '';
+      } else {
+        field.value = value.slice(0, field.maxLength);
+      }
+      restored ||= Boolean(field.value);
+    }
+    if (contactForm.elements.occupation.value || contactForm.elements.company.value) {
+      contactForm.querySelector('.contact-form-details').open = true;
+    }
+    if (restored) report('Draft restored in this tab.', 'restored');
+    else if (status.dataset.state === 'restored') report('', '');
+  }
 
   function updateError(field) {
     const error = document.getElementById(`${field.id}-error`);
@@ -72,10 +100,22 @@ if (contactForm) {
   }
 
   contactForm.addEventListener('input', event => {
+    saveDraft();
     if (event.target.hasAttribute('aria-invalid')) updateError(event.target);
-    if (['sent', 'edited'].includes(status.dataset.state) || (status.dataset.state === 'validation' && !contactForm.querySelector('[aria-invalid]'))) {
+    if (['sent', 'edited', 'restored'].includes(status.dataset.state) || (status.dataset.state === 'validation' && !contactForm.querySelector('[aria-invalid]'))) {
       report('', '');
     }
+  });
+  contactForm.addEventListener('change', saveDraft);
+  reason.addEventListener('change', updateMessagePrompt);
+  contactForm.addEventListener('reset', () => queueMicrotask(() => {
+    saveDraft();
+    updateMessagePrompt();
+  }));
+  addEventListener('pagehide', saveDraft);
+  addEventListener('pageshow', event => {
+    if (event.persisted) restoreDraft(true);
+    updateMessagePrompt();
   });
 
   contactForm.addEventListener('submit', async event => {
@@ -103,6 +143,7 @@ if (contactForm) {
 
     const data = new FormData(contactForm);
     for (const [name, value] of data) data.set(name, value.trim());
+    saveDraft();
     submitButton.disabled = true;
     report('Sending your message…', 'sending');
     try {
@@ -116,6 +157,7 @@ if (contactForm) {
       if (response.ok && accepted) {
         const unchanged = [...new FormData(contactForm)].every(([name, value]) => value.trim() === data.get(name));
         if (!unchanged) {
+          saveDraft();
           report('Your earlier message was sent. Your edits are here if you want to send another message.', 'edited');
           return;
         }
@@ -146,4 +188,6 @@ if (contactForm) {
   });
 
   contactForm.noValidate = true;
+  restoreDraft();
+  updateMessagePrompt();
 }

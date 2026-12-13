@@ -71,7 +71,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/styles.css?v=frame-budget">
+  <link rel="stylesheet" href="/styles.css?v=experience-topics">
   ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}
   ${insightsStylesheet ? `<link rel="stylesheet" href="/${escape(insightsStylesheet)}">\n  ` : ''}<link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
@@ -79,7 +79,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   ${page.path === '/work/' && data.courses?.some(course => course.certificateUrl && course.certificatePreview) ? '<script src="/certificate-viewer.js" type="module"></script>' : ''}
   ${journey ? journeyAssets : ''}
   ${home ? '<link rel="stylesheet" href="/intro.css?v=quick-intro">\n  <script src="/intro.js?v=quick-intro" defer blocking="render"></script>' : ''}
-  ${contact ? '<link rel="stylesheet" href="/contact.css?v=frame-budget">\n  <script src="/contact.js?v=native-mobile" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
+  ${contact ? '<link rel="stylesheet" href="/contact.css?v=frame-budget">\n  <script src="/contact.js?v=draft" defer></script>\n  <script src="/contact-card.js" type="module"></script>' : ''}
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
   <script src="/text-selection.js?v=frame-budget" defer></script>
   ${insightsIndex ? '<script src="/insights-search.js?v=share-link" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}

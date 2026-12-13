@@ -397,6 +397,7 @@
   "projects": [
     {
       "slug": "unesco-ai-forum",
+      "indexTopic": "AI ethics",
       "relatedInsight": "can-artificial-intelligence-be-truly-independent",
       "evidence": { "label": "UNESCO AI forum", "topics": ["technology"] },
       "title": "UNESCO Global Forum on the Ethics of AI",
@@ -468,6 +469,7 @@
     },
     {
       "slug": "lead-influence-workshop",
+      "indexTopic": "Negotiation",
       "evidence": { "label": "Negotiation workshop", "topics": ["communication", "business"] },
       "title": "Lead & Influence: Negotiation and Communication Workshop",
       "seoTitle": "Lead & Influence Negotiation Workshop",
@@ -502,6 +504,7 @@
     },
     {
       "slug": "graduation-volunteering",
+      "indexTopic": "Volunteering",
       "evidence": { "label": "Graduation volunteering", "topics": ["communication"] },
       "title": "Graduation ceremony volunteering",
       "seoDescription": "Muhammad Subhan describes supporting a school graduation ceremony, from helping guests find their seats to coordinating with the backstage team.",
@@ -523,6 +526,7 @@
     },
     {
       "slug": "money2020-middle-east",
+      "indexTopic": "Fintech",
       "evidence": { "label": "Money20/20", "topics": ["business", "technology"] },
       "title": "Money20/20 Middle East",
       "seoDescription": "Muhammad Subhan reports from Money20/20 Middle East on agentic commerce and how businesses can verify that an AI agent is authorised to make a purchase.",
@@ -546,6 +550,7 @@
     },
     {
       "slug": "leap-riyadh",
+      "indexTopic": "Technology",
       "relatedInsight": "who-really-owns-your-digital-identity",
       "evidence": { "label": "LEAP Riyadh", "topics": ["technology"] },
       "title": "LEAP Riyadh",
@@ -569,6 +574,7 @@
     },
     {
       "slug": "black-hat-mea",
+      "indexTopic": "Cybersecurity",
       "evidence": { "label": "Black Hat MEA", "topics": ["technology"] },
       "title": "Black Hat Middle East & Africa",
       "seoTitle": "Black Hat MEA",
@@ -591,6 +597,7 @@
     },
     {
       "slug": "global-airports-forum",
+      "indexTopic": "Aviation",
       "relatedInsight": "the-economics-of-airport-mega-projects",
       "evidence": { "label": "Global Airports Forum", "topics": ["aviation"] },
       "title": "Global Airports Forum",

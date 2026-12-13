@@ -24,9 +24,14 @@ export function businessCard(data, origin, ready) {
   const title = name + ' | Contact Card';
   const names = name.trim().split(/\s+/);
   const family = names.pop();
+  const phone = contact.cardPhone;
+  if (phone !== undefined && (typeof phone !== 'string' || !/^\+[1-9]\d{1,14}$/.test(phone))) {
+    throw new Error('Card phone requires an international number with a leading +');
+  }
   const vcard = [
     'BEGIN:VCARD', 'VERSION:3.0',
     'N:' + contactText(family) + ';' + contactText(names.join(' ')) + ';;;', 'FN:' + contactText(name),
+    phone && 'TEL;TYPE=CELL:' + phone,
     'EMAIL;TYPE=INTERNET:' + contactText(contact.email), 'URL:' + address,
     linkedIn && 'URL:' + linkedIn.url, 'END:VCARD', '',
   ].filter(value => value !== false && value !== undefined).join('\r\n');

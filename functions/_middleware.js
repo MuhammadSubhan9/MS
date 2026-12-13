@@ -1,12 +1,25 @@
+import { studioPages } from '../public/studio-config.js';
+import { studioPageResponse } from '../scripts/studio-render.mjs';
+import { ownerSessionIsActive } from './api/now.js';
+
 // Pages applies _headers only to static responses.
-export async function onRequest({ next, request }) {
+export async function onRequest(context) {
+  const { next, request, env = {} } = context;
   const url = new URL(request.url);
   // Handle retired URLs before the asset cache can serve a previous release.
   const retiredSearch = url.pathname === '/search' || url.pathname.startsWith('/search/') ||
     ['/search-index.json', '/search.js', '/search-core.js', '/search.css'].includes(url.pathname);
-  const response = retiredSearch
-    ? new Response('This page has been removed.', { status: 410, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } })
-    : await next();
+  const studioPage = Object.hasOwn(studioPages, url.pathname) && ['GET', 'HEAD'].includes(request.method);
+  const studioPreview = studioPage && url.searchParams.get('studio-preview') === '1';
+  const studioShell = /^\/studio\/?$/.test(url.pathname);
+  let response;
+  if (retiredSearch) {
+    response = new Response('This page has been removed.', { status: 410, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  } else if (studioPreview && !await ownerSessionIsActive(request, env).catch(() => false)) {
+    response = new Response('Unlock Studio to open this preview.', { status: 401 });
+  } else {
+    response = studioPage ? await studioPageResponse(context, url.pathname, studioPreview) : await next();
+  }
   const headers = new Headers(response.headers);
   headers.set('X-Frame-Options', 'DENY');
   headers.set('Content-Security-Policy', "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' https://*.clarity.ms https://*.googletagmanager.com https://static.cloudflareinsights.com https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://*.googletagmanager.com https://queue.simpleanalyticscdn.com; connect-src 'self' https://silentforms.com https://*.clarity.ms https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com https://queue.simpleanalyticscdn.com; form-action 'self' https://silentforms.com");
@@ -18,6 +31,15 @@ export async function onRequest({ next, request }) {
   if (privateEditor || url.pathname.startsWith('/api/')) {
     const scripts = privateEditor ? "'self'" : "'none'";
     headers.set('Content-Security-Policy', `default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src ${scripts}; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'`);
+    headers.set('Cache-Control', 'no-store');
+    headers.set('Referrer-Policy', 'no-referrer');
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  if (studioShell || studioPreview) {
+    const ancestors = studioPreview ? "'self'" : "'none'";
+    const frames = studioShell ? "'self'" : "'none'";
+    headers.set('X-Frame-Options', studioPreview ? 'SAMEORIGIN' : 'DENY');
+    headers.set('Content-Security-Policy', `default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors ${ancestors}; frame-src ${frames}; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; form-action 'none'`);
     headers.set('Cache-Control', 'no-store');
     headers.set('Referrer-Policy', 'no-referrer');
     headers.set('X-Robots-Tag', 'noindex, nofollow');

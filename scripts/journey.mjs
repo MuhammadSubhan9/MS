@@ -2,6 +2,7 @@ import {
   action, copySectionButton, escape, glossary, icon, image, paragraphs, publicationDate, safeLink,
 } from './components.mjs';
 import { recordLink } from './portfolio-features.mjs';
+import { studioSection } from './studio-markup.mjs';
 
 export const journeyAssets = `<link rel="stylesheet" href="/journey.css?v=frame-budget">
   <script src="/journey.js?v=frame-budget" defer></script>`;
@@ -142,7 +143,7 @@ export function journeyPage(data, records, renderProse = glossary) {
     </section>` : ''}
     ${current.length || data.futureDirection ? `<div class="journey-continuation" data-header-surface="dark">
       <div class="journey-shell">
-        ${current.length ? `<section class="journey-current" id="in-progress" aria-labelledby="in-progress-title" tabindex="-1" data-share-section>
+        ${studioSection('in-progress', current.length ? `<section class="journey-current" id="in-progress" aria-labelledby="in-progress-title" tabindex="-1" data-share-section>
           <h2 id="in-progress-title">In progress</h2>
           <div class="journey-current-entries">${current.map(record => `<article>
             <div>
@@ -153,14 +154,14 @@ export function journeyPage(data, records, renderProse = glossary) {
             </div>
             ${record.type === 'writing' && record.image ? image(record.image, { sizes: '96px' }) : ''}
           </article>`).join('')}</div>
-        </section>` : ''}
-        ${data.futureDirection ? `<section class="journey-future" id="looking-ahead" aria-labelledby="looking-ahead-title" tabindex="-1" data-share-section>
+        </section>` : '')}
+        ${studioSection('looking-ahead', data.futureDirection ? `<section class="journey-future" id="looking-ahead" aria-labelledby="looking-ahead-title" tabindex="-1" data-share-section>
           <h2 id="looking-ahead-title">Looking ahead</h2>
           <div>
             ${journey.lookingAheadTitle ? `<h3>${escape(journey.lookingAheadTitle)}</h3>` : ''}
             <p>${renderProse(data.futureDirection)}</p>
           </div>
-        </section>` : ''}
+        </section>` : '')}
       </div>
     </div>` : ''}
   </div>`;

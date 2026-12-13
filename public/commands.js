@@ -32,6 +32,8 @@ if (typeof palette?.showModal === 'function') {
   const viewRows = views.querySelector('tbody');
   const countFormat = new Intl.NumberFormat('en');
   const destinations = new Map([
+    ['studio', '/studio/?page=' + encodeURIComponent(location.pathname)],
+    ['edit page', '/studio/?page=' + encodeURIComponent(location.pathname)],
     ['edit now', '/?owner=1#edit'],
     ['clg upd', '/?owner=1#edit'],
     ['preview now', '/?owner=1#preview-now'],

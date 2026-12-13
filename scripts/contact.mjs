@@ -13,7 +13,7 @@ function field(name, label, { type = 'text', autocomplete, limit, error } = {}) 
 function messageForm(endpoint, topics) {
   const destination = endpoint ? safeLink(endpoint) : '/contact/';
   return `<section class="contact-form-panel" aria-labelledby="contact-form-title">
-    <h2 id="contact-form-title">Send a <em>message.</em></h2>
+    <h2 id="contact-form-title"><span>Send a</span> <em>message.</em></h2>
     <form class="contact-form" action="${destination}" method="post" data-clarity-mask="true"${endpoint ? '' : ' data-delivery-unavailable'}>
       ${endpoint ? '<div class="visually-hidden" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>' : ''}
       <div class="contact-form-row">
@@ -61,7 +61,7 @@ export function contactPage(contact, name) {
   return `<div class="contact-layout${form ? '' : ' contact-without-form'}">
     <header class="contact-intro">
         <p class="eyebrow">Contact</p>
-        <h1>Let’s get in <em>touch.</em></h1>
+        <h1><span>Let’s get in</span> <em>touch.</em></h1>
         ${contact.introduction ? `<p class="lead">${escape(contact.introduction)}</p>` : ''}
         ${contact.location ? `<p class="contact-location"><strong>${escape(name)}</strong><span class="icon-label">${icon('map-pin')}${escape(contact.location)}</span></p>` : ''}
     </header>

@@ -1,5 +1,5 @@
 export const commandAssets = `<link rel="stylesheet" href="/commands.css?v=article-views">
-  <script src="/commands.js?v=article-views" defer></script>`;
+  <script src="/commands.js?v=studio" defer></script>`;
 
 export const commandPalette = `<dialog class="command-palette" aria-labelledby="command-title" data-clarity-mask="true">
     <form class="command-form">

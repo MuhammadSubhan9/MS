@@ -64,6 +64,18 @@ async function signedSessionKey(request, code, secret) {
   return valid ? 'tools-session:' + nonce : null;
 }
 
+async function activeSession(db, key) {
+  return Boolean(key && await db.prepare('SELECT 1 FROM novel_signup_limits WHERE key = ? AND expires_at > ?')
+    .bind(key, Math.floor(Date.now() / 1000)).first());
+}
+
+export async function ownerSessionIsActive(request, env) {
+  const code = env.NOW_EDITOR_CODE;
+  const secret = sessionSecret(env);
+  if (!env.NOW_DB || !publishingCodePattern.test(code ?? '') || !secret) return false;
+  return activeSession(env.NOW_DB, await signedSessionKey(request, code, secret));
+}
+
 export async function onRequestPost({ request, env }) {
   if (request.headers.get('Origin') !== new URL(request.url).origin) {
     return json({ error: 'Open the tools from your portfolio.' }, 403);
@@ -97,8 +109,7 @@ export async function onRequestPost({ request, env }) {
       response.headers.set('Set-Cookie', sessionCookie('', 0));
       return response;
     }
-    if (!key || !await env.NOW_DB.prepare('SELECT 1 FROM novel_signup_limits WHERE key = ? AND expires_at > ?')
-      .bind(key, Math.floor(Date.now() / 1000)).first()) return json({ error: 'Unlock Ctrl+K again in the Now editor.' }, 401);
+    if (!await activeSession(env.NOW_DB, key)) return json({ error: 'Unlock Ctrl+K again in the Now editor.' }, 401);
     if (command === 'now status') {
       const latest = await env.NOW_DB.prepare('SELECT revision, date FROM now_page WHERE id = 1').first();
       return json(latest ? { revision: latest.revision, date: formatDate(latest.date) } : { revision: 0 });

@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { DatabaseSync } from 'node:sqlite';
+import { test } from 'node:test';
+import { onRequestPost as unlock } from '../functions/api/now.js';
+import { onRequest as studio } from '../functions/api/studio.js';
+import { onRequest as image } from '../functions/api/studio-image/[[path]].js';
+import { liveStudioPage } from '../scripts/studio-storage.mjs';
+import { reorderStudioSections, studioSection } from '../scripts/studio-markup.mjs';
+
+function binding(database) {
+  const prepare = (sql, args = []) => {
+    const statement = () => database.prepare(sql);
+    const values = args.map(value => value instanceof ArrayBuffer ? new Uint8Array(value) : value);
+    return {
+      bind: (...next) => prepare(sql, next),
+      first: async () => statement().get(...values),
+      all: async () => ({ results: statement().all(...values) }),
+      run: async () => ({ meta: statement().run(...values) }),
+      sql,
+    };
+  };
+  return {
+    prepare,
+    async batch(statements) {
+      database.exec('BEGIN');
+      try {
+        const results = [];
+        for (const statement of statements) {
+          results.push(await (/^SELECT/i.test(statement.sql) ? statement.all() : statement.run()));
+        }
+        database.exec('COMMIT');
+        return results;
+      } catch (error) {
+        database.exec('ROLLBACK');
+        throw error;
+      }
+    },
+  };
+}
+
+test('Studio keeps drafts and draft images private, publishes together, checks revisions and restores a published version', async () => {
+  const database = new DatabaseSync(':memory:');
+  const origin = 'https://portfolio.example';
+  const env = { NOW_DB: binding(database), NOW_EDITOR_CODE: 'studio-test-code-not-for-production' };
+  const headers = new Headers({ Origin: origin, 'Content-Type': 'application/json' });
+  const dispatch = (handler, path, method = 'GET', payload, requestHeaders = headers) => handler({
+    env,
+    request: new Request(origin + path, { method, headers: requestHeaders, body: payload }),
+  });
+  const write = (method, revision, draft, requestHeaders = headers) =>
+    dispatch(studio, '/api/studio', method, JSON.stringify({ revision, draft }), requestHeaders);
+  try {
+    database.exec(await readFile(new URL('../scripts/novel-subscriptions.sql', import.meta.url), 'utf8'));
+    assert.equal((await dispatch(studio, '/api/studio')).status, 401);
+    const anonymous = new Headers(headers);
+    headers.set('Authorization', 'Bearer ' + env.NOW_EDITOR_CODE);
+    const session = await dispatch(unlock, '/api/now', 'POST', JSON.stringify({ command: 'unlock' }));
+    assert.equal(session.status, 200);
+    headers.set('Cookie', session.headers.get('Set-Cookie').split(';')[0]);
+    headers.delete('Authorization');
+    assert.deepEqual(await (await dispatch(studio, '/api/studio')).json(), {
+      revision: 0, draft: {}, liveId: null, unpublished: false, history: [],
+    });
+
+    // A small local WebP, sent exactly as the Studio canvas sends it.
+    const uploadHeaders = new Headers(headers);
+    uploadHeaders.set('Content-Type', 'image/webp');
+    const bytes = await readFile(new URL('../public/images/portrait-384.webp', import.meta.url));
+    const uploaded = await dispatch(image, '/api/studio-image', 'POST', bytes, uploadHeaders);
+    assert.equal(uploaded.status, 200);
+    const { id } = await uploaded.json();
+    const imagePath = '/api/studio-image/' + id;
+    assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 404);
+    assert.equal((await dispatch(image, imagePath)).status, 200);
+
+    const draft = {
+      '/': { order: ['selected-work', 'background', 'home-contact'], text: { descriptor: 'An edited heading' } },
+      '/about/': { images: { portrait: { id, alt: 'Updated portrait', width: 384, height: 500 } } },
+    };
+    const saved = await (await write('PUT', 0, draft)).json();
+    assert.equal(saved.revision, 1);
+    assert.equal(saved.unpublished, true);
+    assert.equal(await liveStudioPage(env.NOW_DB, '/'), null);
+    assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 404);
+    assert.equal((await write('POST', 0, {})).status, 409);
+    assert.equal((await write('POST', 1, { '/insights/': draft['/'] })).status, 400);
+    const foreign = new Headers(headers);
+    foreign.set('Origin', 'https://another.example');
+    assert.equal((await write('POST', 1, draft, foreign)).status, 403);
+
+    const published = await (await write('POST', 1, draft)).json();
+    assert.equal(published.liveId, 2);
+    assert.equal(published.unpublished, false);
+    assert.deepEqual(await liveStudioPage(env.NOW_DB, '/'), draft['/']);
+    const imageResponse = await dispatch(image, imagePath, 'GET', undefined, anonymous);
+    assert.equal(imageResponse.headers.get('Content-Type'), 'image/webp');
+    assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()), bytes);
+    assert.equal((await write('POST', 2, {})).status, 200);
+    assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 404);
+    const historical = await (await dispatch(studio, '/api/studio?version=2')).json();
+    assert.deepEqual(historical.draft, draft);
+    assert.equal((await write('POST', 3, historical.draft)).status, 200);
+    assert.equal((await dispatch(image, imagePath, 'GET', undefined, anonymous)).status, 200);
+  } finally {
+    database.close();
+  }
+});
+
+test('Studio reorders only permitted sections and keeps surrounding markup anchored', () => {
+  const html = studioSection('background', '<section>First</section>') +
+    '<section>Fixed</section>' + studioSection('selected-work', '<section>Second</section>');
+  const result = reorderStudioSections(html, { background: [], 'selected-work': [] }, ['selected-work']);
+  assert.ok(result.indexOf('Second') < result.indexOf('Fixed'));
+  assert.ok(result.indexOf('Fixed') < result.indexOf('First'));
+  assert.equal(reorderStudioSections(html, {}, ['selected-work']), html);
+});

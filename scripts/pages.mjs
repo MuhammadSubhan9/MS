@@ -9,6 +9,7 @@ import { capabilitiesCards, evidenceMap, portfolioRecords } from './portfolio-fe
 import { journeyPage } from './journey.mjs';
 import { identityProfiles } from './seo.mjs';
 import { createInsights, insightEntryLinks, insightPath } from './insights.mjs';
+import { studioSection } from './studio-markup.mjs';
 
 function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
   const { education, projects, portrait, writing, contact } = data;
@@ -118,7 +119,7 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
         ${renderNowPreview(note)}
       </div>
     </div>` : ''}
-    ${profile}${now}${work}${insightPages}${writingFeature}${contactFeature}
+    ${studioSection('background', profile)}${now}${studioSection('selected-work', work)}${insightPages}${writingFeature}${studioSection('home-contact', contactFeature)}
   `;
 }
 
@@ -176,7 +177,7 @@ function aboutPage(data, background) {
     ${background.length || memberships ? `<div class="container about-continuation">${background.length ? `<nav class="about-jumps" aria-label="On this page"><ul>
       ${background.map(([id, title]) => `<li>${action('#' + id, title, 'action-link', '', sectionIcons[id])}</li>`).join('')}
     </ul></nav>` : ''}
-    <div class="about-records">${background.map(([id, title, body]) => section(id, title, body)).join('')}${memberships}</div></div>` : ''}
+    <div class="about-records">${background.map(([id, title, body]) => studioSection(id, section(id, title, body))).join('')}${studioSection('memberships', memberships)}</div></div>` : ''}
   </div>`;
 }
 
@@ -334,19 +335,19 @@ function workIndex(items, label, introduction, evidence, records, viewer) {
       ${jumps.length ? `<nav class="work-jumps" aria-label="On this page">${jumps.map(([id, title]) =>
         action('#' + id, title, 'action-link', '', sectionIcons[id])).join('')}</nav>` : ''}
     </header>
-    ${experienceIndex(items)}
-    ${feature ? `<div class="work-lead" data-header-surface${feature.slug === 'unesco-ai-forum' ? ' id="event-unesco"' : ''}${featureSpreads ? ` data-feature-spread="spread-${feature.slug}"` : ''}>
+    ${studioSection('work-index', experienceIndex(items))}
+    ${studioSection('work-lead', feature ? `<div class="work-lead" data-header-surface${feature.slug === 'unesco-ai-forum' ? ' id="event-unesco"' : ''}${featureSpreads ? ` data-feature-spread="spread-${feature.slug}"` : ''}>
       ${projectEntry(feature, { featured: true, eagerImage: true, actionLabel: featureSpreads ? 'Read event summary' : 'Read more' })}
       ${featureSpreads ? eventSpread(feature, feature.homeImage ?? feature.image) : ''}
-    </div>` : ''}
-    ${evidence}
-    ${sections.map(([id, title, entries]) => `<section class="work-section work-${id}" id="${id}" aria-labelledby="work-${id}-title" tabindex="-1" data-share-section data-header-surface>
+    </div>` : '')}
+    ${studioSection('evidence', evidence)}
+    ${sections.map(([id, title, entries]) => studioSection(id, `<section class="work-section work-${id}" id="${id}" aria-labelledby="work-${id}-title" tabindex="-1" data-share-section data-header-surface>
       ${sharedHeading(id, title, { headingId: `work-${id}-title` })}
       <div class="work-entries">${id === 'events' ? eventRows.join('') : entries.map(item => projectEntry(item, {
         heading: 'h3', featured: Boolean(item.image), showSummary: true, actionLabel: 'Read more',
       })).join('')}</div>
-    </section>`).join('')}
-    ${records.map(([id, title, body]) => section(id, title, body, { share: id === 'courses' })).join('')}
+    </section>`)).join('')}
+    ${records.map(([id, title, body]) => studioSection(id, section(id, title, body, { share: id === 'courses' }))).join('')}
     ${viewer}
   </div>`;
 }

@@ -54,8 +54,8 @@ export function businessCard(data, origin, ready) {
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/business-card.css?v=5">
-  <script src="/business-card.js?v=3" defer blocking="render"></script>
+  <link rel="stylesheet" href="/business-card.css?v=6">
+  <script src="/business-card.js?v=4" defer blocking="render"></script>
 </head>
 <body>
   <div id="letter-opening" class="letter-opening" hidden>
@@ -64,13 +64,6 @@ export function businessCard(data, origin, ready) {
         <div class="envelope-back"></div>
         <div class="envelope-lid envelope-lid-front"></div>
         <div class="envelope-lid envelope-lid-back"></div>
-        <div class="letter-preview">
-          <div>
-            <span class="letter-name">${escape(name)}</span>
-            <span class="letter-location">${escape(location)}</span>
-          </div>
-          ${photoPath ? `<img class="letter-portrait" src="${safeLink(photoPath)}" alt="" width="${photo.width}" height="${photo.height}" decoding="async">` : ''}
-        </div>
         <div class="envelope-pocket"></div>
         <div class="envelope-seal">${escape(initials)}</div>
       </div>

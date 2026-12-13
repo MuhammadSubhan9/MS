@@ -9,12 +9,15 @@ function contactText(value) {
 }
 
 export function businessCard(data, origin, ready) {
-  const { name, aboutPortrait, portrait, contact } = data;
+  const { name, aboutPortrait, portrait, contact, education, memberships } = data;
   const address = new URL(businessCardPath, origin).href;
   const photo = aboutPortrait || portrait;
   const photoPath = photo?.sources?.find(source => source.width >= 384)?.src || photo?.src;
   const linkedIn = contact.links.find(link => link.label === 'LinkedIn' && link.identity);
-  const description = 'A Level student in Riyadh with an interest in corporate and commercial law.';
+  const currentEducation = education?.find(entry => entry.current);
+  const legalMembership = memberships?.find(entry => entry.abbreviation === 'SJLD');
+  const educationDetails = [currentEducation?.description?.replace(/\.$/, ''), currentEducation?.date].filter(Boolean);
+  const description = 'International A Level student in Riyadh with an interest in corporate and commercial law, especially mergers and acquisitions.';
   const title = name + ' | Contact Card';
   const names = name.trim().split(/\s+/);
   const family = names.pop();
@@ -40,7 +43,7 @@ export function businessCard(data, origin, ready) {
   ${photoPath ? `<meta property="og:image" content="${escape(new URL(photoPath, origin).href)}">` : ''}
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-  <link rel="stylesheet" href="/business-card.css?v=1">
+  <link rel="stylesheet" href="/business-card.css?v=2">
   <script src="/business-card.js?v=1" defer></script>
 </head>
 <body>
@@ -48,7 +51,7 @@ export function businessCard(data, origin, ready) {
     <header class="identity">
       <div>
         <h1 id="card-name">${escape(name)}</h1>
-        <p>${escape(description)}</p>
+        <p>${escape(contact.location || 'Riyadh, Saudi Arabia')}</p>
       </div>
       ${photoPath ? `<img class="portrait" src="${safeLink(photoPath)}" alt="Portrait of ${escape(name)}" width="${photo.width}" height="${photo.height}" decoding="async">` : ''}
     </header>
@@ -57,6 +60,20 @@ export function businessCard(data, origin, ready) {
       ${linkedIn ? `<a href="${safeLink(linkedIn.url)}">${icon('linkedin-logo')}<span>LinkedIn</span>${icon('arrow-up-right', 'trailing')}</a>` : ''}
       <a href="${safeLink(origin + '/')}">${icon('user-circle')}<span>Portfolio</span>${icon('arrow-up-right', 'trailing')}</a>
     </nav>
+    <dl class="card-details">
+      ${currentEducation ? `<div>
+        <dt>Education</dt>
+        <dd>${escape(currentEducation.title)}${educationDetails.length ? `<span>${escape(educationDetails.join(' · '))}</span>` : ''}</dd>
+      </div>` : ''}
+      <div>
+        <dt>Professional focus</dt>
+        <dd>Corporate and commercial law<span>Mergers and acquisitions · Private equity</span></dd>
+      </div>
+      ${legalMembership ? `<div>
+        <dt>Affiliation</dt>
+        <dd>${escape(legalMembership.name)}${legalMembership.grade ? `<span>${escape(legalMembership.grade)}</span>` : ''}</dd>
+      </div>` : ''}
+    </dl>
     <footer class="card-footer">
       <span>${escape(new URL(address).host + businessCardPath)}</span>
       <a id="qr-link" href="${qrPath}" download="Muhammad-Subhan-QR.png">Download QR</a>

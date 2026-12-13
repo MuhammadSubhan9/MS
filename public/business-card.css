@@ -98,6 +98,18 @@ button, a { -webkit-tap-highlight-color: #fff2; }
 .actions .save:hover { color: #1c1821; background: #ffeacf; border-color: #ffeacf; }
 .site-icon { flex: none; width: 1.12rem; height: 1.12rem; fill: currentColor; }
 .trailing { margin-inline-start: auto; opacity: .8; }
+.card-details { margin: 1.15rem 0 0; border-block-start: 1px solid var(--line); }
+.card-details > div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, .44fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .45rem;
+  padding-block: .66rem;
+  border-block-end: 1px solid var(--line);
+}
+.card-details dt { color: var(--muted); font-size: .9rem; line-height: 1.3; }
+.card-details dd { margin: 0; line-height: 1.3; }
+.card-details dd span { display: block; margin-block-start: .17rem; color: var(--muted); font-size: .91rem; }
 .card-footer {
   display: flex;
   flex-wrap: wrap;

@@ -19,7 +19,7 @@ export function businessCard(data, origin, ready) {
     ...(memberships || []).filter(membership => membership.abbreviation !== 'SAME'),
     ...(contact.cardAffiliations || []),
   ];
-  const educationDetails = [currentEducation?.description?.replace(/\.$/, ''), currentEducation?.date].filter(Boolean);
+  const educationSubjects = currentEducation?.description?.replace(/\.$/, '');
   const description = 'International A Level student in Riyadh with an interest in corporate and commercial law, especially mergers and acquisitions.';
   const title = name + ' | Contact Card';
   const names = name.trim().split(/\s+/);
@@ -57,8 +57,8 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-velvet-salon.webp" as="image" media="(orientation: landscape)">
   <link rel="preload" href="/images/card-velvet-salon-mobile.webp" as="image" media="(orientation: portrait)">
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
-  <link rel="stylesheet" href="/business-card.css?v=10">
-  <script src="/business-card.js?v=7" defer blocking="render"></script>
+  <link rel="stylesheet" href="/business-card.css?v=11">
+  <script src="/business-card.js?v=8" defer blocking="render"></script>
 </head>
 <body>
   <div class="salon" aria-hidden="true">
@@ -95,18 +95,26 @@ export function businessCard(data, origin, ready) {
       <a href="${safeLink(origin + '/')}">${icon('user-circle')}<span>Portfolio</span>${icon('arrow-up-right', 'trailing')}</a>
     </nav>
     <div class="card-share">
-      <span>${escape(new URL(address).host + businessCardPath)}</span>
+      <a id="profile-link" href="/about/">Professional profile</a>
+      <button id="show-profile" type="button" aria-haspopup="dialog" hidden>Professional profile ${icon('arrow-up-right')}</button>
       <a id="qr-link" href="${qrPath}" download="Muhammad-Subhan-QR.png">Download QR</a>
-      <button id="show-qr" type="button" hidden>Show QR</button>
+      <button id="show-qr" type="button" aria-haspopup="dialog" hidden>Show QR</button>
     </div>
     <dl class="card-details">
       ${currentEducation ? `<div>
         <dt>Education</dt>
-        <dd>${escape(currentEducation.title)}${educationDetails.length ? `<span>${escape(educationDetails.join(' · '))}</span>` : ''}</dd>
+        <dd>${escape(currentEducation.title)}${currentEducation.date ? ` · ${escape(currentEducation.date)}` : ''}
+          ${currentEducation.institution ? `<span>${escape(currentEducation.institution)}</span>` : ''}
+          ${educationSubjects ? `<span class="card-subjects">${escape(educationSubjects)}</span>` : ''}
+        </dd>
       </div>` : ''}
       <div>
         <dt>Professional focus</dt>
-        <dd>Corporate and commercial law<span>Mergers and acquisitions · Private equity</span></dd>
+        <dd>Corporate and commercial law<span>M&amp;A, private equity and how buyers price risk</span></dd>
+      </div>
+      <div class="card-training">
+        <dt>Training</dt>
+        <dd>Negotiation simulations and business finance coursework</dd>
       </div>
     </dl>
     ${cardAffiliations.length ? `<section class="card-affiliations" aria-labelledby="card-affiliations-title">
@@ -120,10 +128,37 @@ export function businessCard(data, origin, ready) {
     </section>` : ''}
     </div>
   </main>
-  <dialog id="card-qr" aria-labelledby="qr-title">
-    <div class="qr-heading">
+  <dialog id="card-profile" class="card-dialog" aria-labelledby="profile-title">
+    <div class="card-dialog-heading">
+      <h2 id="profile-title">Professional profile</h2>
+      <button class="card-dialog-close" type="button" aria-label="Close professional profile">${icon('x')}</button>
+    </div>
+    <div class="profile-content">
+      ${currentEducation ? `<section>
+        <h3>Education</h3>
+        <p>${escape(currentEducation.title)}${currentEducation.institution ? ` at ${escape(currentEducation.institution)}` : ''}.${educationSubjects ? ` ${escape(educationSubjects)}.` : ''}${currentEducation.date ? ` ${escape(currentEducation.date)}.` : ''}</p>
+      </section>` : ''}
+      <section>
+        <h3>Corporate and commercial law</h3>
+        <p>I plan to study law. In mergers and acquisitions, I’m interested in how a contract can change what a business is worth. If a major customer can walk away when the company changes hands, how should the buyer price that risk?</p>
+        <a href="/insights/the-anatomy-of-a-corporate-acquisition/">My article on corporate acquisitions</a>
+      </section>
+      <section>
+        <h3>Negotiation and business finance</h3>
+        <p>I completed NY Empire Academy’s two-day negotiation and public speaking workshop. In simulations, I practised explaining my position and listening for the other side’s priorities. I’ve also studied business finance and business administration through Alison.</p>
+        <a href="/work/lead-influence-workshop/">What I practised at the workshop</a>
+      </section>
+      <section>
+        <h3>Technology and accountability</h3>
+        <p>At UNESCO’s AI ethics forum in Riyadh, I looked at who should answer when a company relies on AI and something goes wrong. It made me curious about what businesses and vendors agree to in their contracts.</p>
+        <a href="/work/unesco-ai-forum/">My reflection on the UNESCO forum</a>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="card-qr" class="card-dialog" aria-labelledby="qr-title">
+    <div class="card-dialog-heading">
       <h2 id="qr-title">Scan to open my card</h2>
-      <button id="close-qr" type="button" aria-label="Close QR code">${icon('x')}</button>
+      <button id="close-qr" class="card-dialog-close" type="button" aria-label="Close QR code">${icon('x')}</button>
     </div>
     <div class="qr-print">
       <img src="${qrPath}" alt="QR code for ${escape(address)}" width="888" height="888" loading="lazy">

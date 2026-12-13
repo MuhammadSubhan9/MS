@@ -256,7 +256,7 @@ button, a { -webkit-tap-highlight-color: #fff2; }
 .card-affiliations li { padding-block: .55rem; line-height: 1.3; }
 .card-affiliations li:nth-child(n+3) { border-block-start: 1px solid var(--line); }
 .card-affiliations small { display: block; margin-block-start: .16rem; color: var(--muted); font-size: .91rem; }
-#card-qr {
+.card-dialog {
   width: min(calc(100% - 1.75rem), 24rem);
   max-height: calc(100dvh - 1.75rem);
   padding: 1rem;
@@ -268,10 +268,10 @@ button, a { -webkit-tap-highlight-color: #fff2; }
     var(--foil) center / cover #2e0b15;
   box-shadow: 0 1rem 5rem #1a040ecf;
 }
-#card-qr::backdrop { background: radial-gradient(ellipse, #24071299, #15030de8); }
-.qr-heading { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
-.qr-heading h2 { margin: 0; font: 400 clamp(1.35rem, 6vw, 2rem)/1.1 var(--serif); }
-#close-qr {
+.card-dialog::backdrop { background: radial-gradient(ellipse, #24071299, #15030de8); }
+.card-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
+.card-dialog-heading h2 { margin: 0; font: 400 clamp(1.35rem, 6vw, 2rem)/1.1 var(--serif); }
+.card-dialog-close {
   display: grid;
   flex: none;
   place-items: center;
@@ -290,36 +290,59 @@ button, a { -webkit-tap-highlight-color: #fff2; }
 .qr-print img { display: block; width: 100%; height: auto; border-radius: inherit; }
 .qr-download { justify-content: center; }
 
-#card-qr[open] {
-  animation: qr-arrive 420ms cubic-bezier(.2, .8, .22, 1) both;
+.card-dialog[open] {
+  animation: dialog-arrive 420ms cubic-bezier(.2, .8, .22, 1) both;
 }
-#card-qr[open]::backdrop { animation: letter-paper-visible 250ms ease-out both; }
-#card-qr[open] .qr-print {
+.card-dialog[open]::backdrop { animation: letter-paper-visible 250ms ease-out both; }
+.card-dialog[open] .qr-print {
   animation: letter-details-arrive 410ms cubic-bezier(.2, .72, .24, 1) 80ms both;
 }
-#card-qr[data-qr-closing] { animation: qr-dismiss 205ms cubic-bezier(.5, .02, .76, .45) both; }
-#card-qr[data-qr-closing]::backdrop { animation: qr-backdrop-dismiss 205ms ease-in both; }
+.card-dialog[data-dialog-closing] { animation: dialog-dismiss 205ms cubic-bezier(.5, .02, .76, .45) both; }
+.card-dialog[data-dialog-closing]::backdrop { animation: dialog-backdrop-dismiss 205ms ease-in both; }
 
-@keyframes qr-arrive {
+#card-profile {
+  width: min(calc(100% - 1.5rem), 38rem);
+  padding: clamp(1rem, 4vw, 1.55rem);
+  overscroll-behavior: contain;
+}
+.profile-content { margin-block-start: .65rem; }
+.profile-content section { border-block-start: 1px solid var(--line); padding-block: .75rem; }
+.profile-content section:last-child { padding-block-end: 0; }
+.profile-content h3 {
+  color: var(--accent);
+  font: 600 clamp(1.05rem, 3.6vw, 1.3rem)/1.15 var(--serif);
+  margin: 0 0 .25rem;
+}
+.profile-content p { margin: 0; max-width: 57ch; }
+.profile-content a {
+  display: inline-block;
+  margin-block-start: .35rem;
+  color: #f1bcc8;
+  text-underline-offset: .21em;
+}
+#show-profile { gap: .33rem; }
+#show-profile .site-icon { width: .82rem; height: .82rem; }
+
+@keyframes dialog-arrive {
   0% { opacity: 0; transform: perspective(55rem) translateY(26px) scale(.93) rotateX(9deg); }
   73% { opacity: 1; transform: perspective(55rem) translateY(-3px) scale(1.008) rotateX(-1deg); }
   100% { opacity: 1; transform: perspective(55rem) translateY(0) scale(1) rotateX(0); }
 }
-@keyframes qr-dismiss {
-  from { opacity: var(--qr-exit-opacity, 1); transform: var(--qr-exit-transform, none); }
+@keyframes dialog-dismiss {
+  from { opacity: var(--dialog-exit-opacity, 1); transform: var(--dialog-exit-transform, none); }
   to { opacity: 0; transform: translateY(15px) scale(.97); }
 }
-@keyframes qr-backdrop-dismiss {
-  from { opacity: var(--qr-exit-backdrop, 1); }
+@keyframes dialog-backdrop-dismiss {
+  from { opacity: var(--dialog-exit-backdrop, 1); }
   to { opacity: 0; }
 }
 
-:is(.actions a, #close-qr, .qr-download, #skip-letter) {
+:is(.actions a, .card-dialog-close, .qr-download, #skip-letter) {
   transition: translate 260ms cubic-bezier(.19, .85, .2, 1), scale 160ms ease-out,
     background-color 190ms ease, border-color 190ms ease, box-shadow 230ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.actions a, #close-qr, .qr-download, #skip-letter):hover {
+  :is(.actions a, .card-dialog-close, .qr-download, #skip-letter):hover {
     translate: 0 -2px;
     box-shadow: 0 .55rem 1rem #1c050999, 0 0 .8rem #d0779126;
   }
@@ -328,7 +351,7 @@ button, a { -webkit-tap-highlight-color: #fff2; }
   .actions a:hover .trailing { transform: translate(2px, -2px); }
   .actions .save:hover .trailing { transform: translateY(3px); }
 }
-:is(.actions a, #close-qr, .qr-download, #skip-letter):active { scale: .97; }
+:is(.actions a, .card-dialog-close, .qr-download, #skip-letter):active { scale: .97; }
 
 html[data-letter-opening] { overflow: hidden; }
 html[data-letter-opening] :is(.salon-art, .salon-light) { animation-play-state: paused; }
@@ -340,7 +363,7 @@ html[data-letter-opening] .card::before {
   border-radius: inherit;
   background: var(--card-surface);
   box-shadow: var(--card-shadow);
-  animation: letter-paper-visible 520ms ease 1.95s both;
+  animation: letter-paper-visible 810ms ease 3020ms both;
   pointer-events: none;
   content: '';
 }
@@ -349,13 +372,13 @@ html[data-letter-ready] .identity {
   z-index: 4;
   visibility: visible;
   overflow: clip;
-  animation: letter-card-flight 2.16s 670ms both, letter-paper-visible 150ms ease-in 690ms both;
+  animation: letter-card-flight 3350ms 1040ms both, letter-paper-visible 230ms ease-in 1070ms both;
   will-change: transform, opacity;
 }
-html[data-letter-ready] .name-given { animation: identity-lettering 520ms cubic-bezier(.2, .76, .16, 1) 900ms both; }
-html[data-letter-ready] .name-family { animation: identity-lettering 560ms cubic-bezier(.2, .76, .16, 1) 990ms both; }
-html[data-letter-ready] .portrait-frame { animation: portrait-unveil 650ms cubic-bezier(.2, .75, .18, 1) 1.03s both; }
-html[data-letter-ready] .identity p { animation: letter-details-arrive 480ms ease-out 1.19s both; }
+html[data-letter-ready] .name-given { animation: identity-lettering 810ms cubic-bezier(.2, .76, .16, 1) 1400ms both; }
+html[data-letter-ready] .name-family { animation: identity-lettering 870ms cubic-bezier(.2, .76, .16, 1) 1530ms both; }
+html[data-letter-ready] .portrait-frame { animation: portrait-unveil 1010ms cubic-bezier(.2, .75, .18, 1) 1600ms both; }
+html[data-letter-ready] .identity p { animation: letter-details-arrive 740ms ease-out 1840ms both; }
 @keyframes identity-lettering {
   from { opacity: 0; transform: translate3d(0, .32em, 0) scale(.91, .94); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -369,7 +392,7 @@ html[data-letter-ready] .identity::before {
   z-index: 1;
   inset: 0;
   background: linear-gradient(115deg, transparent 26%, #e7a2b32a 43%, #ffe3e463 49%, #cf7d942f 57%, transparent 73%);
-  animation: letter-paper-sweep 1.1s ease-in-out 1.26s both;
+  animation: letter-paper-sweep 1710ms ease-in-out 1950ms both;
   pointer-events: none;
   content: '';
 }
@@ -380,21 +403,21 @@ html[data-letter-opening] .card-content::before {
   height: 1px;
   background: linear-gradient(90deg, transparent, #a7576b 20%, #f4c0c4 50%, #a7576b 80%, transparent);
   box-shadow: 0 2px 10px #da8f9d6e;
-  animation: letter-landing-glow 470ms cubic-bezier(.15, .66, .23, 1) 2.08s both;
+  animation: letter-landing-glow 730ms cubic-bezier(.15, .66, .23, 1) 3220ms both;
   pointer-events: none;
   content: '';
 }
 html[data-letter-opening] :is(.actions a, .card-share, .card-details > div, .card-affiliations) {
-  animation: letter-details-arrive 350ms cubic-bezier(.17, .75, .25, 1) var(--details-delay, 2.02s) both;
+  animation: letter-details-arrive 540ms cubic-bezier(.17, .75, .25, 1) var(--details-delay, 3130ms) both;
 }
-.actions a:first-child { --details-delay: 2.03s; }
-.actions a:nth-child(2) { --details-delay: 2.105s; }
-.actions a:nth-child(3) { --details-delay: 2.18s; }
-.card-details > div { --details-delay: 2.25s; }
-.card-details > div + div { --details-delay: 2.32s; }
-.card-affiliations { --details-delay: 2.46s; }
+.actions a:first-child { --details-delay: 3150ms; }
+.actions a:nth-child(2) { --details-delay: 3260ms; }
+.actions a:nth-child(3) { --details-delay: 3380ms; }
+.card-details > div { --details-delay: 3490ms; }
+.card-details > div + div { --details-delay: 3600ms; }
+.card-affiliations { --details-delay: 3810ms; }
 .letter-opening {
-  --envelope-motion: letter-envelope-motion 2.22s both;
+  --envelope-motion: letter-envelope-motion 3440ms both;
   position: absolute;
   inset: 0 0 auto;
   height: 100dvh;
@@ -407,7 +430,7 @@ html[data-letter-opening] :is(.actions a, .card-share, .card-details > div, .car
   inset: 0;
   background: radial-gradient(ellipse at 50% 44%, #3208148c, #16051091 60%, #14040bc2);
   will-change: opacity;
-  animation: letter-scene-fade 685ms ease-in-out 1.69s both;
+  animation: letter-scene-fade 1060ms ease-in-out 2620ms both;
   content: '';
 }
 .salon-wings {
@@ -426,7 +449,7 @@ html[data-letter-opening] :is(.actions a, .card-share, .card-details > div, .car
   border-inline-end: 1px solid #955b70;
   box-shadow: .6rem 0 2.2rem #17030bb5, inset -.25rem 0 #985d7430;
   will-change: transform, opacity;
-  animation: salon-wings-open 1.65s cubic-bezier(.48, .02, .2, 1) 750ms both;
+  animation: salon-wings-open 2560ms cubic-bezier(.48, .02, .2, 1) 1160ms both;
 }
 .salon-wings i:last-child {
   inset-inline: auto 0;
@@ -453,7 +476,7 @@ html[data-letter-opening] :is(.actions a, .card-share, .card-details > div, .car
     #c38b9b91 58.1% 58.5%, transparent 58.9% 62.7%, #9f5b726e 63% 63.2%,
     transparent 63.45% 67.7%, #ba758c78 68% 68.25%, transparent 68.5%);
   will-change: transform, opacity;
-  animation: letter-foil-orbit 2.44s cubic-bezier(.2, .6, .26, 1) 30ms both;
+  animation: letter-foil-orbit 3780ms cubic-bezier(.2, .6, .26, 1) 50ms both;
 }
 @keyframes letter-foil-orbit {
   0% { opacity: .025; transform: translate3d(-50%, -50%, 0) scale(.56) rotate(-36deg); }
@@ -474,7 +497,7 @@ html[data-letter-opening] :is(.actions a, .card-share, .card-details > div, .car
   z-index: 1;
   inset: -62% -28%;
   background: radial-gradient(ellipse, #b448605e 4%, #a52e4d58 18%, #84243f2f 43%, transparent 70%);
-  animation: letter-light-bloom 2.18s ease-in-out both;
+  animation: letter-light-bloom 3380ms ease-in-out both;
   pointer-events: none;
   content: '';
 }
@@ -505,7 +528,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   transform-origin: top center;
   backface-visibility: hidden;
   animation:
-    letter-flap-lift 730ms 410ms both,
+    letter-flap-lift 1130ms 640ms both,
     var(--envelope-motion);
   will-change: transform;
 }
@@ -575,7 +598,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   font: 650 clamp(.81rem, 3.5vw, 1.18rem) var(--serif);
   letter-spacing: .08em;
   box-shadow: 0 .23rem .4rem #35091c88, inset 0 0 0 2px #490d278f;
-  animation: letter-seal-lift 810ms 130ms both;
+  animation: letter-seal-lift 1260ms 200ms both;
 }
 .seal-sparks {
   position: absolute;
@@ -589,7 +612,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   inset: -.7rem;
   border: 1px solid #cd8f9b;
   border-radius: 50%;
-  animation: letter-seal-ring 420ms cubic-bezier(.12, .58, .22, 1) 330ms both;
+  animation: letter-seal-ring 650ms cubic-bezier(.12, .58, .22, 1) 510ms both;
   content: '';
 }
 .seal-sparks i {
@@ -601,21 +624,21 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   border-radius: 1px;
   background: #f1c2ca;
   box-shadow: 0 0 .46rem #e69bae, 0 0 .83rem #b96581;
-  animation: letter-seal-spark 530ms cubic-bezier(.11, .66, .26, 1) 350ms both;
+  animation: letter-seal-spark 820ms cubic-bezier(.11, .66, .26, 1) 540ms both;
 }
 .seal-sparks i:nth-child(1) { --spark-x: -54px; --spark-y: -20px; }
-.seal-sparks i:nth-child(2) { --spark-x: 13px; --spark-y: -62px; animation-delay: 380ms; }
-.seal-sparks i:nth-child(3) { --spark-x: 63px; --spark-y: -23px; animation-delay: 390ms; }
-.seal-sparks i:nth-child(4) { --spark-x: 35px; --spark-y: 33px; animation-delay: 365ms; }
+.seal-sparks i:nth-child(2) { --spark-x: 13px; --spark-y: -62px; animation-delay: 590ms; }
+.seal-sparks i:nth-child(3) { --spark-x: 63px; --spark-y: -23px; animation-delay: 600ms; }
+.seal-sparks i:nth-child(4) { --spark-x: 35px; --spark-y: 33px; animation-delay: 570ms; }
 
-.seal-sparks i:nth-child(5) { --spark-x: -91px; --spark-y: -70px; animation-delay: 415ms; }
-.seal-sparks i:nth-child(6) { --spark-x: -40px; --spark-y: -113px; animation-delay: 445ms; }
-.seal-sparks i:nth-child(7) { --spark-x: 32px; --spark-y: -104px; animation-delay: 425ms; }
-.seal-sparks i:nth-child(8) { --spark-x: 103px; --spark-y: -65px; animation-delay: 440ms; }
-.seal-sparks i:nth-child(9) { --spark-x: 118px; --spark-y: 16px; animation-delay: 450ms; }
-.seal-sparks i:nth-child(10) { --spark-x: -107px; --spark-y: 14px; animation-delay: 405ms; }
-.seal-sparks i:nth-child(11) { --spark-x: -56px; --spark-y: 62px; animation-delay: 455ms; }
-.seal-sparks i:nth-child(12) { --spark-x: 52px; --spark-y: 68px; animation-delay: 490ms; }
+.seal-sparks i:nth-child(5) { --spark-x: -91px; --spark-y: -70px; animation-delay: 640ms; }
+.seal-sparks i:nth-child(6) { --spark-x: -40px; --spark-y: -113px; animation-delay: 690ms; }
+.seal-sparks i:nth-child(7) { --spark-x: 32px; --spark-y: -104px; animation-delay: 660ms; }
+.seal-sparks i:nth-child(8) { --spark-x: 103px; --spark-y: -65px; animation-delay: 680ms; }
+.seal-sparks i:nth-child(9) { --spark-x: 118px; --spark-y: 16px; animation-delay: 700ms; }
+.seal-sparks i:nth-child(10) { --spark-x: -107px; --spark-y: 14px; animation-delay: 630ms; }
+.seal-sparks i:nth-child(11) { --spark-x: -56px; --spark-y: 62px; animation-delay: 710ms; }
+.seal-sparks i:nth-child(12) { --spark-x: 52px; --spark-y: 68px; animation-delay: 760ms; }
 
 #skip-letter {
   position: absolute;
@@ -627,7 +650,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   border-radius: .4rem;
   color: var(--ink);
   background: #290a18;
-  animation: letter-scene-fade 160ms ease-in 2.67s both;
+  animation: letter-scene-fade 250ms ease-in 4140ms both;
 }
 #skip-letter:hover { background: #571a31; }
 
@@ -753,7 +776,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   .card-share, .card-details { grid-column: 1; }
   .card-affiliations { grid-column: 2; grid-row: 2 / 4; margin-block-start: .65rem; }
 }
-@media (max-width: 380px) and (max-height: 700px), (max-width: 540px) and (max-height: 670px) {
+@media (max-width: 410px) and (max-height: 740px), (max-width: 540px) and (max-height: 670px) {
   body { padding-block: .55rem; }
   .identity { padding-block: .66rem; }
   .identity p { margin-block-start: .3rem; }
@@ -763,6 +786,8 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   .card-details > div { display: block; padding-block: .33rem; }
   .card-details dt { margin-block-end: .2rem; }
   .card-details dd, .card-details dd span { font-size: .87rem; line-height: 1.17; }
+  .card-details > .card-training { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; }
+  .card-training dt { margin-block-end: 0; }
   .card-affiliations { margin-block-start: .5rem; }
   .card-affiliations li { padding-block: .28rem; font-size: .86rem; line-height: 1.18; }
   .card-affiliations small { font-size: .79rem; }
@@ -792,18 +817,25 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
   .card-affiliations small::before { content: ' · '; }
 }
 
+@media (max-width: 350px) and (max-height: 650px), (min-width: 411px) and (max-width: 540px) and (max-height: 750px), (min-width: 541px) and (max-height: 680px) {
+  .card-details > .card-training { display: none; }
+}
+@media (max-width: 400px) and (max-height: 640px), (min-width: 541px) and (max-height: 350px) {
+  .card-details dd .card-subjects { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .salon-art, .salon-light, .letter-opening *,
   :is(.letter-opening, .letter-scene, .seal-sparks, .identity, .card, .card-content)::before,
   :is(.actions a, .qr-download):hover::after,
   html[data-letter-opening] :is(.identity, .identity *, .card-content *),
-  #card-qr[open], #card-qr[open]::backdrop, #card-qr[open] .qr-print { animation: none; }
-  :is(.actions a, #close-qr, .qr-download, #skip-letter, .actions .trailing) {
+  .card-dialog[open], .card-dialog[open]::backdrop, .card-dialog[open] .qr-print { animation: none; }
+  :is(.actions a, .card-dialog-close, .qr-download, #skip-letter, .actions .trailing) {
     transition: none;
     translate: none;
     scale: none;
   }
-  :is(.actions a, #close-qr, .qr-download, #skip-letter):hover { translate: none; }
-  :is(.actions a, #close-qr, .qr-download, #skip-letter):active { scale: none; }
+  :is(.actions a, .card-dialog-close, .qr-download, #skip-letter):hover { translate: none; }
+  :is(.actions a, .card-dialog-close, .qr-download, #skip-letter):active { scale: none; }
   .actions a:hover .trailing { transform: none; }
 }

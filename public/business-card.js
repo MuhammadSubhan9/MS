@@ -1,5 +1,5 @@
 const qr = document.querySelector('#card-qr');
-const show = document.querySelector('#show-qr');
+const profile = document.querySelector('#card-profile');
 const letter = document.querySelector('#letter-opening');
 const skip = document.querySelector('#skip-letter');
 const card = document.querySelector('.card');
@@ -13,32 +13,38 @@ window.addEventListener('pageshow', event => {
 });
 
 if (typeof qr.showModal === 'function') {
-  show.hidden = false;
-  document.querySelector('#qr-link').hidden = true;
-  show.addEventListener('click', () => qr.showModal());
-  document.querySelector('#close-qr').addEventListener('click', dismissQr);
-  qr.addEventListener('cancel', event => {
+  wireDialog(qr, '#show-qr', '#qr-link');
+  wireDialog(profile, '#show-profile', '#profile-link');
+}
+
+function wireDialog(dialog, triggerSelector, fallbackSelector) {
+  const trigger = document.querySelector(triggerSelector);
+  trigger.hidden = false;
+  document.querySelector(fallbackSelector).hidden = true;
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('.card-dialog-close').addEventListener('click', dismiss);
+  dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    dismissQr();
+    dismiss();
   });
-  qr.addEventListener('close', () => {
-    qr.removeAttribute('data-qr-closing');
-    show.focus({ preventScroll: true });
+  dialog.addEventListener('close', () => {
+    dialog.removeAttribute('data-dialog-closing');
+    trigger.focus({ preventScroll: true });
   });
 
-  function dismissQr() {
-    if (qr.hasAttribute('data-qr-closing')) return;
+  function dismiss() {
+    if (dialog.hasAttribute('data-dialog-closing')) return;
     if (motion.matches) {
-      qr.close();
+      dialog.close();
       return;
     }
-    const panel = getComputedStyle(qr);
-    qr.style.setProperty('--qr-exit-transform', panel.transform);
-    qr.style.setProperty('--qr-exit-opacity', panel.opacity);
-    qr.style.setProperty('--qr-exit-backdrop', getComputedStyle(qr, '::backdrop').opacity);
-    qr.setAttribute('data-qr-closing', '');
-    const exit = qr.getAnimations().find(animation => animation.animationName === 'qr-dismiss');
-    const close = () => { if (qr.hasAttribute('data-qr-closing')) qr.close(); };
+    const panel = getComputedStyle(dialog);
+    dialog.style.setProperty('--dialog-exit-transform', panel.transform);
+    dialog.style.setProperty('--dialog-exit-opacity', panel.opacity);
+    dialog.style.setProperty('--dialog-exit-backdrop', getComputedStyle(dialog, '::backdrop').opacity);
+    dialog.setAttribute('data-dialog-closing', '');
+    const exit = dialog.getAnimations().find(animation => animation.animationName === 'dialog-dismiss');
+    const close = () => { if (dialog.hasAttribute('data-dialog-closing')) dialog.close(); };
     if (exit) exit.finished.then(close, close);
     else close();
   }
@@ -92,7 +98,7 @@ if (!motion.matches && !document.hidden) {
         return;
       }
       root.setAttribute('data-letter-playing', '');
-      finishAfter = setTimeout(finishOpening, 3250);
+      finishAfter = setTimeout(finishOpening, 5100);
     }
     paintFrame = requestAnimationFrame(waitForFrame);
   }

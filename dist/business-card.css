@@ -186,6 +186,9 @@ button, a { -webkit-tap-highlight-color: #fff2; }
 .qr-download { justify-content: center; }
 
 html[data-letter-opening] { overflow: hidden; }
+html[data-letter-opening]:not([data-letter-playing]) :is(.letter-opening, .letter-scene *, .card) {
+  animation-play-state: paused;
+}
 html[data-letter-opening] .card {
   animation: letter-card-settle 470ms cubic-bezier(.18, .72, .25, 1) 1.06s both;
   will-change: transform, opacity;
@@ -212,8 +215,6 @@ html[data-letter-opening] .card {
   width: 100%;
   height: 100%;
   perspective: 54rem;
-  animation: letter-envelope-arrive 400ms cubic-bezier(.2, .78, .27, 1) both;
-  will-change: transform, opacity;
 }
 .envelope-back, .envelope-pocket, .envelope-lid { position: absolute; inset-inline: 0; }
 .envelope-back {
@@ -324,10 +325,6 @@ html[data-letter-opening] .card {
 }
 #skip-letter:hover { background: #2b414a; }
 
-@keyframes letter-envelope-arrive {
-  from { opacity: 0; transform: translate3d(0, 1.4rem, 0) scale(.96); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
 @keyframes letter-seal-release {
   from { opacity: 1; transform: translate3d(-50%, -50%, 0); }
   to { opacity: 0; transform: translate3d(-50%, -64%, 0) scale(.85); }

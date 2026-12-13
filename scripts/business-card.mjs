@@ -54,8 +54,8 @@ export function businessCard(data, origin, ready) {
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/business-card.css?v=4">
-  <script src="/business-card.js?v=2" defer blocking="render"></script>
+  <link rel="stylesheet" href="/business-card.css?v=5">
+  <script src="/business-card.js?v=3" defer blocking="render"></script>
 </head>
 <body>
   <div id="letter-opening" class="letter-opening" hidden>

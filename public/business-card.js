@@ -15,14 +15,32 @@ if (typeof qr.showModal === 'function') {
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 if (!motion.matches && !document.hidden) {
   const root = document.documentElement;
-  const finishAfter = setTimeout(finishOpening, 1850);
+  const paintObserver = typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('paint')
+    ? new PerformanceObserver(entries => {
+      if (entries.getEntries().some(entry => entry.name === 'first-contentful-paint')) startOpening();
+    })
+    : null;
+  let paintFallback;
+  let finishAfter;
+  let paintFrame;
+
+  function startOpening() {
+    paintObserver?.disconnect();
+    clearTimeout(paintFallback);
+    root.setAttribute('data-letter-playing', '');
+    finishAfter = setTimeout(finishOpening, 1850);
+  }
 
   function finishOpening() {
     const returnFocus = letter.contains(document.activeElement);
+    paintObserver?.disconnect();
+    clearTimeout(paintFallback);
     clearTimeout(finishAfter);
+    cancelAnimationFrame(paintFrame);
     letter.hidden = true;
     card.inert = false;
     root.removeAttribute('data-letter-opening');
+    root.removeAttribute('data-letter-playing');
     motion.removeEventListener('change', finishOpening);
     document.removeEventListener('keydown', skipWithEscape);
     if (returnFocus) card.querySelector('.save').focus({ preventScroll: true });
@@ -44,4 +62,10 @@ if (!motion.matches && !document.hidden) {
   card.inert = true;
   root.setAttribute('data-letter-opening', '');
   letter.hidden = false;
+  if (paintObserver) {
+    paintFallback = setTimeout(startOpening, 800);
+    paintObserver.observe({ type: 'paint', buffered: true });
+  } else {
+    paintFrame = requestAnimationFrame(() => { paintFrame = requestAnimationFrame(startOpening); });
+  }
 }

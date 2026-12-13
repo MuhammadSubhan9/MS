@@ -10,6 +10,10 @@
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment; filename="muhammad-subhan.vcf"
 
+/card/contact.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: inline; filename="Muhammad-Subhan.vcf"
+
 /muhammad-subhan-profile.pdf
   Content-Disposition: attachment; filename="muhammad-subhan-profile.pdf"
   X-Robots-Tag: noindex

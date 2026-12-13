@@ -9,6 +9,7 @@ import { renderPage } from './layout.mjs';
 import { privacyPage } from './privacy.mjs';
 import { documentTitle } from './seo.mjs';
 import { studioPageShell } from './studio-markup.mjs';
+import { businessCard, businessCardPath } from './business-card.mjs';
 export { escape, createPages };
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -133,6 +134,13 @@ export async function build({ preview = false, insightsPreview = false } = {}) {
     navigation, origin, ready, preview: false, insightsStylesheet,
   }).replace(/^[\t ]+$/gm, '');
   await writeFile(studioOutput + 'index.html', studioTemplate);
+  if (origin && data.contact.email) {
+    const card = businessCard(data, origin, ready);
+    const cardOutput = output + businessCardPath;
+    await mkdir(cardOutput, { recursive: true });
+    await writeFile(cardOutput + 'index.html', card.html);
+    await writeFile(cardOutput + 'contact.vcf', card.vcard);
+  }
   for (const page of rendered) {
     const destination = page.path.endsWith('/') && page.path !== '/404/'
       ? `${output}${page.path}index.html` : `${output}${page.path.replace(/\/$/, '')}.html`;

@@ -1,0 +1,76 @@
+import { escape, icon, safeLink } from './components.mjs';
+
+export const businessCardPath = '/card/';
+const contactPath = businessCardPath + 'contact.vcf';
+const qrPath = '/muhammad-subhan-card-qr.png';
+
+function contactText(value) {
+  return value.replace(/\\/g, '\\\\').replace(/\r\n?|\n/g, '\\n').replace(/[,;]/g, character => '\\' + character);
+}
+
+export function businessCard(data, origin, ready) {
+  const { name, aboutPortrait, portrait, contact } = data;
+  const address = new URL(businessCardPath, origin).href;
+  const photo = aboutPortrait || portrait;
+  const photoPath = photo?.sources?.find(source => source.width >= 384)?.src || photo?.src;
+  const linkedIn = contact.links.find(link => link.label === 'LinkedIn' && link.identity);
+  const description = 'A Level student in Riyadh with an interest in corporate and commercial law.';
+  const title = name + ' | Contact Card';
+  const names = name.trim().split(/\s+/);
+  const family = names.pop();
+  const vcard = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    'N:' + contactText(family) + ';' + contactText(names.join(' ')) + ';;;', 'FN:' + contactText(name),
+    'EMAIL;TYPE=INTERNET:' + contactText(contact.email), 'URL:' + address,
+    linkedIn && 'URL:' + linkedIn.url, 'END:VCARD', '',
+  ].filter(value => value !== false && value !== undefined).join('\r\n');
+
+  return { vcard, html: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c25">
+  <meta name="description" content="${escape(description)}">
+  ${ready ? `<link rel="canonical" href="${safeLink(address)}">` : '<meta name="robots" content="noindex,nofollow">'}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${escape(address)}">
+  ${photoPath ? `<meta property="og:image" content="${escape(new URL(photoPath, origin).href)}">` : ''}
+  <title>${escape(title)}</title>
+  <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+  <link rel="stylesheet" href="/business-card.css?v=1">
+  <script src="/business-card.js?v=1" defer></script>
+</head>
+<body>
+  <main class="card" aria-labelledby="card-name">
+    <header class="identity">
+      <div>
+        <h1 id="card-name">${escape(name)}</h1>
+        <p>${escape(description)}</p>
+      </div>
+      ${photoPath ? `<img class="portrait" src="${safeLink(photoPath)}" alt="Portrait of ${escape(name)}" width="${photo.width}" height="${photo.height}" decoding="async">` : ''}
+    </header>
+    <nav class="actions" aria-label="Professional links">
+      <a class="save" href="${contactPath}">${icon('identification-card')}<span>Save contact</span>${icon('download-simple', 'trailing')}</a>
+      ${linkedIn ? `<a href="${safeLink(linkedIn.url)}">${icon('linkedin-logo')}<span>LinkedIn</span>${icon('arrow-up-right', 'trailing')}</a>` : ''}
+      <a href="${safeLink(origin + '/')}">${icon('user-circle')}<span>Portfolio</span>${icon('arrow-up-right', 'trailing')}</a>
+    </nav>
+    <footer class="card-footer">
+      <span>${escape(new URL(address).host + businessCardPath)}</span>
+      <a id="qr-link" href="${qrPath}" download="Muhammad-Subhan-QR.png">Download QR</a>
+      <button id="show-qr" type="button" hidden>Show QR</button>
+    </footer>
+  </main>
+  <dialog id="card-qr" aria-labelledby="qr-title">
+    <div class="qr-heading">
+      <h2 id="qr-title">Scan to open my card</h2>
+      <button id="close-qr" type="button" aria-label="Close QR code">${icon('x')}</button>
+    </div>
+    <img src="${qrPath}" alt="QR code for ${escape(address)}" width="888" height="888" loading="lazy">
+    <a class="qr-download" href="${qrPath}" download="Muhammad-Subhan-QR.png">${icon('download-simple')} Download QR PNG</a>
+  </dialog>
+</body>
+</html>`.replace(/^[\t ]+$/gm, '') };
+}

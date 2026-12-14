@@ -202,6 +202,104 @@ document.addEventListener('click', event => {
   }, 155);
 });
 
+function installLacquerLight() {
+  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const canvas = document.querySelector('.salon-reveal');
+  const beam = document.querySelector('.card-rim-light span');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx || !beam) return;
+
+  const root = document.documentElement;
+  const lacquer = new Image();
+  lacquer.src = '/images/card-oxblood-lacquer.webp';
+  let frame = 0;
+  let geometry;
+  let pointer;
+  let mask;
+  let reflection;
+
+  function hideLight() {
+    root.removeAttribute('data-lacquer-light');
+    cancelAnimationFrame(frame);
+    frame = 0;
+    pointer = null;
+  }
+
+  function sizeLight() {
+    const size = Math.round(Math.min(320, Math.max(214, Math.min(innerWidth, innerHeight) * .47)));
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = canvas.height = Math.round(size * ratio);
+    canvas.style.width = canvas.style.height = size + 'px';
+    ctx.scale(canvas.width / size, canvas.height / size);
+    const half = size / 2;
+    mask = ctx.createRadialGradient(half, half, 0, half, half, half);
+    mask.addColorStop(0, '#fff');
+    mask.addColorStop(.33, '#fffe');
+    mask.addColorStop(.69, '#fff6');
+    mask.addColorStop(1, '#fff0');
+    reflection = ctx.createRadialGradient(half, half, 0, half, half, half);
+    reflection.addColorStop(0, '#e7aa6248');
+    reflection.addColorStop(.55, '#a54d6a24');
+    reflection.addColorStop(1, '#a54d6a00');
+
+    const width = root.clientWidth;
+    const height = innerHeight;
+    const stretch = Math.max(width / lacquer.naturalWidth, height / lacquer.naturalHeight);
+    const imageWidth = lacquer.naturalWidth * stretch;
+    const imageHeight = lacquer.naturalHeight * stretch;
+    geometry = {
+      size, imageWidth, imageHeight, offsetX: (width - imageWidth) / 2, offsetY: (height - imageHeight) * .43,
+      card: card.getBoundingClientRect(),
+    };
+  }
+
+  function paintLight() {
+    frame = 0;
+    if (!pointer || !lacquer.naturalWidth || motion.matches || card.inert || qr.open || profile.open) return;
+    if (!geometry) sizeLight();
+    const { size, imageWidth, imageHeight, offsetX, offsetY } = geometry;
+    const { x, y } = pointer;
+    const left = x - size / 2;
+    const top = y - size / 2;
+
+    // Sample the stationary lacquer beneath the pointer instead of moving the pattern.
+    ctx.clearRect(0, 0, size, size);
+    ctx.drawImage(lacquer, offsetX - left, offsetY - top, imageWidth, imageHeight);
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = reflection;
+    ctx.fillRect(0, 0, size, size);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = mask;
+    ctx.fillRect(0, 0, size, size);
+    ctx.globalCompositeOperation = 'source-over';
+    canvas.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
+    beam.style.transform = 'translate3d(' + (x - geometry.card.left) + 'px,' + (y - geometry.card.top) + 'px,0) translate(-50%, -50%)';
+    root.setAttribute('data-lacquer-light', '');
+  }
+
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !hover.matches || motion.matches || card.inert || qr.open || profile.open) return;
+    pointer = { x: event.clientX, y: event.clientY };
+    if (!frame) frame = requestAnimationFrame(paintLight);
+  }, { passive: true });
+  lacquer.addEventListener('load', () => {
+    if (pointer && !frame) frame = requestAnimationFrame(paintLight);
+  }, { once: true });
+  root.addEventListener('pointerleave', hideLight);
+  window.addEventListener('blur', hideLight);
+  window.addEventListener('resize', resetGeometry);
+  window.addEventListener('scroll', resetGeometry, { passive: true });
+  motion.addEventListener('change', hideLight);
+  hover.addEventListener('change', hideLight);
+
+  function resetGeometry() {
+    geometry = null;
+    hideLight();
+  }
+}
+
+installLacquerLight();
+
 if (!motion.matches && !document.hidden) {
   const root = document.documentElement;
   const paintObserver = typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('paint')

@@ -43,39 +43,39 @@ body {
   inset: 0;
   overflow: clip;
   pointer-events: none;
+  background: radial-gradient(ellipse at 51% 36%, #3e1020 0%, #2a1221 54%, #160c1a 100%);
 }
 .salon-art {
   position: absolute;
-  inset: -1.5%;
+  inset: 0;
   --salon-image: url('/images/card-velvet-salon.webp');
-  background: linear-gradient(147deg, #8a4b5a, #a15e74 48%, #78374c), var(--salon-image) center / 100% 100% #19060d;
-  background-blend-mode: multiply, normal;
-  animation: salon-breathe 17s ease-in-out infinite alternate;
+  background: linear-gradient(145deg, #1b0c1ba8, #340c1b6e 46%, #1b0b1bc9),
+    var(--salon-image) center / 100% 100%;
+  opacity: .64;
 }
-.salon-light {
+.salon-reveal,
+.card-rim-light {
   position: absolute;
-  inset: -24%;
-  background: var(--lacquer) center 44% / cover;
-  opacity: .47;
-  mask-image: radial-gradient(ellipse at 50% 46%, #000 24%, #000b 53%, transparent 73%);
-  animation: salon-light-drift 11s ease-in-out infinite alternate;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 190ms ease-out;
 }
+.salon-reveal { display: block; }
 .salon::after {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 43%, transparent 32%, #18050d36 75%, #10030880);
+  background: radial-gradient(ellipse at 50% 46%, transparent 30%, #160b1740 75%, #1008138c);
   content: '';
 }
 @media (orientation: portrait) {
   .salon-art { --salon-image: url('/images/card-velvet-salon-mobile.webp'); }
 }
-@keyframes salon-breathe {
-  from { transform: scale(1); }
-  to { transform: scale(1.052) translate3d(0, .55%, 0); }
+html[data-lacquer-light]:not([data-letter-opening]):not(:has(.card-dialog[open], .card-context:not([hidden]))) .salon-reveal {
+  opacity: .78;
 }
-@keyframes salon-light-drift {
-  from { opacity: .32; transform: translate3d(-7%, 4%, 0) scale(.98); }
-  to { opacity: .54; transform: translate3d(8%, -4%, 0) scale(1.1); }
+html[data-lacquer-light]:not([data-letter-opening]):not(:has(.card-dialog[open], .card-context:not([hidden]))) .card-rim-light {
+  opacity: 1;
 }
 
 a, button { color: inherit; font: inherit; }
@@ -140,6 +140,23 @@ button, a { -webkit-tap-highlight-color: #c77b8b44; }
   background: var(--card-surface);
   box-shadow: var(--card-shadow);
 }
+.card-rim-light {
+  inset: -1px;
+  z-index: 6;
+  padding: 1.5px;
+  overflow: clip;
+  border-radius: inherit;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.card-rim-light span {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 17rem;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #ffe8aa 8%, #eab271df 36%, #b272735b 59%, transparent 72%);
+}
+
 .card-ornaments {
   --frame-gutter: var(--page-inline);
   --crest-overlap: 11px;
@@ -546,7 +563,6 @@ html[data-letter-opening] .card-ornaments {
 :is(.actions a, .card-dialog-close, .qr-download, #skip-letter):active { scale: .97; }
 
 html[data-letter-opening] { overflow: hidden; }
-html[data-letter-opening] :is(.salon-art, .salon-light) { animation-play-state: paused; }
 html[data-letter-opening] .card { border-color: transparent; background: none; box-shadow: none; }
 html[data-letter-opening] .card::before {
   position: absolute;
@@ -1024,7 +1040,8 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .salon-art, .salon-light, .letter-opening *, .card-context,
+  .salon-reveal, .card-rim-light { display: none; }
+  .letter-opening *, .card-context,
   :is(.letter-opening, .letter-scene, .seal-sparks, .identity, .card, .card-content)::before,
   :is(.actions a, .qr-download):hover::after,
   html[data-letter-opening] :is(.identity, .identity *, .card-content *, .card-ornaments),

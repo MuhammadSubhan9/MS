@@ -74,6 +74,7 @@
     {
       "name": "American Institute of Aeronautics and Astronautics",
       "abbreviation": "AIAA",
+      "cardIcon": "airplane-tilt",
       "grade": "High School Student Member",
       "since": "2026-12",
       "website": "https://www.aiaa.org/",
@@ -669,7 +670,11 @@
       "height": 1707
     },
     "cardAffiliations": [
-      { "name": "Young Institute of Modern Arbitration (Young IMA)", "grade": "Member" }
+      {
+        "name": "Young Institute of Modern Arbitration (Young IMA)",
+        "grade": "Member",
+        "logo": { "src": "/images/memberships/young-ima.webp", "width": 187, "height": 69 }
+      }
     ],
     "formEndpoint": "https://silentforms.com/f/cc9fb4c9fb048c8db57557dfc690892fec5c79b845b9a106bf6100f83e434f6c",
     "phone": "",

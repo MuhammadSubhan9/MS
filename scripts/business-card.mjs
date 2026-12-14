@@ -60,7 +60,7 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
   <link rel="preload" href="/images/card-oxblood-lacquer.webp" as="image">
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
-  <link rel="stylesheet" href="/business-card.css?v=18">
+  <link rel="stylesheet" href="/business-card.css?v=19">
   <script src="/text-selection.js?v=card-foil" defer></script>
   <script src="/business-card.js?v=11" defer blocking="render"></script>
 </head>
@@ -90,7 +90,7 @@ export function businessCard(data, origin, ready) {
       <div class="identity-ambience" aria-hidden="true"></div>
       <div class="identity-copy">
         <h1 id="card-name">${names.length ? `<span class="name-given">${escape(names.join(' '))}</span> ` : ''}<span class="name-family">${escape(family)}</span></h1>
-        <p>${escape(location)}</p>
+        <p>${icon('map-pin')} ${escape(location)}</p>
       </div>
       ${photoPath ? `<div class="portrait-frame">
         <div class="portrait${cardPortrait ? ' portrait-close' : ''}">
@@ -112,27 +112,30 @@ export function businessCard(data, origin, ready) {
     </div>
     <dl class="card-details">
       ${currentEducation ? `<div>
-        <dt>Education</dt>
+        <dt>${icon('graduation-cap')} Education</dt>
         <dd>${escape(currentEducation.title)}${currentEducation.date ? ` · ${escape(currentEducation.date)}` : ''}
           ${currentEducation.institution ? `<span>${escape(currentEducation.institution)}</span>` : ''}
           ${educationSubjects ? `<span class="card-subjects">${escape(educationSubjects)}</span>` : ''}
         </dd>
       </div>` : ''}
       <div>
-        <dt>Professional focus</dt>
+        <dt>${icon('briefcase')} Professional focus</dt>
         <dd>Corporate and commercial law<span>M&amp;A, private equity and how buyers price risk</span></dd>
       </div>
       <div class="card-training">
-        <dt>Training</dt>
+        <dt>${icon('certificate')} Training</dt>
         <dd>Negotiation simulations and business finance coursework</dd>
       </div>
     </dl>
     ${cardAffiliations.length ? `<section class="card-affiliations" aria-labelledby="card-affiliations-title">
       <h2 id="card-affiliations-title">Affiliations</h2>
       <ul role="list">
-        ${cardAffiliations.map(({ name: organisation, grade, chapter }) => {
+        ${cardAffiliations.map(({ name: organisation, grade, chapter, logo, cardIcon }) => {
           const membership = [grade, chapter].filter(Boolean).join(' · ');
-          return `<li><span>${escape(organisation)}</span>${membership ? `<small>${escape(membership)}</small>` : ''}</li>`;
+          const mark = logo
+            ? `<span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="${safeLink(logo.src)}" alt="" width="${logo.width}" height="${logo.height}" decoding="async"></span>`
+            : `<span class="affiliation-mark affiliation-icon" aria-hidden="true">${icon(cardIcon || 'identification-card')}</span>`;
+          return `<li><span>${escape(organisation)}</span><div class="affiliation-meta">${mark}${membership ? `<small>${escape(membership)}</small>` : ''}</div></li>`;
         }).join('\n        ')}
       </ul>
     </section>` : ''}
@@ -151,21 +154,21 @@ export function businessCard(data, origin, ready) {
     </div>
     <div class="profile-content">
       ${currentEducation ? `<section>
-        <h3>Education</h3>
+        <h3>${icon('graduation-cap')} Education</h3>
         <p>${escape(currentEducation.title)}${currentEducation.institution ? ` at ${escape(currentEducation.institution)}` : ''}.${educationSubjects ? ` ${escape(educationSubjects)}.` : ''}${currentEducation.date ? ` ${escape(currentEducation.date)}.` : ''}</p>
       </section>` : ''}
       <section>
-        <h3>Corporate and commercial law</h3>
+        <h3>${icon('briefcase')} Corporate and commercial law</h3>
         <p>I plan to study law. In mergers and acquisitions, I’m interested in how a contract can change what a business is worth. If a major customer can walk away when the company changes hands, how should the buyer price that risk?</p>
         <a href="/insights/the-anatomy-of-a-corporate-acquisition/">My article on corporate acquisitions</a>
       </section>
       <section>
-        <h3>Negotiation and business finance</h3>
+        <h3>${icon('certificate')} Negotiation and business finance</h3>
         <p>I completed NY Empire Academy’s two-day negotiation and public speaking workshop. In simulations, I practised explaining my position and listening for the other side’s priorities. I’ve also studied business finance and business administration through Alison.</p>
         <a href="/work/lead-influence-workshop/">What I practised at the workshop</a>
       </section>
       <section>
-        <h3>Technology and accountability</h3>
+        <h3>${icon('cpu')} Technology and accountability</h3>
         <p>At UNESCO’s AI ethics forum in Riyadh, I looked at who should answer when a company relies on AI and something goes wrong. It made me curious about what businesses and vendors agree to in their contracts.</p>
         <a href="/work/unesco-ai-forum/">My reflection on the UNESCO forum</a>
       </section>

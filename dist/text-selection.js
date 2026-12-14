@@ -1,8 +1,10 @@
 (() => {
-  const main = document.querySelector('#main');
+  const card = document.querySelector('main.card');
+  const main = document.querySelector('#main') || card;
   if (!main) return;
 
   const forcedColors = matchMedia('(forced-colors: active)');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const ribbon = document.createElement('div');
   const strips = document.createElement('div');
   const opening = document.createElement('div');
@@ -11,6 +13,12 @@
   const refractionWidth = 144;
   const refractionHeight = 52;
   ribbon.className = 'selection-ribbon';
+  const foilTip = card ? document.createElement('span') : null;
+  if (foilTip) {
+    ribbon.classList.add('selection-ribbon--gilt');
+    foilTip.className = 'selection-foil-tip';
+    if (typeof ribbon.showPopover === 'function') ribbon.setAttribute('popover', 'manual');
+  }
   opening.className = 'selection-ribbon-opening';
   light.className = 'selection-ribbon-light';
   refraction.className = 'selection-refraction';
@@ -22,6 +30,7 @@
   refraction.style.height = refractionHeight + 'px';
   opening.append(light);
   ribbon.append(strips, opening);
+  if (foilTip) ribbon.append(foilTip);
   let frame = 0;
   let geometry;
   let needsGeometry = false;
@@ -156,13 +165,32 @@
 
   function updateGeometry() {
     const selection = document.getSelection();
+    const dialog = card ? selection?.anchorNode?.parentElement?.closest('.card-dialog[open]') : null;
+    const surface = dialog || main;
     const visible = !forcedColors.matches && selection?.rangeCount === 1 && !selection.isCollapsed &&
-      main.contains(selection.anchorNode) && main.contains(selection.focusNode) &&
+      surface.contains(selection.anchorNode) && surface.contains(selection.focusNode) &&
+      (!dialog || ribbon.hasAttribute('popover')) &&
       !document.activeElement?.closest('input, textarea, [contenteditable]:not([contenteditable="false"])');
-    const lines = visible ? visibleLines(selection.getRangeAt(0)) : [];
+    const range = visible ? selection.getRangeAt(0) : null;
+    const lines = range ? visibleLines(range) : [];
     geometry = lines.length ? build(lines) : null;
-    if (geometry && !ribbon.isConnected) document.body.append(ribbon);
-    ribbon.hidden = !geometry;
+
+    if (!geometry) {
+      if (ribbon.hasAttribute('popover') && ribbon.matches(':popover-open')) ribbon.hidePopover();
+      ribbon.hidden = true;
+      return;
+    }
+
+    const parent = dialog || document.body;
+    if (ribbon.parentNode !== parent) parent.append(ribbon);
+    ribbon.hidden = false;
+    if (ribbon.hasAttribute('popover') && !ribbon.matches(':popover-open')) ribbon.showPopover();
+
+    if (foilTip) {
+      const backward = selection.anchorNode === range.endContainer && selection.anchorOffset === range.endOffset;
+      const line = backward ? lines[0] : lines.at(-1);
+      geometry.rest = { line, x: backward ? line.left : line.right };
+    }
   }
 
   function pauseRefraction() {
@@ -191,8 +219,9 @@
   }
 
   function drawEdge() {
-    if (!drag || !geometry) {
+    if (!drag || !geometry || (card && reduceMotion.matches)) {
       clearRefraction();
+      if (geometry?.rest) placeFoilTip(geometry.rest.line, geometry.rest.x);
       return;
     }
 
@@ -210,6 +239,7 @@
     }
     if (distance > 55 * 55) {
       clearRefraction();
+      if (geometry.rest) placeFoilTip(geometry.rest.line, geometry.rest.x);
       return;
     }
 
@@ -218,6 +248,7 @@
     light.style.transform = 'translate3d(' + (x - geometry.left - 88) + 'px,' +
       (center - geometry.top - 40) + 'px,0)';
     ribbon.toggleAttribute('data-dragging', Boolean(opening.style.clipPath));
+    if (foilTip) placeFoilTip(closest, x);
     if (!supportsRefraction || refractionTooSlow || drag.moving) return;
     const left = x - refractionWidth / 2;
     const top = center - refractionHeight / 2;
@@ -225,6 +256,12 @@
     refraction.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
     refraction.hidden = false;
     if (!frameCheck) frameCheck = requestAnimationFrame(checkFrameBudget);
+  }
+
+  function placeFoilTip(line, x) {
+    const end = Math.max(line.left, Math.min(line.right, x));
+    foilTip.style.transform = 'translate3d(' + (end - geometry.left) + 'px,' +
+      (line.bottom - geometry.top + 1) + 'px,0)';
   }
 
   function schedule(rebuild = true) {
@@ -248,9 +285,10 @@
     }
   }
 
-  main.addEventListener('pointerdown', event => {
+  (card ? document : main).addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.pointerType === 'touch' ||
         !(event.target instanceof Element) || event.target.closest('input, textarea, button, [contenteditable]')) return;
+    if (card && !event.target.closest('main.card:not([inert]), .card-dialog[open]')) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
   }, { passive: true });
   window.addEventListener('pointermove', event => {
@@ -286,6 +324,10 @@
   window.addEventListener('scroll', () => {
     if (geometry || document.getSelection()?.type === 'Range') schedule();
   }, { capture: true, passive: true });
+  if (card) {
+    reduceMotion.addEventListener('change', () => schedule());
+    return;
+  }
   const prepareRefraction = () => {
     if (!forcedColors.matches) supportsRefraction ??= installRefraction();
   };

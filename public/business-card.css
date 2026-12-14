@@ -81,7 +81,53 @@ body {
 a, button { color: inherit; font: inherit; }
 button { cursor: pointer; }
 button, a { -webkit-tap-highlight-color: #c77b8b44; }
-::selection { color: #fff1e4; background: #87374c; }
+::selection { color: #fff4e7; background: #692338; }
+.selection-ribbon--gilt {
+  z-index: 9;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+}
+.selection-ribbon--gilt .selection-ribbon-strip {
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, #ffc98350 0%, #dc965721 14%, transparent 30% 67%, #340b27a0 93%, #e7a4594d),
+    linear-gradient(108deg, #631e3718, #b94a5c25 45%, #5520342e);
+}
+.selection-ribbon--gilt .selection-ribbon-strip::before {
+  inset: -1px -2px -1.5px;
+  border: 1px solid #c98d53;
+  border-block-color: #f7cd86 #975643;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px #230513b8, inset 0 0 0 1px #ffd18f2b;
+}
+.selection-ribbon--gilt .selection-ribbon-light {
+  background: radial-gradient(ellipse 52% 64%, #fff1ba 2%, #ffe09a 18%,
+    #f7b85eca 37%, #dc85535b 59%, transparent 83%);
+}
+.selection-foil-tip {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+.selection-foil-tip::after {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(145deg, #fff2c7, #f1c16a 48%, #a36838 90%);
+  box-shadow: 0 0 6px #ffc979e0, 0 0 0 1px #5a2731;
+  transform: translate(-50%, -50%) rotate(45deg);
+  content: '';
+}
+.selection-ribbon--gilt[data-dragging] .selection-foil-tip::after {
+  box-shadow: 0 0 6px 1px #ffd896, 0 0 11px #efaa6ab0;
+}
+@media (forced-colors: active) {
+  ::selection { color: HighlightText; background: Highlight; }
+}
 :focus-visible { outline: 2px solid #f3c5ce; outline-offset: 4px; }
 .card {
   --card-edge: #92606b;

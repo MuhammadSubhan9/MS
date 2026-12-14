@@ -60,7 +60,7 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
   <link rel="preload" href="/images/card-oxblood-lacquer.webp" as="image">
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
-  <link rel="stylesheet" href="/business-card.css?v=17">
+  <link rel="stylesheet" href="/business-card.css?v=18">
   <script src="/text-selection.js?v=card-foil" defer></script>
   <script src="/business-card.js?v=11" defer blocking="render"></script>
 </head>
@@ -68,6 +68,7 @@ export function businessCard(data, origin, ready) {
   <div class="salon" aria-hidden="true">
     <div class="salon-art"></div>
     <canvas class="salon-reveal"></canvas>
+    <div class="salon-motes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div id="letter-opening" class="letter-opening" hidden>
     <div class="salon-wings" aria-hidden="true"><i></i><i></i></div>
@@ -86,6 +87,7 @@ export function businessCard(data, origin, ready) {
   </div>
   <main class="card" aria-labelledby="card-name">
     <header class="identity">
+      <div class="identity-ambience" aria-hidden="true"></div>
       <div class="identity-copy">
         <h1 id="card-name">${names.length ? `<span class="name-given">${escape(names.join(' '))}</span> ` : ''}<span class="name-family">${escape(family)}</span></h1>
         <p>${escape(location)}</p>

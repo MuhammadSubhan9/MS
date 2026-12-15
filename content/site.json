@@ -676,7 +676,7 @@
         "logo": { "src": "/images/memberships/young-ima.webp", "width": 187, "height": 69 }
       }
     ],
-    "formEndpoint": "https://silentforms.com/f/cc9fb4c9fb048c8db57557dfc690892fec5c79b845b9a106bf6100f83e434f6c",
+    "formEndpoint": "https://formsubmit.co/ajax/contact@msubhan.me",
     "phone": "",
     "links": [
       { "label": "LinkedIn", "display": "Connect on LinkedIn", "url": "https://www.linkedin.com/in/muhammadsubhan9", "identity": true }

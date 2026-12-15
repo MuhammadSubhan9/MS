@@ -133,6 +133,18 @@ test('public build excludes fixture data and includes production SEO', async () 
     assert.ok(!page.includes('data-ga4-choice'));
   }
   assert.match(contact, /<form class="contact-form"[^>]*data-clarity-mask="true"/);
+  const nativeContactAction = source.contact.formEndpoint.replace('/ajax/', '/');
+  assert.ok(contact.includes(`action="${nativeContactAction}" method="post"`));
+  assert.ok(contact.includes(`data-form-submit-url="${source.contact.formEndpoint}"`));
+  assert.ok(new URL(source.contact.formEndpoint).pathname.endsWith('/' + source.contact.email));
+  assert.match(contact, /name="_honey"/);
+  const contactOrigin = new URL(source.contact.formEndpoint).origin;
+  const contactHeaders = await readFile(`${output}/_headers`, 'utf8');
+  for (const directive of ['connect-src', 'form-action']) {
+    const sources = contactHeaders.split(/[;\r\n]/).map(part => part.trim())
+      .find(part => part.startsWith(directive + ' '))?.split(' ');
+    assert.ok(sources?.includes(contactOrigin), directive + ' permits form delivery');
+  }
   assert.match(novel, /<h1[^>]*><span>The Eleventh<\/span> <em>Rehearsal<\/em><\/h1>/);
   assert.match(novel, /id="synopsis"/);
   assert.match(novel, /The woman on the screen said she had never been afraid of her husband/);

@@ -31,6 +31,7 @@ if (copyEmail && typeof navigator.clipboard?.writeText === 'function') {
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
   const requiredFields = [...contactForm.querySelectorAll('[required]')];
+  const formSubmitUrl = contactForm.dataset.formSubmitUrl;
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const status = contactForm.querySelector('.contact-form-status');
   const statusText = status.querySelector('.contact-status-text');
@@ -143,14 +144,15 @@ if (contactForm) {
 
     const data = new FormData(contactForm);
     for (const [name, value] of data) data.set(name, value.trim());
+    if (formSubmitUrl) data.set('_subject', data.get('subject'));
     saveDraft();
     submitButton.disabled = true;
     report('Sending your message…', 'sending');
     try {
-      const response = await fetch(contactForm.action, {
+      const response = await fetch(formSubmitUrl || contactForm.action, {
         method: 'POST', headers: { Accept: 'application/json' }, body: data,
         redirect: 'error', credentials: 'omit', referrerPolicy: 'origin',
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(formSubmitUrl ? 120000 : 20000),
       });
       const result = await response.json().catch(() => null);
       const accepted = result?.ok === true || result?.status === 'success' || result?.success === true || result?.success === 'true';
@@ -180,8 +182,11 @@ if (contactForm) {
       } else {
         report(response.status === 429 ? 'Please wait a moment before trying again.' : 'Your message could not be sent. Please try again.', 'failure');
       }
-    } catch {
-      report('Could not connect. Your message is still here. Please try again.', 'failure');
+    } catch (error) {
+      const message = error.name === 'TimeoutError'
+        ? 'Delivery could not be confirmed. Your message is still here.'
+        : 'Could not connect. Your message is still here. Please try again.';
+      report(message, 'failure');
     } finally {
       submitButton.disabled = false;
     }

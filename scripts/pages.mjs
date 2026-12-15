@@ -94,10 +94,14 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
       ${action('/contact/', 'Contact me', 'button-link', '', 'envelope-simple')}
     </div>
   </section>` : '';
+  const leapReport = projects.find(item => item.slug === 'leap-riyadh' && hasDetail(item));
+  const portfolioAction = leapReport
+    ? action('/work/leap-riyadh/', 'Read my LEAP report', 'button-link button-outline')
+    : nextSection ? action(nextSection, work ? 'See selected experiences' : 'Explore the portfolio', 'button-link button-outline') : '';
   const actions = [
     hasAbout ? action('/about/', 'About me', 'button-link') : '',
-    nextSection ? action(nextSection, work ? 'See selected experiences' : 'Explore the portfolio', 'button-link button-outline') : '',
-    !nextSection && hasContact ? action('/contact/', 'Get in touch') : '',
+    portfolioAction,
+    !portfolioAction && hasContact ? action('/contact/', 'Get in touch') : '',
   ].join('');
   const nameLines = data.name.trim().split(/\s+(?=\S+$)/);
   return `

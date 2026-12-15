@@ -113,7 +113,7 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(work, /<span class="experience-index-topic">Aviation<\/span><span>December 2025<\/span>/);
   assert.doesNotMatch(work + journey, /ChatGPT|Putting my portfolio together/);
   const about = await readFile(`${output}/about/index.html`, 'utf8');
-  assert.match(html, /href="#selected-work"><span class="link-label">See selected experiences<\/span>/);
+  assert.match(html, /href="\/work\/leap-riyadh\/"><span class="link-label">Read my LEAP report<\/span>/);
   assert.ok(about.includes(`href="${source.contact.cv}" download>Download profile (PDF)`));
   assert.ok(!contact.includes(source.contact.cv));
   assert.ok(about.includes('<a href="/insights/what-writing-fiction-has-taught-me-about-human-behaviour/">memory and the stories people tell about the past</a>'));

@@ -113,6 +113,14 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
           <div class="home-intro-copy">
             ${data.introduction.length ? `<div class="lead">${paragraphs(data.introduction)}</div>` : ''}
             ${actions ? `<nav class="text-actions" aria-label="Explore the portfolio">${actions}</nav>` : ''}
+            ${featuredNovel?.downloads?.length ? `<a class="home-book-release" href="${novelPath}#download">
+              <span class="home-book-release-status">Out now</span>
+              <span class="home-book-release-copy">
+                <cite>${escape(featuredNovel.title)}</cite>
+                <span>Free PDF and EPUB downloads</span>
+              </span>
+              ${icon('arrow-right')}
+            </a>` : ''}
           </div>
         </div>
         ${portraitMarkup}

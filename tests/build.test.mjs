@@ -95,6 +95,8 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.ok(vcard.includes(`EMAIL;TYPE=INTERNET:${source.contact.email}\r\n`));
   assert.ok(vcard.includes(`URL:${source.seo.origin}/\r\n`));
   const novel = await readFile(`${output}/writing/index.html`, 'utf8');
+  assert.match(html, /class="home-book-release" href="\/writing\/#download"/);
+  assert.ok(html.includes(`<cite>${escape(source.writing[0].title)}</cite>`));
   const journey = await readFile(`${output}/journey/index.html`, 'utf8');
   assert.match(journey, /id="milestone-igcses"/);
   assert.ok(journey.includes('<a href="/insights/the-anatomy-of-a-corporate-acquisition/">corporate transactions</a>'));

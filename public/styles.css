@@ -202,6 +202,34 @@ body:has(.home-page) { --paper: #f4ebdf; }
 .home-title .button-outline { border-color: var(--emerald); }
 .home-title .button-outline:hover { background: #e9dccb; }
 .text-actions .action-link { margin-left: .3rem; }
+.home-book-release {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-block-start: clamp(1rem, 2.2vw, 1.45rem);
+  padding: .65rem .85rem;
+  border: 1px solid #c6a395;
+  border-inline-start: 2px solid var(--home-wine);
+  background: #faf1e8b3;
+  color: var(--home-ink);
+  text-decoration: none;
+}
+.home-book-release:hover { background: #faf1e8; border-color: var(--home-wine); }
+.home-book-release-status {
+  color: var(--home-wine);
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.home-book-release-copy { display: grid; gap: .1rem; line-height: 1.25; }
+.home-book-release-copy cite { font: 400 1.08rem/1.2 var(--serif); }
+.home-book-release:hover cite { text-decoration: underline; }
+.home-book-release-copy > span { color: var(--muted); font-size: .84rem; }
+.home-book-release > .site-icon { color: var(--home-wine); }
 .home-section { padding-block: clamp(3.5rem, 7.4vw, 7.15rem); }
 .home-section h2 { font-size: clamp(2.45rem, 4.8vw, 4.6rem); line-height: 1.06; }
 .home-section:not(.home-writing) h2 { color: var(--home-ink); }

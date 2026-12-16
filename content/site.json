@@ -591,7 +591,7 @@
           "paragraphs": [
             "In my notes from LEAP I mentioned Unitree Robotics and HONOR. The humanoid and pet-like robots made it easy to picture a machine helping at home. I’d start with one job. Could it pick up a shirt from the floor when part of it is caught under a chair? What would it do if a child reached for the shirt at the same time?",
             "I was interested in AI taking on repetitive work, and the robots gave me a way to think about what that would mean in practice. A task can feel repetitive to the person who does it and still be different every time a machine attempts it. At home, the useful robot might be the one that can put the same things away every day without needing me to prepare the room first.",
-            "HONOR’s recap describes another example from its LEAP booth. Its Robot Phone has a motorised camera mount that can turn to keep a subject in frame. I can see the appeal if I’m filming something on my own. I’d want to try it with someone walking between me and the camera to see if it holds the shot and how quickly I can take control if it loses me."
+            "HONOR also showed its Robot Phone at LEAP. The phone has a motorised camera mount that can turn to keep a subject in frame. I can see the appeal if I’m filming something on my own. I’d want to try it with someone walking between me and the camera to see if it holds the shot and how quickly I can take control if it loses me."
           ]
         },
         {
@@ -603,7 +603,7 @@
         {
           "title": "A live model of the Red Sea",
           "paragraphs": [
-            "One showcase I found in stc’s coverage was a digital twin built with iot squared and Red Sea Global. It brings together a 3D model of places including Shura Island and Turtle Bay with information from sensors and other systems. The teams behind the project described using it to model what could happen if weather changed or a lot of visitors moved through the same area at once.",
+            "At LEAP, stc showed a digital twin built with iot squared and Red Sea Global. It brings together a 3D model of places including Shura Island and Turtle Bay with information from sensors and other systems. The teams behind the project described using it to model what could happen if weather changed or a lot of visitors moved through the same area at once.",
             "The part I’d like to understand is how the model turns into a decision. Say a group leaves an event and queues start building at a shuttle stop. The operations team could compare sending another shuttle with changing how often buses run. I’d want to know how recent the data is and whether someone at the stop can tell the team what the model has missed."
           ]
         },
@@ -617,8 +617,8 @@
         {
           "title": "The startup that won Rocket Fuel",
           "paragraphs": [
-            "The organisers’ closing report named Waspito, a telemedicine startup from Cameroon, as the winner of Rocket Fuel’s $250,000 grand prize. The company connects patients with doctors for remote consultations.",
-            "If I were listening to that pitch, I’d ask what happens after the appointment. A patient might still need a test at a lab or a follow-up with a doctor. I’d want to hear who makes the referral, whether the patient can see what it will cost and how they get their results. Getting a call started is one step I can picture easily. Getting all the way through the process is the part I’d ask the founders to walk me through."
+            "Waspito, a telemedicine startup from Cameroon, won the $250,000 grand prize at LEAP’s Rocket Fuel competition. Its service connects patients with doctors for remote consultations.",
+            "My question for Waspito is what happens after the call. A patient might still need a lab test or a follow-up with a doctor. Who makes the referral? Can the patient see what it’ll cost before booking? How do they get their results? That’s the part of the service I’d like to understand."
           ]
         },
         {

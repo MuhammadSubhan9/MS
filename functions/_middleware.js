@@ -32,8 +32,9 @@ export async function onRequest(context) {
   headers.set('Strict-Transport-Security', 'max-age=31536000');
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   if (!headers.has('Referrer-Policy')) headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  const privateEditor = url.searchParams.get('owner') === '1';
-  if (privateEditor || url.pathname.startsWith('/api/')) {
+  const apiRoute = url.pathname.startsWith('/api/');
+  const privateEditor = !apiRoute && url.searchParams.get('owner') === '1';
+  if (privateEditor || apiRoute) {
     headers.set('Content-Security-Policy', privateEditor ? ownerModePolicy : ownerModePolicy.replace("script-src 'self'", "script-src 'none'"));
     headers.set('Cache-Control', 'no-store');
     headers.set('Referrer-Policy', 'no-referrer');

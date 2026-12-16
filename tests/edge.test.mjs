@@ -15,9 +15,11 @@ test('static pages and dynamic pages use the same browser protection policy', as
 });
 
 test('editing and subscription responses exclude third-party scripts and referrers', async () => {
-  for (const path of ['/?owner=1', '/writing/?owner=1', '/insights/example/?owner=1', '/card/?owner=1', '/api/now', '/api/novel/unsubscribe']) {
+  for (const path of ['/?owner=1', '/writing/?owner=1', '/insights/example/?owner=1', '/card/?owner=1', '/api/now', '/api/novel/unsubscribe?owner=1']) {
     const response = await onRequest({ request: new Request('https://example.test' + path), next: () => new Response() });
-    assert.doesNotMatch(response.headers.get('Content-Security-Policy'), /https:/);
+    const policy = response.headers.get('Content-Security-Policy');
+    assert.doesNotMatch(policy, /https:/);
+    if (path.startsWith('/api/')) assert.match(policy, /script-src 'none'/);
     assert.equal(response.headers.get('Cache-Control'), 'no-store');
     assert.equal(response.headers.get('Referrer-Policy'), 'no-referrer');
   }

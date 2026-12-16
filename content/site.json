@@ -556,21 +556,62 @@
       "evidence": { "label": "LEAP Riyadh", "topics": ["technology"] },
       "title": "LEAP Riyadh",
       "seoTitle": "LEAP Riyadh 2026",
-      "seoDescription": "Muhammad Subhan shares what he saw at LEAP Riyadh 2026, from delivery robots to palm-based payments, and considers what it would take to use them every day.",
+      "seoDescription": "Muhammad Subhan reports from LEAP Riyadh 2026 on palm payments, autonomous deliveries, humanoid robots and trying a Formula 1 simulator.",
       "category": "Technology event",
       "kind": "event",
       "date": "2026",
       "eventLogo": { "src": "/images/event-leap.png", "alt": "LEAP logo", "width": 366, "height": 94 },
-      "description": "I saw robots, autonomous delivery vehicles and palm-based payments demonstrated, and considered what it would take to use them every day.",
+      "description": "I watched a palm-payment demo, saw robots and driverless vehicles, and tried an F1 simulator. The question I kept coming back to was what it would take to rely on this technology on an ordinary day.",
       "body": [
-        "LEAP’s 2026 edition brought startups, established technology companies and investors to Riyadh. I spent time with the exhibits on robotics, autonomous transport and new ways to pay. I also tried an F1 simulator and learned about the Saudi Arabian Grand Prix."
+        "I visited the fifth edition of LEAP at the Riyadh Exhibition and Convention Centre in Malham. The event ran from 31 August to 3 September 2026, and I spent time at the robotics, transport and payments exhibits. The palm scanner was easy to understand on the show floor. What I wanted to know was what happens after you take your hand away."
       ],
       "sections": [
-        { "title": "What I took away", "paragraphs": [["Seeing the demonstrations gave me a better sense of what is already being tested. It also made me think about what everyday use would demand. A driverless delivery vehicle has to handle changing streets and unexpected obstacles, and a palm payment system has to ", {"text": "protect the biometric data", "url": "/insights/who-really-owns-your-digital-identity/"}, " that makes it work."]] }
+        {
+          "title": "Paying with your palm",
+          "paragraphs": [
+            "The idea at the demo was simple. Hold your hand over a reader to pay. At a checkout, I can see the appeal. You could leave your phone and wallet in your pocket. The decision I find more interesting comes earlier, when a customer signs up and lets a service use their palm to recognise them.",
+            [
+              "I’d want to know ",
+              { "text": "how the service protects the biometric data", "url": "/insights/who-really-owns-your-digital-identity/" },
+              " and what deleting an account actually deletes. A bank can issue a new card when the old one is compromised. You still have the same palm. That’s why the difference between keeping an image of the hand and keeping a record derived from it matters, as does who can get to either one."
+            ],
+            "Then there’s a more ordinary problem. Imagine the till seems to accept your scan, but the cashier says the payment didn’t go through. Can you tell whether you’ve already been charged before you try again? I’d want a clear confirmation and another way to pay. Both would matter more to me in that moment than saving a few seconds on a successful scan."
+          ]
+        },
+        {
+          "title": "Getting a delivery to the door",
+          "paragraphs": [
+            "I saw autonomous delivery vehicles, including a CAROOX exhibit, and wrote afterwards about delivery drones and flying taxis. HUMAIN and Applied Intuition also announced plans for autonomous trucks on Saudi freight routes. Seeing freight and doorstep delivery discussed at the same event made it easier to see how much the route changes the job.",
+            "For a truck, a depot-to-depot trip gives the operator a defined route and someone to receive it at the other end. A neighbourhood delivery might end at a locked gate or the wrong entrance to an apartment building. A customer could put the pin on the right building and still leave the vehicle on the wrong side of it.",
+            "If I were trying out an autonomous delivery service, I’d want to know how often a parcel reached the right person without a staff member stepping in. When a vehicle stops short of the door, someone still has to finish the trip or explain what happened to the customer. That’s part of the service I’d judge."
+          ]
+        },
+        {
+          "title": "Robots outside a demonstration",
+          "paragraphs": [
+            "In my notes from LEAP I mentioned Unitree Robotics and HONOR. The humanoid and pet-like robots made it easy to picture a machine helping at home. I’d start with one job. Could it pick up a shirt from the floor when part of it is caught under a chair? What would it do if a child reached for the shirt at the same time?",
+            "I was interested in AI taking on repetitive work, and the robots gave me a way to think about what that would mean in practice. A task can feel repetitive to the person who does it and still be different every time a machine attempts it. At home, the useful robot might be the one that can put the same things away every day without needing me to prepare the room first."
+          ]
+        },
+        {
+          "title": "Trying the F1 simulator",
+          "paragraphs": [
+            "I also got to try an F1 simulator and learn more about the Saudi Arabian Grand Prix. The simulator was a fun change of pace. Most of the time I was watching a demonstration and imagining how I’d use the thing being shown. At the simulator I took the controls myself, which made the experience easier to understand immediately."
+          ]
+        },
+        {
+          "title": "What I took away",
+          "paragraphs": [
+            "The palm-payment demo showed the moment a customer authorises a payment. When I visited Money20/20 Middle East, I found myself thinking about what happens when that moment is harder to see. If a piece of software buys something on somebody’s behalf, how does the shop know the person actually agreed to it?",
+            "I still find the palm reader interesting. If I see one at a shop in Riyadh, I’ll want to look at the sign-up screen. That’s where I’d find out what I’m agreeing to in exchange for the convenience I saw at LEAP."
+          ]
+        }
       ],
       "sources": [
-        { "label": "LEAP 2026 event listing", "url": "https://my.gov.sa/en/events/2841367" },
-        { "label": "My LEAP reflection", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7501288436100923392/" }
+        { "label": "LEAP 2026 official event listing", "url": "https://connect.onegiantleap.com/event/leap2026" },
+        { "label": "My LEAP reflection", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7501288436100923392/" },
+        { "label": "LEAP 2026 opening and exhibition programme", "url": "https://www.wamda.com/2026/08/leap-2026-opens-riyadh-fifth-edition" },
+        { "label": "HUMAIN and Applied Intuition’s trucking announcement", "url": "https://www.prnewswire.com/news-releases/humain-and-applied-intuition-announce-strategic-collaboration-to-deploy-physical-ai-across-saudi-arabia-starting-with-autonomous-trucking-302865096.html" }
       ]
     },
     {

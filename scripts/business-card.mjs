@@ -1,4 +1,5 @@
 import { escape, icon, safeLink } from './components.mjs';
+import { commandAssets, commandPalette } from './commands.mjs';
 
 export const businessCardPath = '/card/';
 const contactPath = businessCardPath + 'contact.vcf';
@@ -63,6 +64,7 @@ export function businessCard(data, origin, ready) {
   <link rel="stylesheet" href="/business-card.css?v=19">
   <script src="/text-selection.js?v=card-foil" defer></script>
   <script src="/business-card.js?v=11" defer blocking="render"></script>
+  ${commandAssets}
 </head>
 <body>
   <div class="salon" aria-hidden="true">
@@ -192,6 +194,7 @@ export function businessCard(data, origin, ready) {
     <button type="button" role="menuitem" data-action="skip">Skip intro</button>
   </div>
   <p id="card-feedback" class="card-feedback" popover="manual" role="status" hidden></p>
+  ${commandPalette}
 </body>
 </html>`.replace(/^[\t ]+$/gm, '') };
 }

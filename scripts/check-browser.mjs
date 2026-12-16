@@ -564,7 +564,8 @@ try {
   }
 
   await commandShortcut();
-  assert.equal(await paletteOpen(), false);
+  await waitFor(() => chrome.evaluate("location.pathname === '/contact/' && !document.querySelector('[data-command-unlock]').hidden"), 'unlock commands on Contact');
+  await chrome.key('Escape', 'Escape', 27);
   await chrome.navigate(origin + '/?owner=1#edit', 390);
   await chrome.evaluate("document.querySelector('#now-editor-code').value = 'browser-test-code-only-1234'");
   await chrome.evaluate(`
@@ -611,14 +612,15 @@ try {
   await waitFor(async () => !await paletteOpen(), 'locking owner commands');
   assert.equal(await chrome.evaluate("Number(localStorage.getItem('portfolio-tools-expires'))"), 0);
   await commandShortcut();
-  assert.equal(await paletteOpen(), false);
+  await waitFor(() => chrome.evaluate("!document.querySelector('[data-command-unlock]').hidden"), 'lock requires the publishing code again');
+  await chrome.key('Escape', 'Escape', 27);
   await chrome.evaluate("localStorage.setItem('portfolio-tools-expires', String(Date.now() + 30000))");
   await commandShortcut();
   assert.equal(await paletteOpen(), true);
   await chrome.key('Escape', 'Escape', 27);
   await chrome.evaluate("localStorage.setItem('portfolio-tools-expires', String(Date.now() - 1000))");
   await commandShortcut();
-  await waitFor(() => chrome.evaluate("location.hash === '#edit' && document.querySelector('.now-editor')?.open"), 'returning to the unlock prompt after expiry');
+  await waitFor(() => chrome.evaluate("location.hash === '#now' && !document.querySelector('[data-command-unlock]').hidden"), 'the inline unlock prompt opens after expiry');
 
   await chrome.navigate(origin + '/?owner=1&publish-preview=1#edit', 390);
   await chrome.evaluate(`

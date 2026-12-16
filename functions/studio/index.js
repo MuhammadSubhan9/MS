@@ -1,3 +1,5 @@
+import { commandAssets, commandPalette } from '../../scripts/commands.mjs';
+
 export function onRequestGet() {
   return new Response(`<!doctype html>
 <html lang="en">
@@ -8,7 +10,8 @@ export function onRequestGet() {
   <title>Portfolio Studio</title>
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="stylesheet" href="/studio.css?v=3">
-  <script src="/studio.js?v=3" type="module"></script>
+  ${commandAssets}
+  <script src="/studio.js?v=command-list" type="module"></script>
 </head>
 <body>
   <header class="studio-top">
@@ -160,6 +163,7 @@ export function onRequestGet() {
       </div>
     </form>
   </dialog>
+  ${commandPalette}
 </body>
 </html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }

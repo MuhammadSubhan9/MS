@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
 import { build } from './build.mjs';
+import { ownerModeMarker, ownerModePolicy } from './commands.mjs';
 import { readStaticExternalRedirects } from './redirects.mjs';
 import { onRequestGet as studioMenu } from '../functions/api/studio-menu.js';
 
@@ -64,6 +65,13 @@ export function createSiteServer(output) {
       const extension = extname(file);
       response.setHeader('Content-Type', types[extension] || 'application/octet-stream');
       response.setHeader('Cache-Control', extension === '.woff2' ? 'public, max-age=86400' : 'no-cache');
+      if (extension === '.html' && url.searchParams.get('owner') === '1') {
+        body = Buffer.from(body.toString('utf8').replace('</head>', ownerModeMarker + '</head>'));
+        response.setHeader('Content-Security-Policy', ownerModePolicy);
+        response.setHeader('Cache-Control', 'no-store');
+        response.setHeader('Referrer-Policy', 'no-referrer');
+        response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      }
       if (['.html', '.css', '.js', '.svg', '.xml'].includes(extension)) {
         response.setHeader('Vary', 'Accept-Encoding');
         if ((request.headers['accept-encoding'] || '').split(',').some(item => /^\s*gzip\s*(?:;\s*q=(?:1(?:\.0*)?|0\.\d*[1-9]\d*))?\s*$/i.test(item))) {

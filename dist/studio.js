@@ -114,11 +114,11 @@ function failure(error, target = status) {
 
 async function openStudio() {
   const latest = await api('/api/studio');
+  el('studio-workspace').hidden = false;
+  el('publish-controls').hidden = false;
   if (!state) {
     state = latest;
     draft = structuredClone(state.draft);
-    el('studio-workspace').hidden = false;
-    el('publish-controls').hidden = false;
     showPage(page);
   } else {
     loadFrame();
@@ -852,4 +852,13 @@ el('review-publish').addEventListener('click', () => {
 });
 addEventListener('beforeunload', event => { if (isDirty()) event.preventDefault(); });
 
-openStudio().catch(error => requireUnlock(error.status === 401 ? 'Use the same code you use to publish Now updates.' : error.message));
+function restoreStudioSession() {
+  openStudio().catch(error => requireUnlock(error.status === 401 ? 'Use the same code you use to publish Now updates.' : error.message));
+}
+addEventListener('portfolio-tools-unlocked', restoreStudioSession);
+addEventListener('portfolio-tools-locked', () => {
+  el('studio-workspace').hidden = true;
+  el('publish-controls').hidden = true;
+  requireUnlock('Unlock Studio to continue.');
+});
+restoreStudioSession();

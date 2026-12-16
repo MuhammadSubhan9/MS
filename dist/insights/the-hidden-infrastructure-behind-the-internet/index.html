@@ -43,8 +43,8 @@
 
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
   <script src="/text-selection.js?v=frame-budget" defer></script>
-  <link rel="stylesheet" href="/commands.css?v=article-views">
-  <script src="/commands.js?v=download-counts" defer></script>
+  <link rel="stylesheet" href="/commands.css?v=command-list">
+  <script src="/commands.js?v=command-list" defer></script>
   <script src="/insights-citations.js" type="module"></script>
   <script src="/article-views.js" defer></script>
 
@@ -183,13 +183,39 @@
   </div></footer>
 
   <dialog class="command-palette" aria-labelledby="command-title" data-clarity-mask="true">
-    <form class="command-form">
+    <div class="command-form">
       <div class="command-heading">
         <h2 id="command-title">Commands</h2>
         <button type="button" data-close-commands>Close</button>
       </div>
-      <label class="command-label" for="command-input">Type a command</label>
-      <input id="command-input" type="text" placeholder="Type a command…" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
+      <form class="command-pane" data-command-unlock hidden>
+        <label for="command-code">Publishing code</label>
+        <input id="command-code" type="password" required maxlength="128" autocomplete="current-password">
+        <button type="submit" class="command-submit">Unlock commands</button>
+      </form>
+      <form class="command-pane" data-command-run hidden>
+        <label class="command-label" for="command-input">Search commands</label>
+        <input id="command-input" type="search" placeholder="Search or type a command…" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <ul class="command-list" aria-label="Available commands">
+          <li><button type="button" data-command="studio" data-command-alias="edit page">
+            <span>Open Studio</span><code>studio / edit page</code>
+          </button></li><li><button type="button" data-command="edit now" data-command-alias="clg upd">
+            <span>Edit the homepage Now note</span><code>edit now / clg upd</code>
+          </button></li><li><button type="button" data-command="preview now" data-command-alias="">
+            <span>Preview the Now draft</span><code>preview now</code>
+          </button></li><li><button type="button" data-command="now status" data-command-alias="">
+            <span>Check the live Now revision</span><code>now status</code>
+          </button></li><li><button type="button" data-command="insights views" data-command-alias="">
+            <span>View article opens</span><code>insights views</code>
+          </button></li><li><button type="button" data-command="novel downloads" data-command-alias="">
+            <span>View book download clicks</span><code>novel downloads</code>
+          </button></li><li><button type="button" data-command="novel signups" data-command-alias="">
+            <span>View book signup totals</span><code>novel signups</code>
+          </button></li><li><button type="button" data-command="lock tools" data-command-alias="">
+            <span>Lock the owner tools</span><code>lock tools</code>
+          </button></li>
+        </ul>
+      </form>
       <p class="command-feedback" role="status"></p>
       <section class="command-views" aria-labelledby="command-views-title" hidden>
         <h3 id="command-views-title">Article opens</h3>
@@ -200,7 +226,7 @@
           </table>
         </div>
       </section>
-    </form>
+    </div>
   </dialog>
   <script src="/simple-analytics.js" data-analytics-origin="https://msubhan.me" defer></script>
 </body>

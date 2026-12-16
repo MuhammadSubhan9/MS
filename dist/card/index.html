@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="/business-card.css?v=19">
   <script src="/text-selection.js?v=card-foil" defer></script>
   <script src="/business-card.js?v=11" defer blocking="render"></script>
+  <link rel="stylesheet" href="/commands.css?v=command-list">
+  <script src="/commands.js?v=command-list" defer></script>
 </head>
 <body>
   <div class="salon" aria-hidden="true">
@@ -148,5 +150,51 @@
     <button type="button" role="menuitem" data-action="skip">Skip intro</button>
   </div>
   <p id="card-feedback" class="card-feedback" popover="manual" role="status" hidden></p>
+  <dialog class="command-palette" aria-labelledby="command-title" data-clarity-mask="true">
+    <div class="command-form">
+      <div class="command-heading">
+        <h2 id="command-title">Commands</h2>
+        <button type="button" data-close-commands>Close</button>
+      </div>
+      <form class="command-pane" data-command-unlock hidden>
+        <label for="command-code">Publishing code</label>
+        <input id="command-code" type="password" required maxlength="128" autocomplete="current-password">
+        <button type="submit" class="command-submit">Unlock commands</button>
+      </form>
+      <form class="command-pane" data-command-run hidden>
+        <label class="command-label" for="command-input">Search commands</label>
+        <input id="command-input" type="search" placeholder="Search or type a command…" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <ul class="command-list" aria-label="Available commands">
+          <li><button type="button" data-command="studio" data-command-alias="edit page">
+            <span>Open Studio</span><code>studio / edit page</code>
+          </button></li><li><button type="button" data-command="edit now" data-command-alias="clg upd">
+            <span>Edit the homepage Now note</span><code>edit now / clg upd</code>
+          </button></li><li><button type="button" data-command="preview now" data-command-alias="">
+            <span>Preview the Now draft</span><code>preview now</code>
+          </button></li><li><button type="button" data-command="now status" data-command-alias="">
+            <span>Check the live Now revision</span><code>now status</code>
+          </button></li><li><button type="button" data-command="insights views" data-command-alias="">
+            <span>View article opens</span><code>insights views</code>
+          </button></li><li><button type="button" data-command="novel downloads" data-command-alias="">
+            <span>View book download clicks</span><code>novel downloads</code>
+          </button></li><li><button type="button" data-command="novel signups" data-command-alias="">
+            <span>View book signup totals</span><code>novel signups</code>
+          </button></li><li><button type="button" data-command="lock tools" data-command-alias="">
+            <span>Lock the owner tools</span><code>lock tools</code>
+          </button></li>
+        </ul>
+      </form>
+      <p class="command-feedback" role="status"></p>
+      <section class="command-views" aria-labelledby="command-views-title" hidden>
+        <h3 id="command-views-title">Article opens</h3>
+        <div class="command-views-scroll" role="region" aria-labelledby="command-views-title" tabindex="0">
+          <table aria-labelledby="command-views-title">
+            <thead><tr><th scope="col">Article</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">All time</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

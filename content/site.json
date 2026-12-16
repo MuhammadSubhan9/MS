@@ -69,6 +69,10 @@
       "since": "2026-12",
       "website": "https://www.unmgcy.org/",
       "description": "After attending UNESCO’s forum on AI ethics in Riyadh, I wrote about who is accountable for decisions made with AI. Through UN MGCY, I’d like to learn how young people can contribute to discussions on technology policy.",
+      "cardDetails": {
+        "organisation": "A youth-led group that helps young people take part in UN policy discussions, including those on sustainable development.",
+        "role": "I’m an individual member interested in how young people can contribute to technology policy, especially discussions about who is accountable for decisions made with AI."
+      },
       "logo": { "src": "/images/memberships/un-mgcy.webp", "width": 236, "height": 204 }
     },
     {
@@ -78,7 +82,11 @@
       "grade": "High School Student Member",
       "since": "2026-12",
       "website": "https://www.aiaa.org/",
-      "description": "I took an independent course in aircraft design and learned how an aircraft’s shape and layout affect its performance. It gave me a practical example of how physics informs design."
+      "description": "I took an independent course in aircraft design and learned how an aircraft’s shape and layout affect its performance. It gave me a practical example of how physics informs design.",
+      "cardDetails": {
+        "organisation": "A professional society for aerospace that connects students, researchers and engineers through publications, education and events.",
+        "role": "As a high school student member, I’m building on an independent aircraft design course. I’m especially interested in how an aircraft’s shape affects its performance."
+      }
     },
     {
       "name": "Surrey Junior Lawyers Division",
@@ -87,6 +95,10 @@
       "since": "2026-12",
       "website": "https://surreyjld.org.uk/",
       "description": "I’m interested in corporate law and how lawyers advise businesses on acquisitions. Through SJLD, I’d like to hear from junior lawyers about what their training and day-to-day work involve.",
+      "cardDetails": {
+        "organisation": "A Law Society-affiliated group that supports aspiring and junior lawyers in Surrey through education, networking and career support.",
+        "role": "I’m a member exploring a career in corporate law. I’d like to hear from junior lawyers about their training and what advising businesses on acquisitions looks like day to day."
+      },
       "logo": { "src": "/images/memberships/sjld.webp", "width": 204, "height": 204 }
     }
   ],
@@ -761,11 +773,19 @@
     "cardAffiliations": [
       {
         "name": "Young ICCA",
-        "grade": "Member"
+        "grade": "Member",
+        "cardDetails": {
+          "organisation": "The International Council for Commercial Arbitration’s network for students and early-career practitioners interested in international arbitration. It offers training and mentoring programmes.",
+          "role": "I’m a member interested in how companies resolve disputes across borders and what lawyers do at each stage of an arbitration."
+        }
       },
       {
         "name": "Young Institute of Modern Arbitration (Young IMA)",
         "grade": "Member",
+        "cardDetails": {
+          "organisation": "An international community for young professionals interested in arbitration and other ways of resolving disputes outside court. It offers events and career development opportunities.",
+          "role": "I’m a member interested in how businesses choose between negotiation, mediation and arbitration when a dispute arises."
+        },
         "logo": { "src": "/images/memberships/young-ima.webp", "width": 187, "height": 69 }
       }
     ],

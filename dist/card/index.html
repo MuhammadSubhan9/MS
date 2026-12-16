@@ -19,7 +19,7 @@
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
   <link rel="preload" href="/images/card-oxblood-lacquer.webp" as="image">
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
-  <link rel="stylesheet" href="/business-card.css?v=20">
+  <link rel="stylesheet" href="/business-card.css?v=21">
   <script src="/text-selection.js?v=card-foil" defer></script>
   <script src="/business-card.js?v=12" defer blocking="render"></script>
   <link rel="stylesheet" href="/commands.css?v=command-list">
@@ -91,11 +91,51 @@
     <section class="card-affiliations" aria-labelledby="card-affiliations-title">
       <h2 id="card-affiliations-title">Affiliations</h2>
       <ul role="list">
-        <li><span>UN Major Group for Children and Youth</span><div class="affiliation-meta"><span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="/images/memberships/un-mgcy.webp" alt="" width="236" height="204" decoding="async"></span><small>Individual Member</small></div></li>
-        <li><span>American Institute of Aeronautics and Astronautics</span><div class="affiliation-meta"><span class="affiliation-mark affiliation-icon" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#airplane-tilt"></use></svg></span><small>High School Student Member</small></div></li>
-        <li><span>Surrey Junior Lawyers Division</span><div class="affiliation-meta"><span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="/images/memberships/sjld.webp" alt="" width="204" height="204" decoding="async"></span><small>Member</small></div></li>
-        <li><span>Young ICCA</span><div class="affiliation-meta"><span class="affiliation-mark affiliation-icon" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#identification-card"></use></svg></span><small>Member</small></div></li>
-        <li><span>Young Institute of Modern Arbitration (Young IMA)</span><div class="affiliation-meta"><span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="/images/memberships/young-ima.webp" alt="" width="187" height="69" decoding="async"></span><small>Member</small></div></li>
+        <li>
+          <details name="card-affiliations">
+            <summary class="affiliation-row"><span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="/images/memberships/un-mgcy.webp" alt="" width="236" height="204" decoding="async"></span><span>UN Major Group for Children and Youth<small>Individual Member</small></span><svg class="site-icon affiliation-toggle" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></summary>
+            <dl class="affiliation-details">
+              <div><dt>About the organisation</dt><dd>A youth-led group that helps young people take part in UN policy discussions, including those on sustainable development.</dd></div>
+              <div><dt>My role</dt><dd>I’m an individual member interested in how young people can contribute to technology policy, especially discussions about who is accountable for decisions made with AI.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="card-affiliations">
+            <summary class="affiliation-row"><span class="affiliation-mark affiliation-icon" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#airplane-tilt"></use></svg></span><span>American Institute of Aeronautics and Astronautics<small>High School Student Member</small></span><svg class="site-icon affiliation-toggle" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></summary>
+            <dl class="affiliation-details">
+              <div><dt>About the organisation</dt><dd>A professional society for aerospace that connects students, researchers and engineers through publications, education and events.</dd></div>
+              <div><dt>My role</dt><dd>As a high school student member, I’m building on an independent aircraft design course. I’m especially interested in how an aircraft’s shape affects its performance.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="card-affiliations">
+            <summary class="affiliation-row"><span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="/images/memberships/sjld.webp" alt="" width="204" height="204" decoding="async"></span><span>Surrey Junior Lawyers Division<small>Member</small></span><svg class="site-icon affiliation-toggle" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></summary>
+            <dl class="affiliation-details">
+              <div><dt>About the organisation</dt><dd>A Law Society-affiliated group that supports aspiring and junior lawyers in Surrey through education, networking and career support.</dd></div>
+              <div><dt>My role</dt><dd>I’m a member exploring a career in corporate law. I’d like to hear from junior lawyers about their training and what advising businesses on acquisitions looks like day to day.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="card-affiliations">
+            <summary class="affiliation-row"><span class="affiliation-mark affiliation-icon" aria-hidden="true"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#identification-card"></use></svg></span><span>Young ICCA<small>Member</small></span><svg class="site-icon affiliation-toggle" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></summary>
+            <dl class="affiliation-details">
+              <div><dt>About the organisation</dt><dd>The International Council for Commercial Arbitration’s network for students and early-career practitioners interested in international arbitration. It offers training and mentoring programmes.</dd></div>
+              <div><dt>My role</dt><dd>I’m a member interested in how companies resolve disputes across borders and what lawyers do at each stage of an arbitration.</dd></div>
+            </dl>
+          </details>
+        </li>
+        <li>
+          <details name="card-affiliations">
+            <summary class="affiliation-row"><span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="/images/memberships/young-ima.webp" alt="" width="187" height="69" decoding="async"></span><span>Young Institute of Modern Arbitration (Young IMA)<small>Member</small></span><svg class="site-icon affiliation-toggle" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#caret-down"></use></svg></summary>
+            <dl class="affiliation-details">
+              <div><dt>About the organisation</dt><dd>An international community for young professionals interested in arbitration and other ways of resolving disputes outside court. It offers events and career development opportunities.</dd></div>
+              <div><dt>My role</dt><dd>I’m a member interested in how businesses choose between negotiation, mediation and arbitration when a dispute arises.</dd></div>
+            </dl>
+          </details>
+        </li>
       </ul>
     </section>
     </div>

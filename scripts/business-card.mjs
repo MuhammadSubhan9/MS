@@ -61,7 +61,7 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
   <link rel="preload" href="/images/card-oxblood-lacquer.webp" as="image">
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
-  <link rel="stylesheet" href="/business-card.css?v=20">
+  <link rel="stylesheet" href="/business-card.css?v=21">
   <script src="/text-selection.js?v=card-foil" defer></script>
   <script src="/business-card.js?v=12" defer blocking="render"></script>
   ${commandAssets}
@@ -132,12 +132,22 @@ export function businessCard(data, origin, ready) {
     ${cardAffiliations.length ? `<section class="card-affiliations" aria-labelledby="card-affiliations-title">
       <h2 id="card-affiliations-title">Affiliations</h2>
       <ul role="list">
-        ${cardAffiliations.map(({ name: organisation, grade, chapter, logo, cardIcon }) => {
+        ${cardAffiliations.map(({ name: organisation, grade, chapter, logo, cardIcon, cardDetails }) => {
           const membership = [grade, chapter].filter(Boolean).join(' · ');
           const mark = logo
             ? `<span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="${safeLink(logo.src)}" alt="" width="${logo.width}" height="${logo.height}" decoding="async"></span>`
             : `<span class="affiliation-mark affiliation-icon" aria-hidden="true">${icon(cardIcon || 'identification-card')}</span>`;
-          return `<li><span>${escape(organisation)}</span><div class="affiliation-meta">${mark}${membership ? `<small>${escape(membership)}</small>` : ''}</div></li>`;
+          const label = `${mark}<span>${escape(organisation)}${membership ? `<small>${escape(membership)}</small>` : ''}</span>`;
+          if (!cardDetails) return `<li><div class="affiliation-row">${label}</div></li>`;
+          return `<li>
+          <details name="card-affiliations">
+            <summary class="affiliation-row">${label}${icon('caret-down', 'affiliation-toggle')}</summary>
+            <dl class="affiliation-details">
+              <div><dt>About the organisation</dt><dd>${escape(cardDetails.organisation)}</dd></div>
+              <div><dt>My role</dt><dd>${escape(cardDetails.role)}</dd></div>
+            </dl>
+          </details>
+        </li>`;
         }).join('\n        ')}
       </ul>
     </section>` : ''}

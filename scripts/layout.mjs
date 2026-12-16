@@ -1,5 +1,5 @@
 import { action, escape, headerAssets, icon, image, motionAssets, pageIcons, safeLink, toggleIcon } from './components.mjs';
-import { renderNovelPage } from './novel.mjs';
+import { findNovel, renderNovelPage } from './novel.mjs';
 import { commandAssets, commandPalette } from './commands.mjs';
 import { clarityTag, googleAnalytics, simpleAnalyticsTag } from './analytics.mjs';
 import { portfolioAssets, sectionLinkDialog } from './portfolio-features.mjs';
@@ -73,7 +73,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/styles.css?v=${home ? 'book-announcement' : 'experience-topics'}">
+  <link rel="stylesheet" href="/styles.css?v=${home ? 'book-release-layout' : 'experience-topics'}">${home && findNovel(data.writing)?.downloads?.length ? '\n  <link rel="stylesheet" href="/book-announcement.css">' : ''}
   ${studioCustom ? '<link rel="stylesheet" href="/studio-page.css?v=1">\n  <link rel="stylesheet" href="/studio-section.css?v=2">' : ''}
   ${!missing && !privacy ? '<script src="/studio-menu.js?v=1" type="module"></script>' : ''}
   ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}

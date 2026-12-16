@@ -130,15 +130,20 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
       <form method="dialog" class="home-book-announcement-dismiss">
         <button type="submit" aria-label="Close book announcement" autofocus>${icon('x')}</button>
       </form>
-      ${image(featuredNovel.image, { decorative: true, sizes: '(max-width: 520px) 106px, 170px' })}
+      <div class="home-book-announcement-art">
+        ${image(featuredNovel.image, { decorative: true, sizes: '(max-width: 560px) 122px, 208px' })}
+      </div>
       <div class="home-book-announcement-copy">
         <p class="eyebrow">Out now</p>
         <h2 id="book-announcement-title">${escape(featuredNovel.title)}</h2>
-        <p id="book-announcement-detail">My psychological thriller is available as a free PDF or EPUB.</p>
-        ${action(novelPath + '#download', 'Get the book', 'button-link')}
+        <p id="book-announcement-detail">${escape(featuredNovel.description)}</p>
+        <div class="home-book-announcement-actions">
+          ${action(novelPath + '#download', 'Get the book', 'button-link', '', 'download-simple')}
+          <span>Free PDF &amp; EPUB</span>
+        </div>
       </div>
     </dialog>
-    <script src="/book-announcement.js" defer></script>` : ''}
+    <script src="/book-announcement.js?v=conservatory" defer></script>` : ''}
     ${note ? `<div class="home-intro-band">
       <div class="container home-intro">
         ${renderNowPreview(note)}

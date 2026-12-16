@@ -27,7 +27,8 @@
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/styles.css?v=book-announcement">
+  <link rel="stylesheet" href="/styles.css?v=book-release-layout">
+  <link rel="stylesheet" href="/book-announcement.css">
 
   <script src="/studio-menu.js?v=1" type="module"></script>
 
@@ -117,18 +118,23 @@
       <form method="dialog" class="home-book-announcement-dismiss">
         <button type="submit" aria-label="Close book announcement" autofocus><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#x"></use></svg></button>
       </form>
-      <figure><div class="media-window"><img src="/images/eleventh-rehearsal-768.webp" alt=""
+      <div class="home-book-announcement-art">
+        <figure><div class="media-window"><img src="/images/eleventh-rehearsal-768.webp" alt=""
     width="768" height="1089" loading="lazy" decoding="async"
-    srcset="/images/eleventh-rehearsal-384.webp 384w, /images/eleventh-rehearsal-768.webp 768w" sizes="(max-width: 520px) 106px, 170px"></div>
+    srcset="/images/eleventh-rehearsal-384.webp 384w, /images/eleventh-rehearsal-768.webp 768w" sizes="(max-width: 560px) 122px, 208px"></div>
     </figure>
+      </div>
       <div class="home-book-announcement-copy">
         <p class="eyebrow">Out now</p>
         <h2 id="book-announcement-title">The Eleventh Rehearsal</h2>
-        <p id="book-announcement-detail">My psychological thriller is available as a free PDF or EPUB.</p>
-        <a class="button-link" href="/writing/#download"><span class="link-label">Get the book</span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+        <p id="book-announcement-detail">The voice on the tape is his. So why does the story sound rehearsed?</p>
+        <div class="home-book-announcement-actions">
+          <a class="button-link" href="/writing/#download"><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#download-simple"></use></svg><span class="link-label">Get the book</span></a>
+          <span>Free PDF &amp; EPUB</span>
+        </div>
       </div>
     </dialog>
-    <script src="/book-announcement.js" defer></script>
+    <script src="/book-announcement.js?v=conservatory" defer></script>
     <div class="home-intro-band">
       <div class="container home-intro">
         <!-- now:preview --><p class="home-now-note"><a href="#now">

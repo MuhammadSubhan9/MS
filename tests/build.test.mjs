@@ -97,7 +97,8 @@ test('public build excludes fixture data and includes production SEO', async () 
   const novel = await readFile(`${output}/writing/index.html`, 'utf8');
   assert.match(html, /class="home-book-release" href="\/writing\/#download"/);
   assert.match(html, /<dialog class="home-book-announcement" data-book-announcement/);
-  assert.match(html, /src="\/book-announcement\.js" defer/);
+  assert.match(html, /href="\/book-announcement\.css"/);
+  assert.match(html, /src="\/book-announcement\.js\?v=conservatory" defer/);
   assert.match(novel, /src="\/novel-downloads\.js" defer/);
   assert.match(novel, /data-novel-download="pdf"/);
   assert.match(novel, /data-novel-download="epub"/);

@@ -2,7 +2,7 @@ import { logStorageFailure } from '../../scripts/storage-errors.mjs';
 import { limitAction, readSubscriptionBody } from '../../scripts/subscriptions.mjs';
 import { formatDate } from '../../scripts/components.mjs';
 import { nowLimit, nowParagraphs, nowPreview } from '../../scripts/now.mjs';
-import { articleViewReport, insightViewIndex } from '../../scripts/article-views.mjs';
+import { bookDownloadCounters, dailyCountReport, insightViewIndex } from '../../scripts/article-views.mjs';
 
 const encoder = new TextEncoder();
 const publishingCodePattern = /^[!-~]{8,128}$/;
@@ -120,10 +120,13 @@ export async function onRequestPost({ request, env }) {
       ).first();
       return json({ pending: totals.total - totals.confirmed, confirmed: totals.confirmed, notified: totals.notified });
     }
+    if (command === 'novel downloads') {
+      return json({ downloads: await dailyCountReport(env.NOW_DB, bookDownloadCounters) });
+    }
     if (command === 'insights views') {
       const articles = await insightViewIndex(request, env);
       if (!articles) return json({ error: 'View counts are available on the portfolio’s main address.' }, 404);
-      return json({ articles: await articleViewReport(env.NOW_DB, articles) });
+      return json({ articles: await dailyCountReport(env.NOW_DB, articles) });
     }
     return json({ error: 'No command found.' }, 400);
   } catch (error) {

@@ -1,4 +1,4 @@
-import { insightViewIndex, recordArticleView } from '../../scripts/article-views.mjs';
+import { insightViewIndex, recordDailyCount } from '../../scripts/article-views.mjs';
 import { logStorageFailure } from '../../scripts/storage-errors.mjs';
 import { readSubscriptionBody } from '../../scripts/subscriptions.mjs';
 
@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const articles = await insightViewIndex(request, env);
     if (!articles?.some(article => article.path === path)) return reply(404);
-    await recordArticleView(env.NOW_DB, path);
+    await recordDailyCount(env.NOW_DB, path);
     return reply(204);
   } catch (error) {
     logStorageFailure('Article view unavailable', error, request);

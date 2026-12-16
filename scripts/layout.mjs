@@ -73,7 +73,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/styles.css?v=${home ? 'book-release' : 'experience-topics'}">
+  <link rel="stylesheet" href="/styles.css?v=${home ? 'book-announcement' : 'experience-topics'}">
   ${studioCustom ? '<link rel="stylesheet" href="/studio-page.css?v=1">\n  <link rel="stylesheet" href="/studio-section.css?v=2">' : ''}
   ${!missing && !privacy ? '<script src="/studio-menu.js?v=1" type="module"></script>' : ''}
   ${privacy ? '<link rel="stylesheet" href="/privacy.css">' : ''}
@@ -88,7 +88,7 @@ export function renderPage({ data, page, navigation, origin, ready, preview, ins
   <script src="/text-selection.js?v=frame-budget" defer></script>
   ${insightsIndex ? '<script src="/insights-search.js?v=share-link" type="module"></script>\n  ' : ''}${data.now ? commandAssets : ''}
   ${page.insight?.sources ? '<script src="/insights-citations.js" type="module"></script>\n  ' : ''}${page.insight && ready ? '<script src="/article-views.js" defer></script>' : ''}
-  ${home && data.now ? '<script src="/now-editor.js?v=article-views" defer></script>' : ''}
+  ${home && data.now ? '<script src="/now-editor.js?v=download-counts" defer></script>' : ''}
   <script src="/site.js?v=frame-budget" defer></script>
   ${headerAssets}
   ${motionAssets}

@@ -230,6 +230,49 @@ body:has(.home-page) { --paper: #f4ebdf; }
 .home-book-release:hover cite { text-decoration: underline; }
 .home-book-release-copy > span { color: var(--muted); font-size: .84rem; }
 .home-book-release > .site-icon { color: var(--home-wine); }
+.home-book-announcement {
+  position: fixed;
+  width: min(39rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid #c6a395;
+  border-block-start: 4px solid var(--home-wine);
+  background: #f6eade;
+  color: var(--home-ink);
+  box-shadow: 0 1.5rem 4rem #20140d47;
+  overflow: auto;
+}
+.home-book-announcement[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 10.6rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.15rem, 3vw, 1.9rem);
+}
+.home-book-announcement::backdrop { background: #2a1a15ad; }
+.home-book-announcement figure { width: 100%; box-shadow: 0 .4rem 1.35rem #261a1240; }
+.home-book-announcement-copy .eyebrow { color: var(--home-wine); }
+.home-book-announcement-copy h2 { margin-block: .35rem .6rem; font-size: clamp(2.05rem, 4.65vw, 3.1rem); line-height: 1.02; }
+.home-book-announcement-copy .button-link { margin-top: 1rem; background: var(--home-wine); border-color: var(--home-wine); }
+.home-book-announcement-copy .button-link:hover { background: #512333; border-color: #512333; }
+.home-book-announcement-dismiss { position: absolute; inset-block-start: .4rem; inset-inline-end: .4rem; }
+.home-book-announcement-dismiss button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--home-wine);
+  cursor: pointer;
+}
+.home-book-announcement-dismiss button:hover { background: #e8d5c6; }
+.home-book-announcement-dismiss button:focus-visible { outline-offset: -3px; }
+.home-book-announcement-dismiss .site-icon { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 520px) {
+  .home-book-announcement[open] { grid-template-columns: minmax(0, 1fr); }
+  .home-book-announcement figure { width: 6.6rem; }
+}
 .home-section { padding-block: clamp(3.5rem, 7.4vw, 7.15rem); }
 .home-section h2 { font-size: clamp(2.45rem, 4.8vw, 4.6rem); line-height: 1.06; }
 .home-section:not(.home-writing) h2 { color: var(--home-ink); }

@@ -4,8 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost, onRequestPut } from '../functions/api/now.js';
 import { onRequestPost as trackOpen } from '../functions/api/article-view.js';
+import { onRequestPost as trackDownload } from '../functions/api/novel/download-click.js';
 import { onRequestGet } from '../functions/index.js';
-import { recordArticleView } from '../scripts/article-views.mjs';
+import { recordDailyCount } from '../scripts/article-views.mjs';
 import { renderNowContent, renderNowPreview } from '../scripts/now.mjs';
 
 const schema = await readFile(new URL('../scripts/now-schema.sql', import.meta.url), 'utf8');
@@ -97,6 +98,30 @@ test('Now requires the shared code and rejects stale writes without replacing ne
     insert.run('c', 'notified@example.test', 'c-token', 'novel-release-confirmed-v1', '2026-11-19');
     assert.deepEqual(await (await tool('novel signups', { cookie })).json(), { pending: 1, confirmed: 2, notified: 1 });
 
+    function downloadClick(format, headers) {
+      const request = new Request(origin + '/api/novel/download-click', {
+        method: 'POST',
+        headers: { Origin: origin, 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'same-origin', ...headers },
+        body: JSON.stringify({ format }),
+      });
+      return trackDownload({ request, env });
+    }
+
+    assert.equal((await downloadClick('pdf', { Origin: 'https://elsewhere.example' })).status, 403);
+    assert.equal((await downloadClick('zip')).status, 400);
+    assert.equal((await downloadClick('pdf', { 'Sec-GPC': '1' })).status, 204);
+    assert.equal((await downloadClick('pdf', { DNT: '1' })).status, 204);
+    assert.equal((await downloadClick('pdf')).status, 204);
+    assert.equal((await downloadClick('epub')).status, 204);
+    assert.equal((await downloadClick('epub')).status, 204);
+    assert.equal((await tool('novel downloads')).status, 401);
+    assert.deepEqual(await (await tool('novel downloads', { cookie })).json(), {
+      downloads: [
+        { path: 'novel-download:epub', title: 'EPUB', week: 2, month: 2, total: 2 },
+        { path: 'novel-download:pdf', title: 'PDF', week: 1, month: 1, total: 1 },
+      ],
+    });
+
     function articleOpen(path, headers) {
       const request = new Request(origin + '/api/article-view', {
         method: 'POST',
@@ -114,9 +139,9 @@ test('Now requires the shared code and rejects stale writes without replacing ne
     assert.equal((await articleOpen(article.path)).status, 204);
     assert.equal((await articleOpen(article.path)).status, 204);
     const daysAgo = days => new Date(Date.now() - days * 86_400_000);
-    await recordArticleView(env.NOW_DB, article.path, daysAgo(12));
-    await recordArticleView(env.NOW_DB, article.path, daysAgo(40));
-    await recordArticleView(env.NOW_DB, '/insights/retired/');
+    await recordDailyCount(env.NOW_DB, article.path, daysAgo(12));
+    await recordDailyCount(env.NOW_DB, article.path, daysAgo(40));
+    await recordDailyCount(env.NOW_DB, '/insights/retired/');
     assert.equal((await tool('insights views')).status, 401);
     const report = await tool('insights views', { cookie });
     assert.equal(report.status, 200);

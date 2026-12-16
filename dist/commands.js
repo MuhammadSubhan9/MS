@@ -29,6 +29,8 @@ if (typeof palette?.showModal === 'function') {
   const input = palette.querySelector('input');
   const feedback = palette.querySelector('.command-feedback');
   const views = palette.querySelector('.command-views');
+  const viewTitle = views.querySelector('h3');
+  const firstColumn = views.querySelector('thead th');
   const viewRows = views.querySelector('tbody');
   const countFormat = new Intl.NumberFormat('en');
   const destinations = new Map([
@@ -55,14 +57,16 @@ if (typeof palette?.showModal === 'function') {
     palette.removeAttribute('data-views');
   }
 
-  function showViews(articles) {
-    viewRows.replaceChildren(...articles.map(article => {
+  function showCounts(entries, { title, column, summary }) {
+    viewTitle.textContent = title;
+    firstColumn.textContent = column;
+    viewRows.replaceChildren(...entries.map(entry => {
       const row = document.createElement('tr');
       const title = document.createElement('th');
       title.scope = 'row';
-      title.textContent = article.title;
+      title.textContent = entry.title;
       row.append(title);
-      for (const count of [article.week, article.month, article.total]) {
+      for (const count of [entry.week, entry.month, entry.total]) {
         const cell = row.insertCell();
         cell.textContent = countFormat.format(count);
       }
@@ -70,7 +74,7 @@ if (typeof palette?.showModal === 'function') {
     }));
     palette.setAttribute('data-views', '');
     views.hidden = false;
-    feedback.textContent = countFormat.format(articles.length) + ' articles · Dates in Riyadh time';
+    feedback.textContent = summary + ' · Dates in Riyadh time';
   }
 
   function open() {
@@ -106,19 +110,21 @@ if (typeof palette?.showModal === 'function') {
     feedback.textContent = '';
     clearViews();
   });
-  document.querySelector('[data-open-article-views]')?.addEventListener('click', event => {
-    const editor = event.currentTarget.closest('dialog');
-    if (readCommandExpiry() <= Date.now()) {
-      event.currentTarget.hidden = true;
-      editor.querySelector('[data-editor-status]').textContent = 'Unlock Ctrl+K again to see article opens.';
-      editor.querySelector('#now-editor-code').focus();
-      return;
-    }
-    editor.close();
-    open();
-    input.value = 'insights views';
-    form.requestSubmit();
-  });
+  for (const button of document.querySelectorAll('[data-owner-report]')) {
+    button.addEventListener('click', () => {
+      const editor = button.closest('dialog');
+      if (readCommandExpiry() <= Date.now()) {
+        for (const report of editor.querySelectorAll('[data-owner-report]')) report.hidden = true;
+        editor.querySelector('[data-editor-status]').textContent = 'Unlock Ctrl+K again to see reports.';
+        editor.querySelector('#now-editor-code').focus();
+        return;
+      }
+      editor.close();
+      open();
+      input.value = button.dataset.ownerReport;
+      form.requestSubmit();
+    });
+  }
 
   let running = false;
   form.addEventListener('submit', async event => {
@@ -136,7 +142,7 @@ if (typeof palette?.showModal === 'function') {
       location.assign(destinations.get(command));
       return;
     }
-    if (!['novel signups', 'now status', 'lock tools', 'insights views'].includes(command)) {
+    if (!['novel signups', 'now status', 'lock tools', 'insights views', 'novel downloads'].includes(command)) {
       feedback.textContent = 'No command found.';
       return;
     }
@@ -166,7 +172,15 @@ if (typeof palette?.showModal === 'function') {
         feedback.textContent = result.pending + ' awaiting confirmation · ' + result.confirmed +
           ' confirmed · ' + result.notified + ' notified';
       } else if (command === 'insights views') {
-        showViews(result.articles);
+        showCounts(result.articles, {
+          title: 'Article opens', column: 'Article', summary: countFormat.format(result.articles.length) + ' articles',
+        });
+      } else if (command === 'novel downloads') {
+        const total = result.downloads.reduce((sum, format) => sum + format.total, 0);
+        showCounts(result.downloads, {
+          title: 'Book download clicks', column: 'Format',
+          summary: countFormat.format(total) + (total === 1 ? ' click' : ' clicks'),
+        });
       } else {
         feedback.textContent = result.revision
           ? 'Live revision ' + result.revision + ' · Published ' + result.date

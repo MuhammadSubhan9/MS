@@ -27,7 +27,7 @@
   <link rel="preload" href="/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/styles.css?v=book-release">
+  <link rel="stylesheet" href="/styles.css?v=book-announcement">
 
   <script src="/studio-menu.js?v=1" type="module"></script>
 
@@ -43,9 +43,9 @@
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
   <script src="/text-selection.js?v=frame-budget" defer></script>
   <link rel="stylesheet" href="/commands.css?v=article-views">
-  <script src="/commands.js?v=studio" defer></script>
+  <script src="/commands.js?v=download-counts" defer></script>
 
-  <script src="/now-editor.js?v=article-views" defer></script>
+  <script src="/now-editor.js?v=download-counts" defer></script>
   <script src="/site.js?v=frame-budget" defer></script>
   <link rel="stylesheet" href="/header-surface.css?v=frame-budget">
   <script src="/header-surface.js?v=frame-budget" defer blocking="render"></script>
@@ -113,6 +113,22 @@
     </figure>
       </div>
     </section>
+    <dialog class="home-book-announcement" data-book-announcement aria-labelledby="book-announcement-title" aria-describedby="book-announcement-detail">
+      <form method="dialog" class="home-book-announcement-dismiss">
+        <button type="submit" aria-label="Close book announcement" autofocus><svg class="site-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#x"></use></svg></button>
+      </form>
+      <figure><div class="media-window"><img src="/images/eleventh-rehearsal-768.webp" alt=""
+    width="768" height="1089" loading="lazy" decoding="async"
+    srcset="/images/eleventh-rehearsal-384.webp 384w, /images/eleventh-rehearsal-768.webp 768w" sizes="(max-width: 520px) 106px, 170px"></div>
+    </figure>
+      <div class="home-book-announcement-copy">
+        <p class="eyebrow">Out now</p>
+        <h2 id="book-announcement-title">The Eleventh Rehearsal</h2>
+        <p id="book-announcement-detail">My psychological thriller is available as a free PDF or EPUB.</p>
+        <a class="button-link" href="/writing/#download"><span class="link-label">Get the book</span><svg class="site-icon arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="/icons/phosphor-regular.svg#arrow-right"></use></svg></a>
+      </div>
+    </dialog>
+    <script src="/book-announcement.js" defer></script>
     <div class="home-intro-band">
       <div class="container home-intro">
         <!-- now:preview --><p class="home-now-note"><a href="#now">
@@ -164,7 +180,8 @@
         <input id="now-editor-code" type="password" maxlength="128" autocomplete="off" required>
         <button class="command-submit" type="submit">Publish update</button>
         <button class="command-unlock" type="button">Unlock Ctrl+K</button>
-        <button class="command-unlock" type="button" data-open-article-views hidden>View article opens</button>
+        <button class="command-unlock" type="button" data-open-article-views data-owner-report="insights views" hidden>View article opens</button>
+        <button class="command-unlock" type="button" data-owner-report="novel downloads" hidden>View book download clicks</button>
         <p class="command-feedback" role="status" data-editor-status></p>
       </form>
     </dialog><!--studio:selected-work--><section class="home-section home-work" id="selected-work" aria-labelledby="home-work-title" tabindex="-1" data-header-surface>
@@ -279,7 +296,7 @@
       <p class="command-feedback" role="status"></p>
       <section class="command-views" aria-labelledby="command-views-title" hidden>
         <h3 id="command-views-title">Article opens</h3>
-        <div class="command-views-scroll" role="region" aria-label="Article view counts" tabindex="0">
+        <div class="command-views-scroll" role="region" aria-labelledby="command-views-title" tabindex="0">
           <table aria-labelledby="command-views-title">
             <thead><tr><th scope="col">Article</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">All time</th></tr></thead>
             <tbody></tbody>

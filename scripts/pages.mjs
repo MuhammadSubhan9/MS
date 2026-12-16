@@ -126,6 +126,19 @@ function homePage(data, { hasAbout, hasContact, selected, insightPages }) {
         ${portraitMarkup}
       </div>
     </section>
+    ${featuredNovel?.downloads?.length ? `<dialog class="home-book-announcement" data-book-announcement aria-labelledby="book-announcement-title" aria-describedby="book-announcement-detail">
+      <form method="dialog" class="home-book-announcement-dismiss">
+        <button type="submit" aria-label="Close book announcement" autofocus>${icon('x')}</button>
+      </form>
+      ${image(featuredNovel.image, { decorative: true, sizes: '(max-width: 520px) 106px, 170px' })}
+      <div class="home-book-announcement-copy">
+        <p class="eyebrow">Out now</p>
+        <h2 id="book-announcement-title">${escape(featuredNovel.title)}</h2>
+        <p id="book-announcement-detail">My psychological thriller is available as a free PDF or EPUB.</p>
+        ${action(novelPath + '#download', 'Get the book', 'button-link')}
+      </div>
+    </dialog>
+    <script src="/book-announcement.js" defer></script>` : ''}
     ${note ? `<div class="home-intro-band">
       <div class="container home-intro">
         ${renderNowPreview(note)}

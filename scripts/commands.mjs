@@ -1,5 +1,5 @@
 export const commandAssets = `<link rel="stylesheet" href="/commands.css?v=article-views">
-  <script src="/commands.js?v=studio" defer></script>`;
+  <script src="/commands.js?v=download-counts" defer></script>`;
 
 export const commandPalette = `<dialog class="command-palette" aria-labelledby="command-title" data-clarity-mask="true">
     <form class="command-form">
@@ -12,7 +12,7 @@ export const commandPalette = `<dialog class="command-palette" aria-labelledby="
       <p class="command-feedback" role="status"></p>
       <section class="command-views" aria-labelledby="command-views-title" hidden>
         <h3 id="command-views-title">Article opens</h3>
-        <div class="command-views-scroll" role="region" aria-label="Article view counts" tabindex="0">
+        <div class="command-views-scroll" role="region" aria-labelledby="command-views-title" tabindex="0">
           <table aria-labelledby="command-views-title">
             <thead><tr><th scope="col">Article</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">All time</th></tr></thead>
             <tbody></tbody>

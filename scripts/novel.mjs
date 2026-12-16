@@ -143,7 +143,7 @@ export function novelContent(book, author) {
         </div>
         <ul class="novel-downloads" aria-label="Book formats" role="list">
           ${book.downloads.map(({format, detail, url}) => `<li>
-            <a class="novel-download" href="${safeLink(url)}">
+            <a class="novel-download" href="${safeLink(url)}" data-novel-download="${escape(format.toLowerCase())}">
               <span class="novel-download-name">Download ${escape(format)}</span>
               <span class="novel-download-detail">${escape(detail)}</span>
               ${icon('download-simple')}
@@ -180,6 +180,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
   <script src="/navigation-motion.js" blocking="render"></script>
   ${portfolioAssets}
   <script src="/novel.js" defer blocking="render"></script>
+  ${ready ? '<script src="/novel-downloads.js" defer></script>' : ''}
   ${headerAssets}
   ${motionAssets}
   ${data.now ? commandAssets : ''}

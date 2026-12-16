@@ -51,7 +51,29 @@ body {
   --salon-image: url('/images/card-velvet-salon.webp');
   background: linear-gradient(145deg, #1b0c1ba8, #340c1b6e 46%, #1b0b1bc9),
     var(--salon-image) center / 100% 100%;
-  opacity: .64;
+  opacity: var(--salon-art-opacity, .72);
+}
+@media (hover: hover) and (pointer: fine) {
+  .salon-art { transition: opacity 620ms ease; }
+  .salon-art::after {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 11% 57%, #a654586b, transparent 58%),
+      radial-gradient(ellipse at 91% 32%, #af72475c, transparent 55%),
+      radial-gradient(ellipse 41% 32% at 50% 102%, #b1745552, transparent 84%);
+    opacity: var(--salon-edge-opacity, 0);
+    transition: opacity 740ms ease;
+    content: '';
+  }
+  html:not([data-letter-opening], :has(.card-dialog[open], .card-context:not([hidden]))) body:hover {
+    --salon-art-opacity: .84;
+    --salon-edge-opacity: .48;
+  }
+  html:not([data-letter-opening], :has(.card-dialog[open], .card-context:not([hidden]))) body:has(.card:hover) {
+    --salon-art-opacity: .96;
+    --salon-edge-opacity: .86;
+  }
 }
 .salon-motes {
   position: absolute;
@@ -1266,6 +1288,7 @@ html[data-letter-opening]:not([data-letter-playing]) .seal-sparks::before {
 
 @media (prefers-reduced-motion: reduce) {
   .card-rim-light, .salon-motes, .identity-ambience { display: none; }
+  .salon-art, .salon-art::after { transition: none; }
   .letter-opening *, .card-context, .identity-ambience::before, .identity-ambience::after, .card-rim-light::before, .salon-motes i,
   :is(.letter-opening, .letter-scene, .seal-sparks, .identity, .card, .card-content)::before,
   html[data-letter-opening] :is(.identity, .identity *, .card-content *, .card-ornaments),

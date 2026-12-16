@@ -159,12 +159,13 @@ function membershipCards(memberships = []) {
     month: 'long', year: 'numeric', timeZone: 'UTC',
   });
 
-  return `<ul class="membership-list" role="list">${memberships.map(({ name, abbreviation, grade, chapter, since, website, description, logo }) => {
+  return `<ul class="membership-list" role="list">${memberships.map(({ name, abbreviation, grade, chapter, since, website, description, logo, cardDetails }) => {
     if (!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(since)) {
       throw new Error(`Membership start dates require YYYY-MM: ${name}`);
     }
     const title = abbreviation ? `${name} (${abbreviation})` : name;
     const start = month.format(new Date(`${since}-01T00:00:00Z`));
+    const descriptions = description ? [description] : [cardDetails?.organisation, cardDetails?.role].filter(Boolean);
     return `<li class="membership-card">
       ${image(logo, { decorative: true })}
       <div class="membership-details">
@@ -172,7 +173,7 @@ function membershipCards(memberships = []) {
         <p class="membership-grade">${escape(grade)}</p>
         ${chapter ? `<p class="membership-meta">${escape(chapter)}</p>` : ''}
         <p class="membership-meta">Since <time datetime="${since}">${escape(start)}</time></p>
-        ${description ? `<p class="membership-description">${escape(description)}</p>` : ''}
+        ${descriptions.map(text => `<p class="membership-description">${escape(text)}</p>`).join('\n        ')}
         ${action(website, 'Official website', 'action-link membership-link', `for ${abbreviation || name}`)}
       </div>
     </li>`;

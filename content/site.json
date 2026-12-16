@@ -100,6 +100,27 @@
         "role": "I’m a member exploring a career in corporate law. I’d like to hear from junior lawyers about their training and what advising businesses on acquisitions looks like day to day."
       },
       "logo": { "src": "/images/memberships/sjld.webp", "width": 204, "height": 204 }
+    },
+    {
+      "name": "Young ICCA",
+      "grade": "Member",
+      "since": "2026-12",
+      "website": "https://www.youngicca.org/",
+      "cardDetails": {
+        "organisation": "The International Council for Commercial Arbitration’s network for students and early-career practitioners interested in international arbitration. It offers training and mentoring programmes.",
+        "role": "I’m a member interested in how companies resolve disputes across borders and what lawyers do at each stage of an arbitration."
+      }
+    },
+    {
+      "name": "Young Institute of Modern Arbitration (Young IMA)",
+      "grade": "Member",
+      "since": "2026-12",
+      "website": "https://yima.modernarbitration.ru/en/about",
+      "cardDetails": {
+        "organisation": "An international community for young professionals interested in arbitration and other ways of resolving disputes outside court. It offers events and career development opportunities.",
+        "role": "I’m a member interested in how businesses choose between negotiation, mediation and arbitration when a dispute arises."
+      },
+      "logo": { "src": "/images/memberships/young-ima.webp", "width": 187, "height": 69 }
     }
   ],
   "education": [
@@ -770,25 +791,6 @@
       "width": 1280,
       "height": 1707
     },
-    "cardAffiliations": [
-      {
-        "name": "Young ICCA",
-        "grade": "Member",
-        "cardDetails": {
-          "organisation": "The International Council for Commercial Arbitration’s network for students and early-career practitioners interested in international arbitration. It offers training and mentoring programmes.",
-          "role": "I’m a member interested in how companies resolve disputes across borders and what lawyers do at each stage of an arbitration."
-        }
-      },
-      {
-        "name": "Young Institute of Modern Arbitration (Young IMA)",
-        "grade": "Member",
-        "cardDetails": {
-          "organisation": "An international community for young professionals interested in arbitration and other ways of resolving disputes outside court. It offers events and career development opportunities.",
-          "role": "I’m a member interested in how businesses choose between negotiation, mediation and arbitration when a dispute arises."
-        },
-        "logo": { "src": "/images/memberships/young-ima.webp", "width": 187, "height": 69 }
-      }
-    ],
     "formEndpoint": "https://formsubmit.co/ajax/contact@msubhan.me",
     "phone": "",
     "links": [

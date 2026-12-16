@@ -556,7 +556,7 @@
       "evidence": { "label": "LEAP Riyadh", "topics": ["technology"] },
       "title": "LEAP Riyadh",
       "seoTitle": "LEAP Riyadh 2026",
-      "seoDescription": "Muhammad Subhan reports from LEAP Riyadh 2026 on palm payments, autonomous deliveries, humanoid robots and trying a Formula 1 simulator.",
+      "seoDescription": "Muhammad Subhan’s LEAP Riyadh 2026 report covers palm payments, autonomous deliveries, the F1 simulator and what he took from the wider event announcements.",
       "category": "Technology event",
       "kind": "event",
       "date": "2026",
@@ -590,13 +590,35 @@
           "title": "Robots outside a demonstration",
           "paragraphs": [
             "In my notes from LEAP I mentioned Unitree Robotics and HONOR. The humanoid and pet-like robots made it easy to picture a machine helping at home. I’d start with one job. Could it pick up a shirt from the floor when part of it is caught under a chair? What would it do if a child reached for the shirt at the same time?",
-            "I was interested in AI taking on repetitive work, and the robots gave me a way to think about what that would mean in practice. A task can feel repetitive to the person who does it and still be different every time a machine attempts it. At home, the useful robot might be the one that can put the same things away every day without needing me to prepare the room first."
+            "I was interested in AI taking on repetitive work, and the robots gave me a way to think about what that would mean in practice. A task can feel repetitive to the person who does it and still be different every time a machine attempts it. At home, the useful robot might be the one that can put the same things away every day without needing me to prepare the room first.",
+            "HONOR’s recap describes another example from its LEAP booth. Its Robot Phone has a motorised camera mount that can turn to keep a subject in frame. I can see the appeal if I’m filming something on my own. I’d want to try it with someone walking between me and the camera to see if it holds the shot and how quickly I can take control if it loses me."
           ]
         },
         {
           "title": "Trying the F1 simulator",
           "paragraphs": [
             "I also got to try an F1 simulator and learn more about the Saudi Arabian Grand Prix. The simulator was a fun change of pace. Most of the time I was watching a demonstration and imagining how I’d use the thing being shown. At the simulator I took the controls myself, which made the experience easier to understand immediately."
+          ]
+        },
+        {
+          "title": "A live model of the Red Sea",
+          "paragraphs": [
+            "One showcase I found in stc’s coverage was a digital twin built with iot squared and Red Sea Global. It brings together a 3D model of places including Shura Island and Turtle Bay with information from sensors and other systems. The teams behind the project described using it to model what could happen if weather changed or a lot of visitors moved through the same area at once.",
+            "The part I’d like to understand is how the model turns into a decision. Say a group leaves an event and queues start building at a shuttle stop. The operations team could compare sending another shuttle with changing how often buses run. I’d want to know how recent the data is and whether someone at the stop can tell the team what the model has missed."
+          ]
+        },
+        {
+          "title": "Arabic voice tools and local cloud hosting",
+          "paragraphs": [
+            "HUMAIN introduced its Arabic-first voice platform at LEAP. Its documentation describes models that can handle switches between Arabic and English in the same conversation. I’d try giving it a Riyadh address in Arabic with an English building name in the middle. That would tell me more about whether I could use it to give directions than a recording where everyone speaks in full sentences in one language.",
+            "Microsoft also announced at LEAP that its Saudi Arabia East cloud region would open in November 2026. The announcement covered hosting eligible workloads and data locally. Thinking back to the palm scanner, I’d want a provider to be clear about where it keeps the main record, where it keeps backups and who can see either. Those are separate questions a customer usually has to ask before the first scan."
+          ]
+        },
+        {
+          "title": "The startup that won Rocket Fuel",
+          "paragraphs": [
+            "The organisers’ closing report named Waspito, a telemedicine startup from Cameroon, as the winner of Rocket Fuel’s $250,000 grand prize. The company connects patients with doctors for remote consultations.",
+            "If I were listening to that pitch, I’d ask what happens after the appointment. A patient might still need a test at a lab or a follow-up with a doctor. I’d want to hear who makes the referral, whether the patient can see what it will cost and how they get their results. Getting a call started is one step I can picture easily. Getting all the way through the process is the part I’d ask the founders to walk me through."
           ]
         },
         {
@@ -611,7 +633,14 @@
         { "label": "LEAP 2026 official event listing", "url": "https://connect.onegiantleap.com/event/leap2026" },
         { "label": "My LEAP reflection", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7501288436100923392/" },
         { "label": "LEAP 2026 opening and exhibition programme", "url": "https://www.wamda.com/2026/08/leap-2026-opens-riyadh-fifth-edition" },
-        { "label": "HUMAIN and Applied Intuition’s trucking announcement", "url": "https://www.prnewswire.com/news-releases/humain-and-applied-intuition-announce-strategic-collaboration-to-deploy-physical-ai-across-saudi-arabia-starting-with-autonomous-trucking-302865096.html" }
+        { "label": "HUMAIN and Applied Intuition’s trucking announcement", "url": "https://www.prnewswire.com/news-releases/humain-and-applied-intuition-announce-strategic-collaboration-to-deploy-physical-ai-across-saudi-arabia-starting-with-autonomous-trucking-302865096.html" },
+        { "label": "HONOR’s LEAP recap and Robot Phone exhibit", "url": "https://www.zawya.com/en/press-release/companies-news/honor-brings-its-alpha-plan-to-life-at-leap-2026-with-the-worlds-first-robot-phone-and-renewed-dare-to-be-brand-direction-477042" },
+        { "label": "stc’s Red Sea digital twin showcase", "url": "https://www.zawya.com/en/press-release/stc-group-turns-the-red-sea-into-a-live-3d-destination-at-leap-2026-476532" },
+        { "label": "Arab News on HUMAIN’s LEAP announcements", "url": "https://www.arabnews.com/saudi-arabia/leap-opens-with-major-ai-projects-as-humain-unveils-mega-partnerships-autonomous-trucks-and-local-talent-2656456" },
+        { "label": "HUMAIN Voice language and model documentation", "url": "https://docs.voice.humain.com/en/models" },
+        { "label": "Microsoft’s Saudi Arabia East cloud announcement", "url": "https://news.microsoft.com/source/emea/2026/08/microsoft-announces-saudi-arabia-east-datacenter-region-will-be-available-in-november-2026" },
+        { "label": "LEAP’s closing report and Rocket Fuel winners", "url": "https://www.einpresswire.com/article/939677644/leap-5-closes-as-riyadh-brings-together-the-global-technology-ecosystem-for-landmark-fifth-edition" },
+        { "label": "About Waspito", "url": "https://app.waspito.com/about" }
       ]
     },
     {

@@ -540,6 +540,28 @@ a, button { touch-action: manipulation; }
 .excerpt-chapter em { color: var(--gilt); font: italic 500 1.32em/1.15 var(--serif); }
 .excerpt-chapter span { margin: 0 .4em; color: #b99875; }
 
+.novel-author-note {
+  max-width: 994px;
+  margin: clamp(30px, 5vw, 64px) auto 0;
+  padding: clamp(20px, 4vw, 44px);
+  border-inline-start: 2px solid var(--copper);
+  background: #1d1610eb;
+}
+
+.novel-author-note h3 {
+  margin-block: .25em .5em;
+  color: var(--gilt);
+  font: 600 clamp(1.9rem, 3.4vw, 3rem)/1 var(--serif);
+}
+
+.novel-author-note > p:not(.novel-label) {
+  max-width: 58ch;
+  color: var(--type-muted);
+  font-size: 1.05rem;
+}
+
+.novel-author-note > p + p { margin-top: .7em; }
+
 .book-reader { width: 100%; max-width: 994px; margin-inline: auto; }
 .reader-spread {
   --leaf-color: #f2e5c9;

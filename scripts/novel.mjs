@@ -127,6 +127,11 @@ export function novelContent(book, author) {
           </div>
         </header>
         <div data-inline-reader>${reader(book, author)}</div>
+        ${book.authorNote ? `<aside class="novel-author-note" id="authors-note" aria-labelledby="author-note-title">
+          <p class="novel-label">Author’s note</p>
+          <h3 id="author-note-title">${escape(book.authorNote.title)}</h3>
+          ${paragraphs(book.authorNote.paragraphs)}
+        </aside>` : ''}
       </div>
     </section>
     <section class="novel-release" id="release-updates" aria-labelledby="release-title" tabindex="-1" data-header-surface="dark">
@@ -178,7 +183,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/welcome-editorial.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/novel.css?v=frame-budget">
+  <link rel="stylesheet" href="/novel.css?v=author-note">
   <link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
   ${portfolioAssets}

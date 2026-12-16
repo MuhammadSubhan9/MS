@@ -149,8 +149,13 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(novel, /id="synopsis"/);
   assert.match(novel, /The woman on the screen said she had never been afraid of her husband/);
   assert.match(novel, /Then somebody knows/);
-  assert.match(novel, /action="\/api\/novel\/subscribe" method="post"/);
-  assert.match(novel, /name="consent" type="checkbox" value="yes" required/);
+  assert.match(novel, /id="download"/);
+  assert.match(novel, /id="release-updates"/);
+  for (const { format, url } of source.writing[0].downloads) {
+    assert.ok(novel.includes(`href="${url}"`), format + ' download is linked');
+    assert.ok(novel.includes(`Download ${format}`), format + ' download is labelled');
+  }
+  assert.doesNotMatch(novel, /novel-subscription\.js|in progress|Release updates/i);
   const legacyNovel = await readFile(`${output}/writing/the-eleventh-rehearsal/index.html`, 'utf8');
   assert.match(legacyNovel, /http-equiv="refresh" content="0;url=\/writing\/"/);
   await assert.rejects(readFile(`${output}/writing/sample-article/index.html`), { code: 'ENOENT' });
@@ -295,8 +300,16 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.equal(sources.size, rules.length);
   for (const [from, to, status] of rules) {
     assert.match(from, /^\/[^*?#]+$/);
-    assert.equal(status, '301');
     const target = new URL(to, productionOrigin);
+    const bookDownload = source.writing[0].downloads.find(download => download.url === from);
+    if (bookDownload) {
+      assert.equal(status, '302');
+      assert.equal(target.origin, 'https://github.com');
+      assert.match(target.pathname, /\/releases\/download\//);
+      assert.ok(target.pathname.endsWith(`/The-Eleventh-Rehearsal.${bookDownload.format.toLowerCase()}`));
+      continue;
+    }
+    assert.equal(status, '301');
     assert.equal(target.origin, productionOrigin, from);
     assert.ok(!sources.has(target.pathname), `${from} redirects through ${target.pathname}`);
     const file = target.pathname.endsWith('/') ? target.pathname + 'index.html' : target.pathname;

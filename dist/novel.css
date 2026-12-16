@@ -811,71 +811,35 @@ html:has(.novel-reader-dialog[open]) { overflow: hidden; }
 .release-copy h2 { margin-block: 1rem 1.3rem; font: 600 clamp(2.55rem, 4.65vw, 5.1rem)/.98 var(--serif); letter-spacing: -.042em; }
 .release-copy h2 em { color: var(--gilt); }
 .release-copy > p:last-child { max-width: 40ch; color: var(--type-muted); font-size: 1.06rem; }
-.novel-release-form {
+.novel-downloads {
   display: grid;
-  gap: .8rem;
-  padding: clamp(1.1rem, 3.1vw, 2.65rem);
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.novel-download {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .2rem 1rem;
+  align-items: center;
+  padding: clamp(1rem, 2.3vw, 1.55rem);
   border: 1px solid #b18f6261;
   border-radius: 3px;
-  box-shadow: inset 0 1px #eecfa019, 0 16px 36px #0a070547;
   background: linear-gradient(145deg, #2d2319, #1f1913 72%);
+  text-decoration: none;
 }
-.novel-release-form > label { font-size: .95rem; }
-.novel-release-form > input {
-  min-width: 0;
-  min-height: 50px;
-  padding: .7rem .85rem;
-  border: 1px solid #937757;
-  border-radius: 2px;
-  background: #17120ee6;
-  color: var(--cream);
-  font: inherit;
-}
-.novel-release-form > input::placeholder { color: #b2a08d; opacity: 1; }
-.novel-release-form > .novel-button { min-height: 48px; margin-block-start: .25rem; }
-.novel-release-form > .novel-button:disabled { opacity: .7; cursor: progress; }
-.release-consent { display: flex; align-items: flex-start; gap: .6rem; color: var(--type-muted); cursor: pointer; }
-.release-consent input { flex: none; width: 1.1rem; height: 1.1rem; margin: .15rem 0; accent-color: var(--copper); }
-.release-consent span { max-width: 48ch; }
-.release-honey { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.release-status { padding: .8rem 1rem; border-inline-start: 2px solid var(--copper); background: #2c2118; color: var(--cream); }
-.release-status:is(:empty, :has([data-release-message]:empty)) { padding: 0; margin-top: -.8rem; border: 0; background: none; }
-.release-status[data-kind="error"] { border-color: #f1b4a4; color: #f5cec1; }
-.release-status > .site-icon { display: none; margin-inline-end: .55rem; color: var(--copper); }
-.release-status[data-kind="success"] > .site-icon { display: inline-block; }
-.release-privacy { border-block-start: 1px solid var(--fine-rule); color: var(--type-muted); font-size: .9rem; }
-.release-privacy summary {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  width: fit-content;
-  min-height: 44px;
-  list-style: none;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: #997b60;
-  text-underline-offset: .22em;
-}
-.release-privacy summary::-webkit-details-marker { display: none; }
-.release-privacy summary > .site-icon {
-  width: .84em;
-  height: .84em;
-  color: var(--gilt);
-}
-.release-privacy summary:hover { color: var(--cream); }
-.release-privacy p { margin-top: .2rem; }
+
+.novel-download:hover { border-color: var(--copper); }
+.novel-download-name { color: var(--cream); font: 600 clamp(1.35rem, 2vw, 1.8rem)/1.12 var(--serif); }
+.novel-download-detail { grid-column: 1; color: var(--type-muted); font-size: .95rem; }
+.novel-download .site-icon { grid-area: 1 / 2 / span 2 / 3; width: 21px; height: 21px; color: var(--gilt); }
+
 .release-result { max-width: 44rem; padding-block: clamp(3rem, 8vw, 7rem); }
 .release-result h1 { margin-block: 1rem; font: 600 clamp(2.5rem, 6vw, 5rem)/1 var(--serif); }
 .release-result p { margin-block: 1rem; }
 .release-result form, .release-result > a { margin-block-start: 1.5rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .release-status[data-kind]:not([data-kind=""]) { animation: release-status-in 220ms ease-out both; }
-}
-@keyframes release-status-in {
-  from { opacity: 0; translate: 0 .25rem; }
-  to { opacity: 1; translate: 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .novel-hero[data-entrance] .shelf-world { animation: shelf-exposure 2050ms var(--cut) both; }
   .novel-hero[data-entrance] .novel-shelf::after {
@@ -1004,7 +968,7 @@ html:has(.novel-reader-dialog[open]) { overflow: hidden; }
   .synopsis-copy { max-width: 62ch; }
   .novel-waveform { max-width: 480px; }
   .release-layout { grid-template-columns: minmax(0, 1fr); }
-  .novel-release-form { max-width: 640px; }
+  .novel-downloads { max-width: 640px; }
   .book-reader[data-enhanced] .reader-spread { grid-template-columns: minmax(0, 1fr); min-height: min(530px, 66svh); }
   .reader-turn.next, .reader-turn.previous { inset-inline: 0; width: 100%; }
   .reader-turn-underlay { inset-inline: 0; width: 100%; }
@@ -1036,7 +1000,6 @@ html:has(.novel-reader-dialog[open]) { overflow: hidden; }
   .novel-back { gap: .48rem; }
   .novel-back-arrow { width: 28px; }
   .novel-index a { flex-direction: column; gap: .18rem; font-size: .84rem; }
-  .novel-release-form > .novel-button { width: 100%; justify-content: space-between; }
   .reader-controls button, .reader-top button { padding-inline: .5rem; font-size: .92rem; }
 }
 

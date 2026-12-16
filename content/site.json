@@ -696,14 +696,26 @@
     {
       "slug": "the-eleventh-rehearsal",
       "title": "The Eleventh Rehearsal",
-      "seoDescription": "Read the opening pages of The Eleventh Rehearsal, a psychological thriller in progress by Muhammad Subhan about a recording that reopens a disappearance.",
+      "seoDescription": "Download The Eleventh Rehearsal by Muhammad Subhan in PDF or EPUB, or read the opening pages of the psychological thriller online.",
       "socialImage": {
         "src": "/images/eleventh-rehearsal-social.jpg",
         "alt": "The Eleventh Rehearsal by Muhammad Subhan with the illustrated book cover.",
         "width": 1200,
         "height": 630
       },
-      "category": "Psychological thriller · In progress",
+      "category": "Psychological thriller · Out now",
+      "downloads": [
+        {
+          "format": "PDF",
+          "detail": "9.4 MB · For browsers and PDF readers",
+          "url": "/downloads/the-eleventh-rehearsal.pdf"
+        },
+        {
+          "format": "EPUB",
+          "detail": "45.4 MB · For ebook readers that support fixed layouts",
+          "url": "/downloads/the-eleventh-rehearsal.epub"
+        }
+      ],
       "selected": true,
       "description": "The voice on the tape is his. So why does the story sound rehearsed?",
       "authorNote": {

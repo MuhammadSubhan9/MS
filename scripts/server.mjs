@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
 import { build } from './build.mjs';
+import { readStaticExternalRedirects } from './redirects.mjs';
 import { onRequestGet as studioMenu } from '../functions/api/studio-menu.js';
 
 const compress = promisify(gzip);
@@ -19,6 +20,7 @@ const types = {
 };
 
 export function createSiteServer(output) {
+  const redirects = readStaticExternalRedirects(resolve(output, '_redirects'));
   return createServer(async (request, response) => {
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -42,6 +44,11 @@ export function createSiteServer(output) {
       return response.end(request.method === 'HEAD' ? undefined : await result.text());
     }
     try {
+      const redirect = (await redirects).get(pathname);
+      if (redirect) {
+        response.writeHead(redirect.status, { Location: redirect.url });
+        return response.end();
+      }
       let file = resolve(output, '.' + (pathname === '/privacy' ? '/privacy.html' : pathname));
       if (file !== output && !file.startsWith(output + sep)) throw new Error('Invalid path');
       if ((await stat(file)).isDirectory()) {

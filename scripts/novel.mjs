@@ -46,7 +46,7 @@ function reader(book, author) {
         <div class="reader-leaf end-leaf" data-leaf="${excerpt.pages.length + 1}">
           <span class="title-leaf-rule"></span>
           <p>End of excerpt</p>
-          <span>The novel is in progress.</span>
+          <span>The full book is available in PDF and EPUB.</span>
         </div>
       </div>
       <div class="reader-controls" role="group" aria-label="Excerpt pages" hidden>
@@ -66,8 +66,8 @@ export function novelContent(book, author) {
         <p class="novel-byline">By ${escape(author)}</p>
         <p class="novel-hook">${escape(book.description)}</p>
         <div class="novel-hero-actions">
-          <a class="novel-button" href="#excerpt" data-open-reader>Open the book ${icon('book-open-text')}</a>
-          <a class="novel-text-link" href="#release-updates">Release updates ${icon('arrow-down')}</a>
+          <a class="novel-button" href="#download">Get the book ${icon('download-simple')}</a>
+          <a class="novel-text-link" href="#excerpt" data-open-reader>Read the excerpt ${icon('book-open-text')}</a>
         </div>
       </div>
       <div class="novel-shelf">
@@ -134,30 +134,22 @@ export function novelContent(book, author) {
         </aside>` : ''}
       </div>
     </section>
-    <section class="novel-release" id="release-updates" aria-labelledby="release-title" tabindex="-1" data-header-surface="dark">
-      <div class="novel-wrap release-layout">
+    <section class="novel-release" id="download" aria-labelledby="release-title" tabindex="-1" data-header-surface="dark">
+      <div class="novel-wrap release-layout" id="release-updates">
         <div class="release-copy">
-          <p class="novel-label">The release announcement</p>
-          <h2 id="release-title">The next chapter,<br><em>in your inbox.</em></h2>
-          <p>I’m revising <cite>The Eleventh Rehearsal</cite>. Leave your email and I’ll ask you to confirm your address before sending the release announcement.</p>
+          <p class="novel-label">Publication edition</p>
+          <h2 id="release-title">Get the book</h2>
+          <p>Download the complete novel for free.</p>
         </div>
-        <form class="novel-release-form" action="/api/novel/subscribe" method="post" data-clarity-mask="true">
-          <label for="release-email">Email address</label>
-          <input id="release-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-          <div class="release-honey" aria-hidden="true">
-            <label for="release-website">Website</label>
-            <input id="release-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <label class="release-consent"><input name="consent" type="checkbox" value="yes" required>
-            <span>Email me to confirm my address and let me know when <cite>The Eleventh Rehearsal</cite> is released.</span>
-          </label>
-          <button class="novel-button" type="submit">Notify me ${icon('bell-simple')}</button>
-          <p class="release-status" role="status" aria-atomic="true">${icon('check')}<span data-release-message></span></p>
-          <details class="release-privacy">
-            <summary>${icon('caret-down', 'disclosure-caret')}About this signup</summary>
-            <p>Your email is stored on Cloudflare for this announcement. Only readers who confirm by email will receive it. The list will be deleted within 30 days after release. You can unsubscribe through the link in the release email, or <a href="mailto:ms@ahmadbaqa.com">contact me</a> to remove your address sooner.</p>
-          </details>
-        </form>
+        <ul class="novel-downloads" aria-label="Book formats" role="list">
+          ${book.downloads.map(({format, detail, url}) => `<li>
+            <a class="novel-download" href="${safeLink(url)}">
+              <span class="novel-download-name">Download ${escape(format)}</span>
+              <span class="novel-download-detail">${escape(detail)}</span>
+              ${icon('download-simple')}
+            </a>
+          </li>`).join('')}
+        </ul>
       </div>
     </section>
     <dialog class="novel-reader-dialog" aria-label="The Eleventh Rehearsal excerpt">
@@ -183,14 +175,13 @@ export function renderNovelPage({ data, page, origin, ready }) {
   <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="/fonts/welcome-editorial.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/icons.css">
-  <link rel="stylesheet" href="/novel.css?v=author-note">
+  <link rel="stylesheet" href="/novel.css?v=book-downloads">
   <link rel="stylesheet" href="/navigation-motion.css?v=first-press">
   <script src="/navigation-motion.js" blocking="render"></script>
   ${portfolioAssets}
   <script src="/novel.js" defer blocking="render"></script>
   ${headerAssets}
   ${motionAssets}
-  <script src="/novel-subscription.js" defer></script>
   ${data.now ? commandAssets : ''}
   ${clarityTag(data, origin, ready)}
   ${google.head}
@@ -207,7 +198,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
       <nav class="novel-index" aria-label="Novel sections">
         <a href="#synopsis"><span class="top-menu-label">${icon('text-align-left')}Synopsis</span></a>
         <a href="#excerpt"><span class="top-menu-label">${icon('book-open-text')}Excerpt</span></a>
-        <a href="#release-updates"><span class="top-menu-label">${icon('bell-simple')}Release updates</span></a>
+        <a href="#download"><span class="top-menu-label">${icon('download-simple')}Get the book</span></a>
       </nav>
     </div>
   </header>
@@ -217,7 +208,7 @@ export function renderNovelPage({ data, page, origin, ready }) {
       <span class="imprint-stamp" aria-hidden="true">XI</span>
       <div>
         <p>${escape(page.label)}</p>
-        <span>A novel in progress by <a class="novel-text-link" href="${safeLink(page.authorPath || '/')}" rel="author">${escape(data.name)}</a></span>
+        <span>A novel by <a class="novel-text-link" href="${safeLink(page.authorPath || '/')}" rel="author">${escape(data.name)}</a></span>
         ${google.notice}
       </div>
     </div>

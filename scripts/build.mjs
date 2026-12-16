@@ -7,6 +7,7 @@ import { createPages } from './pages.mjs';
 import { loadInsights } from './insights.mjs';
 import { renderPage } from './layout.mjs';
 import { privacyPage } from './privacy.mjs';
+import { readStaticExternalRedirects } from './redirects.mjs';
 import { documentTitle } from './seo.mjs';
 import { studioPageShell } from './studio-markup.mjs';
 import { businessCard, businessCardPath } from './business-card.mjs';
@@ -35,6 +36,7 @@ async function publicFiles(dir = publicRoot, prefix = '') {
 
 async function verifyLocalFiles(pages, assets, defaultSocialImage) {
   const paths = new Set();
+  const redirects = await readStaticExternalRedirects(resolve(publicRoot, '_redirects'));
   if (defaultSocialImage) paths.add(defaultSocialImage.src);
   const routes = new Set(pages.map(page => page.path));
   for (const page of pages) {
@@ -42,6 +44,7 @@ async function verifyLocalFiles(pages, assets, defaultSocialImage) {
     if (page.sitemapImage) paths.add(page.sitemapImage);
     for (const match of page.body.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
       const path = match[1];
+      if (redirects.has(path)) continue;
       if (path.endsWith('/')) {
         if (!routes.has(path)) throw new Error(`Missing internal page: ${path}`);
       } else {

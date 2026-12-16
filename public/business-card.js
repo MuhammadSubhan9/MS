@@ -13,15 +13,18 @@ window.addEventListener('pageshow', event => {
 });
 
 if (typeof qr.showModal === 'function') {
-  wireDialog(qr, '#show-qr', '#qr-link');
-  wireDialog(profile, '#show-profile', '#profile-link');
+  wireDialog(qr, document.querySelector('#show-qr'), document.querySelector('#qr-link'));
+  wireDialog(profile, document.querySelector('#show-profile'), document.querySelector('#profile-link'));
+  for (const trigger of document.querySelectorAll('button.affiliation-row')) {
+    wireDialog(document.getElementById(trigger.getAttribute('aria-controls')), trigger);
+  }
 }
 
-function wireDialog(dialog, triggerSelector, fallbackSelector) {
-  const trigger = document.querySelector(triggerSelector);
+function wireDialog(dialog, trigger, fallback) {
   trigger.hidden = false;
-  document.querySelector(fallbackSelector).hidden = true;
+  if (fallback) fallback.hidden = true;
   trigger.addEventListener('click', () => {
+    if (dialog.open) return;
     const origin = trigger.getBoundingClientRect();
     const x = Math.min(55, Math.max(-55, (origin.left + origin.width / 2 - innerWidth / 2) * .25));
     const y = Math.min(50, Math.max(-50, (origin.top + origin.height / 2 - innerHeight / 2) * .25));
@@ -30,6 +33,14 @@ function wireDialog(dialog, triggerSelector, fallbackSelector) {
     dialog.showModal();
   });
   dialog.querySelector('.card-dialog-close').addEventListener('click', dismiss);
+  if (dialog.classList.contains('affiliation-dialog')) {
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dismiss();
+    });
+  }
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     dismiss();
@@ -184,9 +195,9 @@ if (typeof menu.showPopover === 'function') {
 let destinationPending = false;
 document.addEventListener('click', event => {
   const control = event.target.closest('button, a[href]');
-  if (!control || motion.matches || event.defaultPrevented) return;
-  control.animate([{ scale: '.965' }, { scale: '1.018', offset: .6 }, { scale: '1' }], {
-    duration: 255, easing: 'cubic-bezier(.2, .72, .25, 1)',
+  if (!control || control.closest('.card-affiliations') || motion.matches || event.defaultPrevented) return;
+  control.animate([{ scale: '.982' }, { scale: '1' }], {
+    duration: 220, easing: 'cubic-bezier(.25, .55, .3, 1)',
   });
   if (!control.matches('a[href]:not(.save):not([download])') || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || (control.target && control.target !== '_self')) return;
@@ -201,104 +212,6 @@ document.addEventListener('click', event => {
     location.assign(control.href);
   }, 155);
 });
-
-function installLacquerLight() {
-  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  const canvas = document.querySelector('.salon-reveal');
-  const beam = document.querySelector('.card-rim-light span');
-  const ctx = canvas?.getContext('2d');
-  if (!ctx || !beam) return;
-
-  const root = document.documentElement;
-  const lacquer = new Image();
-  lacquer.src = '/images/card-oxblood-lacquer.webp';
-  let frame = 0;
-  let geometry;
-  let pointer;
-  let mask;
-  let reflection;
-
-  function hideLight() {
-    root.removeAttribute('data-lacquer-light');
-    cancelAnimationFrame(frame);
-    frame = 0;
-    pointer = null;
-  }
-
-  function sizeLight() {
-    const size = Math.round(Math.min(320, Math.max(214, Math.min(innerWidth, innerHeight) * .47)));
-    const ratio = Math.min(devicePixelRatio || 1, 1.5);
-    canvas.width = canvas.height = Math.round(size * ratio);
-    canvas.style.width = canvas.style.height = size + 'px';
-    ctx.scale(canvas.width / size, canvas.height / size);
-    const half = size / 2;
-    mask = ctx.createRadialGradient(half, half, 0, half, half, half);
-    mask.addColorStop(0, '#fff');
-    mask.addColorStop(.33, '#fffe');
-    mask.addColorStop(.69, '#fff6');
-    mask.addColorStop(1, '#fff0');
-    reflection = ctx.createRadialGradient(half, half, 0, half, half, half);
-    reflection.addColorStop(0, '#e7aa6248');
-    reflection.addColorStop(.55, '#a54d6a24');
-    reflection.addColorStop(1, '#a54d6a00');
-
-    const width = root.clientWidth;
-    const height = innerHeight;
-    const stretch = Math.max(width / lacquer.naturalWidth, height / lacquer.naturalHeight);
-    const imageWidth = lacquer.naturalWidth * stretch;
-    const imageHeight = lacquer.naturalHeight * stretch;
-    geometry = {
-      size, imageWidth, imageHeight, offsetX: (width - imageWidth) / 2, offsetY: (height - imageHeight) * .43,
-      card: card.getBoundingClientRect(),
-    };
-  }
-
-  function paintLight() {
-    frame = 0;
-    if (!pointer || !lacquer.naturalWidth || motion.matches || card.inert || qr.open || profile.open) return;
-    if (!geometry) sizeLight();
-    const { size, imageWidth, imageHeight, offsetX, offsetY } = geometry;
-    const { x, y } = pointer;
-    const left = x - size / 2;
-    const top = y - size / 2;
-
-    // Sample the stationary lacquer beneath the pointer instead of moving the pattern.
-    ctx.clearRect(0, 0, size, size);
-    ctx.drawImage(lacquer, offsetX - left, offsetY - top, imageWidth, imageHeight);
-    ctx.globalCompositeOperation = 'screen';
-    ctx.fillStyle = reflection;
-    ctx.fillRect(0, 0, size, size);
-    ctx.globalCompositeOperation = 'destination-in';
-    ctx.fillStyle = mask;
-    ctx.fillRect(0, 0, size, size);
-    ctx.globalCompositeOperation = 'source-over';
-    canvas.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
-    beam.style.transform = 'translate3d(' + (x - geometry.card.left) + 'px,' + (y - geometry.card.top) + 'px,0) translate(-50%, -50%)';
-    root.setAttribute('data-lacquer-light', '');
-  }
-
-  window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !hover.matches || motion.matches || card.inert || qr.open || profile.open) return;
-    pointer = { x: event.clientX, y: event.clientY };
-    if (!frame) frame = requestAnimationFrame(paintLight);
-  }, { passive: true });
-  lacquer.addEventListener('load', () => {
-    if (pointer && !frame) frame = requestAnimationFrame(paintLight);
-  }, { once: true });
-  root.addEventListener('pointerleave', hideLight);
-  window.addEventListener('blur', hideLight);
-  window.addEventListener('resize', resetGeometry);
-  window.addEventListener('scroll', resetGeometry, { passive: true });
-  motion.addEventListener('change', hideLight);
-  hover.addEventListener('change', hideLight);
-
-  function resetGeometry() {
-    geometry = null;
-    hideLight();
-  }
-}
-
-installLacquerLight();
 
 function installLetterOpening() {
   if (motion.matches) return;

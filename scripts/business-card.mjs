@@ -61,15 +61,14 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
   <link rel="preload" href="/images/card-oxblood-lacquer.webp" as="image">
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
-  <link rel="stylesheet" href="/business-card.css?v=21">
+  <link rel="stylesheet" href="/business-card.css?v=22">
   <script src="/text-selection.js?v=card-foil" defer></script>
-  <script src="/business-card.js?v=12" defer blocking="render"></script>
+  <script src="/business-card.js?v=13" defer blocking="render"></script>
   ${commandAssets}
 </head>
 <body>
   <div class="salon" aria-hidden="true">
     <div class="salon-art"></div>
-    <canvas class="salon-reveal"></canvas>
     <div class="salon-motes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div id="letter-opening" class="letter-opening" hidden>
@@ -132,27 +131,38 @@ export function businessCard(data, origin, ready) {
     ${cardAffiliations.length ? `<section class="card-affiliations" aria-labelledby="card-affiliations-title">
       <h2 id="card-affiliations-title">Affiliations</h2>
       <ul role="list">
-        ${cardAffiliations.map(({ name: organisation, grade, chapter, logo, cardIcon, cardDetails }) => {
+        ${cardAffiliations.map(({ name: organisation, grade, chapter, logo, cardIcon, cardDetails }, index) => {
           const membership = [grade, chapter].filter(Boolean).join(' · ');
           const mark = logo
             ? `<span class="affiliation-mark affiliation-logo" aria-hidden="true"><img src="${safeLink(logo.src)}" alt="" width="${logo.width}" height="${logo.height}" decoding="async"></span>`
             : `<span class="affiliation-mark affiliation-icon" aria-hidden="true">${icon(cardIcon || 'identification-card')}</span>`;
-          const label = `${mark}<span>${escape(organisation)}${membership ? `<small>${escape(membership)}</small>` : ''}</span>`;
+          const title = escape(organisation);
+          const role = membership ? `<small>${escape(membership)}</small>` : '';
+          const label = `${mark}<span>${title}${role}</span>`;
           if (!cardDetails) return `<li><div class="affiliation-row">${label}</div></li>`;
+          const id = `affiliation-${index + 1}`;
           return `<li>
-          <details name="card-affiliations">
-            <summary class="affiliation-row">${label}${icon('caret-down', 'affiliation-toggle')}</summary>
+          <button class="affiliation-row" type="button" aria-haspopup="dialog" aria-controls="${id}">${label}${icon('arrow-right', 'affiliation-arrow')}</button>
+          <dialog class="card-dialog affiliation-dialog" id="${id}" aria-labelledby="${id}-title">
+            <div class="affiliation-heading">
+              ${mark}
+              <div>
+                <h2 id="${id}-title">${title}</h2>
+                ${membership ? `<p>${escape(membership)}</p>` : ''}
+              </div>
+              <button class="card-dialog-close" type="button" aria-label="Close affiliation">${icon('x')}</button>
+            </div>
             <dl class="affiliation-details">
               <div><dt>About the organisation</dt><dd>${escape(cardDetails.organisation)}</dd></div>
               <div><dt>My role</dt><dd>${escape(cardDetails.role)}</dd></div>
             </dl>
-          </details>
+          </dialog>
         </li>`;
         }).join('\n        ')}
       </ul>
     </section>` : ''}
     </div>
-    <div class="card-rim-light" aria-hidden="true"><span></span></div>
+    <div class="card-rim-light" aria-hidden="true"></div>
     <div class="card-ornaments" aria-hidden="true">
       <i class="card-scroll card-scroll-left"></i>
       <i class="card-scroll card-scroll-right"></i>

@@ -300,7 +300,8 @@ function installLacquerLight() {
 
 installLacquerLight();
 
-if (!motion.matches && !document.hidden) {
+function installLetterOpening() {
+  if (motion.matches) return;
   const root = document.documentElement;
   const paintObserver = typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('paint')
     ? new PerformanceObserver(entries => {
@@ -368,8 +369,13 @@ if (!motion.matches && !document.hidden) {
     root.removeAttribute('data-letter-playing');
     motion.removeEventListener('change', finishOpening);
     document.removeEventListener('keydown', skipWithEscape);
-    window.removeEventListener('resize', finishOpening);
+    window.removeEventListener('resize', handleResize);
     if (returnFocus) card.querySelector('.save').focus({ preventScroll: true });
+  }
+
+  function handleResize() {
+    // Mobile browser controls can resize the viewport vertically while the envelope opens.
+    if (root.clientWidth !== viewportWidth) finishOpening();
   }
 
   function skipWithEscape(event) {
@@ -385,10 +391,11 @@ if (!motion.matches && !document.hidden) {
   skip.addEventListener('click', finishOpening, { once: true });
   motion.addEventListener('change', finishOpening);
   document.addEventListener('keydown', skipWithEscape);
-  window.addEventListener('resize', finishOpening);
+  window.addEventListener('resize', handleResize);
   card.inert = true;
   root.setAttribute('data-letter-opening', '');
   letter.hidden = false;
+  const viewportWidth = root.clientWidth;
 
   // Compute the flight from the envelope to the real header before transforming it.
   const envelope = letter.querySelector('.envelope').getBoundingClientRect();
@@ -417,4 +424,14 @@ if (!motion.matches && !document.hidden) {
   } else {
     paintFrame = requestAnimationFrame(() => { paintFrame = requestAnimationFrame(startOpening); });
   }
+}
+
+if (document.hidden) {
+  document.addEventListener('visibilitychange', function openWhenVisible() {
+    if (document.hidden) return;
+    document.removeEventListener('visibilitychange', openWhenVisible);
+    installLetterOpening();
+  });
+} else {
+  installLetterOpening();
 }

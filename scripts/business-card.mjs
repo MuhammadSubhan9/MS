@@ -61,9 +61,9 @@ export function businessCard(data, origin, ready) {
   <link rel="preload" href="/images/card-engraved-foil.webp" as="image">
   <link rel="preload" href="/images/card-oxblood-lacquer.webp" as="image">
   <link rel="stylesheet" href="/text-selection.css?v=frame-budget">
-  <link rel="stylesheet" href="/business-card.css?v=19">
+  <link rel="stylesheet" href="/business-card.css?v=20">
   <script src="/text-selection.js?v=card-foil" defer></script>
-  <script src="/business-card.js?v=11" defer blocking="render"></script>
+  <script src="/business-card.js?v=12" defer blocking="render"></script>
   ${commandAssets}
 </head>
 <body>

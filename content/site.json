@@ -760,6 +760,10 @@
     },
     "cardAffiliations": [
       {
+        "name": "Young ICCA",
+        "grade": "Member"
+      },
+      {
         "name": "Young Institute of Modern Arbitration (Young IMA)",
         "grade": "Member",
         "logo": { "src": "/images/memberships/young-ima.webp", "width": 187, "height": 69 }

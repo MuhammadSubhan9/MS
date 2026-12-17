@@ -53,16 +53,6 @@
   "duolingoScoresUpdated": "2026-06-30",
   "memberships": [
     {
-      "name": "Society of American Military Engineers",
-      "abbreviation": "SAME",
-      "grade": "Student Member",
-      "chapter": "United Kingdom Post",
-      "since": "2026-12",
-      "website": "https://www.same.org/",
-      "description": "I study Mathematics and Physics at A Level. Through SAME, I’d like to learn how engineers apply those subjects to designing and maintaining infrastructure.",
-      "logo": { "src": "/images/memberships/same.webp", "width": 342, "height": 192 }
-    },
-    {
       "name": "UN Major Group for Children and Youth",
       "abbreviation": "UN MGCY",
       "grade": "Individual Member",

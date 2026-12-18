@@ -51,3 +51,23 @@ test('a failed live read leaves the homepage usable and never presents stale cop
   assert.equal(get.headers.get('cache-control'), head.headers.get('cache-control'));
   assert.equal(await head.text(), '');
 });
+
+test('homepage HEAD passes HEAD through to Pages and uses the live HTML cache policy', async () => {
+  const request = new Request('https://example.test/', {
+    method: 'HEAD',
+    headers: { 'If-None-Match': 'old', Range: 'bytes=0-100' },
+  });
+  const env = { NOW_DB: { prepare: () => ({ first: async () => ({ revision: 1 }) }) } };
+  const response = await onRequestHead({ request, env, next: async assetRequest => {
+    assert.equal(assetRequest.method, 'HEAD');
+    assert.equal(assetRequest.headers.has('If-None-Match'), false);
+    assert.equal(assetRequest.headers.has('Range'), false);
+    return new Response(null, { headers: { 'Content-Type': 'text/html', 'Content-Length': '123', ETag: 'old' } });
+  } });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Content-Type'), 'text/html');
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  assert.equal(response.headers.has('ETag'), false);
+  assert.equal(response.headers.has('Content-Length'), false);
+  assert.equal(await response.text(), '');
+});

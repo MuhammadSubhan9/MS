@@ -9,24 +9,41 @@ function replaceNowMarkup(html, start, end, replacement) {
     : html;
 }
 
-export async function onRequestGet({ request, env, next }) {
-  if (!env.NOW_DB) return next();
-
-  let current;
-  let unavailable = false;
+async function readNow(request, env) {
+  if (!env.NOW_DB) return null;
   try {
-    current = await env.NOW_DB.prepare('SELECT revision, date, text FROM now_page WHERE id = 1').first();
+    const current = await env.NOW_DB.prepare('SELECT revision, date, text FROM now_page WHERE id = 1').first();
+    return current ? { current, unavailable: false } : null;
   } catch (error) {
-    unavailable = true;
     logStorageFailure('Now database read failed', error, request);
+    return { current: null, unavailable: true };
   }
-  if (!unavailable && !current) return next();
+}
 
+function requestWithoutAssetValidators(request) {
   // The underlying asset stays the same even when the published text changes.
-  const requestHeaders = new Headers(request.headers);
-  for (const name of ['If-None-Match', 'If-Modified-Since', 'Range', 'If-Range']) requestHeaders.delete(name);
-  const response = await next(new Request(request, { headers: requestHeaders }));
-  if (!response.ok || !response.headers.get('Content-Type')?.startsWith('text/html')) return response;
+  const headers = new Headers(request.headers);
+  for (const name of ['If-None-Match', 'If-Modified-Since', 'Range', 'If-Range']) headers.delete(name);
+  return new Request(request, { headers });
+}
+
+function liveHtmlHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const name of ['Content-Length', 'Content-Encoding', 'ETag', 'Last-Modified']) headers.delete(name);
+  headers.set('Cache-Control', 'no-store');
+  return headers;
+}
+
+function isSuccessfulHtml(response) {
+  return response.ok && response.headers.get('Content-Type')?.startsWith('text/html');
+}
+
+export async function onRequestGet({ request, env, next }) {
+  const now = await readNow(request, env);
+  if (!now) return next();
+  const { current, unavailable } = now;
+  const response = await next(requestWithoutAssetValidators(request));
+  if (!isSuccessfulHtml(response)) return response;
   const html = await response.text();
   const content = unavailable
     ? '<section id="now" class="home-section container"><h2>Now</h2><p>The latest update is temporarily unavailable.</p></section>'
@@ -35,15 +52,13 @@ export async function onRequestGet({ request, env, next }) {
     replaceNowMarkup(html, nowStart, nowEnd, content),
     nowPreviewStart, nowPreviewEnd, unavailable ? '' : renderNowPreview(current),
   );
-  const headers = new Headers(response.headers);
-  for (const name of ['Content-Length', 'Content-Encoding', 'ETag', 'Last-Modified']) headers.delete(name);
-  headers.set('Cache-Control', 'no-store');
-  return new Response(body, { status: response.status, headers });
+  return new Response(body, { status: response.status, headers: liveHtmlHeaders(response) });
 }
 
 export async function onRequestHead({ request, env, next }) {
-  const getRequest = new Request(request, { method: 'GET' });
-  const response = await onRequestGet({ request: getRequest, env, next: (assetRequest = getRequest) => next(assetRequest) });
-  await response.body?.cancel();
-  return new Response(null, { status: response.status, headers: response.headers });
+  const now = await readNow(request, env);
+  // Keep the original HEAD method when passing through to Pages' asset server.
+  const response = await (now ? next(requestWithoutAssetValidators(request)) : next());
+  const headers = now && isSuccessfulHtml(response) ? liveHtmlHeaders(response) : response.headers;
+  return new Response(null, { status: response.status, statusText: response.statusText, headers });
 }

@@ -28,7 +28,7 @@ function reader(book, author) {
   const pages = excerpt.pages.map((page, index) => `
     <section class="reader-leaf manuscript-leaf" data-leaf="${index + 1}" aria-label="Page ${index + 1}">
       <div class="leaf-heading">${index === 0
-        ? `<p class="leaf-kicker">${escape(excerpt.part)}</p><h3>${escape(excerpt.chapter)}</h3>`
+        ? `<h3>${escape(excerpt.part)}</h3>`
         : `<p class="leaf-running-title" aria-hidden="true">${escape(book.title)}</p>`}</div>
       <div class="leaf-copy">${excerptParagraphs(page)}</div>
       <p class="leaf-number" aria-hidden="true">${index + 1}</p>
@@ -122,7 +122,7 @@ export function novelContent(book, author) {
             <h2 id="excerpt-title">The opening pages</h2>
           </div>
           <div class="excerpt-details">
-            <p class="excerpt-chapter">Chapter one <span aria-hidden="true">/</span> <em>${escape(excerpt.chapter)}</em></p>
+            <p class="excerpt-chapter"><em>${escape(excerpt.part)}</em></p>
             ${copySectionButton('excerpt', 'the opening pages')}
           </div>
         </header>
@@ -156,7 +156,7 @@ export function novelContent(book, author) {
       <div class="reader-dialog-inner">
         <div class="reader-top">
           <button type="button" data-close-reader>${icon('arrow-left')} Back to the novel</button>
-          <p>${escape(excerpt.chapter)}</p>
+          <p>${escape(excerpt.part)}</p>
         </div>
         <div data-dialog-reader></div>
       </div>

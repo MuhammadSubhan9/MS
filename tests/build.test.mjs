@@ -156,7 +156,11 @@ test('public build excludes fixture data and includes production SEO', async () 
   assert.match(novel, /<h1[^>]*><span>The Eleventh<\/span> <em>Rehearsal<\/em><\/h1>/);
   assert.match(novel, /id="synopsis"/);
   assert.match(novel, /The woman on the screen said she had never been afraid of her husband/);
-  assert.match(novel, /Then somebody knows/);
+  assert.match(novel, /<h3>Part One<\/h3>/);
+  assert.match(novel, /tore up Robert Ashcombe’s proposed statement and dropped the pieces into a public bin/);
+  assert.match(novel, /Eleven of what\?/);
+  assert.match(novel, /I don’t want to guess/);
+  assert.doesNotMatch(novel, /Room Tone|Then somebody knows/);
   assert.match(novel, /id="download"/);
   assert.match(novel, /id="release-updates"/);
   for (const { format, url } of source.writing[0].downloads) {
